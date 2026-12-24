@@ -1,0 +1,9 @@
+{
+  "name": "blackstomp",
+  "version": "3.9.1-scentless",
+  "description": "Adapted Blackstomp ESP32-A1S ES8388 audio engine for Scentless Apprentice (mutex-protected I2C, batch auto-detect, zero GPIO conflicts, click-free hot-swap DSP)",
+  "keywords": "esp32, audio, dsp, es8388, guitar, pedal, blackstomp",
+  "license": "MIT",
+  "frameworks": "arduino",
+  "platforms": "espressif32"
+}

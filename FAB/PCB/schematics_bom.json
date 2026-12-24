@@ -1,0 +1,1509 @@
+{
+  "main": [
+    {
+      "ref": "J1",
+      "func": "J_PWR",
+      "value": "9V_DC_BAT_HDR",
+      "mpn": "B5B-XH-A(LF)(SN)",
+      "lcsc": "C157991",
+      "footprint": "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical",
+      "dnp": false
+    },
+    {
+      "ref": "F1",
+      "func": "F1_PPTC",
+      "value": "1.5A/24V PPTC",
+      "mpn": "MF-MSMF150/24X-2",
+      "lcsc": "C78695",
+      "footprint": "Fuse:Fuse_1812_4532Metric",
+      "dnp": false
+    },
+    {
+      "ref": "D1",
+      "func": "D_TVS1",
+      "value": "SMBJ12CA",
+      "mpn": "SMBJ12CA",
+      "lcsc": "C556185",
+      "footprint": "Diode_SMD:D_SMB",
+      "dnp": false
+    },
+    {
+      "ref": "Q1",
+      "func": "Q1_REVPOL",
+      "value": "AO3401A",
+      "mpn": "AO3401A",
+      "lcsc": "C15127",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "dnp": false
+    },
+    {
+      "ref": "D2",
+      "func": "D_Z1",
+      "value": "BZT52C10 (10V)",
+      "mpn": "BZT52C10",
+      "lcsc": "C2103",
+      "footprint": "Diode_SMD:D_SOD-123",
+      "dnp": false
+    },
+    {
+      "ref": "R1",
+      "func": "R_REV",
+      "value": "100k",
+      "mpn": "0603WAF1003T5E",
+      "lcsc": "C25803",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R2",
+      "func": "R_ANA",
+      "value": "100R 1206",
+      "mpn": "1206W4F1000T5E",
+      "lcsc": "C17901",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C1",
+      "func": "C_ANA1",
+      "value": "220uF 25V",
+      "mpn": "RVT1E221M0607",
+      "lcsc": "C2918361",
+      "footprint": "Capacitor_SMD:CP_Elec_6.3x7.7",
+      "dnp": false
+    },
+    {
+      "ref": "C2",
+      "func": "C_ANA2",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R3",
+      "func": "R_VREF1",
+      "value": "10k 1%",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R4",
+      "func": "R_VREF2",
+      "value": "10k 1%",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C3",
+      "func": "C_VREF1",
+      "value": "47uF 16V",
+      "mpn": "RVT1C470M0505",
+      "lcsc": "C72515",
+      "footprint": "Capacitor_SMD:CP_Elec_5x5.4",
+      "dnp": false
+    },
+    {
+      "ref": "C4",
+      "func": "C_VREF2",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "U1",
+      "func": "U_BUCK",
+      "value": "LMR51430XFDDCR",
+      "mpn": "LMR51430XFDDCR",
+      "lcsc": "C5219260",
+      "footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+      "dnp": false
+    },
+    {
+      "ref": "C5",
+      "func": "C_BIN1",
+      "value": "10uF 25V",
+      "mpn": "CL21A106KAYNNNE",
+      "lcsc": "C15850",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C6",
+      "func": "C_BIN2",
+      "value": "10uF 25V",
+      "mpn": "CL21A106KAYNNNE",
+      "lcsc": "C15850",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C7",
+      "func": "C_BIN3",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R5",
+      "func": "R_EN_T",
+      "value": "100k",
+      "mpn": "0603WAF1003T5E",
+      "lcsc": "C25803",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R6",
+      "func": "R_EN_B",
+      "value": "24.9k 1%",
+      "mpn": "0603WAF2492T5E",
+      "lcsc": "C25962",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C8",
+      "func": "C_BST",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "L1",
+      "func": "L_BUCK",
+      "value": "10uH 3A Shielded",
+      "mpn": "SWPA6045S100MT",
+      "lcsc": "C79272",
+      "footprint": "Inductor_SMD:L_Sunlord_SWPA6045S",
+      "dnp": false
+    },
+    {
+      "ref": "R7",
+      "func": "R_FB1",
+      "value": "78.7k 1%",
+      "mpn": "0603WAF7872T5E",
+      "lcsc": "C23109",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C9",
+      "func": "C_FF",
+      "value": "47pF C0G",
+      "mpn": "CL10C470JB8NNNC",
+      "lcsc": "C1671",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R8",
+      "func": "R_FB2",
+      "value": "10k 1%",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C10",
+      "func": "C_BOUT1",
+      "value": "22uF 25V",
+      "mpn": "CL21A226MAYNNNE",
+      "lcsc": "C602037",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C11",
+      "func": "C_BOUT2",
+      "value": "22uF 25V",
+      "mpn": "CL21A226MAYNNNE",
+      "lcsc": "C602037",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C12",
+      "func": "C_BOUT3",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "D3",
+      "func": "D_BUCK",
+      "value": "SS34",
+      "mpn": "SS34",
+      "lcsc": "C8678",
+      "footprint": "Diode_SMD:D_SMA",
+      "dnp": false
+    },
+    {
+      "ref": "D4",
+      "func": "D_USB",
+      "value": "SS34",
+      "mpn": "SS34",
+      "lcsc": "C8678",
+      "footprint": "Diode_SMD:D_SMA",
+      "dnp": false
+    },
+    {
+      "ref": "FB1",
+      "func": "FB_LED",
+      "value": "120R@100MHz 3A",
+      "mpn": "BLM21PG121SN1D",
+      "lcsc": "C79382",
+      "footprint": "Inductor_SMD:L_0805_2012Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C13",
+      "func": "C_LED_BLK",
+      "value": "470uF 10V",
+      "mpn": "RST470UF10V029",
+      "lcsc": "C4747954",
+      "footprint": "Capacitor_SMD:CP_Elec_6.3x7.7",
+      "dnp": false
+    },
+    {
+      "ref": "C14",
+      "func": "C_LED_HF",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "U2",
+      "func": "U_LDO",
+      "value": "TLV1117LV33DCYR",
+      "mpn": "TLV1117LV33DCYR",
+      "lcsc": "C15578",
+      "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+      "dnp": false
+    },
+    {
+      "ref": "C15",
+      "func": "C_LDO_I1",
+      "value": "10uF 25V",
+      "mpn": "CL21A106KAYNNNE",
+      "lcsc": "C15850",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C16",
+      "func": "C_LDO_I2",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C17",
+      "func": "C_LDO_O1",
+      "value": "10uF 25V",
+      "mpn": "CL21A106KAYNNNE",
+      "lcsc": "C15850",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C18",
+      "func": "C_LDO_O2",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "FB2",
+      "func": "FB_A1S",
+      "value": "600R@100MHz 1.5A",
+      "mpn": "BLM21SP601SH1D",
+      "lcsc": "C2661836",
+      "footprint": "Inductor_SMD:L_0805_2012Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C19",
+      "func": "C_A1S1",
+      "value": "22uF 25V",
+      "mpn": "CL21A226MAYNNNE",
+      "lcsc": "C602037",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C20",
+      "func": "C_A1S2",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "J2",
+      "func": "J_USB",
+      "value": "TYPE-C-31-M-12",
+      "mpn": "TYPE-C-31-M-12",
+      "lcsc": "C165948",
+      "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+      "dnp": false
+    },
+    {
+      "ref": "R9",
+      "func": "R_CC1",
+      "value": "5.1k 1%",
+      "mpn": "0603WAF5101T5E",
+      "lcsc": "C23186",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R10",
+      "func": "R_CC2",
+      "value": "5.1k 1%",
+      "mpn": "0603WAF5101T5E",
+      "lcsc": "C23186",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "U3",
+      "func": "U_ESD_USB",
+      "value": "USBLC6-2SC6",
+      "mpn": "USBLC6-2SC6",
+      "lcsc": "C7519",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "dnp": false
+    },
+    {
+      "ref": "C21",
+      "func": "C_VBUS_ESD",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "U4",
+      "func": "U_UART",
+      "value": "CH340C",
+      "mpn": "CH340C",
+      "lcsc": "C84681",
+      "footprint": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+      "dnp": false
+    },
+    {
+      "ref": "C22",
+      "func": "C_UART1",
+      "value": "10uF 25V",
+      "mpn": "CL21A106KAYNNNE",
+      "lcsc": "C15850",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C23",
+      "func": "C_UART2",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R11",
+      "func": "R_UTX",
+      "value": "220R",
+      "mpn": "0603WAF2200T5E",
+      "lcsc": "C22962",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R12",
+      "func": "R_URX",
+      "value": "220R",
+      "mpn": "0603WAF2200T5E",
+      "lcsc": "C22962",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R13",
+      "func": "R_AR1",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "Q2",
+      "func": "Q_EN",
+      "value": "MMBT3904",
+      "mpn": "MMBT3904",
+      "lcsc": "C20526",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "dnp": false
+    },
+    {
+      "ref": "R14",
+      "func": "R_EN_PU",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C24",
+      "func": "C_EN_DLY",
+      "value": "1uF 16V",
+      "mpn": "CL10A105KB8NNNC",
+      "lcsc": "C15849",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R15",
+      "func": "R_AR2",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "Q3",
+      "func": "Q_IO0",
+      "value": "MMBT3904",
+      "mpn": "MMBT3904",
+      "lcsc": "C20526",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "dnp": false
+    },
+    {
+      "ref": "R16",
+      "func": "R_IO0_SER",
+      "value": "1k (MCLK ISO)",
+      "mpn": "0603WAF1001T5E",
+      "lcsc": "C21190",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R17",
+      "func": "R_IO0_PU",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "J3",
+      "func": "J_IN",
+      "value": "IN_TRS_XH3",
+      "mpn": "B3B-XH-A(LF)(SN)",
+      "lcsc": "C144394",
+      "footprint": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+      "dnp": false
+    },
+    {
+      "ref": "J7",
+      "func": "J_OUT",
+      "value": "OUT_TS_XH2",
+      "mpn": "B2B-XH-A(LF)(SN)",
+      "lcsc": "C158012",
+      "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+      "dnp": false
+    },
+    {
+      "ref": "R18",
+      "func": "R_IN_PD",
+      "value": "10M",
+      "mpn": "0603WAF1005T5E",
+      "lcsc": "C7250",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R19",
+      "func": "R_RFI",
+      "value": "2.2k",
+      "mpn": "0603WAF2201T5E",
+      "lcsc": "C4190",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C25",
+      "func": "C_RFI",
+      "value": "470pF C0G",
+      "mpn": "CL10C471JB8NNNC",
+      "lcsc": "C27694",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "D5",
+      "func": "D_ESD_IN",
+      "value": "BAT54S",
+      "mpn": "BAT54S",
+      "lcsc": "C37704",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "dnp": false
+    },
+    {
+      "ref": "C26",
+      "func": "C_IN",
+      "value": "100nF C0G",
+      "mpn": "GCM31C5C1H104FA16K",
+      "lcsc": "C17249425",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R20",
+      "func": "R_IN_BIAS",
+      "value": "1.1M 1%",
+      "mpn": "RGC1/16K1104FTP",
+      "lcsc": "C5850378",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "U5",
+      "func": "U_ANA",
+      "value": "OPA1678IDR",
+      "mpn": "OPA1678IDR",
+      "lcsc": "C192421",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "dnp": false
+    },
+    {
+      "ref": "C27",
+      "func": "C_ADC",
+      "value": "10uF 25V",
+      "mpn": "RVT1E100M0405",
+      "lcsc": "C970655",
+      "footprint": "Capacitor_SMD:CP_Elec_4x5.4",
+      "dnp": false
+    },
+    {
+      "ref": "R21",
+      "func": "R_ADC_L",
+      "value": "470R",
+      "mpn": "0603WAF4700T5E",
+      "lcsc": "C23179",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C28",
+      "func": "C_ADC_L",
+      "value": "4.7nF C0G",
+      "mpn": "C1608C0G1H472J",
+      "lcsc": "C393026",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R22",
+      "func": "R_ADC_R",
+      "value": "470R",
+      "mpn": "0603WAF4700T5E",
+      "lcsc": "C23179",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C29",
+      "func": "C_ADC_R",
+      "value": "4.7nF C0G",
+      "mpn": "C1608C0G1H472J",
+      "lcsc": "C393026",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R23",
+      "func": "R_SUM_L",
+      "value": "2.2k 1%",
+      "mpn": "0603WAF2201T5E",
+      "lcsc": "C4190",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R24",
+      "func": "R_SUM_R",
+      "value": "2.2k 1%",
+      "mpn": "0603WAF2201T5E",
+      "lcsc": "C4190",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R25",
+      "func": "R_MIX_PD",
+      "value": "100k",
+      "mpn": "0603WAF1003T5E",
+      "lcsc": "C25803",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C30",
+      "func": "C_DAC",
+      "value": "4.7uF 25V",
+      "mpn": "RVT1E4R7M0405",
+      "lcsc": "C970600",
+      "footprint": "Capacitor_SMD:CP_Elec_4x5.4",
+      "dnp": false
+    },
+    {
+      "ref": "R26",
+      "func": "R_OUT_BIAS",
+      "value": "100k",
+      "mpn": "0603WAF1003T5E",
+      "lcsc": "C25803",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C31",
+      "func": "C_OUT",
+      "value": "22uF 25V",
+      "mpn": "RVT1E220M0505",
+      "lcsc": "C72503",
+      "footprint": "Capacitor_SMD:CP_Elec_5x5.4",
+      "dnp": false
+    },
+    {
+      "ref": "R27",
+      "func": "R_OUT_PD",
+      "value": "100k",
+      "mpn": "0603WAF1003T5E",
+      "lcsc": "C25803",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R28",
+      "func": "R_OUT_PROT",
+      "value": "470R",
+      "mpn": "0603WAF4700T5E",
+      "lcsc": "C23179",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C32",
+      "func": "C_OUT_RFI",
+      "value": "100pF C0G",
+      "mpn": "CL10C101JB8NNNC",
+      "lcsc": "C14858",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C33",
+      "func": "C_ANA_BP1",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C34",
+      "func": "C_ANA_BP2",
+      "value": "10uF 25V",
+      "mpn": "CL21A106KAYNNNE",
+      "lcsc": "C15850",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "dnp": false
+    },
+    {
+      "ref": "U6",
+      "func": "U_MCU",
+      "value": "ESP32-A1S_V2.3_ES8388",
+      "mpn": "ESP32-A1S-V2.3-ES8388",
+      "lcsc": "DNP (External ES8388 V2.3)",
+      "footprint": "Scentless:ESP32-A1S_SMD38",
+      "dnp": true
+    },
+    {
+      "ref": "U7",
+      "func": "U_LVL",
+      "value": "SN74AHCT1G125DBVR",
+      "mpn": "SN74AHCT1G125DBVR",
+      "lcsc": "C7484",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "dnp": false
+    },
+    {
+      "ref": "C35",
+      "func": "C_LVL",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R29",
+      "func": "R_BOOT_PD",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R30",
+      "func": "R_RGB_SER",
+      "value": "330R",
+      "mpn": "0603WAF3300T5E",
+      "lcsc": "C23138",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "D6",
+      "func": "LED_ACT",
+      "value": "WS2812B-B-V6 [0]",
+      "mpn": "WS2812B-B-V6",
+      "lcsc": "C52941391",
+      "footprint": "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm",
+      "dnp": false
+    },
+    {
+      "ref": "C37",
+      "func": "C_LED_ACT",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R31",
+      "func": "R_BL_PD",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R32",
+      "func": "R_BL_B",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "Q4",
+      "func": "Q_BL_N",
+      "value": "MMBT3904",
+      "mpn": "MMBT3904",
+      "lcsc": "C20526",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "dnp": false
+    },
+    {
+      "ref": "Q5",
+      "func": "Q_BL_P",
+      "value": "AO3401A",
+      "mpn": "AO3401A",
+      "lcsc": "C15127",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "dnp": false
+    },
+    {
+      "ref": "R33",
+      "func": "R_BL_PU",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R34",
+      "func": "R_BL_OUT_PD",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R35",
+      "func": "R_SDA_PU",
+      "value": "4.7k",
+      "mpn": "0603WAF4701T5E",
+      "lcsc": "C23162",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R36",
+      "func": "R_SCL_PU",
+      "value": "4.7k",
+      "mpn": "0603WAF4701T5E",
+      "lcsc": "C23162",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R37",
+      "func": "R_INT_PU",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R38",
+      "func": "R_LCD_CS_PU",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R39",
+      "func": "R_FS_PU",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C36",
+      "func": "C_FS",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R40",
+      "func": "R_FS_SER",
+      "value": "1k",
+      "mpn": "0603WAF1001T5E",
+      "lcsc": "C21190",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "J6",
+      "func": "J_SW",
+      "value": "FOOTSWITCH_PH2",
+      "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+      "lcsc": "C295747",
+      "footprint": "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal",
+      "dnp": false
+    },
+    {
+      "ref": "J4",
+      "func": "J_LCD",
+      "value": "WAVESHARE_18366_LCD",
+      "mpn": "S8B-PH-SM4-TB(LF)(SN)",
+      "lcsc": "C265121",
+      "footprint": "Connector_JST:JST_PH_S8B-PH-SM4-TB_1x08-1MP_P2.00mm_Horizontal",
+      "dnp": false
+    },
+    {
+      "ref": "J5",
+      "func": "J_UI",
+      "value": "UI_BOARD_PH8",
+      "mpn": "S8B-PH-SM4-TB(LF)(SN)",
+      "lcsc": "C265121",
+      "footprint": "Connector_JST:JST_PH_S8B-PH-SM4-TB_1x08-1MP_P2.00mm_Horizontal",
+      "dnp": false
+    }
+  ],
+  "ui": [
+    {
+      "ref": "J1",
+      "func": "J_MAIN",
+      "value": "B8B-PH-K-S (B.Cu TH)",
+      "mpn": "B8B-PH-K-S(LF)(SN)",
+      "lcsc": "DNP (JST B8B-PH-K-S B.Cu)",
+      "footprint": "Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical",
+      "dnp": true
+    },
+    {
+      "ref": "C1",
+      "func": "C_UI_5V_BLK",
+      "value": "47uF 16V",
+      "mpn": "RVT1C470M0505",
+      "lcsc": "C72515",
+      "footprint": "Capacitor_SMD:CP_Elec_5x5.4",
+      "dnp": false
+    },
+    {
+      "ref": "C2",
+      "func": "C_UI_5V_HF",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C3",
+      "func": "C_UI_3V3",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "U1",
+      "func": "U_EXP",
+      "value": "TCA9555PWR",
+      "mpn": "TCA9555PWR",
+      "lcsc": "C465732",
+      "footprint": "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
+      "dnp": false
+    },
+    {
+      "ref": "R1",
+      "func": "R_SP06",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R2",
+      "func": "R_SP07",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R3",
+      "func": "R_SP16",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R4",
+      "func": "R_SP17",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "SW1",
+      "func": "ENC_MAIN",
+      "value": "PEC11R-4220F-S0024 (Clicky)",
+      "mpn": "PEC11R-4220F-S0024",
+      "lcsc": "DNP (DigiKey Bourns)",
+      "footprint": "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+      "dnp": true
+    },
+    {
+      "ref": "R5",
+      "func": "R_E0_A",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C4",
+      "func": "C_E0_A",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R6",
+      "func": "R_E0_B",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C5",
+      "func": "C_E0_B",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R7",
+      "func": "R_E0_SW",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C6",
+      "func": "C_E0_SW",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "SW2",
+      "func": "ENC_P1",
+      "value": "PEC11R-4020F-S0024 (Smooth)",
+      "mpn": "PEC11R-4020F-S0024",
+      "lcsc": "DNP (DigiKey Bourns)",
+      "footprint": "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+      "dnp": true
+    },
+    {
+      "ref": "R8",
+      "func": "R_E1_A",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C7",
+      "func": "C_E1_A",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R9",
+      "func": "R_E1_B",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C8",
+      "func": "C_E1_B",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R10",
+      "func": "R_E1_SW",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C9",
+      "func": "C_E1_SW",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "SW3",
+      "func": "ENC_P2",
+      "value": "PEC11R-4020F-S0024 (Smooth)",
+      "mpn": "PEC11R-4020F-S0024",
+      "lcsc": "DNP (DigiKey Bourns)",
+      "footprint": "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+      "dnp": true
+    },
+    {
+      "ref": "R11",
+      "func": "R_E2_A",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C10",
+      "func": "C_E2_A",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R12",
+      "func": "R_E2_B",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C11",
+      "func": "C_E2_B",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R13",
+      "func": "R_E2_SW",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C12",
+      "func": "C_E2_SW",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "SW4",
+      "func": "ENC_P3",
+      "value": "PEC11R-4020F-S0024 (Smooth)",
+      "mpn": "PEC11R-4020F-S0024",
+      "lcsc": "DNP (DigiKey Bourns)",
+      "footprint": "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+      "dnp": true
+    },
+    {
+      "ref": "R14",
+      "func": "R_E3_A",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C13",
+      "func": "C_E3_A",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R15",
+      "func": "R_E3_B",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C14",
+      "func": "C_E3_B",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R16",
+      "func": "R_E3_SW",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C15",
+      "func": "C_E3_SW",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "D1",
+      "func": "LED_M1",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D2",
+      "func": "LED_M2",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D3",
+      "func": "LED_M3",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D4",
+      "func": "LED_M4",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "C16",
+      "func": "C_LED_M1",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C17",
+      "func": "C_LED_M2",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "D5",
+      "func": "LED_P1_1",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D6",
+      "func": "LED_P1_2",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D7",
+      "func": "LED_P1_3",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D8",
+      "func": "LED_P1_4",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "C18",
+      "func": "C_LED_P1A",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C19",
+      "func": "C_LED_P1B",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "D9",
+      "func": "LED_P2_1",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D10",
+      "func": "LED_P2_2",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D11",
+      "func": "LED_P2_3",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D12",
+      "func": "LED_P2_4",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "C20",
+      "func": "C_LED_P2A",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C21",
+      "func": "C_LED_P2B",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "D13",
+      "func": "LED_P3_1",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D14",
+      "func": "LED_P3_2",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D15",
+      "func": "LED_P3_3",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D16",
+      "func": "LED_P3_4",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "C22",
+      "func": "C_LED_P3A",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C23",
+      "func": "C_LED_P3B",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    }
+  ]
+}

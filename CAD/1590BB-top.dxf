@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461398.808298611
+2461399.0703703705
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461398.808298611
+2461399.0703703705
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-4A
+60
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{F671A239-C4D3-4E05-8F9C-5EB8CB2AB912}
+{9D423BEA-29D5-4604-92A0-9FFC70B901D0}
   9
 $VERSIONGUID
   2
-{5D695C0E-8371-4EB5-86D0-5EAA56861720}
+{FB8FF693-D121-46CB-9779-19A0C115CEE9}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1549,7 +1549,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-7
+9
   0
 LAYER
   5
@@ -1611,7 +1611,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-OUTLINE
+OUTLINE_RIM
  70
 0
  62
@@ -1635,11 +1635,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-DRILL
+OUTLINE_TOP
  70
 0
  62
-1
+8
   6
 Continuous
 370
@@ -1659,11 +1659,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-WINDOW
+DRILL_PRECOAT
  70
 0
  62
-5
+1
   6
 Continuous
 370
@@ -1683,7 +1683,31 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-GLASS
+CUTOUT_PRECOAT
+ 70
+0
+ 62
+5
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+33
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+LCD_PCB_REF
  70
 0
  62
@@ -1699,7 +1723,31 @@ Continuous
   0
 LAYER
   5
-33
+34
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+HALO_REF
+ 70
+0
+ 62
+6
+  6
+Continuous
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+35
 330
 1
 100
@@ -1821,7 +1869,7 @@ ACAD
   0
 APPID
   5
-47
+5D
 330
 3
 100
@@ -1835,7 +1883,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-48
+5E
 330
 3
 100
@@ -2145,89 +2193,61 @@ ENTITIES
   0
 LWPOLYLINE
   5
-34
-330
-17
-100
-AcDbEntity
-  8
-OUTLINE
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
--59.75
- 20
--47.0
- 10
-59.75
- 20
--47.0
- 10
-59.75
- 20
-47.0
- 10
--59.75
- 20
-47.0
-  0
-LWPOLYLINE
-  5
-35
-330
-17
-100
-AcDbEntity
-  8
-OUTLINE
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
--58.6
- 20
--45.9
- 10
-58.6
- 20
--45.9
- 10
-58.6
- 20
-45.9
- 10
--58.6
- 20
-45.9
-  0
-CIRCLE
-  5
 36
 330
 17
 100
 AcDbEntity
   8
-DRILL
+OUTLINE_RIM
 100
-AcDbCircle
+AcDbPolyline
+ 90
+8
+ 70
+1
  10
--42.0
+42.25
  20
-0.0
- 30
-0.0
- 40
-6.25
+-59.75
+ 42
+0.41421356237309503
+ 10
+47.0
+ 20
+-55.0
+ 10
+47.0
+ 20
+55.0
+ 42
+0.41421356237309503
+ 10
+42.25
+ 20
+59.75
+ 10
+-42.25
+ 20
+59.75
+ 42
+0.41421356237309503
+ 10
+-47.0
+ 20
+55.0
+ 10
+-47.0
+ 20
+-55.0
+ 42
+0.41421356237309503
+ 10
+-42.25
+ 20
+-59.75
   0
-TEXT
+LWPOLYLINE
   5
 37
 330
@@ -2235,27 +2255,53 @@ TEXT
 100
 AcDbEntity
   8
-NOTE
+OUTLINE_TOP
 100
-AcDbText
+AcDbPolyline
+ 90
+8
+ 70
+1
  10
--38.0
+42.2
  20
-4.0
- 30
-0.0
- 40
-2.2
-  1
-H1
- 11
--38.0
- 21
-4.0
- 31
-0.0
-100
-AcDbText
+-58.45
+ 42
+0.41421356237309503
+ 10
+45.7
+ 20
+-54.95
+ 10
+45.7
+ 20
+54.95
+ 42
+0.41421356237309503
+ 10
+42.2
+ 20
+58.45
+ 10
+-42.2
+ 20
+58.45
+ 42
+0.41421356237309503
+ 10
+-45.7
+ 20
+54.95
+ 10
+-45.7
+ 20
+-54.95
+ 42
+0.41421356237309503
+ 10
+-42.2
+ 20
+-58.45
   0
 CIRCLE
   5
@@ -2265,17 +2311,17 @@ CIRCLE
 100
 AcDbEntity
   8
-DRILL
+DRILL_PRECOAT
 100
 AcDbCircle
  10
--8.0
+0.0
  20
--37.5
+-42.0
  30
 0.0
  40
-3.175
+6.45
   0
 TEXT
   5
@@ -2289,19 +2335,19 @@ NOTE
 100
 AcDbText
  10
--4.0
+7.45
  20
--33.5
+-41.5
  30
 0.0
  40
-2.2
+1.8
   1
-H2
+H1 Ø12.9
  11
--4.0
+7.45
  21
--33.5
+-41.5
  31
 0.0
 100
@@ -2315,17 +2361,17 @@ CIRCLE
 100
 AcDbEntity
   8
-DRILL
+DRILL_PRECOAT
 100
 AcDbCircle
  10
-38.0
+0.0
  20
--30.0
+-24.0
  30
 0.0
  40
-3.6
+2.2
   0
 TEXT
   5
@@ -2339,19 +2385,19 @@ NOTE
 100
 AcDbText
  10
-42.0
+3.2
  20
--26.0
+-23.5
  30
 0.0
  40
-2.2
+1.8
   1
-H3
+H2 Ø4.4
  11
-42.0
+3.2
  21
--26.0
+-23.5
  31
 0.0
 100
@@ -2365,17 +2411,17 @@ CIRCLE
 100
 AcDbEntity
   8
-DRILL
+DRILL_PRECOAT
 100
 AcDbCircle
  10
-38.0
+-29.5
  20
--10.0
+40.0
  30
 0.0
  40
-3.6
+3.7
   0
 TEXT
   5
@@ -2389,19 +2435,19 @@ NOTE
 100
 AcDbText
  10
-42.0
+-24.8
  20
--6.0
+40.5
  30
 0.0
  40
-2.2
+1.8
   1
-H4
+H3 Ø7.4
  11
-42.0
+-24.8
  21
--6.0
+40.5
  31
 0.0
 100
@@ -2415,17 +2461,17 @@ CIRCLE
 100
 AcDbEntity
   8
-DRILL
+DRILL_PRECOAT
 100
 AcDbCircle
  10
-38.0
+-7.0
  20
-10.0
+40.0
  30
 0.0
  40
-3.6
+3.7
   0
 TEXT
   5
@@ -2439,19 +2485,19 @@ NOTE
 100
 AcDbText
  10
-42.0
+-2.3
  20
-14.0
+40.5
  30
 0.0
  40
-2.2
+1.8
   1
-H5
+H4 Ø7.4
  11
-42.0
+-2.3
  21
-14.0
+40.5
  31
 0.0
 100
@@ -2465,17 +2511,17 @@ CIRCLE
 100
 AcDbEntity
   8
-DRILL
+DRILL_PRECOAT
 100
 AcDbCircle
  10
-38.0
+12.5
  20
-30.0
+40.0
  30
 0.0
  40
-3.6
+3.7
   0
 TEXT
   5
@@ -2489,25 +2535,25 @@ NOTE
 100
 AcDbText
  10
-42.0
+17.2
  20
-34.0
+40.5
  30
 0.0
  40
-2.2
+1.8
   1
-H6
+H5 Ø7.4
  11
-42.0
+17.2
  21
-34.0
+40.5
  31
 0.0
 100
 AcDbText
   0
-LWPOLYLINE
+CIRCLE
   5
 42
 330
@@ -2515,31 +2561,19 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-WINDOW
+DRILL_PRECOAT
 100
-AcDbPolyline
- 90
-4
- 70
-1
+AcDbCircle
  10
--11.5
+32.0
  20
--23.5
- 10
-23.5
- 20
--23.5
- 10
-23.5
- 20
-23.5
- 10
--11.5
- 20
-23.5
+40.0
+ 30
+0.0
+ 40
+3.7
   0
-LWPOLYLINE
+TEXT
   5
 43
 330
@@ -2547,33 +2581,577 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-GLASS
+NOTE
+100
+AcDbText
+ 10
+36.7
+ 20
+40.5
+ 30
+0.0
+ 40
+1.8
+  1
+H6 Ø7.4
+ 11
+36.7
+ 21
+40.5
+ 31
+0.0
+100
+AcDbText
+  0
+CIRCLE
+  5
+44
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+-36.85
+ 20
+47.35
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+45
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+-22.15
+ 20
+47.35
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+46
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+-22.15
+ 20
+32.65
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+47
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+-36.85
+ 20
+32.65
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+48
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+-12.59
+ 20
+45.59
+ 30
+0.0
+ 40
+1.6
+  0
+CIRCLE
+  5
+49
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+-1.41
+ 20
+45.59
+ 30
+0.0
+ 40
+1.6
+  0
+CIRCLE
+  5
+4A
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+-1.41
+ 20
+34.41
+ 30
+0.0
+ 40
+1.6
+  0
+CIRCLE
+  5
+4B
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+-12.59
+ 20
+34.41
+ 30
+0.0
+ 40
+1.6
+  0
+CIRCLE
+  5
+4C
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+6.91
+ 20
+45.59
+ 30
+0.0
+ 40
+1.6
+  0
+CIRCLE
+  5
+4D
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+18.09
+ 20
+45.59
+ 30
+0.0
+ 40
+1.6
+  0
+CIRCLE
+  5
+4E
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+18.09
+ 20
+34.41
+ 30
+0.0
+ 40
+1.6
+  0
+CIRCLE
+  5
+4F
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+6.91
+ 20
+34.41
+ 30
+0.0
+ 40
+1.6
+  0
+CIRCLE
+  5
+50
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+26.41
+ 20
+45.59
+ 30
+0.0
+ 40
+1.6
+  0
+CIRCLE
+  5
+51
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+37.59
+ 20
+45.59
+ 30
+0.0
+ 40
+1.6
+  0
+CIRCLE
+  5
+52
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+37.59
+ 20
+34.41
+ 30
+0.0
+ 40
+1.6
+  0
+CIRCLE
+  5
+53
+330
+17
+100
+AcDbEntity
+  8
+DRILL_PRECOAT
+100
+AcDbCircle
+ 10
+26.41
+ 20
+34.41
+ 30
+0.0
+ 40
+1.6
+  0
+LWPOLYLINE
+  5
+54
+330
+17
+100
+AcDbEntity
+  8
+CUTOUT_PRECOAT
 100
 AcDbPolyline
  90
-4
+8
  70
 1
  10
--15.36
+21.7
  20
--30.13
+-14.2
+ 42
+0.41421356237309503
  10
-27.36
+23.7
  20
--30.13
+-12.2
  10
-27.36
+23.7
  20
-30.13
+19.2
+ 42
+0.41421356237309503
  10
--15.36
+21.7
  20
-30.13
+21.2
+ 10
+-21.7
+ 20
+21.2
+ 42
+0.41421356237309503
+ 10
+-23.7
+ 20
+19.2
+ 10
+-23.7
+ 20
+-12.2
+ 42
+0.41421356237309503
+ 10
+-21.7
+ 20
+-14.2
+  0
+TEXT
+  5
+55
+330
+17
+100
+AcDbEntity
+  8
+NOTE
+100
+AcDbText
+ 10
+0.0
+ 20
+3.5
+ 30
+0.0
+ 40
+2.0
+  1
+W1 47.4x35.4 R2.0
+ 72
+1
+ 11
+0.0
+ 21
+3.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+56
+330
+17
+100
+AcDbEntity
+  8
+LCD_PCB_REF
+100
+AcDbPolyline
+ 90
+8
+ 70
+1
+ 10
+36.6
+ 20
+-18.15
+ 42
+0.41421356237309503
+ 10
+37.6
+ 20
+-17.15
+ 10
+37.6
+ 20
+24.15
+ 42
+0.41421356237309503
+ 10
+36.6
+ 20
+25.15
+ 10
+-31.9
+ 20
+25.15
+ 42
+0.41421356237309503
+ 10
+-32.9
+ 20
+24.15
+ 10
+-32.9
+ 20
+-17.15
+ 42
+0.41421356237309503
+ 10
+-31.9
+ 20
+-18.15
+  0
+CIRCLE
+  5
+57
+330
+17
+100
+AcDbEntity
+  8
+HALO_REF
+100
+AcDbCircle
+ 10
+-29.5
+ 20
+40.0
+ 30
+0.0
+ 40
+11.6
+  0
+CIRCLE
+  5
+58
+330
+17
+100
+AcDbEntity
+  8
+HALO_REF
+100
+AcDbCircle
+ 10
+-7.0
+ 20
+40.0
+ 30
+0.0
+ 40
+9.1
+  0
+CIRCLE
+  5
+59
+330
+17
+100
+AcDbEntity
+  8
+HALO_REF
+100
+AcDbCircle
+ 10
+12.5
+ 20
+40.0
+ 30
+0.0
+ 40
+9.1
+  0
+CIRCLE
+  5
+5A
+330
+17
+100
+AcDbEntity
+  8
+HALO_REF
+100
+AcDbCircle
+ 10
+32.0
+ 20
+40.0
+ 30
+0.0
+ 40
+9.1
   0
 LINE
   5
-44
+5B
 330
 17
 100
@@ -2585,19 +3163,19 @@ AcDbLine
  10
 -50.0
  20
--55.0
+-70.0
  30
 0.0
  11
 50.0
  21
--55.0
+-70.0
  31
 0.0
   0
 TEXT
   5
-45
+5C
 330
 17
 100
@@ -2609,47 +3187,17 @@ AcDbText
  10
 -50.0
  20
--60.0
- 30
-0.0
- 40
-2.5
-  1
-100 mm  PRINT 1:1  MEASURE THIS BAR
- 11
--50.0
- 21
--60.0
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-46
-330
-17
-100
-AcDbEntity
-  8
-NOTE
-100
-AcDbText
- 10
--50.0
- 20
-52.0
+-75.0
  30
 0.0
  40
 2.2
   1
-+X heel/9V    -X toe    +Z input/right    -Z output/left    view from above
+100.00 mm VERIFICATION BAR — TAYDA 1590BB (A-5164) SIDE A PORTRAIT (PRE-COAT +0.40 mm)
  11
 -50.0
  21
-52.0
+-75.0
  31
 0.0
 100
@@ -3645,7 +4193,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-49
+5F
   0
 DICTIONARYVAR
   5
@@ -3657,11 +4205,11 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T00:23:57.339860+00:00
+1.4.5 @ 2026-12-24T01:41:20.092401+00:00
   0
 DICTIONARYVAR
   5
-49
+5F
 330
 2D
 100
@@ -3669,7 +4217,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T00:23:57.341035+00:00
+1.4.5 @ 2026-12-24T01:41:20.094369+00:00
   0
 ENDSEC
   0

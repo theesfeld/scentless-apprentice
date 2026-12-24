@@ -1,52 +1,115 @@
-Clearance against /tmp/1590bb/1590BB.glb and the envelopes in build_mech.py.
-A HIT is a real overlap of the envelopes. A GAP line is a pair closer than 6 mm.
-The Cliff inward length and the Bourns lug depth are keep-outs, not a measured body.
-This is a mesh check. It is not a fit in a physical shell.
+Scentless Apprentice — 3D AABB & Manifold Mesh Clearance Audit (Standard Tayda 1590BB A-5164)
+Right-side-up solid cast enclosure (Y=0 outer top face; Y=-2.40 inner ceiling; Y=-32.00 inner bottom lid).
+A HIT is a real overlap or constraint violation. A GAP line is a pair closer than 4.00 mm.
 
-GAP   2.9  led-holder  vs  toggle
-GAP   3.4  led-holder  vs  glass
-GAP   4.4  led-holder  vs  tower--20--37
-GAP   3.0  pot1  vs  pot2
-GAP   2.1  pot1  vs  glass
-GAP   0.7  pot1  vs  pcb-wing
-GAP   5.5  pot1  vs  pcb-heel
-GAP   3.9  pot1  vs  tower-22--37
-GAP   3.0  pot2  vs  pot3
-GAP   2.1  pot2  vs  glass
-GAP   3.5  pot2  vs  battery
-GAP   0.7  pot2  vs  pcb-wing
-GAP   0.7  pot2  vs  pcb-heel
-GAP   3.0  pot3  vs  pot4
-GAP   2.1  pot3  vs  glass
-GAP   3.5  pot3  vs  battery
-GAP   0.7  pot3  vs  pcb-heel
-GAP   4.5  pot3  vs  pcb-heel-ext
-GAP   1.5  pot3  vs  pcb-input
-GAP   3.0  pot4  vs  dc-keepout
-GAP   2.1  pot4  vs  glass
-GAP   0.7  pot4  vs  pcb-heel
-GAP   0.7  pot4  vs  pcb-heel-ext
-GAP   1.5  pot4  vs  pcb-input
-GAP   3.9  pot4  vs  tower-22-36
-GAP   4.8  jack-out  vs  tower--20--37
-GAP   4.8  jack-in  vs  tower--20-36
-GAP   2.0  dc-keepout  vs  pcb-heel
-GAP   1.5  dc-keepout  vs  pcb-heel-ext
-GAP   0.8  toggle  vs  pcb-wing
-GAP   3.5  glass  vs  tower--20--37
-GAP   2.3  glass  vs  tower--20-36
-GAP   3.5  glass  vs  tower-22--37
-GAP   2.3  glass  vs  tower-22-36
-GAP   2.7  battery  vs  pcb-wing
-GAP   2.0  battery  vs  pcb-heel
-GAP   3.7  battery  vs  pcb-input
-GAP   0.0  pcb-wing  vs  pcb-heel
-GAP   1.6  pcb-wing  vs  tower-22--37
-GAP   0.0  pcb-heel  vs  pcb-heel-ext
-GAP   0.0  pcb-heel  vs  pcb-input
-GAP   0.0  pcb-heel-ext  vs  pcb-input
-GAP   2.4  pcb-heel-ext  vs  tower-22-36
-GAP   0.0  pcb-input  vs  pcb-input-far
-GAP   1.4  pcb-input  vs  tower-22-36
-GAP   1.4  pcb-input-far  vs  tower-22-36
+GAP    2.65 mm  corner-boss-1  vs  enc3-body
+GAP    1.35 mm  corner-boss-1  vs  enc3-pins
+GAP    2.40 mm  corner-boss-1  vs  enc3-halo
+GAP    3.25 mm  corner-boss-1  vs  ui-pcb-core
+GAP    1.00 mm  corner-boss-1  vs  ui-pcb-heel
+GAP    2.65 mm  corner-boss-2  vs  enc0-body
+GAP    1.35 mm  corner-boss-2  vs  enc0-pins
+GAP    2.40 mm  corner-boss-2  vs  enc0-halo
+GAP    3.25 mm  corner-boss-2  vs  ui-pcb-core
+GAP    1.00 mm  corner-boss-2  vs  ui-pcb-heel
+GAP    1.75 mm  corner-boss-2  vs  main-pcb-heel-left
+GAP    3.50 mm  corner-boss-2  vs  main-pcb-heel-usb
+GAP    1.65 mm  corner-boss-3  vs  jack-in
+GAP    1.65 mm  corner-boss-4  vs  jack-out
+GAP    1.60 mm  enc0-body  vs  enc0-pins
+GAP    3.90 mm  enc0-body  vs  enc0-halo
+GAP    2.10 mm  enc0-pins  vs  main-pcb-heel-left
+GAP    3.80 mm  enc0-pins  vs  main-pcb-heel-usb
+GAP    0.40 mm  enc0-halo  vs  enc0-knob
+GAP    1.80 mm  enc0-halo  vs  enc1-halo
+GAP    3.45 mm  enc0-halo  vs  enc1-knob
+GAP    3.25 mm  enc0-halo  vs  lcd-module
+GAP    3.40 mm  enc0-knob  vs  enc1-halo
+GAP    1.60 mm  enc1-body  vs  enc1-pins
+GAP    3.90 mm  enc1-body  vs  enc1-halo
+GAP    2.10 mm  enc1-pins  vs  main-pcb-heel-left
+GAP    3.80 mm  enc1-pins  vs  main-pcb-heel-usb
+GAP    0.40 mm  enc1-halo  vs  enc1-knob
+GAP    1.30 mm  enc1-halo  vs  enc2-halo
+GAP    2.95 mm  enc1-halo  vs  enc2-knob
+GAP    2.95 mm  enc1-knob  vs  enc2-halo
+GAP    1.60 mm  enc2-body  vs  enc2-pins
+GAP    3.90 mm  enc2-body  vs  enc2-halo
+GAP    3.10 mm  enc2-body  vs  dc-jack
+GAP    0.30 mm  enc2-pins  vs  dc-jack
+GAP    2.10 mm  enc2-pins  vs  main-pcb-heel-left
+GAP    3.80 mm  enc2-pins  vs  main-pcb-heel-usb
+GAP    2.10 mm  enc2-pins  vs  main-pcb-heel-pwr
+GAP    0.40 mm  enc2-halo  vs  enc2-knob
+GAP    1.30 mm  enc2-halo  vs  enc3-halo
+GAP    2.95 mm  enc2-halo  vs  enc3-knob
+GAP    2.95 mm  enc2-knob  vs  enc3-halo
+GAP    1.60 mm  enc3-body  vs  enc3-pins
+GAP    3.90 mm  enc3-body  vs  enc3-halo
+GAP    3.10 mm  enc3-body  vs  dc-jack
+GAP    0.30 mm  enc3-pins  vs  dc-jack
+GAP    2.10 mm  enc3-pins  vs  main-pcb-heel-pwr
+GAP    0.40 mm  enc3-halo  vs  enc3-knob
+GAP    3.40 mm  ui-pcb-core  vs  lcd-module
+GAP    1.20 mm  ui-pcb-core  vs  lcd-clamp-env
+GAP    1.50 mm  ui-pcb-core  vs  dc-jack
+GAP    3.30 mm  ui-pcb-core  vs  main-pcb-heel-left
+GAP    3.30 mm  ui-pcb-core  vs  main-pcb-heel-pwr
+GAP    1.50 mm  ui-pcb-heel  vs  dc-jack
+GAP    3.30 mm  ui-pcb-heel  vs  main-pcb-heel-left
+GAP    0.20 mm  lcd-module  vs  lcd-ph2-cable
+GAP    3.35 mm  lcd-module  vs  act-led-pipe
+GAP    2.05 mm  lcd-module  vs  act-led-chimney
+GAP    1.70 mm  lcd-ph2-socket  vs  battery-9v
+GAP    3.50 mm  lcd-ph2-socket  vs  main-pcb-heel-left
+GAP    2.00 mm  lcd-ph2-socket  vs  main-pcb-wing-out
+GAP    3.50 mm  lcd-ph2-cable  vs  main-pcb-heel-left
+GAP    0.80 mm  lcd-ph2-cable  vs  main-pcb-wing-out
+GAP    1.85 mm  lcd-clamp-env  vs  act-led-pipe
+GAP    0.55 mm  lcd-clamp-env  vs  act-led-chimney
+GAP    0.88 mm  act-led-pipe  vs  act-led-5050
+GAP    0.85 mm  act-led-pipe  vs  main-pcb-toe-led
+GAP    1.70 mm  act-led-pipe  vs  main-pcb-toe-left
+GAP    1.70 mm  act-led-pipe  vs  main-pcb-toe-right
+GAP    0.43 mm  act-led-chimney  vs  act-led-5050
+GAP    0.40 mm  act-led-chimney  vs  main-pcb-toe-led
+GAP    0.40 mm  act-led-chimney  vs  main-pcb-toe-left
+GAP    0.40 mm  act-led-chimney  vs  main-pcb-toe-right
+GAP    2.40 mm  jack-out  vs  main-pcb-wing-out
+GAP    3.10 mm  jack-out  vs  main-pcb-toe-left
+GAP    2.40 mm  jack-out  vs  main-pcb-toe-wings
+GAP    2.40 mm  jack-in  vs  main-pcb-wing-in
+GAP    3.10 mm  jack-in  vs  main-pcb-toe-right
+GAP    2.40 mm  jack-in  vs  main-pcb-toe-wings-r
+GAP    1.90 mm  dc-jack  vs  main-pcb-heel-left
+GAP    1.90 mm  dc-jack  vs  main-pcb-heel-usb
+GAP    1.84 mm  dc-jack  vs  main-pcb-heel-pwr
+GAP    3.00 mm  battery-9v  vs  main-pcb-heel-left
+GAP    3.00 mm  battery-9v  vs  main-pcb-heel-pwr
+GAP    2.50 mm  battery-9v  vs  main-pcb-wing-out
+GAP    2.50 mm  battery-9v  vs  main-pcb-wing-in
+GAP    3.00 mm  battery-9v  vs  main-pcb-toe-led
+GAP    3.00 mm  battery-9v  vs  main-pcb-toe-left
+GAP    3.00 mm  battery-9v  vs  main-pcb-toe-right
+GAP    3.00 mm  battery-9v  vs  main-pcb-toe-wings
+GAP    3.00 mm  battery-9v  vs  main-pcb-toe-wings-r
+
+--- 3D MANIFOLD MESH INTERSECTION AUDIT (exact boolean volume) ---
+OK   MESH      chassis vs box-shell: 0.000 mm^3 overlap
+OK   MESH      chassis vs lid-shell: 0.000 mm^3 overlap
+OK   MESH      lcd-clamp vs box-shell: 0.000 mm^3 overlap
+OK   MESH      lcd-clamp vs chassis: 0.000 mm^3 overlap
+OK   MESH      lcd-clamp vs lcd-ph2-socket: 0.000 mm^3 overlap
+OK   MESH      lcd-clamp vs lcd-ph2-cable: 0.000 mm^3 overlap
+OK   MESH      chassis vs main-pcb-solid: 0.000 mm^3 overlap
+OK   MESH      chassis vs battery-9v: 0.000 mm^3 overlap
+OK   MESH      chassis vs footswitch: 0.000 mm^3 overlap
+OK   MESH      chassis vs jack-out: 0.000 mm^3 overlap
+OK   MESH      chassis vs jack-in: 0.000 mm^3 overlap
+OK   MESH      chassis vs dc-jack: 0.000 mm^3 overlap
+OK   MESH      chassis vs usb-c: 0.000 mm^3 overlap
+OK   MESH      chassis vs esp32-a1s: 0.000 mm^3 overlap
+OK   MESH      chassis vs lcd-ph2-cable: 0.000 mm^3 overlap
+OK   MESH      chassis vs act-led-5050: 0.000 mm^3 overlap
+
 HITS 0

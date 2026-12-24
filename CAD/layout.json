@@ -1,109 +1,427 @@
 {
-  "frame": "Y-up mm. +X heel/9V, -X toe, +Z input/right, -Z output/left.",
-  "stomp": {
+  "project": "Scentless Apprentice",
+  "enclosure": {
+    "sku": "Tayda A-5164 (1590BB Matte Black Sand Texture)",
+    "orientation": "RIGHT-SIDE UP (Side A solid cast top; blank 4-screw lid on bottom; zero lid wires)",
+    "outer_rim_mm": [
+      119.5,
+      94.0,
+      34.0
+    ],
+    "outer_top_face_mm": [
+      116.9,
+      91.4
+    ],
+    "inner_ceiling_mm": [
+      112.1,
+      86.6
+    ],
+    "usable_cavity_h_mm": 29.6,
+    "wall_coated_mm": 2.4,
+    "y_levels_mm": {
+      "top_outer": 0.0,
+      "ceiling_inner": -2.4,
+      "box_rim": -30.0,
+      "lid_inner": -32.0,
+      "lid_outer": -34.0
+    },
+    "corner_bosses_xz": [
+      [
+        54.75,
+        42.0
+      ],
+      [
+        54.75,
+        -42.0
+      ],
+      [
+        -54.75,
+        42.0
+      ],
+      [
+        -54.75,
+        -42.0
+      ]
+    ],
+    "corner_boss_r_mm": 5.5
+  },
+  "frame": "Right-handed Y-up mm. +X heel/back, -X toe/footswitch, +Z right/input, -Z left/output, Y=0 outer top face.",
+  "tayda_portrait_mapping": {
+    "Side A": "Tayda_X = +Z_cad, Tayda_Y = +X_cad",
+    "Side B": "Tayda_X = +Z_cad, Tayda_Y = -Y_cad - 15.00",
+    "Side C": "Tayda_X = +Y_cad + 15.00, Tayda_Y = +X_cad",
+    "Side E": "Tayda_X = -Y_cad - 15.00, Tayda_Y = +X_cad"
+  },
+  "encoders": [
+    {
+      "id": "ENC0",
+      "name": "MAIN",
+      "role": "Main Menu / Category & Pedal Selector (24-Detent Clicky + Push)",
+      "mpn": "PEC11R-4220F-S0024",
+      "knob": "LMS The Void (20.0mm Matte Black, No Indicator)",
+      "x": 40.0,
+      "z": -29.5,
+      "bushing_drill_precoat": 7.4,
+      "bushing_finished": 7.0,
+      "opt_radius": 10.4,
+      "opt_xy_offset": 7.35,
+      "opt_drill_precoat": 3.4,
+      "opt_post_d": 2.8,
+      "led_dx": 7.8,
+      "led_dz": 7.35,
+      "halo_od": 23.2,
+      "halo_id": 14.0,
+      "knob_od": 20.0,
+      "knob_h": 12.5,
+      "baffle_r": 12.2,
+      "led_indices": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "ENC1",
+      "name": "PARAM 1",
+      "role": "Parameter 1 Smooth Push-Encoder (Banks 1-3)",
+      "mpn": "PEC11R-4020F-S0024",
+      "knob": "LMS The Pantherkill (14.9mm Matte Black)",
+      "x": 40.0,
+      "z": -7.0,
+      "bushing_drill_precoat": 7.4,
+      "bushing_finished": 7.0,
+      "opt_radius": 7.9,
+      "opt_xy_offset": 5.59,
+      "opt_drill_precoat": 3.2,
+      "opt_post_d": 2.6,
+      "led_dx": 7.8,
+      "led_dz": 6.5,
+      "halo_od": 18.2,
+      "halo_id": 12.8,
+      "knob_od": 14.9,
+      "knob_h": 12.7,
+      "baffle_r": 9.7,
+      "led_indices": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "ENC2",
+      "name": "PARAM 2",
+      "role": "Parameter 2 Smooth Push-Encoder (Banks 1-3)",
+      "mpn": "PEC11R-4020F-S0024",
+      "knob": "LMS The Pantherkill (14.9mm Matte Black)",
+      "x": 40.0,
+      "z": 12.5,
+      "bushing_drill_precoat": 7.4,
+      "bushing_finished": 7.0,
+      "opt_radius": 7.9,
+      "opt_xy_offset": 5.59,
+      "opt_drill_precoat": 3.2,
+      "opt_post_d": 2.6,
+      "led_dx": 7.8,
+      "led_dz": 6.5,
+      "halo_od": 18.2,
+      "halo_id": 12.8,
+      "knob_od": 14.9,
+      "knob_h": 12.7,
+      "baffle_r": 9.7,
+      "led_indices": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "ENC3",
+      "name": "PARAM 3",
+      "role": "Parameter 3 Smooth Push-Encoder (Banks 1-3)",
+      "mpn": "PEC11R-4020F-S0024",
+      "knob": "LMS The Pantherkill (14.9mm Matte Black)",
+      "x": 40.0,
+      "z": 32.0,
+      "bushing_drill_precoat": 7.4,
+      "bushing_finished": 7.0,
+      "opt_radius": 7.9,
+      "opt_xy_offset": 5.59,
+      "opt_drill_precoat": 3.2,
+      "opt_post_d": 2.6,
+      "led_dx": 7.8,
+      "led_dz": 6.5,
+      "halo_od": 18.2,
+      "halo_id": 12.8,
+      "knob_od": 14.9,
+      "knob_h": 12.7,
+      "baffle_r": 9.7,
+      "led_indices": [
+        13,
+        14,
+        15,
+        16
+      ]
+    }
+  ],
+  "lcd": {
+    "module": "Waveshare 18366 (2.4in SPI ILI9341, 8-pin PH2.0)",
+    "window_precoat_mm": {
+      "cx": 3.5,
+      "cz": 0.0,
+      "sx": 35.4,
+      "sz": 47.4,
+      "r": 2.0
+    },
+    "pcb_mm": {
+      "cx": 3.5,
+      "cz": 2.35,
+      "sx": 43.3,
+      "sz": 70.5,
+      "ph2_side": "-Z (Output/Left)"
+    },
+    "mount_holes_xz": [
+      [
+        -15.65,
+        -30.4
+      ],
+      [
+        -15.65,
+        35.1
+      ],
+      [
+        22.65,
+        -30.4
+      ],
+      [
+        22.65,
+        35.1
+      ]
+    ],
+    "y_glass_top": -2.9,
+    "y_pcb_bot": -7.0,
+    "y_clamp_bot": -9.2
+  },
+  "activated_led": {
+    "x": -24.0,
+    "z": 0.0,
+    "drill_precoat_mm": 4.4,
+    "light_pipe": "Bivar PLP5-2-750 (19.05 mm)",
+    "led_board": "main-board",
+    "led_mpn": "WS2812B-B-V6 (LCSC C52941391)",
+    "led_index": 0,
+    "air_gap_mm": 0.88
+  },
+  "footswitch": {
     "x": -42.0,
     "z": 0.0,
-    "d": 12.5
-  },
-  "led": {
-    "x": -8.0,
-    "z": -37.5,
-    "d": 6.35
-  },
-  "knobs": {
-    "x": 38.0,
-    "z": [
-      -30.0,
-      -10.0,
-      10.0,
-      30.0
-    ],
-    "d": 7.2
-  },
-  "glass": {
-    "cx": 6.0,
-    "cz": 0.0,
-    "sx": 42.72,
-    "sz": 60.26,
-    "t": 2.3
-  },
-  "window": {
-    "sx": 35.0,
-    "sz": 47.0
+    "drill_precoat_mm": 12.9,
+    "finished_mm": 12.5
   },
   "jacks": {
-    "x": -38.0,
-    "y": -15.0,
-    "d": 9.5
+    "output": {
+      "x": -38.0,
+      "y": -16.5,
+      "z": -47.0,
+      "drill_precoat_mm": 9.9,
+      "part": "Lumberg KLBM 3 / Switchcraft 11"
+    },
+    "input": {
+      "x": -38.0,
+      "y": -16.5,
+      "z": 47.0,
+      "drill_precoat_mm": 9.9,
+      "part": "Lumberg KLB 3 / Switchcraft 12B"
+    }
   },
-  "dc": {
+  "dc_jack": {
     "x": 59.75,
-    "y": -16.0,
-    "z": 33.0,
-    "d": 12.7
+    "y": -19.6,
+    "z": 22.5,
+    "drill_precoat_mm": 13.1,
+    "part": "Lumberg NEB/J 21 C / Cliff FC681473"
   },
-  "toggle": {
-    "x": 0.0,
-    "y": -16.0,
-    "z": -47.0,
-    "d": 6.0
+  "usb_c": {
+    "x": 59.75,
+    "y": -19.87,
+    "z": -18.0,
+    "slot_precoat_mm": {
+      "w_z": 10.6,
+      "h_y": 4.8,
+      "r": 2.4
+    },
+    "receptacle": "TYPE-C-31-M-12 (LCSC C165948)",
+    "front_face_x_cad": 56.8
   },
-  "battery": {
-    "x1": 26.0,
-    "length": 48.5,
-    "z": 13.3,
-    "h": 17.5
+  "battery_9v": {
+    "orientation": "Transverse along Z, directly against removable bottom lid for 5-second swap",
+    "x_span": [
+      -12.5,
+      14.0
+    ],
+    "y_span": [
+      -31.0,
+      -13.5
+    ],
+    "z_span": [
+      -27.5,
+      27.5
+    ],
+    "snap_clip": "Keystone 233 (on -Z end)"
   },
-  "pcb": {
-    "x0": 6.0,
-    "x1": 52.0,
-    "z0": -32.0,
-    "z1": 40.0,
-    "notch_battery": {
-      "x0": 6.0,
-      "x1": 28.0,
-      "z0": -16.0,
-      "z1": 16.0
-    },
-    "input_strip": {
-      "x0": 6.0,
-      "x1": 28.0,
-      "z0": 17.0,
-      "z1": 31.0
-    },
-    "input_far": {
-      "x0": 6.0,
-      "x1": 17.0,
-      "z0": 31.0,
-      "z1": 40.0
-    },
-    "dc_notch": {
-      "x0": 48.0,
-      "x1": 52.0,
-      "z0": 23.0,
-      "z1": 40.0
-    },
-    "posts": [
-      [
-        47.2,
-        -16.8
+  "pcbs": {
+    "main_board": {
+      "thickness_mm": 1.6,
+      "layers": 4,
+      "stackup": "JLC04161H-7628",
+      "y_top_mm": -21.5,
+      "y_bot_mm": -23.1,
+      "outer_polygon_xz": [
+        [
+          -27.5,
+          -18.0
+        ],
+        [
+          -27.5,
+          18.0
+        ],
+        [
+          -26.0,
+          18.0
+        ],
+        [
+          -26.0,
+          40.5
+        ],
+        [
+          40.5,
+          40.5
+        ],
+        [
+          40.5,
+          14.5
+        ],
+        [
+          55.0,
+          14.5
+        ],
+        [
+          55.0,
+          -33.0
+        ],
+        [
+          47.5,
+          -40.5
+        ],
+        [
+          -26.0,
+          -40.5
+        ],
+        [
+          -26.0,
+          -18.0
+        ]
       ],
-      [
-        39.4,
-        36.8
-      ],
-      [
-        42.8,
-        12.0
-      ],
-      [
-        36.5,
-        29.5
+      "battery_cutout_xz": {
+        "x0": -15.5,
+        "x1": 17.0,
+        "z0": -30.0,
+        "z1": 30.0,
+        "corner_r": 2.0
+      },
+      "mount_holes": [
+        {
+          "id": "MH1",
+          "x": 45.5,
+          "z": -35.5,
+          "drill_mm": 2.7,
+          "courtyard_d_mm": 6.0,
+          "role": "Heel-Left M2.5"
+        },
+        {
+          "id": "MH2",
+          "x": 36.0,
+          "z": 35.5,
+          "drill_mm": 2.7,
+          "courtyard_d_mm": 6.0,
+          "role": "Heel-Right M2.5"
+        },
+        {
+          "id": "MH3",
+          "x": -21.5,
+          "z": -35.5,
+          "drill_mm": 2.7,
+          "courtyard_d_mm": 6.0,
+          "role": "Toe-Left M2.5"
+        },
+        {
+          "id": "MH4",
+          "x": -21.5,
+          "z": 35.5,
+          "drill_mm": 2.7,
+          "courtyard_d_mm": 6.0,
+          "role": "Toe-Right M2.5"
+        },
+        {
+          "id": "MH5",
+          "x": 50.5,
+          "z": 8.0,
+          "drill_mm": 2.7,
+          "courtyard_d_mm": 6.0,
+          "role": "Heel-USB Brace M2.5"
+        }
       ]
-    ]
+    },
+    "ui_board": {
+      "thickness_mm": 1.6,
+      "layers": 2,
+      "y_top_mm": -10.4,
+      "y_bot_mm": -12.0,
+      "outer_polygon_xz": [
+        [
+          27.5,
+          -41.0
+        ],
+        [
+          27.5,
+          41.0
+        ],
+        [
+          46.0,
+          41.0
+        ],
+        [
+          51.5,
+          35.5
+        ],
+        [
+          51.5,
+          -35.5
+        ],
+        [
+          46.0,
+          -41.0
+        ]
+      ],
+      "align_holes": [
+        {
+          "id": "UH1",
+          "x": 30.0,
+          "z": -18.25,
+          "drill_mm": 2.7,
+          "role": "Baffle Alignment Pin Left"
+        },
+        {
+          "id": "UH2",
+          "x": 30.0,
+          "z": 22.25,
+          "drill_mm": 2.7,
+          "role": "Baffle Alignment Pin Right"
+        }
+      ]
+    }
   },
-  "dc_keep_in_mm": 8.0,
-  "lid_top": 4.0,
-  "lid_bot": 2.0,
-  "floor": -27.5
+  "total_tayda_features": 27
 }
