@@ -1,0 +1,12 @@
+ref,face,function,f_mm,l_mm,h_mm,x_mm,y_mm,z_mm,diameter_mm,process,part
+H1,lid,footswitch,17.75,47.0,33.0,-42.0,3.0,0.0,12.5,drill,"Lehle SWITCH BTN order 3000, M12x0.75, drawing hole 12.5"
+H2,lid,LED,51.75,9.5,33.0,-8.0,3.0,-37.5,6.35,drill,"Lumex SSH-LX5091 holder, 5 mm LED"
+H3,lid,knob 1,97.75,17.0,33.0,38.0,3.0,-30.0,7.2,drill,"Bourns PDB181-E415K-103B, M7x0.75"
+H4,lid,knob 2,97.75,37.0,33.0,38.0,3.0,-10.0,7.2,drill,"Bourns PDB181-E415K-103B, M7x0.75"
+H5,lid,knob 3,97.75,57.0,33.0,38.0,3.0,10.0,7.2,drill,"Bourns PDB181-E415K-103B, M7x0.75"
+H6,lid,knob 4,97.75,77.0,33.0,38.0,3.0,30.0,7.2,drill,"Bourns PDB181-E415K-103B, M7x0.75"
+H7,output wall,output jack,21.75,0.0,15.0,-38.0,-15.0,-47.0,9.5,drill,"Switchcraft 11, 3/8-32"
+H8,input wall,input jack,21.75,94.0,15.0,-38.0,-15.0,47.0,9.5,drill,"Switchcraft 12B, 3/8-32, ring is battery minus"
+H9,back wall,DC jack,119.5,80.0,14.0,59.75,-16.0,33.0,12.7,drill,"Cliff FC681473 isolated, thread M12.7, drill the thread major"
+H10,output wall,spare toggle,59.75,0.0,14.0,0.0,-16.0,-47.0,6.0,drill,"subminiature SPDT solder-lug, 1/4 in bushing, confirm the bushing drawing before drilling"
+W1,lid,LCD window,65.75,47.0,33.0,6.0,3,0.0,,"mill, corners R1.5, or drill-and-file","rectangle 35.0 x 47.0 mm, Opening is inside the 36.72 x 48.96 active area so the bezel covers the border. Glass outline is 42.72 x 60.26 and is not a hole."

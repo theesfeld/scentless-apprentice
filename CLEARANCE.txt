@@ -1,0 +1,52 @@
+Clearance against /tmp/1590bb/1590BB.glb and the envelopes in build_mech.py.
+A HIT is a real overlap of the envelopes. A GAP line is a pair closer than 6 mm.
+The Cliff inward length and the Bourns lug depth are keep-outs, not a measured body.
+This is a mesh check. It is not a fit in a physical shell.
+
+GAP   2.9  led-holder  vs  toggle
+GAP   3.4  led-holder  vs  glass
+GAP   4.4  led-holder  vs  tower--20--37
+GAP   3.0  pot1  vs  pot2
+GAP   2.1  pot1  vs  glass
+GAP   0.7  pot1  vs  pcb-wing
+GAP   5.5  pot1  vs  pcb-heel
+GAP   3.9  pot1  vs  tower-22--37
+GAP   3.0  pot2  vs  pot3
+GAP   2.1  pot2  vs  glass
+GAP   3.5  pot2  vs  battery
+GAP   0.7  pot2  vs  pcb-wing
+GAP   0.7  pot2  vs  pcb-heel
+GAP   3.0  pot3  vs  pot4
+GAP   2.1  pot3  vs  glass
+GAP   3.5  pot3  vs  battery
+GAP   0.7  pot3  vs  pcb-heel
+GAP   4.5  pot3  vs  pcb-heel-ext
+GAP   1.5  pot3  vs  pcb-input
+GAP   3.0  pot4  vs  dc-keepout
+GAP   2.1  pot4  vs  glass
+GAP   0.7  pot4  vs  pcb-heel
+GAP   0.7  pot4  vs  pcb-heel-ext
+GAP   1.5  pot4  vs  pcb-input
+GAP   3.9  pot4  vs  tower-22-36
+GAP   4.8  jack-out  vs  tower--20--37
+GAP   4.8  jack-in  vs  tower--20-36
+GAP   2.0  dc-keepout  vs  pcb-heel
+GAP   1.5  dc-keepout  vs  pcb-heel-ext
+GAP   0.8  toggle  vs  pcb-wing
+GAP   3.5  glass  vs  tower--20--37
+GAP   2.3  glass  vs  tower--20-36
+GAP   3.5  glass  vs  tower-22--37
+GAP   2.3  glass  vs  tower-22-36
+GAP   2.7  battery  vs  pcb-wing
+GAP   2.0  battery  vs  pcb-heel
+GAP   3.7  battery  vs  pcb-input
+GAP   0.0  pcb-wing  vs  pcb-heel
+GAP   1.6  pcb-wing  vs  tower-22--37
+GAP   0.0  pcb-heel  vs  pcb-heel-ext
+GAP   0.0  pcb-heel  vs  pcb-input
+GAP   0.0  pcb-heel-ext  vs  pcb-input
+GAP   2.4  pcb-heel-ext  vs  tower-22-36
+GAP   0.0  pcb-input  vs  pcb-input-far
+GAP   1.4  pcb-input  vs  tower-22-36
+GAP   1.4  pcb-input-far  vs  tower-22-36
+HITS 0
