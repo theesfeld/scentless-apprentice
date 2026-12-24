@@ -237,9 +237,6 @@ def generate_top_uv_texture(path: Path, layout: dict) -> Path:
     f_eng = _load_font(bold=True, mono=True, size=int(2.3 * S))
     f_title = _load_font(bold=True, mono=False, size=int(4.1 * S))
 
-    # Top-right subtitle badge
-    _draw_centered_text(draw, *pt(+12.5, +52.4), "DIGITAL MULTI-FX // 24-BIT DSP", f_badge, cyan, tracking=0.35 * S)
-
     # Encoder labels
     for lbl, tx, ty, col in (
         ("MAIN", -29.50, +25.20, gold),
@@ -255,28 +252,24 @@ def generate_top_uv_texture(path: Path, layout: dict) -> Path:
     wx1, wy1 = pt(lcd_w["cz"] + (lcd_w["sz"] + 4.8) / 2, lcd_w["cx"] - (lcd_w["sx"] + 4.8) / 2)
     draw.rounded_rectangle([wx0, wy0, wx1, wy1], radius=int(3.2 * S), outline=cyan, width=int(0.55 * S))
 
-    # OUT / IN side indicators
-    _draw_centered_text(draw, *pt(-34.0, +3.6), "OUT", f_io, white, tracking=0.25 * S)
-    _draw_centered_text(draw, *pt(+34.0, +3.6), "IN",  f_io, white, tracking=0.25 * S)
-    lx0, ly0 = pt(-39.5, +0.25)
-    lx1, ly1 = pt(-28.5, -0.25)
-    draw.rectangle([lx0, ly0, lx1, ly1], fill=cyan)
-    rx0, ry0 = pt(+28.5, +0.25)
-    rx1, ry1 = pt(+39.5, -0.25)
-    draw.rectangle([rx0, ry0, rx1, ry1], fill=cyan)
-
-    # Activated LED bezel ring + ENGAGE label
+    # Activated LED bezel ring (clean amber ring, zero perspective overlap)
     act = layout["activated_led"]
     ax, ay = pt(act["z"], act["x"])
-    ar = 4.6 * S
+    ar = 4.3 * S
     draw.ellipse([ax - ar, ay - ar, ax + ar, ay + ar], outline=gold, width=int(0.55 * S))
-    _draw_centered_text(draw, *pt(0.0, -30.4), "ENGAGE", f_eng, silver, tracking=0.4 * S)
 
-    # Footswitch flank accent bars
-    for bx0, bx1 in ((-36.0, -18.0), (+18.0, +36.0)):
-        p0 = pt(bx0, -41.95)
-        p1 = pt(bx1, -42.45)
-        draw.rectangle([p0[0], p0[1], p1[0], p1[1]], fill=cyan)
+    # OUT (Left -Z) & IN (Right +Z) labels + outward arrows DIRECTLY OVER J_OUT & J_IN (JACK_X = -38.0 mm!)
+    jy = float(layout["jacks"]["input"]["x"])  # -38.0 mm
+    _draw_centered_text(draw, *pt(-29.5, jy + 3.4), "OUT", f_io, white, tracking=0.30 * S)
+    _draw_centered_text(draw, *pt(+29.5, jy + 3.4), "IN",  f_io, white, tracking=0.30 * S)
+    # Left-pointing OUT arrow along exact jack centerline (jy = -38.0 mm)
+    ls0, ls1 = pt(-37.0, jy + 0.28), pt(-20.0, jy - 0.28)
+    draw.rectangle([ls0[0], ls0[1], ls1[0], ls1[1]], fill=cyan)
+    draw.polygon([pt(-39.2, jy), pt(-37.0, jy + 1.35), pt(-37.0, jy - 1.35)], fill=cyan)
+    # Right-pointing IN arrow along exact jack centerline (jy = -38.0 mm)
+    rs0, rs1 = pt(+20.0, jy + 0.28), pt(+37.0, jy - 0.28)
+    draw.rectangle([rs0[0], rs0[1], rs1[0], rs1[1]], fill=cyan)
+    draw.polygon([pt(+39.2, jy), pt(+37.0, jy + 1.35), pt(+37.0, jy - 1.35)], fill=cyan)
 
     # Primary nameplate at toe
     _draw_centered_text(draw, *pt(0.0, -50.8), "SCENTLESS APPRENTICE", f_title, white, tracking=0.55 * S)

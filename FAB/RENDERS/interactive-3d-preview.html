@@ -336,10 +336,6 @@ function makeTopUvTexture() {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  ctx.fillStyle = '#5ce6ff';
-  ctx.font = '700 20px ui-monospace, monospace';
-  ctx.fillText('DIGITAL MULTI-FX // 24-BIT DSP', ...pt(12.5, 52.3));
-
   const encs = [['MAIN', -29.5, 25.3, '#ffd478'], ['P1', -7.0, 27.3, '#5ce6ff'], ['P2', 12.5, 27.3, '#5ce6ff'], ['P3', 32.0, 27.3, '#5ce6ff']];
   ctx.font = '800 28px Inter, sans-serif';
   for (const [lbl, tx, ty, col] of encs) {
@@ -356,30 +352,35 @@ function makeTopUvTexture() {
   ctx.roundRect(bx, by, (lw.sz + 4.8) * 10, (lw.sx + 4.8) * 10, 28);
   ctx.stroke();
 
-  // IN / OUT
-  ctx.fillStyle = '#f2f6ff';
-  ctx.font = '700 25px ui-monospace, monospace';
-  ctx.fillText('OUT', ...pt(-34.0, 3.6));
-  ctx.fillText('IN', ...pt(34.0, 3.6));
-  ctx.fillStyle = '#5ce6ff';
-  ctx.fillRect(...pt(-39.5, 0.3), 110, 5);
-  ctx.fillRect(...pt(28.5, 0.3), 110, 5);
-
-  // Activated LED ring + ENGAGE
+  // Activated LED ring (clean amber ring)
   const [ax, ay] = pt(LAYOUT.activated_led.z, LAYOUT.activated_led.x);
   ctx.strokeStyle = '#ffd478';
   ctx.lineWidth = 5;
   ctx.beginPath();
-  ctx.arc(ax, ay, 46, 0, Math.PI * 2);
+  ctx.arc(ax, ay, 43, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.fillStyle = '#d4e2f5';
-  ctx.font = '700 21px ui-monospace, monospace';
-  ctx.fillText('ENGAGE', ...pt(0, -30.4));
 
-  // Footswitch flanks
+  // OUT (Left) & IN (Right) labels + outward arrows DIRECTLY OVER J_OUT & J_IN (JACK_X = -38.0 mm)
+  const jy = LAYOUT.jacks.input.x;
+  ctx.fillStyle = '#f2f6ff';
+  ctx.font = '800 27px Inter, sans-serif';
+  ctx.fillText('OUT', ...pt(-29.5, jy + 3.4));
+  ctx.fillText('IN', ...pt(29.5, jy + 3.4));
   ctx.fillStyle = '#5ce6ff';
-  ctx.fillRect(...pt(-36.0, -42.0), 180, 4);
-  ctx.fillRect(...pt(18.0, -42.0), 180, 4);
+  // Left-pointing OUT arrow
+  ctx.fillRect(...pt(-37.0, jy + 0.25), 170, 5);
+  ctx.beginPath();
+  ctx.moveTo(...pt(-39.2, jy));
+  ctx.lineTo(...pt(-37.0, jy + 1.35));
+  ctx.lineTo(...pt(-37.0, jy - 1.35));
+  ctx.closePath(); ctx.fill();
+  // Right-pointing IN arrow
+  ctx.fillRect(...pt(20.0, jy + 0.25), 170, 5);
+  ctx.beginPath();
+  ctx.moveTo(...pt(39.2, jy));
+  ctx.lineTo(...pt(37.0, jy + 1.35));
+  ctx.lineTo(...pt(37.0, jy - 1.35));
+  ctx.closePath(); ctx.fill();
 
   // Main Nameplate
   ctx.fillStyle = '#f5f8ff';

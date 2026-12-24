@@ -105,8 +105,8 @@ ENC_SPECS = [
         "knob": "LMS The Void (20.0mm Matte Black, No Indicator)",
         "x": ENC_X,
         "z": -29.50,
-        "bushing_drill_precoat": 7.40,
-        "bushing_finished": 7.00,
+        "bushing_drill_precoat": 7.60,
+        "bushing_finished": 7.20,
         "opt_radius": 10.40,
         "opt_xy_offset": 7.35,        # 10.40 / sqrt(2) = 7.354 -> 7.35
         "opt_drill_precoat": 3.40,    # >= 3.00 Tayda min; ~3.00 post-coat
@@ -128,8 +128,8 @@ ENC_SPECS = [
         "knob": "LMS The Pantherkill (14.9mm Matte Black)",
         "x": ENC_X,
         "z": -7.00,
-        "bushing_drill_precoat": 7.40,
-        "bushing_finished": 7.00,
+        "bushing_drill_precoat": 7.60,
+        "bushing_finished": 7.20,
         "opt_radius": 7.90,
         "opt_xy_offset": 5.59,        # 7.90 / sqrt(2) = 5.586 -> 5.59
         "opt_drill_precoat": 3.20,    # >= 3.00 Tayda min; ~2.80 post-coat
@@ -151,8 +151,8 @@ ENC_SPECS = [
         "knob": "LMS The Pantherkill (14.9mm Matte Black)",
         "x": ENC_X,
         "z": +12.50,
-        "bushing_drill_precoat": 7.40,
-        "bushing_finished": 7.00,
+        "bushing_drill_precoat": 7.60,
+        "bushing_finished": 7.20,
         "opt_radius": 7.90,
         "opt_xy_offset": 5.59,
         "opt_drill_precoat": 3.20,
@@ -174,8 +174,8 @@ ENC_SPECS = [
         "knob": "LMS The Pantherkill (14.9mm Matte Black)",
         "x": ENC_X,
         "z": +32.00,
-        "bushing_drill_precoat": 7.40,
-        "bushing_finished": 7.00,
+        "bushing_drill_precoat": 7.60,
+        "bushing_finished": 7.20,
         "opt_radius": 7.90,
         "opt_xy_offset": 5.59,
         "opt_drill_precoat": 3.20,
@@ -254,7 +254,7 @@ STOMP_DEPTH = 17.00               # Conservative (Lehle 13.0 mm, LMS 17.0 mm inc
 # --- Side Wall 1/4" Audio Jacks (Lumberg KLB 3 / KLBM 3; also clears Switchcraft 12B / 11!) ---
 JACK_X = -38.00
 JACK_Y = -16.50
-JACK_DRILL_PRECOAT = 9.90         # ~9.50 mm finished (3/8-32)
+JACK_DRILL_PRECOAT = 10.00        # ~9.60 mm finished (3/8-32 = 9.525 mm)
 JACK_BODY_R = 9.60                # Conservative (Lumberg ~8.5 mm, Switchcraft 9.6 mm)
 JACK_INWARD_L = 22.50             # Conservative (Lumberg 22.0 mm, Switchcraft 18.8 mm)
 
@@ -450,13 +450,13 @@ def build_holes_and_cutouts() -> list[dict]:
     # 6) Output 1/4" TS Jack (Left -Z Wall = Side C)
     add(
         "J_OUT", "Side C", "Left Wall (-Z Output)", "1/4in Mono TS Output Jack", "circle",
-        JACK_X, JACK_Y, -OUT_Z_RIM, JACK_DRILL_PRECOAT, 9.50, None, None, None,
+        JACK_X, JACK_Y, -OUT_Z_RIM, JACK_DRILL_PRECOAT, 9.60, None, None, None,
         "Lumberg KLBM 3 (or Switchcraft 11), 3/8-32 bushing",
     )
     # 7) Input 1/4" TRS Jack (Right +Z Wall = Side E)
     add(
         "J_IN", "Side E", "Right Wall (+Z Input)", "1/4in Stereo TRS Input Jack", "circle",
-        JACK_X, JACK_Y, +OUT_Z_RIM, JACK_DRILL_PRECOAT, 9.50, None, None, None,
+        JACK_X, JACK_Y, +OUT_Z_RIM, JACK_DRILL_PRECOAT, 9.60, None, None, None,
         "Lumberg KLB 3 (or Switchcraft 12B), 3/8-32 bushing; Ring = BAT_NEG disconnect",
     )
     # 8) Isolated Switched 9 V DC Jack (Back +X Wall = Side B)
@@ -1319,7 +1319,7 @@ def write_json_contracts(items: list[dict]) -> tuple[Path, Path]:
     layout = {
         "project": "Scentless Apprentice",
         "enclosure": {
-            "sku": "Tayda A-5164 (1590BB Matte Black Sand Texture)",
+            "sku": "Tayda A-5880 (1590BB Matte Black Sand Texture; CNC/UV services A-5164-CST-DR1 / A-5164-CST-UV1)",
             "orientation": "RIGHT-SIDE UP (Side A solid cast top; blank 4-screw lid on bottom; zero lid wires)",
             "outer_rim_mm": [2 * OUT_X_RIM, 2 * OUT_Z_RIM, BOX_H + LID_TOTAL_H],
             "outer_top_face_mm": [2 * OUT_X_TOP, 2 * OUT_Z_TOP],
@@ -1686,7 +1686,7 @@ def write_dxfs(items: list[dict]) -> tuple[Path, Path]:
         msp.add_circle((enc["z"], enc["x"]), enc["halo_od"] / 2.0, dxfattribs={"layer": "HALO_REF"})
     # 100 mm verification bar
     msp.add_line((-50.0, -70.0), (+50.0, -70.0), dxfattribs={"layer": "NOTE"})
-    msp.add_text("100.00 mm VERIFICATION BAR — TAYDA 1590BB (A-5164) SIDE A PORTRAIT (PRE-COAT +0.40 mm)", height=2.2, dxfattribs={"layer": "NOTE"}).set_placement((-50.0, -75.0), align=TextEntityAlignment.LEFT)
+    msp.add_text("100.00 mm VERIFICATION BAR — TAYDA 1590BB (A-5880) SIDE A PORTRAIT (PRE-COAT +0.40 mm)", height=2.2, dxfattribs={"layer": "NOTE"}).set_placement((-50.0, -75.0), align=TextEntityAlignment.LEFT)
 
     top_path = CAD_DIR / "1590BB-top.dxf"
     doc.saveas(top_path)
@@ -1731,11 +1731,11 @@ def write_drill_pdf(items: list[dict]) -> Path:
     """1:1 Printable Drill & Tayda Reference PDF (A3 Landscape) with 100.00 mm verification bar."""
     path = CAD_DIR / "1590BB-drill.pdf"
     c = canvas.Canvas(str(path), pagesize=landscape(A3))
-    c.setTitle("Scentless Apprentice — Tayda 1590BB (A-5164) 1:1 Drill Template")
+    c.setTitle("Scentless Apprentice — Tayda 1590BB (A-5880) 1:1 Drill Template")
 
     # Page 1: 1:1 Unfolded Box (Side A + Side B + Side C + Side E)
     c.setFont("Helvetica-Bold", 13)
-    c.drawString(18 * mm, 282 * mm, "SCENTLESS APPRENTICE — TAYDA 1590BB (A-5164) 1:1 CNC & MANUAL DRILL SHEET (PRE-COAT +0.40 mm)")
+    c.drawString(18 * mm, 282 * mm, "SCENTLESS APPRENTICE — TAYDA 1590BB (A-5880) 1:1 CNC & MANUAL DRILL SHEET (PRE-COAT +0.40 mm)")
     c.setFont("Helvetica", 8.5)
     c.drawString(18 * mm, 276 * mm, "RIGHT-SIDE UP solid cast box (lid removed). Print at 100% scale and measure the 100.00 mm calibration bar before drilling.")
 
@@ -1809,7 +1809,7 @@ def write_drill_pdf(items: list[dict]) -> Path:
     tx0 = 222 * mm
     ty = 262 * mm
     c.setFont("Helvetica-Bold", 9)
-    c.drawString(tx0, ty, "TAYDA BOX TOOL COORDINATES (A-5164, Pre-Coat +0.40 mm)")
+    c.drawString(tx0, ty, "TAYDA BOX TOOL COORDINATES (A-5880, Pre-Coat +0.40 mm)")
     ty -= 5.5 * mm
     c.setFont("Courier-Bold", 7)
     c.drawString(tx0, ty, f"{'REF':<7} {'FACE':<7} {'T_X':>7} {'T_Y':>7} {'SPEC':<18} {'FUNCTION'}")
@@ -1946,36 +1946,27 @@ def _draw_shapely_filled(c: canvas.Canvas, geom, fill_color):
     c.drawPath(p, stroke=0, fill=1, fillMode=0)  # fillMode=0 -> even-odd fill cuts clean inner holes!
 
 
-def write_uv_artwork_pdf() -> Path:
-    """Generate Tayda UV Print V2 compliant vector CMYK PDF 1.7 with WHITE (RDG_WHITE spot) & CMYK OCG layers.
-
-    Exact Tayda 1590BB Portrait Artboards (per docs/TAYDA_1590BB_SPEC.md §3.1):
-      - Page 1: Side A (Top Face)       90.00 x 115.50 mm (Portrait!)
-      - Page 2: Side B (Back/Heel Wall) 84.00 x  29.00 mm (Horizontal)
-      - Page 3: Side C (Left -Z Output) 29.00 x 110.00 mm (Vertical)
-      - Page 4: Side E (Right +Z Input) 29.00 x 110.00 mm (Vertical)
-
-    Rules strictly enforced:
-      1. PDF 1.7 with explicit OCG layers WHITE (bottom) and CMYK (top).
-      2. ZERO RGB objects (100% CMYK + RDG_WHITE Separation spot color).
-      3. 100% Outlined & Expanded Filled Vector Paths (ZERO embedded fonts, ZERO strokes!).
-      4. >= 2.0 mm margin inside artboard perimeter & >= 2.0 mm clear of all CNC holes/halos/knobs!
-    """
-    path = CAD_DIR / "1590BB-uv-artwork.pdf"
+def _write_uv_pdf_file(path: Path, sides: tuple[str, ...]) -> Path:
+    """Internal helper writing 1 or more Tayda UV Print V2 compliant pages (PDF 1.7, WHITE+CMYK OCG, RDG_WHITE, 0 fonts)."""
     font_bold = OutlinedFont("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
     font_mono = OutlinedFont("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf")
 
-    # Roland VersaWorks spot color RDG_WHITE (100% tint) & CMYK process accents
     RDG_WHITE = CMYKColorSep(0.0, 0.0, 0.0, 0.0, spotName="RDG_WHITE", density=1.0)
     CMYK_CYAN = CMYKColor(0.85, 0.05, 0.00, 0.00)     # Electric Cyan accent
     CMYK_SILVER = CMYKColor(0.05, 0.02, 0.00, 0.18)   # Warm brushed silver-white ink
     CMYK_AMBER = CMYKColor(0.00, 0.42, 0.92, 0.00)    # Boutique amber/gold highlight
 
-    c = canvas.Canvas(str(path), pagesize=(90.0 * mm, 115.5 * mm), pdfVersion=(1, 7))
-    c.setTitle("Scentless Apprentice — Tayda 1590BB UV Print V2 Artwork (WHITE + CMYK)")
+    page_sizes = {
+        "SideA": (90.0 * mm, 115.5 * mm),
+        "SideB": (84.0 * mm, 29.0 * mm),
+        "SideC": (29.0 * mm, 110.0 * mm),
+        "SideE": (29.0 * mm, 110.0 * mm),
+    }
+
+    c = canvas.Canvas(str(path), pagesize=page_sizes[sides[0]], pdfVersion=(1, 7))
+    c.setTitle(f"Scentless Apprentice — Tayda 1590BB UV Print V2 ({'+'.join(sides)})")
     ocg_refs, oc_props = _install_ocg_layers(c, ["WHITE", "CMYK"])
 
-    # Patch PDFResourceDictionary.format (attach /Properties OCGs & drop unused /Font) and PDFCatalog.format (attach /OCProperties)
     orig_res_format = pdfdoc.PDFResourceDictionary.format
     orig_catalog_format = pdfdoc.PDFCatalog.format
 
@@ -2017,110 +2008,102 @@ def write_uv_artwork_pdf() -> Path:
         c.setFillColor(color)
         c.rect(x0_mm * mm, y0_mm * mm, w_mm * mm, h_mm * mm, stroke=0, fill=1)
 
+    def draw_arrow_h(x_tip_mm, x_tail_mm, y_mm, lw_mm, head_len_mm, head_half_h_mm, color):
+        """Expanded filled horizontal arrow shaft + triangular arrowhead (zero strokes!)."""
+        s = 1.0 if x_tip_mm > x_tail_mm else -1.0
+        shaft_end = x_tip_mm - s * head_len_mm
+        x_lo, x_hi = min(x_tail_mm, shaft_end), max(x_tail_mm, shaft_end)
+        shaft = box(x_lo, y_mm - lw_mm / 2.0, x_hi, y_mm + lw_mm / 2.0)
+        head = Polygon([
+            (x_tip_mm, y_mm),
+            (shaft_end, y_mm + head_half_h_mm),
+            (shaft_end, y_mm - head_half_h_mm),
+        ])
+        _draw_shapely_filled(c, unary_union([shaft, head]), color)
+
     try:
-        # Suppress ReportLab's unused default Helvetica preamble so ZERO Tf text ops exist!
         c._make_preamble = lambda: setattr(c, "_preamble", "1 0 0 1 0 0 cm")
         c._preamble = "1 0 0 1 0 0 cm"
 
-        # =====================================================================
-        # PAGE 1: SIDE A — TOP FACE (90.00 x 115.50 mm Portrait)
-        # Mapping: Drill (tx, ty) -> Artboard (45.00 + tx, 57.75 + ty) mm!
-        # =====================================================================
-        W_A, H_A = 90.00, 115.50
-        CX_A, CY_A = W_A / 2.0, H_A / 2.0  # (45.00, 57.75)
+        for side in sides:
+            c.setPageSize(page_sizes[side])
+            if side == "SideA":
+                W_A, H_A = 90.00, 115.50
+                CX_A, CY_A = W_A / 2.0, H_A / 2.0  # (45.00, 57.75)
 
-        def draw_side_a_graphics(layer_mode: str):
-            is_white = (layer_mode == "WHITE")
-            col_main = RDG_WHITE if is_white else CMYK_SILVER
-            col_accent = RDG_WHITE if is_white else CMYK_CYAN
-            col_gold = RDG_WHITE if is_white else CMYK_AMBER
+                def draw_side_a_graphics(layer_mode: str):
+                    is_white = (layer_mode == "WHITE")
+                    col_main = RDG_WHITE if is_white else CMYK_SILVER
+                    col_accent = RDG_WHITE if is_white else CMYK_CYAN
+                    col_gold = RDG_WHITE if is_white else CMYK_AMBER
 
-            # 1) Perimeter minimalist pinstripe border (inset 3.2 mm from artboard edge -> safe >2.0 mm!)
-            draw_rounded_frame_filled(CX_A, CY_A, W_A - 6.4, H_A - 6.4, 3.0, 0.40, col_main)
+                    # 1) Perimeter minimalist pinstripe border (inset 3.2 mm from artboard edge -> safe >2.0 mm!)
+                    draw_rounded_frame_filled(CX_A, CY_A, W_A - 6.4, H_A - 6.4, 3.0, 0.40, col_main)
 
-            # 2) Subtle top-right model badge above Param 1-3 (3.0 mm clear of Param halos!)
-            font_mono.draw_centered(c, "DIGITAL MULTI-FX // 24-BIT DSP", (CX_A + 12.5) * mm, (CY_A + 52.3) * mm, 4.8, tracking_pt=0.8, fill_color=col_accent)
+                    # 2) Encoder Labels BELOW each knob halo (clear of both halos & LCD window W1!)
+                    enc_labels = [
+                        ("MAIN", -29.50, +25.30, col_gold),
+                        ("P1",    -7.00, +27.30, col_accent),
+                        ("P2",   +12.50, +27.30, col_accent),
+                        ("P3",   +32.00, +27.30, col_accent),
+                    ]
+                    for lbl, tx, ty, col in enc_labels:
+                        font_bold.draw_centered(c, lbl, (CX_A + tx) * mm, (CY_A + ty) * mm, 6.5, tracking_pt=0.6, fill_color=col)
 
-            # 3) Encoder Labels BELOW each knob halo (clear of both halos & LCD window W1!)
-            enc_labels = [
-                ("MAIN", -29.50, +25.30, col_gold),
-                ("P1",    -7.00, +27.30, col_accent),
-                ("P2",   +12.50, +27.30, col_accent),
-                ("P3",   +32.00, +27.30, col_accent),
-            ]
-            for lbl, tx, ty, col in enc_labels:
-                font_bold.draw_centered(c, lbl, (CX_A + tx) * mm, (CY_A + ty) * mm, 6.5, tracking_pt=0.6, fill_color=col)
+                    # 3) Technical bezel frame around 2.4" LCD Window W1 (2.3 mm clear of cutout!)
+                    draw_rounded_frame_filled(CX_A + LCD_WIN_CZ, CY_A + LCD_WIN_CX, LCD_WIN_SZ_PRECOAT + 4.6, LCD_WIN_SX_PRECOAT + 4.6, 3.2, 0.48, col_accent)
 
-            # 4) Technical bezel frame around 2.4" LCD Window W1 (2.3 mm clear of cutout!)
-            draw_rounded_frame_filled(CX_A + LCD_WIN_CZ, CY_A + LCD_WIN_CX, LCD_WIN_SZ_PRECOAT + 4.6, LCD_WIN_SX_PRECOAT + 4.6, 3.2, 0.48, col_accent)
+                    # 4) Activated LED Ring Marker (H2 at Y_t=-24.0, X_t=0.0; clean ring, zero perspective overlap!)
+                    draw_circle_ring_filled(CX_A + ACT_LED_Z, CY_A + ACT_LED_X, 4.3, 0.45, col_gold)
 
-            # 5) Side directional markers beside LCD pointing toward Input (+Z right) & Output (-Z left)
-            font_mono.draw_centered(c, "OUT", (CX_A - 34.0) * mm, (CY_A + 3.5) * mm, 6.0, tracking_pt=0.5, fill_color=col_main)
-            font_mono.draw_centered(c, "IN",  (CX_A + 34.0) * mm, (CY_A + 3.5) * mm, 6.0, tracking_pt=0.5, fill_color=col_main)
-            draw_bar(CX_A - 39.5, CY_A + 0.0, 11.0, 0.40, col_accent)
-            draw_bar(CX_A + 28.5, CY_A + 0.0, 11.0, 0.40, col_accent)
+                    # 5) OUT (Left -Z) & IN (Right +Z) labels + directional arrows DIRECTLY OVER J_OUT & J_IN (JACK_X = -38.0 mm!)
+                    font_bold.draw_centered(c, "OUT", (CX_A - 29.5) * mm, (CY_A + JACK_X + 3.4) * mm, 6.4, tracking_pt=0.6, fill_color=col_main)
+                    font_bold.draw_centered(c, "IN",  (CX_A + 29.5) * mm, (CY_A + JACK_X + 3.4) * mm, 6.4, tracking_pt=0.6, fill_color=col_main)
+                    draw_arrow_h(CX_A - 39.2, CX_A - 20.0, CY_A + JACK_X, 0.48, 2.2, 1.25, col_accent)
+                    draw_arrow_h(CX_A + 39.2, CX_A + 20.0, CY_A + JACK_X, 0.48, 2.2, 1.25, col_accent)
 
-            # 6) Activated LED Ring Marker & Label (H2 at Y_t=-24.0, X_t=0.0; Ø5.0 mm lens -> ring Ø9.0 mm)
-            draw_circle_ring_filled(CX_A + ACT_LED_Z, CY_A + ACT_LED_X, 4.5, 0.42, col_gold)
-            font_mono.draw_centered(c, "ENGAGE", (CX_A + 0.0) * mm, (CY_A - 30.2) * mm, 5.2, tracking_pt=0.9, fill_color=col_main)
+                    # 6) Primary Pedal Nameplate at Toe (balanced cleanly between footswitch & bottom border!)
+                    font_bold.draw_centered(c, "SCENTLESS APPRENTICE", CX_A * mm, (CY_A - 50.8) * mm, 9.0, tracking_pt=1.2, fill_color=col_main)
 
-            # 7) Footswitch Accent Flanks (H1 at Y_t=-42.0, X_t=0.0; clear outside X_t=±14.0!)
-            draw_bar(CX_A - 36.0, CY_A - 42.2, 18.0, 0.42, col_accent)
-            draw_bar(CX_A + 18.0, CY_A - 42.2, 18.0, 0.42, col_accent)
+                begin_layer("WHITE")
+                draw_side_a_graphics("WHITE")
+                end_layer()
+                begin_layer("CMYK")
+                draw_side_a_graphics("CMYK")
+                end_layer()
+                c.showPage()
 
-            # 8) Primary Pedal Nameplate at Toe (balanced cleanly between footswitch & bottom border!)
-            font_bold.draw_centered(c, "SCENTLESS APPRENTICE", CX_A * mm, (CY_A - 50.8) * mm, 9.0, tracking_pt=1.2, fill_color=col_main)
+            elif side == "SideB":
+                cx_b, cy_b = 42.0, 14.5
+                dc_tx, _ = tayda_coords("Side B", +OUT_X_RIM, DC_Y, DC_Z)
+                usb_tx, _ = tayda_coords("Side B", +OUT_X_RIM, USB_Y, USB_Z)
+                for lname, col_t, col_a in (("WHITE", RDG_WHITE, RDG_WHITE), ("CMYK", CMYK_SILVER, CMYK_CYAN)):
+                    begin_layer(lname)
+                    font_bold.draw_centered(c, "9V DC (-)", (cx_b + dc_tx) * mm, (cy_b - 7.5) * mm, 6.2, tracking_pt=0.4, fill_color=col_t)
+                    font_mono.draw_centered(c, "300mA MIN", (cx_b + dc_tx) * mm, (cy_b - 10.8) * mm, 4.4, tracking_pt=0.3, fill_color=col_a)
+                    font_bold.draw_centered(c, "USB-C", (cx_b + usb_tx) * mm, (cy_b - 7.5) * mm, 6.2, tracking_pt=0.5, fill_color=col_a)
+                    font_mono.draw_centered(c, "FLASH / CLI", (cx_b + usb_tx) * mm, (cy_b - 10.8) * mm, 4.4, tracking_pt=0.3, fill_color=col_t)
+                    end_layer()
+                c.showPage()
 
-        begin_layer("WHITE")
-        draw_side_a_graphics("WHITE")
-        end_layer()
-        begin_layer("CMYK")
-        draw_side_a_graphics("CMYK")
-        end_layer()
-        c.showPage()
+            elif side == "SideC":
+                cx_c, cy_c = 14.5, 55.0
+                out_tx, out_ty = tayda_coords("Side C", JACK_X, JACK_Y, -OUT_Z_RIM)
+                for lname, col_t in (("WHITE", RDG_WHITE), ("CMYK", CMYK_SILVER)):
+                    begin_layer(lname)
+                    font_bold.draw_centered(c, "OUT", (cx_c + out_tx) * mm, (cy_c + out_ty + 11.5) * mm, 7.0, tracking_pt=0.5, fill_color=col_t)
+                    end_layer()
+                c.showPage()
 
-        # =====================================================================
-        # PAGE 2: SIDE B — BACK / HEEL WALL (84.00 x 29.00 mm)
-        # =====================================================================
-        c.setPageSize((84.0 * mm, 29.0 * mm))
-        cx_b, cy_b = 42.0, 14.5
-        dc_tx, _ = tayda_coords("Side B", +OUT_X_RIM, DC_Y, DC_Z)
-        usb_tx, _ = tayda_coords("Side B", +OUT_X_RIM, USB_Y, USB_Z)
+            elif side == "SideE":
+                cx_e, cy_e = 14.5, 55.0
+                in_tx, in_ty = tayda_coords("Side E", JACK_X, JACK_Y, +OUT_Z_RIM)
+                for lname, col_t in (("WHITE", RDG_WHITE), ("CMYK", CMYK_SILVER)):
+                    begin_layer(lname)
+                    font_bold.draw_centered(c, "IN", (cx_e + in_tx) * mm, (cy_e + in_ty + 11.5) * mm, 7.0, tracking_pt=0.5, fill_color=col_t)
+                    end_layer()
+                c.showPage()
 
-        for lname, col_t, col_a in (("WHITE", RDG_WHITE, RDG_WHITE), ("CMYK", CMYK_SILVER, CMYK_CYAN)):
-            begin_layer(lname)
-            font_bold.draw_centered(c, "9V DC (-)", (cx_b + dc_tx) * mm, (cy_b - 7.5) * mm, 6.2, tracking_pt=0.4, fill_color=col_t)
-            font_mono.draw_centered(c, "300mA MIN", (cx_b + dc_tx) * mm, (cy_b - 10.8) * mm, 4.4, tracking_pt=0.3, fill_color=col_a)
-            font_bold.draw_centered(c, "USB-C", (cx_b + usb_tx) * mm, (cy_b - 7.5) * mm, 6.2, tracking_pt=0.5, fill_color=col_a)
-            font_mono.draw_centered(c, "FLASH / CLI", (cx_b + usb_tx) * mm, (cy_b - 10.8) * mm, 4.4, tracking_pt=0.3, fill_color=col_t)
-            end_layer()
-        c.showPage()
-
-        # =====================================================================
-        # PAGE 3: SIDE C — LEFT / OUTPUT WALL (29.00 x 110.00 mm)
-        # =====================================================================
-        c.setPageSize((29.0 * mm, 110.0 * mm))
-        cx_c, cy_c = 14.5, 55.0
-        out_tx, out_ty = tayda_coords("Side C", JACK_X, JACK_Y, -OUT_Z_RIM)
-        for lname, col_t in (("WHITE", RDG_WHITE), ("CMYK", CMYK_SILVER)):
-            begin_layer(lname)
-            font_bold.draw_centered(c, "OUT", (cx_c + out_tx) * mm, (cy_c + out_ty + 11.5) * mm, 7.0, tracking_pt=0.5, fill_color=col_t)
-            end_layer()
-        c.showPage()
-
-        # =====================================================================
-        # PAGE 4: SIDE E — RIGHT / INPUT WALL (29.00 x 110.00 mm)
-        # =====================================================================
-        c.setPageSize((29.0 * mm, 110.0 * mm))
-        cx_e, cy_e = 14.5, 55.0
-        in_tx, in_ty = tayda_coords("Side E", JACK_X, JACK_Y, +OUT_Z_RIM)
-        for lname, col_t in (("WHITE", RDG_WHITE), ("CMYK", CMYK_SILVER)):
-            begin_layer(lname)
-            font_bold.draw_centered(c, "IN", (cx_e + in_tx) * mm, (cy_e + in_ty + 11.5) * mm, 7.0, tracking_pt=0.5, fill_color=col_t)
-            end_layer()
-        c.showPage()
-
-        # Neutralize unused default font slots so xref stays 100% valid with ZERO /Type /Font objects!
         c._doc.fontMapping.clear()
         for k in [k for k in list(c._doc.idToObject.keys()) if str(k) in ("F1", "BasicFonts") or "Helvetica" in str(k)]:
             c._doc.idToObject[k] = pdfdoc.PDFDictionary({})
@@ -2132,13 +2115,21 @@ def write_uv_artwork_pdf() -> Path:
     return path
 
 
+def write_uv_artwork_pdf() -> Path:
+    """Generate both the combined 4-page UV PDF AND single-page per-side Tayda UV PDFs (SideA/B/C/E)."""
+    all_path = _write_uv_pdf_file(CAD_DIR / "1590BB-uv-artwork.pdf", ("SideA", "SideB", "SideC", "SideE"))
+    for s in ("SideA", "SideB", "SideC", "SideE"):
+        _write_uv_pdf_file(CAD_DIR / f"1590BB-uv-{s}.pdf", (s,))
+    return all_path
+
+
 def write_tayda_guide(items: list[dict]) -> Path:
     """Write copy-paste Tayda Box Tool CNC + UV Print V2 Guide (CAD/TAYDA_DRILL_AND_UV_GUIDE.md)."""
     path = CAD_DIR / "TAYDA_DRILL_AND_UV_GUIDE.md"
     lines = [
-        "# Scentless Apprentice — Tayda 1590BB (`A-5164`) CNC Drill & UV Print Guide",
+        "# Scentless Apprentice — Tayda 1590BB (`A-5880`) CNC Drill & UV Print Guide",
         "",
-        "> **Target Enclosure:** Standard Tayda 1590BB Matte Black Sand Texture (**SKU `A-5164`**), mounted **RIGHT-SIDE UP** (all hardware on solid cast box `Side A/B/C/E`; blank 4-screw lid on bottom with zero wires attached!).",
+        "> **Target Enclosure:** Standard Tayda 1590BB Matte Black Sand Texture (**SKU `A-5880`**; CNC service `A-5164-CST-DR1`, Side A UV service `A-5164-CST-UV1`), mounted **RIGHT-SIDE UP** (all hardware on solid cast box `Side A/B/C/E`; blank 4-screw lid on bottom with zero wires attached!).",
         "> **Order Portal:** Create the combined enclosure + powder coat + CNC drill + UV print order inside the **Tayda Box Tool Dashboard** (`https://drill.taydakits.com/dashboard`).",
         f"> **Feature Count:** **{len(items)} total features** (well under Tayda's 40-point base CNC fee; 100% of circular drills `≥ Ø3.20 mm` > `Ø3.00 mm` Tayda minimum; mandatory `+0.40 mm` powder-coat oversize ALREADY applied to every diameter!).",
         "",
@@ -2177,19 +2168,19 @@ def write_tayda_guide(items: list[dict]) -> Path:
     lines.extend([
         "---",
         "",
-        "## 2. Tayda UV Print V2 Upload Guide (`CAD/1590BB-uv-artwork.pdf`)",
+        "## 2. Tayda UV Print V2 Upload Guide (Pre-Split Single-Page PDFs)",
         "",
-        "`CAD/1590BB-uv-artwork.pdf` is pre-formatted to **Tayda UV Printing File Preparation Guide V2 (April 2026)**:",
+        "Tayda's UV uploader accepts **one single-page PDF per ordered face**. Pre-split single-page PDFs (plus the combined 4-page reference `CAD/1590BB-uv-artwork.pdf`) are pre-formatted to **Tayda UV Printing File Preparation Guide V2 (April 2026)**:",
         "",
-        "| PDF Page | Tayda Face | Exact Artboard Size | Layers Included | Spot Color |",
-        "| :---: | :--- | :---: | :--- | :--- |",
-        "| **Page 1** | **`Side A` (Top Face)** | **`90.00 × 115.50 mm`** (Portrait) | `WHITE` (bottom), `CMYK` (top) | `RDG_WHITE` (100% Separation Spot) |",
-        "| **Page 2** | **`Side B` (Back Wall)** | **`84.00 × 29.00 mm`** | `WHITE`, `CMYK` | `RDG_WHITE` (100% Separation Spot) |",
-        "| **Page 3** | **`Side C` (Left Wall)** | **`29.00 × 110.00 mm`** | `WHITE`, `CMYK` | `RDG_WHITE` (100% Separation Spot) |",
-        "| **Page 4** | **`Side E` (Right Wall)** | **`29.00 × 110.00 mm`** | `WHITE`, `CMYK` | `RDG_WHITE` (100% Separation Spot) |",
+        "| Upload File (Single-Page) | Tayda Face & Service SKU | Exact Artboard Size | Layers Included | Spot Color |",
+        "| :--- | :--- | :---: | :--- | :--- |",
+        "| **`CAD/1590BB-uv-SideA.pdf`** *(Required)* | **`Side A` (Top Face)** — `A-5164-CST-UV1` | **`90.00 × 115.50 mm`** (Portrait) | `WHITE` (bottom), `CMYK` (top) | `RDG_WHITE` (100% Separation Spot) |",
+        "| `CAD/1590BB-uv-SideB.pdf` *(Optional)* | **`Side B` (Back Wall)** — `A-5164-CST-UVB` | **`84.00 × 29.00 mm`** | `WHITE`, `CMYK` | `RDG_WHITE` (100% Separation Spot) |",
+        "| `CAD/1590BB-uv-SideC.pdf` *(Optional)* | **`Side C` (Left Wall)** — `A-5164-CST-UVC` | **`29.00 × 110.00 mm`** | `WHITE`, `CMYK` | `RDG_WHITE` (100% Separation Spot) |",
+        "| `CAD/1590BB-uv-SideE.pdf` *(Optional)* | **`Side E` (Right Wall)** — `A-5164-CST-UVE` | **`29.00 × 110.00 mm`** | `WHITE`, `CMYK` | `RDG_WHITE` (100% Separation Spot) |",
         "",
         "### Mandatory Pre-Flight Checklist Before Paying",
-        "1. **Split per ordered face** (e.g., upload Page 1 for `Side A` UV printing; optionally Pages 2–4 if ordering side-wall UV print).",
+        "1. **Upload the single-page file for each face you order** (for Side A only, upload `1590BB-uv-SideA.pdf` directly—no manual PDF splitting needed!).",
         "2. **Color & Outlines:** 100% CMYK + `RDG_WHITE` spot color, **zero RGB objects**, **zero live fonts** (every character is converted to pure cubic Bezier vector outlines via `fontTools`).",
         "3. **Run Tayda PDF Analyzer Tool** (credentials from Tayda's UV guide: `pdfman` / `pdfman`) and confirm `WHITE` + `CMYK` layers detect cleanly.",
         "4. **USB-C Cable Note:** `W_USB` (`10.60 × 4.80 mm`, `R2.40 mm`) fits standard slim-collar USB-C plugs cleanly through the `2.40 mm` wall. If using extra-thick overmolded USB-C cables, use a slim-boot cable or widen the external boot recess slightly.",
@@ -2268,7 +2259,7 @@ def main():
     hits, clearance_lines = run_clearance_audit(items, box_mesh, lid_mesh, chassis_mesh, clamp_mesh)
     clearance_path = ROOT / "CLEARANCE.txt"
     header = [
-        "Scentless Apprentice — 3D AABB & Manifold Mesh Clearance Audit (Standard Tayda 1590BB A-5164)",
+        "Scentless Apprentice — 3D AABB & Manifold Mesh Clearance Audit (Standard Tayda 1590BB A-5880)",
         "Right-side-up solid cast enclosure (Y=0 outer top face; Y=-2.40 inner ceiling; Y=-32.00 inner bottom lid).",
         "A HIT is a real overlap or constraint violation. A GAP line is a pair closer than 4.00 mm.",
         "",

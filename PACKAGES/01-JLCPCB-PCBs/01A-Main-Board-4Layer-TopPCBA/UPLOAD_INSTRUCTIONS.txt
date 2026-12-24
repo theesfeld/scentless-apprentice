@@ -1,0 +1,38 @@
+================================================================================
+STOP 1A — JLCPCB MAIN BOARD (4-LAYER + SINGLE-SIDED TOP PCBA)
+================================================================================
+Portal: https://jlcpcb.com/
+Combine in ONE JLCPCB cart with:
+  - Stop 1B (01B-UI-Board-2Layer-BothSidesPCBA)
+  - Stop 2  (02-JLC3DP-3D-Prints)
+to save ~$15-$20 on international freight!
+
+FILES IN THIS FOLDER TO UPLOAD:
+  1. Gerber ZIP : scentless-apprentice-main-gerbers.zip  (13 files, 4-layer)
+  2. BOM CSV    : JLCPCB_BOM_main.csv                    (56 rows / 52 unique LCSC parts)
+  3. CPL CSV    : JLCPCB_CPL_main.csv                    (105 Top placements)
+
+EXACT JLCPCB FABRICATION SETTINGS:
+  - Layers              : 4
+  - Layer Stackup       : JLC04161H-7628   (MANDATORY for solid L2 GND & USB-C 90 ohm)
+  - Dimensions          : 81.0 x 82.5 mm   (auto-detected with 9V battery cutout)
+  - PCB Thickness       : 1.6 mm
+  - PCB Qty             : 5                (standard MOQ)
+  - PCB Color           : Matte Black      (or Black)
+  - Surface Finish      : ENIG-RoHS        (recommended for flat hand-reflow of ESP32-A1S)
+                          (LeadFree HASL is an acceptable budget alternative)
+
+EXACT JLCPCB SMT ASSEMBLY SETTINGS:
+  - PCB Assembly        : ON
+  - Assembly Side       : Assemble top side  (100% of 105 SMT parts are on Top / F.Cu)
+  - PCBA Qty            : 2                  (minimum; gives 1 build + 1 spare)
+  - Confirm Parts Place : YES
+
+CRITICAL PRE-CHECKOUT DFM CHECKS:
+  1. U6 (ESP32-A1S V2.3 ES8388) is INTENTIONALLY EXCLUDED (DNP) because LCSC
+     C277945 is out of stock. You will reflow U6 externally after receipt.
+  2. Verify pin-1 orientation dots on U1 (LMR51430XFDDCR), U2 (TLV1117LV33DCYR),
+     U3 (USBLC6-2SC6), U4 (CH340C), U5 (OPA1678IDR), U7 (SN74AHCT1G125DBVR),
+     electrolytic capacitors (C1, C3, C13, C27, C30, C31), and the corner notch
+     on D6 (WS2812B-B-V6) inside JLCPCB's 3D DFM preview.
+  3. Click "Save to Cart" — DO NOT check out yet! Add Stop 1B and Stop 2 first.

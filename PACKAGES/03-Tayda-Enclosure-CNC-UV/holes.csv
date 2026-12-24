@@ -1,0 +1,28 @@
+ref,tayda_face,face_desc,function,shape,x_cad_mm,y_cad_mm,z_cad_mm,tayda_x_mm,tayda_y_mm,drill_precoat_mm,target_postcoat_mm,cutout_w_tayda_mm,cutout_h_tayda_mm,corner_r_mm,part
+H1,Side A,Top Face,Momentary Footswitch,circle,-42.0,0.0,0.0,0.0,-42.0,12.9,12.5,,,,Lehle SWITCH BTN (Order 3000) or LMS Soft-Touch SPST-NO (M12x0.75)
+H2,Side A,Top Face,Super-Bright Activated RGB LED,circle,-24.0,0.0,0.0,0.0,-24.0,4.4,4.0,,,,Bivar PLP5-2-750 (19.05mm polycarbonate light pipe over WS2812B-B-V6 on Main PCB)
+H3,Side A,Top Face,ENC0 (MAIN) Bushing,circle,40.0,0.0,-29.5,-29.5,40.0,7.6,7.2,,,,"Bourns PEC11R-4220F-S0024 (M7x0.75 metal-to-metal) + LMS The Void (20.0mm Matte Black, No Indicator)"
+H4,Side A,Top Face,ENC1 (PARAM 1) Bushing,circle,40.0,0.0,-7.0,-7.0,40.0,7.6,7.2,,,,Bourns PEC11R-4020F-S0024 (M7x0.75 metal-to-metal) + LMS The Pantherkill (14.9mm Matte Black)
+H5,Side A,Top Face,ENC2 (PARAM 2) Bushing,circle,40.0,0.0,12.5,12.5,40.0,7.6,7.2,,,,Bourns PEC11R-4020F-S0024 (M7x0.75 metal-to-metal) + LMS The Pantherkill (14.9mm Matte Black)
+H6,Side A,Top Face,ENC3 (PARAM 3) Bushing,circle,40.0,0.0,32.0,32.0,40.0,7.6,7.2,,,,Bourns PEC11R-4020F-S0024 (M7x0.75 metal-to-metal) + LMS The Pantherkill (14.9mm Matte Black)
+O0_NW,Side A,Top Face,ENC0 RGB Collector Leg (NW),circle,47.35,0.0,-36.85,-36.85,47.35,3.4,3.0,,,,8001 Clear SLA Collector Post Ø2.80 mm (R=10.40)
+O0_NE,Side A,Top Face,ENC0 RGB Collector Leg (NE),circle,47.35,0.0,-22.15,-22.15,47.35,3.4,3.0,,,,8001 Clear SLA Collector Post Ø2.80 mm (R=10.40)
+O0_SE,Side A,Top Face,ENC0 RGB Collector Leg (SE),circle,32.65,0.0,-22.15,-22.15,32.65,3.4,3.0,,,,8001 Clear SLA Collector Post Ø2.80 mm (R=10.40)
+O0_SW,Side A,Top Face,ENC0 RGB Collector Leg (SW),circle,32.65,0.0,-36.85,-36.85,32.65,3.4,3.0,,,,8001 Clear SLA Collector Post Ø2.80 mm (R=10.40)
+O1_NW,Side A,Top Face,ENC1 RGB Collector Leg (NW),circle,45.59,0.0,-12.59,-12.59,45.59,3.2,2.8,,,,8001 Clear SLA Collector Post Ø2.60 mm (R=7.90)
+O1_NE,Side A,Top Face,ENC1 RGB Collector Leg (NE),circle,45.59,0.0,-1.41,-1.41,45.59,3.2,2.8,,,,8001 Clear SLA Collector Post Ø2.60 mm (R=7.90)
+O1_SE,Side A,Top Face,ENC1 RGB Collector Leg (SE),circle,34.41,0.0,-1.41,-1.41,34.41,3.2,2.8,,,,8001 Clear SLA Collector Post Ø2.60 mm (R=7.90)
+O1_SW,Side A,Top Face,ENC1 RGB Collector Leg (SW),circle,34.41,0.0,-12.59,-12.59,34.41,3.2,2.8,,,,8001 Clear SLA Collector Post Ø2.60 mm (R=7.90)
+O2_NW,Side A,Top Face,ENC2 RGB Collector Leg (NW),circle,45.59,0.0,6.91,6.91,45.59,3.2,2.8,,,,8001 Clear SLA Collector Post Ø2.60 mm (R=7.90)
+O2_NE,Side A,Top Face,ENC2 RGB Collector Leg (NE),circle,45.59,0.0,18.09,18.09,45.59,3.2,2.8,,,,8001 Clear SLA Collector Post Ø2.60 mm (R=7.90)
+O2_SE,Side A,Top Face,ENC2 RGB Collector Leg (SE),circle,34.41,0.0,18.09,18.09,34.41,3.2,2.8,,,,8001 Clear SLA Collector Post Ø2.60 mm (R=7.90)
+O2_SW,Side A,Top Face,ENC2 RGB Collector Leg (SW),circle,34.41,0.0,6.91,6.91,34.41,3.2,2.8,,,,8001 Clear SLA Collector Post Ø2.60 mm (R=7.90)
+O3_NW,Side A,Top Face,ENC3 RGB Collector Leg (NW),circle,45.59,0.0,26.41,26.41,45.59,3.2,2.8,,,,8001 Clear SLA Collector Post Ø2.60 mm (R=7.90)
+O3_NE,Side A,Top Face,ENC3 RGB Collector Leg (NE),circle,45.59,0.0,37.59,37.59,45.59,3.2,2.8,,,,8001 Clear SLA Collector Post Ø2.60 mm (R=7.90)
+O3_SE,Side A,Top Face,ENC3 RGB Collector Leg (SE),circle,34.41,0.0,37.59,37.59,34.41,3.2,2.8,,,,8001 Clear SLA Collector Post Ø2.60 mm (R=7.90)
+O3_SW,Side A,Top Face,ENC3 RGB Collector Leg (SW),circle,34.41,0.0,26.41,26.41,34.41,3.2,2.8,,,,8001 Clear SLA Collector Post Ø2.60 mm (R=7.90)
+W1,Side A,Top Face,2.4in SPI TFT LCD Window,rect,3.5,0.0,0.0,0.0,3.5,,,47.4,35.4,2.0,Waveshare 18366 ILI9341 (36.72x48.96 AA; ~35.0x47.0 post-coat bezel mask; R2.0 corners)
+J_OUT,Side C,Left Wall (-Z Output),1/4in Mono TS Output Jack,circle,-38.0,-16.5,-47.0,-1.5,-38.0,10.0,9.6,,,,"Lumberg KLBM 3 (or Switchcraft 11), 3/8-32 bushing"
+J_IN,Side E,Right Wall (+Z Input),1/4in Stereo TRS Input Jack,circle,-38.0,-16.5,47.0,1.5,-38.0,10.0,9.6,,,,"Lumberg KLB 3 (or Switchcraft 12B), 3/8-32 bushing; Ring = BAT_NEG disconnect"
+J_DC,Side B,Back/Heel Wall (+X),Isolated Switched 9V DC Jack,circle,59.75,-19.6,22.5,22.5,4.6,13.1,12.7,,,,"Lumberg NEB/J 21 C (or Cliff FC681473), 2.1x5.5mm center-neg isolated nylon body"
+W_USB,Side B,Back/Heel Wall (+X),USB-C Programming / Debug Port,oval,59.75,-19.87,-18.0,-18.0,4.87,,,10.6,4.8,2.4,Hroparts TYPE-C-31-M-12 (C165948) on Main PCB (+1.0 mm Tayda wall tol + 0.4 coat)

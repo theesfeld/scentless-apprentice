@@ -27,12 +27,14 @@
 
 1. Open the **Tayda Box Tool Dashboard**: https://drill.taydakits.com/dashboard
 2. Create a new **1590BB** custom enclosure job and select:
-   - **Enclosure:** `1×` **`A-5164`** — 1590BB Matte Black Sand Texture (**`$8.99`**, includes lid & 4× `#6-32` screws)  
-     https://www.taydaelectronics.com/1590bb-style-aluminum-diecast-enclosure-matte-black-sand-texture.html
+   - **Enclosure:** `1×` **`A-5880`** — 1590BB Matte Black Sand Texture (**`$8.99`**, includes lid & 4× `#6-32` screws; base unfinished 1590BB is `A-5164`, which is why all 1590BB custom service SKUs use the `A-5164-CST-*` prefix)  
+     https://www.taydaelectronics.com/matte-black-sand-texture-1590bb-style-aluminum-diecast-enclosure.html
    - **CNC Drilling Service:** `1×` **`A-5164-CST-DR1`** — 1590BB Custom Drill Service (**`$4.50`** base + `~$3` cutout milling surcharge for `W1` LCD rect & `W_USB` oval)  
+     https://www.taydaelectronics.com/1590bb-custom-drill-enclosure-service.html  
      Copy-paste all **27 coordinates & diameters** verbatim from `CAD/TAYDA_DRILL_AND_UV_GUIDE.md` §1 (all `+0.40 mm` powder-coat oversizes are already applied!).
    - **UV Printing Service:** `1×` **`A-5164-CST-UV1`** — 1590BB Side A Top Face UV Print (**`$4.99`**)  
-     Upload **Page 1 (`Side A`, `90.00 × 115.50 mm`)** of `CAD/1590BB-uv-artwork.pdf` (`WHITE` `RDG_WHITE` spot underbase + `CMYK`, 100% outlined vectors). Optional Side B/C/E UV: Pages 2–4 (`A-5164-CST-UVB/C/E`). Pre-flight in Tayda's PDF checker before checkout.
+     https://www.taydaelectronics.com/1590bb-uv-printing-service.html  
+     Upload single-page **`CAD/1590BB-uv-SideA.pdf`** (`90.00 × 115.50 mm`, `WHITE` `RDG_WHITE` spot underbase + `CMYK`, 100% outlined vectors, 0 live fonts). Optional Side B/C/E UV: upload `CAD/1590BB-uv-SideB.pdf` (`A-5164-CST-UVB`), `CAD/1590BB-uv-SideC.pdf` (`A-5164-CST-UVC`), `CAD/1590BB-uv-SideE.pdf` (`A-5164-CST-UVE`). Pre-flight in Tayda's PDF checker (`pdfman` / `pdfman`) before checkout.
 - **Verified Base Subtotal:** **`$18.48`** *(plus `~$3` cutout milling surcharge & shipping)*
 
 ---
@@ -42,8 +44,9 @@
 - **Item:** Ai-Thinker **`ESP32-A1S` V2.3 (`ES8388` codec)** bare SMD-38 castellated module (`31.5 × 19.0 × 3.1 mm`)
 - **Qty to Order:** **`2 pcs`** (1× build + 1× spare; typical street price `~$10–$15` ea)
 - **Where to Buy:**
-  - **AliExpress:** https://www.aliexpress.com/item/1005001593671860.html *(select bare **ESP32-A1S V2.3 ES8388** module, NOT the full red Audio-Kit dev board unless desoldering)*
-  - **TinyTronics (EU):** https://www.tinytronics.nl/ *(check bare SMD-38 module stock)*
+  - **AliExpress (Primary — explicitly documents V1.3 AC101 → V2.3 ES8388):** https://www.aliexpress.com/item/1005001593671860.html *(select bare **ESP32-A1S V2.3 ES8388** module, NOT the full red Audio-Kit dev board unless desoldering)*
+  - **AliExpress (Backup — explicit ES8388 V2.3 listing):** https://www.aliexpress.com/item/4000130915903.html *(select bare module variant)*
+  - **TinyTronics EU (Dev Board Only — requires hot-air desoldering of bare module):** https://www.tinytronics.nl/en/development-boards/microcontroller-boards/with-wi-fi/ai-thinker-esp32-audio-kit-with-wi-fi-and-bluetooth
 - **Mandatory Check Before Reflow:** Confirm the seller/datasheet specifies **`ES8388` (V2.3)** (I²C addr `0x10`), **NOT** legacy `AC101` (V1.3)!
 
 ---
@@ -85,12 +88,14 @@ Add these exact items at https://lovemyswitches.com/:
   https://lovemyswitches.com/potentiometer-adapter-sleeve-6-0mm-knurled-shaft-to-1-4-shaft-adapter/
 - [ ] `1×` **Lumberg `KLB 3`** 1/4" Stereo TRS Input Jack — **`$2.05`**  
   https://lovemyswitches.com/1-4-stereo-jack-lumberg-klb-3/
-- [ ] `1×` **Lumberg `KLBM 3`** 1/4" Mono TS Output Jack — **`$2.22`**
+- [ ] `1×` **Lumberg `KLBM 3`** 1/4" Mono TS Output Jack — **`$2.22`**  
+  https://lovemyswitches.com/1-4-mono-jack-lumberg-klbm-3/
 - [ ] `1×` **Lumberg `NEB/J 21 C`** Isolated Switched 2.1 mm DC Power Jack — **`$1.49`**  
   https://lovemyswitches.com/lumberg-switched-dc-power-jack-2-1mm/
-- [ ] *(Optional Budget Footswitch — saves `$11.15` vs Lehle, exact same `Ø12.5 mm` hole!)* `1×` **SPST Momentary Soft-Touch Foot Switch (NO, Solder Lug)** — **`$2.25`**  
-  https://lovemyswitches.com/spst-momentary-foot-switch-normally-open-soft-touch-solder-lug/
-- **Verified LMS Subtotal:** **`$17.62`** (`$19.87` with optional budget footswitch)
+- [ ] *(Optional Budget Footswitch — saves `$10.70` vs Lehle, exact same `Ø12.5 mm` hole!)* `1×` **SPST Momentary Soft-Touch Foot Switch (NO)** — **`$2.70`** (or Pro-Grade Solder Lug **`$3.50`**)  
+  - Standard (`$2.70`): https://lovemyswitches.com/spst-momentary-foot-switch-normally-open-soft-touch/
+  - Pro-Grade (`$3.50`): https://lovemyswitches.com/pro-grade-spst-momentary-foot-switch-normally-open-soft-touch-solder-lug/
+- **Verified LMS Subtotal:** **`$17.62`** (`$20.32` with optional `$2.70` budget footswitch)
 
 ---
 
@@ -110,14 +115,20 @@ Add these exact items at https://lovemyswitches.com/:
 
 ## 6. Waveshare 2.4" SPI LCD, Pro Footswitch & Hardware Consumables
 
-- **Waveshare (or Amazon):** `1×` **Waveshare `18366`** ("2.4inch LCD Module", 240×320 ILI9341, SPI, **includes 8-pin PH2.0 cable**) — **`$10.99`**  
+- **Waveshare:** `1×` **Waveshare `18366`** ("2.4inch LCD Module", 240×320 ILI9341, SPI, **includes 8-pin PH2.0 cable**) — **`$10.99`**  
   https://www.waveshare.com/2.4inch-lcd-module.htm
-- **Thomann US / Amplified Parts *(Skip if using `$2.25` LMS Soft-Touch)*:** `1×` **Lehle `SWITCH BTN`** (Order Code `3000`, EAN `4260142210408`, wire leads) — **`$13.40`** (Thomann US) / `~$19.95` (US boutique)  
-  https://www.thomannmusic.com/lehle.html
-- **Printed Solid:** `1 pack` **CNC Kitchen `TC-M2,5x4`** (`M2.5 × 4.0 mm` short brass heat-set inserts, 100-pack) — **`$12.99`** *(uses **9 inserts per pedal** = `$1.17` amortized)*  
-  https://www.printedsolid.com/products/cnc-kitchen-threaded-insert
-- **Amazon / McMaster-Carr / Local Hardware:** `1 roll` **1.0 mm thick × 15–25 mm wide self-adhesive closed-cell black EPDM foam tape** (`~$5–$8`) for bottom lid anti-rattle compression rails (`Y = -32.0 .. -31.0 mm`) & 9 V battery pad.
-- **Mouser (Optional Backup Cart — `BOM/mouser-upload.csv`):** Upload only if substituting Mouser for Digi-Key, or ordering genuine JST **`306-PHR-8`** (`$0.11`, 31k+ stock), 2" **`306-ASPHSPH24K51`** (`$0.54`), Switchcraft **`502-12B`/`502-11`**, or `4×` spare black stainless `#6-32 × 1/2"` cover screws **`546-1590WMS100BK-EA`** (`$0.63` ea = `$2.52`).
+- **Thomann US / Lehle Direct *(Skip if using `$2.70` LMS Soft-Touch)*:** `1×` **Lehle `SWITCH BTN`** (Order Code `3000`, EAN `4260142210408`, wire leads) — **`$13.40`** (Thomann US)  
+  - Thomann US (Direct Product Page): https://www.thomannmusic.com/lehle_switch_btn.htm
+  - Lehle Official Store / Specs: https://www.lehle.com/lehle-switch-btn
+  - Musikding EU Alt (`€14.50`): https://www.musikding.de/LEHLE-Switch-BTN_1
+- **Printed Solid:** `1 pack` **CNC Kitchen `TC-M2,5x4`** (`M2.5 × 4.0 mm` short brass heat-set inserts, 100-pack, SKU `8307`) — **`$12.99`** *(uses **9 inserts per pedal** = `$1.17` amortized)*  
+  https://www.printedsolid.com/products/cnc-kitchen-threaded-insert?variant=40670885675093
+- **1.0 mm Self-Adhesive Closed-Cell Black Foam Tape** (`1 roll`, `~$6–$10`) for bottom lid anti-rattle compression rails (`Y = -32.0 .. -31.0 mm`) & 9 V battery pad:
+  - Walmart US (`1 mm × 15 mm × 10 m` Black Closed-Cell Foam Tape): https://www.walmart.com/ip/Sponge-Tape-EVA-Single-Sided-Sealing-Foam-Tape-10M-Length-15mm-Width-1mm-Thick-Black/536546434
+  - Walmart US (`1 mm × 25 mm × 10 m` Black Closed-Cell Foam Tape): https://www.walmart.com/ip/Sponge-Tape-EVA-Single-Sided-Sealing-Foam-Tape-10M-Length-25mm-Width-1mm-Thick-Black/673324681
+  - Lowe's US (`1/16" / ~1–1.5 mm × 1"` Black Closed-Cell Foam Tape): https://www.lowes.com/pd/PATIKIL-33-Ft-Weather-Stripping-Door-Seal-Strip-Adhesive-Foam-Seal-Tape-1Inch-Wide-x-1-16Inch-1mm-Thick-Soundproof-Foam-Insulation-Tape-for-Door-Window-Insulation-Black/7946527
+  - Flashback Tape UK/EU (`1.0 mm` True Closed-Cell Black EPDM Sponge Tape): https://www.flashbacktape.co.uk/products/epdm-sponge-rubber-foam-tape-1mm
+- **Mouser (Optional Backup Cart — `BOM/mouser-upload.csv`):** Upload at **Mouser FORTE BOM Tool** (`https://www.mouser.com/en/bomtool/`) only if substituting Mouser for Digi-Key, or ordering genuine JST **`306-PHR-8`** (`$0.11`, 31k+ stock), 2" **`306-ASPHSPH24K51`** (`$0.54`), Switchcraft **`502-12B`/`502-11`**, or `4×` spare black stainless `#6-32 × 1/2"` cover screws **`546-1590WMS100BK-EA`** (`$0.63` ea = `$2.52`).
 
 ---
 
@@ -125,11 +136,11 @@ Add these exact items at https://lovemyswitches.com/:
 
 | Vendor / Category | Verified 1-Pedal Core | Prototype #1 Outlay (Incl. MOQ) | Unpriced / Live-Quoted Items |
 | :--- | :---: | :---: | :--- |
-| **Tayda Electronics** (`A-5164` + `DR1` + `UV1`) | `$18.48` | `$18.48` | Plus `~$3` cutout milling surcharge (`W1` + `W_USB`) |
+| **Tayda Electronics** (`A-5880` + `A-5164-CST-DR1` + `UV1`) | `$18.48` | `$18.48` | Plus `~$3` cutout milling surcharge (`W1` + `W_USB`) |
 | **Digi-Key** (`BOM/digikey-upload.csv`) | `$27.76` | `$29.15` | Incl. 1 spare `M2.5` screw & 1 spare PH + 2 spare XH leads |
-| **Love My Switches** (Knobs, sleeves, jacks, DC jack) | `$17.62` | `$17.62` | Optional `+$2.25` if using LMS budget footswitch |
+| **Love My Switches** (Knobs, sleeves, jacks, DC jack) | `$17.62` | `$17.62` | Optional `+$2.70` std (or `+$3.50` pro) LMS soft-touch footswitch |
 | **Waveshare** (`18366` 2.4" SPI LCD w/ cable) | `$10.99` | `$10.99` | — |
-| **Thomann US** (`Lehle SWITCH BTN`, pro primary) | `$13.40` | `$13.40` | Drop to `$2.25` w/ LMS Soft-Touch (saves `$11.15`) |
+| **Thomann US** (`Lehle SWITCH BTN`, pro primary) | `$13.40` | `$13.40` | Drop to `$2.70` w/ LMS Soft-Touch (saves `$10.70`) |
 | **Printed Solid** (`CNC Kitchen TC-M2,5x4`) | `$1.17` | `$12.99` | 100-pack MOQ (91 spare inserts left over!) |
 | **JLCPCB / LCSC SMT Parts** (Verified Active/LED/Conn) | `$6.51` | `$13.02` | 2-board PCBA min; plus 41 passive lines + Extended feeder fees (`$3`/part) |
 | **JLCPCB Fab + JLC3DP 3D Prints** | *Live Quote* | *Live Quote* | 4L Main + 2L UI (5-board MOQ) + 6 STLs (`PA12-HP` + `8001` SLA) |

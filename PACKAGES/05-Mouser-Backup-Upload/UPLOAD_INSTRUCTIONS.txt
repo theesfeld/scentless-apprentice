@@ -1,0 +1,24 @@
+================================================================================
+STOP 5 — MOUSER BACKUP / ALTERNATE BOM UPLOAD (OPTIONAL)
+================================================================================
+Portal: https://www.mouser.com/en/bomtool/  (Mouser FORTE BOM Tool)
+
+FILE IN THIS FOLDER TO UPLOAD:
+  - mouser-upload.csv  (11 verified Mouser SKUs)
+
+EXACT CSV HEADERS (AUTO-MAP 1:1 IN MOUSER BOM TOOL):
+  Mouser Part Number,Manufacturer Part Number,Quantity,Customer Part Number
+
+WHEN TO USE THIS FILE:
+  Upload mouser-upload.csv ONLY if you want to:
+    1. Substitute Mouser for Digi-Key on encoders, Bivar PLP5-2-750 light pipe,
+       9V battery snap, and pre-crimped JST harnesses; OR
+    2. Order genuine JST 306-PHR-8 housings (in stock at Mouser if you prefer
+       JST brand over Digi-Key's in-stock TE 1735447-8 sub); OR
+    3. Upgrade to Switchcraft 502-12B (TRS) / 502-11 (TS) jacks (note: verify
+       enclosure wall clearance vs compact Lumberg KLB 3 / KLBM 3); OR
+    4. Add 4x spare black stainless #6-32 x 1/2" cover screws with O-rings
+       (546-1590WMS100BK-EA, $0.63 ea = $2.52).
+
+NOTE: mouser-upload.csv is an alternate/supplement cart — do NOT order both
+      Stop 4 (Digi-Key) and Stop 5 (Mouser) in full unless you want spares!

@@ -1,4 +1,4 @@
-Scentless Apprentice — 3D AABB & Manifold Mesh Clearance Audit (Standard Tayda 1590BB A-5164)
+Scentless Apprentice — 3D AABB & Manifold Mesh Clearance Audit (Standard Tayda 1590BB A-5880)
 Right-side-up solid cast enclosure (Y=0 outer top face; Y=-2.40 inner ceiling; Y=-32.00 inner bottom lid).
 A HIT is a real overlap or constraint violation. A GAP line is a pair closer than 4.00 mm.
 

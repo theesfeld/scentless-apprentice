@@ -1,0 +1,37 @@
+================================================================================
+STOP 1B — JLCPCB TOP UI / RGB COLLAR BOARD (2-LAYER + BOTH-SIDES PCBA)
+================================================================================
+Portal: https://jlcpcb.com/
+Add to the SAME JLCPCB cart as Stop 1A (Main Board) and Stop 2 (JLC3DP)!
+
+FILES IN THIS FOLDER TO UPLOAD:
+  1. Gerber ZIP : scentless-apprentice-ui-gerbers.zip  (12 files, 2-layer w/ F+B Paste)
+  2. BOM CSV    : JLCPCB_BOM_ui.csv                    (6 unique LCSC parts)
+  3. CPL CSV    : JLCPCB_CPL_ui.csv                    (56 placements: 54 Top + 2 Bottom)
+
+EXACT JLCPCB FABRICATION SETTINGS:
+  - Layers              : 2
+  - Dimensions          : 82.0 x 24.0 mm               (auto-detected)
+  - PCB Thickness       : 1.6 mm
+  - PCB Qty             : 5                            (standard MOQ)
+  - PCB Color           : Matte Black                  (CRITICAL: absorbs stray light)
+  - Silkscreen          : White                        (CRITICAL: white reflective rings
+                                                        inside LED chambers boost halo +15-20%!)
+  - Surface Finish      : LeadFree HASL or ENIG-RoHS
+
+EXACT JLCPCB SMT ASSEMBLY SETTINGS:
+  - PCB Assembly        : ON
+  - Assembly Side       : ASSEMBLE BOTH SIDES (Top + Bottom)   <-- CRITICAL!
+      * Top side (54)   : 16x SK6812-EC20 (D1-D16), 16x 10k, 10x 100nF, 12x 10nF
+      * Bottom side (2) : U1 (TCA9555PWR) + C1 (47 uF / 16 V)
+  - PCBA Qty            : 2                            (minimum; gives 1 build + 1 spare)
+  - Confirm Parts Place : YES
+
+CRITICAL PRE-CHECKOUT DFM CHECKS:
+  1. SW1-SW4 (Bourns PEC11R encoders on Top F.Cu) and J1 (B8B-PH-K-S on Bottom
+     B.Cu pointing downward) are INTENTIONALLY EXCLUDED (DNP) for hand-soldering.
+  2. In JLCPCB's 3D DFM preview, verify:
+     - Bottom side shows U1 (TCA9555PWR) and C1 (47 uF) cleanly placed.
+     - Top side shows all 16x SK6812-EC20 (D1-D16) corner notches matching pin-1
+       markers on the PCB.
+  3. Click "Save to Cart", then proceed to Stop 2 (JLC3DP) before paying!

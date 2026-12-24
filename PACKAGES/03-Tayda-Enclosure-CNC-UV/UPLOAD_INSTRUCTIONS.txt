@@ -1,0 +1,49 @@
+================================================================================
+STOP 3 — TAYDA ELECTRONICS 1590BB ENCLOSURE, CNC DRILLING & UV PRINT
+================================================================================
+Order Portal (ORDER FIRST — ~10-15 business days lead time):
+  Tayda Box Tool Dashboard : https://drill.taydakits.com/dashboard
+
+Direct Tayda Product Reference Pages:
+  - Enclosure (Matte Black Sand Texture 1590BB) : SKU A-5880
+    https://www.taydaelectronics.com/matte-black-sand-texture-1590bb-style-aluminum-diecast-enclosure.html
+    (Note: base unfinished 1590BB is SKU A-5164 at
+     https://www.taydaelectronics.com/1590bb-style-aluminum-diecast-enclosure.html;
+     all 1590BB custom CNC & UV service SKUs use the A-5164-CST-* prefix!)
+  - CNC Drilling Service                        : SKU A-5164-CST-DR1 ($4.50 base + ~$3 cutout milling)
+    https://www.taydaelectronics.com/1590bb-custom-drill-enclosure-service.html
+  - UV Printing Service (Side A Top Face)       : SKU A-5164-CST-UV1 ($4.99)
+    https://www.taydaelectronics.com/1590bb-uv-printing-service.html
+  - Optional Side-Wall UV Services              :
+      Side B (Back Wall)  : A-5164-CST-UVB  https://www.taydaelectronics.com/1590bb-side-b-uv-printing-service.html
+      Side C (Left Wall)  : A-5164-CST-UVC  https://www.taydaelectronics.com/1590bb-side-c-uv-printing-service.html
+      Side E (Right Wall) : A-5164-CST-UVE  https://www.taydaelectronics.com/1590bb-side-e-uv-printing-service.html
+
+SKU SAFETY WARNING:
+  DO NOT add A-5849 (Lawn Green 1590B!) or A-5865 (125B Matte Dark Gray!) to your cart!
+  Inside the Tayda Box Tool Dashboard (https://drill.taydakits.com/dashboard), select
+  1590BB + Matte Black Sand Texture (A-5880) + Custom Drill + UV Print together.
+
+STEP-BY-STEP UPLOAD:
+  1. CNC DRILLING (27 features — Portrait 1590BB, right-side up, blank lid on bottom):
+     - Copy-paste all 27 coordinates verbatim from TAYDA_DRILL_AND_UV_GUIDE.md
+       (also tabulated in holes.csv).
+     - ALL diameters ALREADY include Tayda's mandatory +0.40 mm pre-coat oversize,
+       and every round drill is >= 3.20 mm (> 3.00 mm Tayda min).
+       DO NOT ADD ANOTHER +0.40 mm!
+  2. UV PRINTING (Tayda UV Print V2 compliant: RDG_WHITE + CMYK, 0 live fonts, 0 RGB):
+     - For Side A Top Face (A-5164-CST-UV1) -> Upload: 1590BB-uv-SideA.pdf (1 page, 90.00 x 115.50 mm)
+     - Optional Side B Back Wall (UVB)      -> Upload: 1590BB-uv-SideB.pdf (1 page, 84.00 x  29.00 mm)
+     - Optional Side C Left Wall (UVC)      -> Upload: 1590BB-uv-SideC.pdf (1 page, 29.00 x 110.00 mm)
+     - Optional Side E Right Wall (UVE)     -> Upload: 1590BB-uv-SideE.pdf (1 page, 29.00 x 110.00 mm)
+     - Combined 4-page reference PDF        -> 1590BB-uv-artwork-ALL-SIDES.pdf
+  3. PRE-FLIGHT CHECK:
+     - Run each uploaded UV PDF through Tayda's PDF Analyzer tool (pdfman / pdfman)
+       and confirm WHITE (RDG_WHITE) + CMYK layers detect cleanly and the 2D unfolded
+       box drill preview matches before checkout.
+
+LOCAL CNC / HAND DRILLING FILES (ALSO INCLUDED IN THIS FOLDER):
+  - 1590BB-drill.pdf  : 1:1 printable A3 drill template with 100 mm calibration bar
+  - 1590BB-top.dxf    : 2D CAD DXF of Top Face (Side A)
+  - 1590BB-walls.dxf  : 2D CAD DXF of Side Walls (Sides B, C, E)
+  - holes.csv         : Full coordinate table (pre-coat Tayda + post-coat target sizes)

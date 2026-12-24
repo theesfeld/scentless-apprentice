@@ -14,7 +14,7 @@
 > **Studio-Grade Multi-Effect Digital Guitar Pedal in a Standard 1590BB Enclosure**  
 > **Core Engine:** AI-Thinker `ESP32-A1S` V2.3 (`ES8388` 24-bit Stereo Codec + 8 MB PSRAM) running dual-core FreeRTOS DSP (adapted from Blackstomp) with **11 pedal models across 8 categories**  
 > **UI & Optics:** 2.4" `320 × 240` SPI IPS/TFT LCD + **4 push-button rotary encoders** (1 larger clicky Main browser + 3 smooth weighted Parameter knobs) surrounded by seamless **360° color-changing RGB light-pipe halos** + **super-bright multi-color Activated LED** + silent momentary footswitch  
-> **Enclosure & Power:** Right-side-up Tayda 1590BB (`A-5164` Matte Black Sand Texture), tool-free 4-screw blank bottom lid for **5-second 9 V battery swaps**, automatic Boss 9 V DC priority over battery, and rear **USB-C** single-cable flashing & pedal management
+> **Enclosure & Power:** Right-side-up Tayda 1590BB (`A-5880` Matte Black Sand Texture), tool-free 4-screw blank bottom lid for **5-second 9 V battery swaps**, automatic Boss 9 V DC priority over battery, and rear **USB-C** single-cable flashing & pedal management
 
 <p align="center">
   <img src="FAB/RENDERS/01-hero-closed.png" alt="Scentless Apprentice — Closed Studio Hero Render" width="100%"/>
@@ -156,14 +156,23 @@ Never ordered a custom PCB or 3D-printed chassis before? Here is the whole build
 
 ## 2. Baby-Steps Ordering Guide ("Send-Out Map" — 6 Simple Stops)
 
-Everything needed to build Prototype #1 comes from **6 simple vendor stops**.
+Everything needed to build Prototype #1 comes from **6 simple vendor stops** — and every single file you need to upload is pre-bundled by vendor inside **[`PACKAGES/`](PACKAGES/)**:
+
+| Ready-to-Upload Folder | Vendor Website | What's Inside |
+| :--- | :--- | :--- |
+| **[`PACKAGES/01-JLCPCB-PCBs/`](PACKAGES/01-JLCPCB-PCBs/)** | [jlcpcb.com](https://jlcpcb.com/) | `01A-Main-Board-4Layer-TopPCBA/` & `01B-UI-Board-2Layer-BothSidesPCBA/` (Gerber ZIPs + BOM + CPL + exact click settings) |
+| **[`PACKAGES/02-JLC3DP-3D-Prints/`](PACKAGES/02-JLC3DP-3D-Prints/)** | [jlc3dp.com](https://jlc3dp.com/) | Pre-sorted by exact surface finish (`PA12-HP-Black-MJF/`, `8001-SLA-Glossy-Oiled/`, `8001-SLA-Matte-Frosted-NO-Oil/`, `Shortcut-Single-Plate/`) |
+| **[`PACKAGES/03-Tayda-Enclosure-CNC-UV/`](PACKAGES/03-Tayda-Enclosure-CNC-UV/)** | [drill.taydakits.com/dashboard](https://drill.taydakits.com/dashboard) | Single-page **`1590BB-uv-SideA.pdf`** (+ optional Side B/C/E PDFs), copy-paste CNC table, `holes.csv`, 1:1 drill PDF, DXFs |
+| **[`PACKAGES/04-DigiKey-Upload/`](PACKAGES/04-DigiKey-Upload/)** | [digikey.com/en/mylists](https://www.digikey.com/en/mylists) | `digikey-upload.csv` (15 live-verified `-ND` SKUs, 1-click upload) |
+| **[`PACKAGES/05-Mouser-Backup-Upload/`](PACKAGES/05-Mouser-Backup-Upload/)** | [mouser.com/en/bomtool](https://www.mouser.com/en/bomtool/) | `mouser-upload.csv` (11 live-verified Mouser backup/alt SKUs) |
+| **[`PACKAGES/06-Direct-Order-Links/`](PACKAGES/06-Direct-Order-Links/)** | Direct vendor checkouts | [`ORDER_LINKS_CHECKLIST.md`](PACKAGES/06-Direct-Order-Links/ORDER_LINKS_CHECKLIST.md) — every direct HTTP 200 clickable product URL |
 
 > **Pro Tip — Order in Lead-Time Order:** Place **Stop 3 (Tayda CNC/UV, ~10–15 business days)** and the **`ESP32-A1S` V2.3 (`ES8388`) module in Stop 6 (~7–14 days)** first, then **Stops 1 + 2 together in one JLCPCB cart (~5–8 business days)** to save `~$15–$20` on shipping, and finally **Stops 4, 5, and remaining Stop 6 items (~2–5 business days)**.
 
 ### Complete BOM Package Files (`BOM/`)
 - **[`BOM/scentless-apprentice-bom.xlsx`](BOM/scentless-apprentice-bom.xlsx)** — 6-tab Excel master workbook (`Summary & Cost`, `Full Master BOM`, `Off-Board Order Sheet`, `Main PCBA (LCSC)`, `UI PCBA (LCSC)`, `Vendor Split`)
 - **[`BOM/scentless-apprentice-bom.csv`](BOM/scentless-apprentice-bom.csv)** — Unified master BOM (Sections A–E, 97 lines)
-- **[`BOM/other-vendors-cart.md`](BOM/other-vendors-cart.md)** — Printable checkout checklist with direct product links
+- **[`BOM/other-vendors-cart.md`](BOM/other-vendors-cart.md)** — Printable checkout checklist with live-verified direct product links
 - **[`BOM/digikey-upload.csv`](BOM/digikey-upload.csv)** & **[`BOM/mouser-upload.csv`](BOM/mouser-upload.csv)** — Direct BOM-uploader CSVs
 
 ### Before You Order: Critical Alerts & Prototype #1 Cost Rollup
@@ -171,16 +180,16 @@ Everything needed to build Prototype #1 comes from **6 simple vendor stops**.
 1. **`ESP32-A1S` (`U6`) MUST be V2.3 (`ES8388` codec):** LCSC `C277945` is out of stock, so `U6` is **DNP** on the Main PCB. Order **2 pcs** (1 build + 1 spare) externally and confirm the vendor explicitly ships **`ES8388` (V2.3)** — **NEVER** legacy `AC101` (V1.3)!
 2. **UI PCB Is Double-Sided PCBA:** `U1` (`TCA9555PWR`) and `C1` (`47 µF`) sit on the **Bottom** (`B.Cu`) while `16× SK6812-EC20` + passives sit on the **Top** (`F.Cu`). Select **Both Sides (Top + Bottom)** on JLCPCB for the UI board!
 3. **Two Different Clear SLA Finishes at JLC3DP (Do NOT Mix!):** Order the **4 Collectors** with **Sanded + Clear Oil Spray** (glossy high-TIR light piping) and the **4 Halo Rings** with **Matte / Sanded ONLY — NO Clear Oil!** (frosted 360° diffuse glow).
-4. **Do NOT Add Wrong Tayda SKUs:** Use **`A-5164`** + **`A-5164-CST-DR1`** + **`A-5164-CST-UV1`** inside the Tayda Box Tool Dashboard. Never add `A-5849` (Lawn Green 1590B) or `A-5865` (125B Matte Dark Gray).
+4. **Exact Tayda SKUs:** Enclosure = **`A-5880`** (Matte Black Sand Texture 1590BB; note `A-5164` is bare unfinished aluminum, while Tayda's 1590BB service SKUs use the `A-5164-CST-DR1` / `A-5164-CST-UV1` prefix). **NEVER** add `A-5849` (Lawn Green 1590B) or `A-5865` (125B Matte Dark Gray).
 5. **Fastener Length (`M2.5 × 6 mm` Everywhere):** Use `M2.5 × 6 mm` screws for all 9 heat-set inserts (`5×` Main PCB + `4×` LCD clamp). **Never** install `12 mm` screws in `lcd-clamp.stl` — they will bottom out into the enclosure ceiling!
 
 | Stop | Vendor | Verified 1-Pedal Core | Proto #1 Outlay (Incl. MOQ) | Lead Time / Quote Notes |
 | :---: | :--- | :---: | :---: | :--- |
 | **1** | **JLCPCB** (2 PCBs + PCBA) | `$6.51` *(verified actives)* | `$13.02` *(2-board PCBA min)* | + Live PCB fab quote (5-board MOQ), 41 passive lines & Extended feeder fees |
 | **2** | **JLC3DP** (PA12 + 8001 SLA) | *Live Quote* | *Live Quote* | **Ship in same cart as Stop 1** (~5–8 business days combined) |
-| **3** | **Tayda** (`A-5164` + CNC + UV) | `$18.48` | `$18.48` | + `~$3` cutout milling surcharge (`W1` + `W_USB`); ~10–15 business days |
+| **3** | **Tayda** (`A-5880` + CNC + UV) | `$18.48` | `$18.48` | + `~$3` cutout milling surcharge (`W1` + `W_USB`); ~10–15 business days |
 | **4** | **Digi-Key** (`digikey-upload.csv`) | `$27.76` | `$29.15` | 15 live-verified SKUs (incl. spare screw & JST leads); 2–3 business days |
-| **5** | **Love My Switches** | `$17.62` | `$17.62` | +`$2.25` if choosing optional budget soft-touch footswitch; 3–5 days |
+| **5** | **Love My Switches** | `$17.62` | `$17.62` | +`$2.70` (or `$3.50` Pro) if choosing optional budget soft-touch footswitch; 3–5 days |
 | **6** | **Waveshare + Lehle + Inserts + A1S + Foam** | `$25.56` *(priced)* | `$37.38` *(priced)* | Waveshare `$10.99`, Lehle `$13.40`, CNC Kitchen 100-pk `$12.99` (`$1.17`/pedal) + external `ESP32-A1S` (`~$10–$15` ea ×2) + EPDM foam (`~$5–$8`) |
 | — | **Verified Priced Core Subtotal** | **`$95.93`** | **`$115.65`** | *Excludes live JLCPCB/JLC3DP quotes, external ESP32-A1S, EPDM foam & shipping* |
 
@@ -188,11 +197,11 @@ Everything needed to build Prototype #1 comes from **6 simple vendor stops**.
 
 ### Stop 1 — JLCPCB (`jlcpcb.com`) — Pre-Populated PCBs (2 Boards)
 
-Go to **[jlcpcb.com](https://jlcpcb.com/)** and add **both boards** to your cart (do **not** check out until you add Stop 2's 3D prints to the same cart!).
+Go to **[jlcpcb.com](https://jlcpcb.com/)** and add **both boards** from **`PACKAGES/01-JLCPCB-PCBs/`** to your cart (do **not** check out until you add Stop 2's 3D prints to the same cart!).
 
 #### Board 1: Main Audio / DSP / Power PCB (`81.0 × 82.5 mm` with 9 V battery cutout)
 1. Click **Add Gerber File** and upload:
-   - **`FAB/PCB/main/scentless-apprentice-main-gerbers.zip`**
+   - **`PACKAGES/01-JLCPCB-PCBs/01A-Main-Board-4Layer-TopPCBA/scentless-apprentice-main-gerbers.zip`**
 2. Select these exact fabrication settings:
    - **Layers:** `4`
    - **Layer Stackup:** **`JLC04161H-7628`** *(mandatory for solid L2 GND plane and USB-C 90 Ω impedance)*
@@ -205,8 +214,8 @@ Go to **[jlcpcb.com](https://jlcpcb.com/)** and add **both boards** to your cart
    - **PCBA Qty:** `2` *(minimum; gives you 1 build + 1 spare)*
    - **Confirm Parts Placement:** Check **Yes**
 4. Click **Next** and upload:
-   - **BOM File:** **`FAB/PCB/main/pcba/JLCPCB_BOM_main.csv`** *(52 unique LCSC parts, 105 placements)*
-   - **CPL File:** **`FAB/PCB/main/pcba/JLCPCB_CPL_main.csv`**
+   - **BOM File:** **`PACKAGES/01-JLCPCB-PCBs/01A-Main-Board-4Layer-TopPCBA/JLCPCB_BOM_main.csv`** *(52 unique LCSC parts, 105 placements)*
+   - **CPL File:** **`PACKAGES/01-JLCPCB-PCBs/01A-Main-Board-4Layer-TopPCBA/JLCPCB_CPL_main.csv`**
 5. Verify in JLCPCB's 3D DFM viewer:
    - **`U6` (`ESP32-A1S`) is intentionally DNP** (empty castellated pads — you will reflow it yourself in Phase 2!).
    - Verify pin-1 dot orientations on `U1` (`LMR51430XFDDCR`), `U2` (`TLV1117LV33DCYR`), `U3` (`USBLC6-2SC6`), `U4` (`CH340C`), `U5` (`OPA1678IDR`), `U7` (`SN74AHCT1G125DBVR`), electrolytic caps, and the pin-1 corner notch on **`D6` (`WS2812B-B-V6`)**.
@@ -214,7 +223,7 @@ Go to **[jlcpcb.com](https://jlcpcb.com/)** and add **both boards** to your cart
 
 #### Board 2: Top UI / RGB Collar PCB (`82.0 × 24.0 mm`)
 1. Start a new PCB quote, click **Add Gerber File**, and upload:
-   - **`FAB/PCB/ui/scentless-apprentice-ui-gerbers.zip`**
+   - **`PACKAGES/01-JLCPCB-PCBs/01B-UI-Board-2Layer-BothSidesPCBA/scentless-apprentice-ui-gerbers.zip`**
 2. Select these exact fabrication settings:
    - **Layers:** `2`
    - **PCB Thickness:** `1.6 mm`
@@ -227,8 +236,8 @@ Go to **[jlcpcb.com](https://jlcpcb.com/)** and add **both boards** to your cart
    - **PCBA Qty:** `2`
    - **Confirm Parts Placement:** Check **Yes**
 4. Click **Next** and upload:
-   - **BOM File:** **`FAB/PCB/ui/pcba/JLCPCB_BOM_ui.csv`** *(6 unique LCSC parts, 56 placements)*
-   - **CPL File:** **`FAB/PCB/ui/pcba/JLCPCB_CPL_ui.csv`**
+   - **BOM File:** **`PACKAGES/01-JLCPCB-PCBs/01B-UI-Board-2Layer-BothSidesPCBA/JLCPCB_BOM_ui.csv`** *(6 unique LCSC parts, 56 placements)*
+   - **CPL File:** **`PACKAGES/01-JLCPCB-PCBs/01B-UI-Board-2Layer-BothSidesPCBA/JLCPCB_CPL_ui.csv`**
 5. Verify in JLCPCB's 3D DFM viewer:
    - **Bottom side:** `U1` (`TCA9555PWR`) and `C1` (`47 µF / 16 V`) are placed cleanly.
    - **Top side:** All **16× `SK6812-EC20`** (`D1–D16`) corner notches align with the footprint pin-1 markers, plus `16× 10 kΩ`, `10× 100 nF`, and `12× 10 nF`.
@@ -239,15 +248,15 @@ Go to **[jlcpcb.com](https://jlcpcb.com/)** and add **both boards** to your cart
 
 ### Stop 2 — JLC3DP (`jlc3dp.com`) — 3D-Printed Chassis & Clear SLA RGB Optics (Combine with Stop 1!)
 
-Log into **[jlc3dp.com](https://jlc3dp.com/)** with the **same JLCPCB account** so these ship in the exact same box as your PCBs.
+Log into **[jlc3dp.com](https://jlc3dp.com/)** with the **same JLCPCB account** so these ship in the exact same box as your PCBs. All files are pre-sorted by finish inside **`PACKAGES/02-JLC3DP-3D-Prints/`**:
 
-#### Part A: Opaque Black Mechanical Carrier & LCD Clamp (2 STLs)
+#### Part A: Opaque Black Mechanical Carrier & LCD Clamp (`PA12-HP-Black-MJF/`)
 Upload both files and select **`MJF` → `PA12-HP Nylon` → `Dyed Black`** *(matte black, 100% light-tight, `> 170 °C` HDT; Black PETG FDM is an acceptable budget fallback)*:
 
 | Upload File | Qty | Material & Finish | Role |
 | :--- | :---: | :--- | :--- |
-| **`FAB/3D/chassis.stl`** | **1** | **`PA12-HP Nylon` (MJF, Dyed Black)** | Anti-rattle drop-in carrier: 4 light-baffle chambers, Waveshare LCD cradle, Activated LED chimney, 9 V battery bay, 5× Main PCB standoffs, bottom EPDM rails |
-| **`FAB/3D/lcd-clamp.stl`** | **1** | **`PA12-HP Nylon` (MJF, Dyed Black)** | 2.2 mm rear retention clamp locking the Waveshare `18366` LCD via 4× `M2.5 × 6 mm` screws |
+| **`PACKAGES/02-JLC3DP-3D-Prints/PA12-HP-Black-MJF/chassis.stl`** | **1** | **`PA12-HP Nylon` (MJF, Dyed Black)** | Anti-rattle drop-in carrier: 4 light-baffle chambers, Waveshare LCD cradle, Activated LED chimney, 9 V battery bay, 5× Main PCB standoffs, bottom EPDM rails |
+| **`PACKAGES/02-JLC3DP-3D-Prints/PA12-HP-Black-MJF/lcd-clamp.stl`** | **1** | **`PA12-HP Nylon` (MJF, Dyed Black)** | 2.2 mm rear retention clamp locking the Waveshare `18366` LCD via 4× `M2.5 × 6 mm` screws |
 
 #### Part B: Clear SLA RGB Light Pipes & 360° Halos (`8001 Transparent Resin`)
 
@@ -257,13 +266,13 @@ Choose **Option A (Recommended for Maximum 360° Uniformity)** or **Option B (1-
 
 | Upload File | Qty | Material | Surface Finish (**DO NOT MIX!**) | Role |
 | :--- | :---: | :--- | :--- | :--- |
-| **`FAB/3D/rgb-collector-main.stl`** | **1** | **`8001 Transparent Resin` (SLA)** | **`Sanded + Clear Oil Spray`** *(glossy!)* | High-TIR 4-leg internal light collector for Main `ENC0` |
-| **`FAB/3D/rgb-collector-param.stl`** | **3** | **`8001 Transparent Resin` (SLA)** | **`Sanded + Clear Oil Spray`** *(glossy!)* | High-TIR 4-leg internal light collectors for `ENC1–ENC3` |
-| **`FAB/3D/rgb-halo-main.stl`** | **1** | **`8001 Transparent Resin` (SLA)** | **`Sanded / Matte ONLY — NO Clear Oil!`** | Velvety frosted Ø23.2 mm 360° V-prism halo ring for Main `ENC0` |
-| **`FAB/3D/rgb-halo-param.stl`** | **3** | **`8001 Transparent Resin` (SLA)** | **`Sanded / Matte ONLY — NO Clear Oil!`** | Velvety frosted Ø18.2 mm 360° V-prism halo rings for `ENC1–ENC3` |
+| **`PACKAGES/02-JLC3DP-3D-Prints/8001-SLA-Glossy-Oiled/rgb-collector-main.stl`** | **1** | **`8001 Transparent Resin` (SLA)** | **`Sanded + Clear Oil Spray`** *(glossy!)* | High-TIR 4-leg internal light collector for Main `ENC0` |
+| **`PACKAGES/02-JLC3DP-3D-Prints/8001-SLA-Glossy-Oiled/rgb-collector-param.stl`** | **3** | **`8001 Transparent Resin` (SLA)** | **`Sanded + Clear Oil Spray`** *(glossy!)* | High-TIR 4-leg internal light collectors for `ENC1–ENC3` |
+| **`PACKAGES/02-JLC3DP-3D-Prints/8001-SLA-Matte-Frosted-NO-Oil/rgb-halo-main.stl`** | **1** | **`8001 Transparent Resin` (SLA)** | **`Sanded / Matte ONLY — NO Clear Oil!`** | Velvety frosted Ø23.2 mm 360° V-prism halo ring for Main `ENC0` |
+| **`PACKAGES/02-JLC3DP-3D-Prints/8001-SLA-Matte-Frosted-NO-Oil/rgb-halo-param.stl`** | **3** | **`8001 Transparent Resin` (SLA)** | **`Sanded / Matte ONLY — NO Clear Oil!`** | Velvety frosted Ø18.2 mm 360° V-prism halo rings for `ENC1–ENC3` |
 
 - **Option B — Single-Plate Prototype Shortcut:**
-  - Upload **`FAB/3D/rgb-optics-plate.stl`** (`Qty: 1`) in **`8001 Transparent Resin` (SLA) — Sanded / Matte ONLY**.
+  - Upload **`PACKAGES/02-JLC3DP-3D-Prints/Shortcut-Single-Plate/rgb-optics-plate.stl`** (`Qty: 1`) in **`8001 Transparent Resin` (SLA) — Sanded / Matte ONLY**.
   - After it arrives, snap the 8 pieces off the sprue and brush **clear gloss acrylic lacquer ONLY onto the 4 internal collectors**, leaving the 4 external halo rings matte frosted.
 
 Now **check out Stops 1 + 2 together** in your combined JLCPCB cart!
@@ -272,29 +281,29 @@ Now **check out Stops 1 + 2 together** in your combined JLCPCB cart!
 
 ### Stop 3 — Tayda Electronics (`taydaelectronics.com` + `drill.taydakits.com`)
 
-Order the enclosure, CNC drilling, and UV artwork together in one job:
+Order the enclosure, CNC drilling, and UV artwork together in one job using **`PACKAGES/03-Tayda-Enclosure-CNC-UV/`**:
 
 1. Open the **Tayda Box Tool Dashboard**: **[drill.taydakits.com/dashboard](https://drill.taydakits.com/dashboard)**
 2. Start a new **1590BB** custom enclosure order (Portrait orientation, right-side up, lid on bottom):
-   - **Enclosure (`1×`):** **`A-5164`** — [1590BB Matte Black Sand Texture](https://www.taydaelectronics.com/1590bb-style-aluminum-diecast-enclosure-matte-black-sand-texture.html) (**`$8.99`**, includes blank bottom lid & 4× `#6-32` screws).
-   - **CNC Drilling Service (`1×`):** **`A-5164-CST-DR1`** (**`$4.50`** base + `~$3` cutout milling surcharge for `W1` LCD rect & `W_USB` oval).
-     - Copy-paste all **27 features** verbatim from **[`CAD/TAYDA_DRILL_AND_UV_GUIDE.md`](CAD/TAYDA_DRILL_AND_UV_GUIDE.md)** (also in **[`CAD/holes.csv`](CAD/holes.csv)**).
-     - **Important:** Every diameter ALREADY includes Tayda's mandatory **`+0.40 mm` pre-coat powder-coat oversize**, and every round drill is `≥ Ø3.20 mm` (above Tayda's `Ø3.00 mm` minimum). **Do NOT add another `+0.40 mm`!**
-   - **UV Printing Service (`1×`):** **`A-5164-CST-UV1`** — Side A Top Face (**`$4.99`**).
-     - Upload **Page 1 (`Side A`, `90.00 × 115.50 mm` Portrait)** of **[`CAD/1590BB-uv-artwork.pdf`](CAD/1590BB-uv-artwork.pdf)** (`WHITE` `RDG_WHITE` spot underbase + `CMYK`, 100% vector outlines, zero live fonts).
-     - *(Optional Side B/C/E wall labels are included on Pages 2–4 if you also add `A-5164-CST-UVB/C/E`.)*
-     - Pre-flight the PDF in Tayda's PDF Analyzer tool (credentials from Tayda's UV guide: `pdfman` / `pdfman`) and verify the 2D unfolded box preview before paying.
+   - **Enclosure (`1×`):** **`A-5880`** — [1590BB Matte Black Sand Texture](https://www.taydaelectronics.com/matte-black-sand-texture-1590bb-style-aluminum-diecast-enclosure.html) (**`$8.99`**, includes blank bottom lid & 4× `#6-32` screws). *(Note: `A-5164` is the bare unfinished aluminum version, while Tayda's CNC/UV service SKUs use the `A-5164-CST-*` prefix.)*
+   - **CNC Drilling Service (`1×`):** **`A-5164-CST-DR1`** — [1590BB Custom Drill Service](https://www.taydaelectronics.com/1590bb-custom-drill-enclosure-service.html) (**`$4.50`** base + `~$3` cutout milling surcharge for `W1` LCD rect & `W_USB` oval).
+     - Copy-paste all **27 features** verbatim from **[`PACKAGES/03-Tayda-Enclosure-CNC-UV/TAYDA_DRILL_AND_UV_GUIDE.md`](PACKAGES/03-Tayda-Enclosure-CNC-UV/TAYDA_DRILL_AND_UV_GUIDE.md)** (also in **[`CAD/holes.csv`](CAD/holes.csv)**).
+     - **Important:** Every diameter ALREADY includes Tayda's mandatory **`+0.40 mm` pre-coat powder-coat oversize** (`Ø7.60 mm` M7 encoders, `Ø10.00 mm` 3/8-32 jacks, `Ø12.90 mm` footswitch, `Ø13.10 mm` DC jack, `Ø4.40 mm` Bivar pipe, `Ø3.40/3.20 mm` optical holes). **Do NOT add another `+0.40 mm`!**
+   - **UV Printing Service (`1×`):** **`A-5164-CST-UV1`** — [1590BB Side A UV Printing Service](https://www.taydaelectronics.com/1590bb-uv-printing-service.html) (**`$4.99`**).
+     - Upload the ready-to-go **single-page** **`PACKAGES/03-Tayda-Enclosure-CNC-UV/1590BB-uv-SideA.pdf`** (`90.00 × 115.50 mm` Portrait, `WHITE` `RDG_WHITE` spot underbase + `CMYK`, 100% vector outlines, zero live fonts, with `← OUT` and `IN →` arrows aligned directly over the side jacks!).
+     - *(Optional wall labels: individual single-page PDFs `1590BB-uv-SideB.pdf`, `1590BB-uv-SideC.pdf`, and `1590BB-uv-SideE.pdf` are also ready in the same folder if you add Side B/C/E UV printing.)*
+     - Pre-flight the PDF in Tayda's PDF Analyzer tool (`pdfman` / `pdfman`) and verify the 2D unfolded box preview before paying.
    - **SKU Warning:** **NEVER** add `A-5849` (Lawn Green 1590B) or `A-5865` (125B Matte Dark Gray) to your cart!
 
 > **Drilling by Hand or Using a Local CNC Shop Instead?**  
-> Use **[`CAD/1590BB-drill.pdf`](CAD/1590BB-drill.pdf)** (1:1 printable drill template with a `100 mm` calibration ruler bar), **[`CAD/1590BB-top.dxf`](CAD/1590BB-top.dxf)**, **[`CAD/1590BB-walls.dxf`](CAD/1590BB-walls.dxf)**, and **[`CAD/holes.csv`](CAD/holes.csv)** (post-coat finished targets are listed right next to the pre-coat Tayda values in `CAD/TAYDA_DRILL_AND_UV_GUIDE.md`).
+> Use **[`PACKAGES/03-Tayda-Enclosure-CNC-UV/1590BB-drill.pdf`](PACKAGES/03-Tayda-Enclosure-CNC-UV/1590BB-drill.pdf)** (1:1 printable drill template with a `100 mm` calibration ruler bar), **[`1590BB-top.dxf`](PACKAGES/03-Tayda-Enclosure-CNC-UV/1590BB-top.dxf)**, **[`1590BB-walls.dxf`](PACKAGES/03-Tayda-Enclosure-CNC-UV/1590BB-walls.dxf)**, and **[`holes.csv`](PACKAGES/03-Tayda-Enclosure-CNC-UV/holes.csv)**.
 
 ---
 
 ### Stop 4 — Digi-Key (`digikey.com` BOM Upload)
 
 1. Go to **[Digi-Key BOM Manager](https://www.digikey.com/en/mylists)** (or **Fast Add**).
-2. Upload **`BOM/digikey-upload.csv`** — **15 live-verified `-ND` SKUs (`$29.15` core subtotal)**, zero overlap with Love My Switches:
+2. Upload **`PACKAGES/04-DigiKey-Upload/digikey-upload.csv`** — **15 live-verified `-ND` SKUs (`$29.15` core subtotal)**, zero overlap with Love My Switches:
 
 | Qty | Digi-Key SKU | MPN | What It Is |
 | :---: | :--- | :--- | :--- |
@@ -314,33 +323,35 @@ Order the enclosure, CNC drilling, and UV artwork together in one job:
 | **10** | `36-29301-ND` | `29301` | Keystone **`M2.5 × 6 mm`** pan-head steel screws (`5×` Main PCB + `4×` LCD clamp + 1 spare) |
 | **4** | `RP968-ND` | `RBS-1BK` | Essentra Ø12.7 mm black rubber feet (MOQ 1 drop-in match to **3M `SJ-5012`**; for multi-pedal runs add 56-sheet 3M `SJ-5012` SKU **`SJ5012-0-ND`**, `$7.67`) |
 
-> **Mouser Backup / Alternate Cart (`BOM/mouser-upload.csv`):** If you prefer Mouser (or want genuine JST `306-PHR-8` housings, shorter 2" `306-ASPHSPH24K51` PH leads, Switchcraft `502-12B`/`502-11` jacks, or 4× spare black stainless `#6-32` lid screws `546-1590WMS100BK-EA`), upload **`BOM/mouser-upload.csv`** to Mouser's BOM Tool.
+> **Mouser Backup / Alternate Cart (`PACKAGES/05-Mouser-Backup-Upload/mouser-upload.csv`):** If you prefer Mouser (or want genuine JST `306-PHR-8` housings, shorter 2" `306-ASPHSPH24K51` PH leads, Switchcraft `502-12B`/`502-11` jacks, or 4× spare black stainless `#6-32` lid screws `546-1590WMS100BK-EA`), upload `mouser-upload.csv` to **[Mouser BOM Tool](https://www.mouser.com/en/bomtool/)**.
 
 ---
 
 ### Stop 5 — Love My Switches (`lovemyswitches.com`)
 
-Add these exact items at **[lovemyswitches.com](https://lovemyswitches.com/)** (**`$17.62` core subtotal**, or **`$19.87`** with the optional budget footswitch):
+Add these exact live-verified items at **[lovemyswitches.com](https://lovemyswitches.com/)** (**`$17.62` core subtotal**, or **`$20.32`** with the optional budget footswitch):
 
 - [ ] **`1×`** [No Indicator Aluminum Knob — **"The Void"** (`20 mm` OD, Sandblasted Matte Black, `1/4"` Smooth)](https://lovemyswitches.com/no-indicator-aluminum-knob-the-void-1-4-smooth-shaft-20mm/) — **`$2.65`** *(Main `ENC0`)*
 - [ ] **`3×`** [Sandblasted Black Aluminum Knob — **"The Pantherkill"** (`14.9 mm` OD, `1/4"` Smooth)](https://lovemyswitches.com/sandblasted-black-aluminum-knob-the-pantherkill-1-4-smooth-shaft-15mm-od/) — **`$2.35` ea (`$7.05`)** *(`ENC1–ENC3`)*
 - [ ] **`4×`** [Brass Potentiometer Adapter Sleeve (`6.0 mm → 1/4"`)](https://lovemyswitches.com/potentiometer-adapter-sleeve-6-0mm-knurled-shaft-to-1-4-shaft-adapter/) — **`$0.54` ea (`$2.16`)** — **MANDATORY!** *(prevents wobble on Bourns `6.0 mm` shafts)*
 - [ ] **`1×`** [Lumberg **`KLB 3`** 1/4" Stereo TRS Input Jack](https://lovemyswitches.com/1-4-stereo-jack-lumberg-klb-3/) — **`$2.05`** *(compact insulated body; Ring switches 9 V battery GND)*
-- [ ] **`1×`** Lumberg **`KLBM 3`** 1/4" Mono TS Output Jack — **`$2.22`**
+- [ ] **`1×`** [Lumberg **`KLBM 3`** 1/4" Mono TS Output Jack](https://lovemyswitches.com/1-4-mono-jack-lumberg-klbm-3/) — **`$2.22`**
 - [ ] **`1×`** [Lumberg **`NEB/J 21 C`** Isolated Switched 2.1 mm 9 V DC Jack](https://lovemyswitches.com/lumberg-switched-dc-power-jack-2-1mm/) — **`$1.49`** *(isolated nylon body — prevents `+9 V` outer sleeve from shorting to enclosure!)*
-- [ ] *(Optional Budget Footswitch — saves `$11.15` vs. Lehle, exact same `Ø12.5 mm` hole `H1`)* **`1×`** [SPST Momentary Soft-Touch Foot Switch (NO, Solder Lug)](https://lovemyswitches.com/spst-momentary-foot-switch-normally-open-soft-touch-solder-lug/) — **`$2.25`**
+- [ ] *(Optional Budget Footswitch — exact same `Ø12.5 mm` hole `H1`)* **`1×`** [SPST Momentary Soft-Touch Foot Switch (NO)](https://lovemyswitches.com/spst-momentary-foot-switch-normally-open-soft-touch/) — **`$2.70`** *(or [Pro-Grade Solder-Lug Soft-Touch](https://lovemyswitches.com/pro-grade-spst-momentary-foot-switch-normally-open-soft-touch-solder-lug/) — **`$3.50`**)*
 
 ---
 
 ### Stop 6 — Specialty Modules, Brass Inserts & EPDM Foam
 
-| Item | Qty | Exact Spec / SKU | Where to Buy | Est. Price | Critical Note |
+Full verified links & backup vendors are also collected in **[`PACKAGES/06-Direct-Order-Links/ORDER_LINKS_CHECKLIST.md`](PACKAGES/06-Direct-Order-Links/ORDER_LINKS_CHECKLIST.md)**:
+
+| Item | Qty | Exact Spec / SKU | Direct Verified Link | Est. Price | Critical Note |
 | :--- | :---: | :--- | :--- | :---: | :--- |
-| **2.4" SPI TFT LCD** | **1** | **Waveshare `18366`** (`240 × 320` ILI9341, 4-wire SPI) | [Waveshare](https://www.waveshare.com/2.4inch-lcd-module.htm) / Amazon | `$10.99` | **Includes the exact 8-pin PH2.0 cable** that plugs straight 1:1 into Main PCB `J4`! |
-| **Pro Momentary Footswitch** | **1** | **Lehle `SWITCH BTN`** (Order Code **`3000`**, EAN `4260142210408`) | [Thomann US](https://www.thomannmusic.com/lehle.html) / Amplified Parts | `$13.40` *(Thomann)* | Silent 1M-cycle momentary switch w/ wire leads. *(Skip if using `$2.25` LMS alt in Stop 5.)* |
-| **ESP32-A1S Audio Module** | **2** *(1+spare)* | Ai-Thinker **`ESP32-A1S` V2.3 (`ES8388` codec)** bare SMD-38 module | [AliExpress](https://www.aliexpress.com/item/1005001593671860.html) / [TinyTronics](https://www.tinytronics.nl/) | `~$10–$15` ea | **CRITICAL:** Verify **`ES8388` chip / V2.3** marking — **NEVER `AC101` (V1.3)!** Buy bare module, not full dev board. |
-| **Brass Heat-Set Inserts** | **1 pk** *(uses 9)* | **`CNC Kitchen TC-M2,5x4`** (`M2.5 × 4.0 mm` short, 100-pack) | [Printed Solid](https://www.printedsolid.com/products/cnc-kitchen-threaded-insert) | `$12.99` (`$1.17`/pedal) | Matches all 9× `Ø3.6 mm` pilot bosses in `FAB/3D/chassis.stl`. |
-| **Anti-Rattle Foam Tape** | **1 roll** | **1.0 mm thick × 15–25 mm wide** self-adhesive closed-cell black EPDM foam | Amazon / McMaster-Carr / Hardware Store | `~$5–$8` | Fills the exact `1.00 mm` bottom-lid compression gap (`Y = -32.0 .. -31.0 mm`) & cushions the 9 V battery. |
+| **2.4" SPI TFT LCD** | **1** | **Waveshare `18366`** (`240 × 320` ILI9341, 4-wire SPI) | [Waveshare `18366`](https://www.waveshare.com/2.4inch-lcd-module.htm) | `$10.99` | **Includes the exact 8-pin PH2.0 cable** that plugs straight 1:1 into Main PCB `J4`! |
+| **Pro Momentary Footswitch** | **1** | **Lehle `SWITCH BTN`** (Order **`3000`**, EAN `4260142210408`) | [Thomann US](https://www.thomannmusic.com/lehle_switch_btn.htm) / [Lehle](https://www.lehle.com/lehle-switch-btn) | `$13.40` *(Thomann)* | Silent 1M-cycle momentary switch w/ wire leads. *(Skip if using `$2.70` LMS alt in Stop 5.)* |
+| **ESP32-A1S Audio Module** | **2** *(1+spare)* | Ai-Thinker **`ESP32-A1S` V2.3 (`ES8388`)** bare SMD-38 | [AliExpress Primary](https://www.aliexpress.com/item/1005001593671860.html) / [AliExpress V2.3 Alt](https://www.aliexpress.com/item/4000130915903.html) | `~$10–$15` ea | **CRITICAL:** Verify **`ES8388` chip / V2.3** marking — **NEVER `AC101` (V1.3)!** Buy bare module, not full dev board. |
+| **Brass Heat-Set Inserts** | **1 pk** *(uses 9)* | **`CNC Kitchen TC-M2,5x4`** (`M2.5 × 4.0 mm` short, 100-pk) | [Printed Solid (M2.5×4 Pre-Selected)](https://www.printedsolid.com/products/cnc-kitchen-threaded-insert?variant=40670885675093) | `$12.99` (`$1.17`/pedal) | Matches all 9× `Ø3.6 mm` pilot bosses in `FAB/3D/chassis.stl`. |
+| **Anti-Rattle Foam Tape** | **1 roll** | **1.0 mm thick × 15 mm wide** adhesive closed-cell black foam | [Walmart 1 mm × 15 mm Roll](https://www.walmart.com/ip/Uxcell-15mm-Width-1mm-Thick-Black-Single-Sided-Adhesive-Foam-Seal-Tape-2-Meter-Long-2Pcs/191843235) | `~$5–$8` | Fills the exact `1.00 mm` bottom-lid compression gap (`Y = -32.0 .. -31.0 mm`) & cushions the 9 V battery. |
 
 ---
 
@@ -350,7 +361,7 @@ Add these exact items at **[lovemyswitches.com](https://lovemyswitches.com/)** (
 
 ### Phase 1: Receiving & Pre-Flight Inspection
 
-1. **Measure Your Real Tayda 1590BB Shell (`A-5164`):** Use digital calipers to measure actual top-wall thickness (target `~2.35–2.55 mm` coated), internal cavity depth (target `~29.75 mm`), and verify all 27 CNC holes against `CAD/TAYDA_DRILL_AND_UV_GUIDE.md`. Test-fit `Bivar PLP5-2-750` (`19.05 mm` length) in `H2` and verify one M7 encoder bushing clears `H3–H6` cleanly.
+1. **Measure Your Real Tayda 1590BB Shell (`A-5880`):** Use digital calipers to measure actual top-wall thickness (target `~2.35–2.55 mm` coated), internal cavity depth (target `~29.75 mm`), and verify all 27 CNC holes against `CAD/TAYDA_DRILL_AND_UV_GUIDE.md`. Test-fit `Bivar PLP5-2-750` (`19.05 mm` length) in `H2` and verify one M7 encoder bushing clears `H3–H6` cleanly.
 2. **Inspect the `ESP32-A1S` Module (`U6`):** Confirm **V2.3 / `ES8388`** before reflowing! Locate **Pin 1 (`GND`)** on the castellated edge and verify it aligns with the **Pin 1** silkscreen mark on Main PCB `U6` (Pin 1–19 on one side, Pin 20–38 on the opposite side; analog pins `21–26` face the toe/audio bridge, UART/EN pins `35–37` face the heel/`CH340C`).
 3. **Inspect JLC3DP Optics:** Verify the **4× collectors** are **glossy clear (oiled)** and the **4× halo rings** are **matte frosted (NO clear oil)**.
 
@@ -513,6 +524,7 @@ Once Prototype #1 is physically validated, this architecture scales cleanly to *
 scentless-apprentice/
 ├── README.md                          # You are here — complete ordering, build & verification guide
 ├── CLEARANCE.txt                      # Automated AABB + manifold3d 0.000 mm³ clearance report
+├── PACKAGES/                          # Ready-to-upload vendor bundles (01..06) + ORDER_LINKS_CHECKLIST.md
 ├── BOM/
 │   ├── scentless-apprentice-bom.xlsx  # 6-tab master Excel BOM & cost workbook
 │   ├── scentless-apprentice-bom.csv   # Unified master CSV BOM (97 lines)
@@ -521,7 +533,8 @@ scentless-apprentice/
 │   └── mouser-upload.csv              # Ready-to-upload Mouser backup/alt BOM (11 SKUs)
 ├── CAD/
 │   ├── TAYDA_DRILL_AND_UV_GUIDE.md    # Exact copy-paste 27-feature Tayda CNC & UV guide
-│   ├── 1590BB-uv-artwork.pdf          # Tayda UV V2 artwork (4 pages: Side A/B/C/E, RDG_WHITE + CMYK)
+│   ├── 1590BB-uv-SideA.pdf (+B/C/E)   # Single-page Tayda UV V2 upload PDFs (RDG_WHITE + CMYK)
+│   ├── 1590BB-uv-artwork.pdf          # Combined 4-page Tayda UV V2 reference PDF
 │   ├── 1590BB-drill.pdf               # 1:1 printable drill template w/ 100 mm calibration bar
 │   ├── 1590BB-top.dxf / walls.dxf     # 2D CAD drill drawings for local CNC shops
 │   ├── holes.csv                      # Machine-readable drill table (pre-coat & post-coat)

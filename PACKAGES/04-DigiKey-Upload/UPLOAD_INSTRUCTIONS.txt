@@ -1,0 +1,32 @@
+================================================================================
+STOP 4 — DIGI-KEY BOM UPLOAD (ENCODERS, LIGHT PIPE, HARNESSES, SCREWS, FEET)
+================================================================================
+Portal: https://www.digikey.com/en/mylists  (Digi-Key myLists / BOM Manager)
+
+FILE IN THIS FOLDER TO UPLOAD:
+  - digikey-upload.csv  (15 live-verified -ND SKUs, $29.15 core subtotal,
+                         zero overlap with Love My Switches!)
+
+EXACT CSV HEADERS (AUTO-MAP 1:1 IN DIGI-KEY MYLISTS):
+  Digi-Key Part Number,Manufacturer Part Number,Quantity,Customer Reference
+
+UPLOAD STEPS:
+  1. Sign in at https://www.digikey.com/en/mylists and click "Upload a File".
+  2. Select digikey-upload.csv from this folder.
+  3. Verify all 15 lines resolve to exact Digi-Key SKUs and quantities, then
+     click "Add List to Cart".
+
+KEY PART HIGHLIGHTS & SANITY CHECKS:
+  - Encoders     : 1x PEC11R-4220F-S0024-ND (clicky MAIN) + 3x PEC11R-4020F-S0024-ND (smooth P1-P3)
+  - Light Pipe   : 1x 492-1308-ND (Bivar PLP5-2-750, 19.05 mm / 0.750" — reaches Main PCB D6!)
+  - UI J1 Header : 1x 455-1710-ND (B8B-PH-K-S; hand-solder on UI PCB BOTTOM B.Cu!)
+  - Zero-Crimp   : 2x A100025-ND (TE 1735447-8, in-stock direct sub for backordered PHR-8),
+                   1x 455-1165-ND (PHR-2), 10x 455-3358-ND (4" PH pre-crimped leads),
+                   455-2268-ND (XHP-5), 455-2219-ND (XHP-3), 455-2266-ND (XHP-2),
+                   6x 455-3240-ND (6" XH pre-crimped leads — cut in half for 12 single leads!)
+  - Screws       : 10x 36-29301-ND (Keystone 29301 M2.5 x 6 mm — exact for ALL 9 inserts:
+                   5x Main PCB + 4x LCD clamp + 1 spare; NEVER use 12 mm screws!)
+  - Rubber Feet  : 4x RP968-ND (Essentra RBS-1BK 12.7 mm black, MOQ 1; multi-pedal
+                   alt: 56-sheet 3M SJ-5012 SKU SJ5012-0-ND at $7.67)
+  - 9V Battery   : 1x N145-ND (Energizer EN22) + 1x 36-233-ND (Keystone 233 snap)
+                   (Remove N145-ND if buying a 9V battery locally.)

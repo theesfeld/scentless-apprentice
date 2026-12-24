@@ -1,6 +1,6 @@
-# Scentless Apprentice — Tayda 1590BB (`A-5164`) CNC Drill & UV Print Guide
+# Scentless Apprentice — Tayda 1590BB (`A-5880`) CNC Drill & UV Print Guide
 
-> **Target Enclosure:** Standard Tayda 1590BB Matte Black Sand Texture (**SKU `A-5164`**), mounted **RIGHT-SIDE UP** (all hardware on solid cast box `Side A/B/C/E`; blank 4-screw lid on bottom with zero wires attached!).
+> **Target Enclosure:** Standard Tayda 1590BB Matte Black Sand Texture (**SKU `A-5880`**; CNC service `A-5164-CST-DR1`, Side A UV service `A-5164-CST-UV1`), mounted **RIGHT-SIDE UP** (all hardware on solid cast box `Side A/B/C/E`; blank 4-screw lid on bottom with zero wires attached!).
 > **Order Portal:** Create the combined enclosure + powder coat + CNC drill + UV print order inside the **Tayda Box Tool Dashboard** (`https://drill.taydakits.com/dashboard`).
 > **Feature Count:** **27 total features** (well under Tayda's 40-point base CNC fee; 100% of circular drills `≥ Ø3.20 mm` > `Ø3.00 mm` Tayda minimum; mandatory `+0.40 mm` powder-coat oversize ALREADY applied to every diameter!).
 
@@ -16,10 +16,10 @@ Select **1590BB** (Portrait, lid removed). Enter each coordinate **exactly as li
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `H1` | circle | `+0.00` | `-42.00` | **`Ø12.90`** | `Ø12.50` | Momentary Footswitch |
 | `H2` | circle | `+0.00` | `-24.00` | **`Ø4.40`** | `Ø4.00` | Super-Bright Activated RGB LED |
-| `H3` | circle | `-29.50` | `+40.00` | **`Ø7.40`** | `Ø7.00` | ENC0 (MAIN) Bushing |
-| `H4` | circle | `-7.00` | `+40.00` | **`Ø7.40`** | `Ø7.00` | ENC1 (PARAM 1) Bushing |
-| `H5` | circle | `+12.50` | `+40.00` | **`Ø7.40`** | `Ø7.00` | ENC2 (PARAM 2) Bushing |
-| `H6` | circle | `+32.00` | `+40.00` | **`Ø7.40`** | `Ø7.00` | ENC3 (PARAM 3) Bushing |
+| `H3` | circle | `-29.50` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC0 (MAIN) Bushing |
+| `H4` | circle | `-7.00` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC1 (PARAM 1) Bushing |
+| `H5` | circle | `+12.50` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC2 (PARAM 2) Bushing |
+| `H6` | circle | `+32.00` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC3 (PARAM 3) Bushing |
 | `O0_NW` | circle | `-36.85` | `+47.35` | **`Ø3.40`** | `Ø3.00` | ENC0 RGB Collector Leg (NW) |
 | `O0_NE` | circle | `-22.15` | `+47.35` | **`Ø3.40`** | `Ø3.00` | ENC0 RGB Collector Leg (NE) |
 | `O0_SE` | circle | `-22.15` | `+32.65` | **`Ø3.40`** | `Ø3.00` | ENC0 RGB Collector Leg (SE) |
@@ -49,29 +49,29 @@ Select **1590BB** (Portrait, lid removed). Enter each coordinate **exactly as li
 
 | Ref | Shape | Tayda `X` (mm) | Tayda `Y` (mm) | Pre-Coat Drill / Cutout (mm) | Post-Coat Target | Function / Hardware |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `J_OUT` | circle | `-1.50` | `-38.00` | **`Ø9.90`** | `Ø9.50` | 1/4in Mono TS Output Jack |
+| `J_OUT` | circle | `-1.50` | `-38.00` | **`Ø10.00`** | `Ø9.60` | 1/4in Mono TS Output Jack |
 
 ### Side E — Right / Input Wall (`30.00 × 119.50 mm` — Guitar In)
 
 | Ref | Shape | Tayda `X` (mm) | Tayda `Y` (mm) | Pre-Coat Drill / Cutout (mm) | Post-Coat Target | Function / Hardware |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `J_IN` | circle | `+1.50` | `-38.00` | **`Ø9.90`** | `Ø9.50` | 1/4in Stereo TRS Input Jack |
+| `J_IN` | circle | `+1.50` | `-38.00` | **`Ø10.00`** | `Ø9.60` | 1/4in Stereo TRS Input Jack |
 
 ---
 
-## 2. Tayda UV Print V2 Upload Guide (`CAD/1590BB-uv-artwork.pdf`)
+## 2. Tayda UV Print V2 Upload Guide (Pre-Split Single-Page PDFs)
 
-`CAD/1590BB-uv-artwork.pdf` is pre-formatted to **Tayda UV Printing File Preparation Guide V2 (April 2026)**:
+Tayda's UV uploader accepts **one single-page PDF per ordered face**. Pre-split single-page PDFs (plus the combined 4-page reference `CAD/1590BB-uv-artwork.pdf`) are pre-formatted to **Tayda UV Printing File Preparation Guide V2 (April 2026)**:
 
-| PDF Page | Tayda Face | Exact Artboard Size | Layers Included | Spot Color |
-| :---: | :--- | :---: | :--- | :--- |
-| **Page 1** | **`Side A` (Top Face)** | **`90.00 × 115.50 mm`** (Portrait) | `WHITE` (bottom), `CMYK` (top) | `RDG_WHITE` (100% Separation Spot) |
-| **Page 2** | **`Side B` (Back Wall)** | **`84.00 × 29.00 mm`** | `WHITE`, `CMYK` | `RDG_WHITE` (100% Separation Spot) |
-| **Page 3** | **`Side C` (Left Wall)** | **`29.00 × 110.00 mm`** | `WHITE`, `CMYK` | `RDG_WHITE` (100% Separation Spot) |
-| **Page 4** | **`Side E` (Right Wall)** | **`29.00 × 110.00 mm`** | `WHITE`, `CMYK` | `RDG_WHITE` (100% Separation Spot) |
+| Upload File (Single-Page) | Tayda Face & Service SKU | Exact Artboard Size | Layers Included | Spot Color |
+| :--- | :--- | :---: | :--- | :--- |
+| **`CAD/1590BB-uv-SideA.pdf`** *(Required)* | **`Side A` (Top Face)** — `A-5164-CST-UV1` | **`90.00 × 115.50 mm`** (Portrait) | `WHITE` (bottom), `CMYK` (top) | `RDG_WHITE` (100% Separation Spot) |
+| `CAD/1590BB-uv-SideB.pdf` *(Optional)* | **`Side B` (Back Wall)** — `A-5164-CST-UVB` | **`84.00 × 29.00 mm`** | `WHITE`, `CMYK` | `RDG_WHITE` (100% Separation Spot) |
+| `CAD/1590BB-uv-SideC.pdf` *(Optional)* | **`Side C` (Left Wall)** — `A-5164-CST-UVC` | **`29.00 × 110.00 mm`** | `WHITE`, `CMYK` | `RDG_WHITE` (100% Separation Spot) |
+| `CAD/1590BB-uv-SideE.pdf` *(Optional)* | **`Side E` (Right Wall)** — `A-5164-CST-UVE` | **`29.00 × 110.00 mm`** | `WHITE`, `CMYK` | `RDG_WHITE` (100% Separation Spot) |
 
 ### Mandatory Pre-Flight Checklist Before Paying
-1. **Split per ordered face** (e.g., upload Page 1 for `Side A` UV printing; optionally Pages 2–4 if ordering side-wall UV print).
+1. **Upload the single-page file for each face you order** (for Side A only, upload `1590BB-uv-SideA.pdf` directly—no manual PDF splitting needed!).
 2. **Color & Outlines:** 100% CMYK + `RDG_WHITE` spot color, **zero RGB objects**, **zero live fonts** (every character is converted to pure cubic Bezier vector outlines via `fontTools`).
 3. **Run Tayda PDF Analyzer Tool** (credentials from Tayda's UV guide: `pdfman` / `pdfman`) and confirm `WHITE` + `CMYK` layers detect cleanly.
 4. **USB-C Cable Note:** `W_USB` (`10.60 × 4.80 mm`, `R2.40 mm`) fits standard slim-collar USB-C plugs cleanly through the `2.40 mm` wall. If using extra-thick overmolded USB-C cables, use a slim-boot cable or widen the external boot recess slightly.
