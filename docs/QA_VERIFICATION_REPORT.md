@@ -1,60 +1,57 @@
-# Scentless Apprentice — Independent Final QA & Manufacturing Verification Report
+# Scentless Apprentice V2 — Independent Final QA & Release Gate Verification Report
 
 **Audit Date:** 2026-12-24  
-**Auditor:** Independent Final QA & Manufacturing Verification Auditor (`qa-auditor`)  
+**Auditor:** Independent QA & Release Gate Auditor (`qa-auditor-v2`)  
 **Repository:** `/home/antigravity/theesfeld/scentless-apprentice`  
-**Overall Verdict:** **PASS (7/7 Verification Gates Passed; 3 Legacy Root PCB Files Cleaned Up; 2 Non-Blocking Advisory Notes Logged)**
+**Architecture Baseline:** V2 — 5 Identical `Ø15.0 mm` Knobs (`4×` Live Smooth Param Knobs across top + `1×` Clicky Master Knob left of right-shifted 2.4" BuyDisplay `ER-TFT024-3` bare-glass SPI display), Unified 2-Layer Single-Sided Top-Only Front-Panel UI PCB, 4-Layer Top-Only Main PCB, 32-Feature Tayda 1590BB (`A-5880`) CNC + UV Enclosure.  
+**Overall Verdict:** **PASS (8/8 Release Gates Passed; Minor `logs/` Cleanup & `BOM/other-vendors-cart.md` Polish Applied)**
 
 ---
 
-## Executive Summary — Gate Pass/Fail Matrix
+## Executive Summary — 8-Gate Pass/Fail Matrix
 
-Every deliverable was programmatically verified by executing independent validation commands directly against the repository artifacts (zero assumptions from prior reports).
+Every deliverable was independently verified by executing live validation commands directly against the repository artifacts (zero reliance on prior reports).
 
-| # | Verification Gate | Status | Key Quantitative Evidence |
+| # | Release Gate | Status | Key Live-Verified Evidence |
 |---|---|---|---|
-| **1** | **Cleanliness & Zero Legacy Contamination** | **PASS** *(after cleanup)* | Removed 3 leftover unrouted KiCad 10 root PCB files (`FAB/PCB/scentless-apprentice.{kicad_pcb,dsn,ses}`). Confirmed `CAD/1590BB-lid.dxf`, `*.blend1`, and `FAB/RENDERS/_textures_tmp/` absent. **0 matches** for `Metal Zone` / `MT2` across `FAB/PCB/`, `CAD/`, `BOM/`, `firmware/`, all 4 PDFs, `.xlsx`, and `interactive-3d-preview.html`. |
-| **2** | **Schematics, ERC & Visual Exports** | **PASS** | `scripts/verify_schematics_erc.py` exited `0`: Main (`106` parts, `91` nets, `388` wires) = **0 errors, 0 warnings**; UI (`61` parts, `39` nets, `205` wires) = **0 errors, 0 warnings**; **10/10** domain electrical invariants **PASS**. Both schematic PNGs valid via `PIL.Image.verify()`. |
-| **3** | **PCBs, Live DRC, Gerbers & JLCPCB PCBA** | **PASS** | Saved `drc.rpt` **and** fresh live `pcbnew.WriteDRCReport()` both confirm **0 DRC errors, 0 unconnected pads, 0 footprint errors** on Main (4L, `81.0×82.5 mm`) and UI (2L, `82.0×24.0 mm`). Both Gerber ZIPs complete & non-empty (`13` + `12` files). `SCENTLESS APPRENTICE` verified on silkscreen. BOM↔CPL↔`schematics_bom.json` 100% matched (`105` Top Main, `56` UI = `54` Top + `2` Bottom), all LCSC `C\d+` valid. All 4 PCB PNGs valid. |
-| **4** | **Mechanical CAD, STLs & 3D Clearance** | **PASS** | **11/11** STLs (`FAB/3D/` + `CAD/`) verified via `trimesh`: `is_watertight == True`, mm-scale bounding boxes, positive volumes (`249.28–52,329.19 mm³`). `CLEARANCE.txt` ends with `HITS 0`, `0` HIT lines, **16/16** `manifold3d` `0.000 mm³` boolean checks. All Tayda CSV/MD/DXF/PDF deliverables validated (`1590BB-uv-artwork.pdf`: PDF 1.7, `4` pages, `0` fonts, `RDG_WHITE` spot present). |
-| **5** | **Firmware Compilation (`esp32-a1s`)** | **PASS** | `/tmp/cadenv/bin/pio run -e esp32-a1s` succeeded in `1.97 s` with **0 errors**: RAM `11.5%` (`37,588 / 327,680 B`), Flash `45.3%` (`593,917 / 1,310,720 B`); `firmware.bin` (`594,528 B`), `bootloader.bin` (`17,568 B`), `partitions.bin` (`3,072 B`) present. |
-| **6** | **Master BOMs & Distributor Upload CSVs** | **PASS** | `scentless-apprentice-bom.csv` (`97` rows, Sections A–E synced to `105` Main + `56` UI designators); `scentless-apprentice-bom.xlsx` loads cleanly in `openpyxl` (`6` tabs, `0` error literals); `digikey-upload.csv` (`15/15` valid `-ND` SKUs); `mouser-upload.csv` (`11/11` valid Mouser SKUs); `other-vendors-cart.md` (`148` lines). *(See Advisory Note A2 below.)* |
-| **7** | **Blender Cycles Renders & Three.js 3D Preview** | **PASS** | **8/8** Cycles PNGs (`01-hero-closed.png`..`08-inside-cutaway.png`, `1280×720 RGBA`, `974–1,825 KB`) valid; `scentless-apprentice.blend` (`7,038,624 B`, `BLENDER-v400` header); `interactive-3d-preview.html` (`469,718 B`, JS passes `node --check` exit `0`) **byte-identical** (SHA-256 `9b8aab591f0f3376...`) to mirrored artifact copy. |
+| **1** | **Cleanliness, Zero Stale V1 Leaks & Zero Legacy Contamination** | **PASS** | `0` `*.blend1`, `_textures_tmp`, tracked `.pio`, stale `rgb-collector-main/param.stl`, `rgb-halo-main/param.stl`, or `BothSidesPCBA` folders. Removed stray untracked `logs/freerouting.log` and cleaned V1 phrasing in `BOM/other-vendors-cart.md`. **0 matches** for legacy (`Metal Zone`/`MT2`/`MT-2`) and stale V1 terms (`Waveshare`/`18366`/`The Void`/`17 LED`/`27 feature`/`Both-Sides`/`BothSides`/`rgb-collector-main`/`rgb-halo-main`) across `README.md`, `PACKAGES/`, `BOM/`, `CAD/`, `FAB/PCB/`, `firmware/`, all PDFs, `.xlsx`, and `interactive-3d-preview.html`. Enclosure SKU is `A-5880` everywhere (`A-5164` appears only in Tayda's `A-5164-CST-*` service SKUs and explicit bare-aluminum notes). |
+| **2** | **KiCad 7 Schematics, ERC & Pin-Map Verification** | **PASS** | `scripts/verify_schematics_erc.py` exited `0`: Main (`106` parts, `91` nets, `388` wires, `23` NCs) = **0 errors, 0 warnings**; Unified UI (`82` parts, `60` nets, `350` wires, `7` NCs) = **0 errors, 0 warnings**; **11/11** domain electrical invariants **PASS**. Verified `J3` (`ER-TFT024-3` 50-pin FPC) 4-wire SPI II nets + `R17–R20` (`100 Ω`) → `Q1` (`AO3400A`) backlight sink + `U1` (`TCA9555PWR`, `C465732`) 16-bit map matches `firmware/include/board_config.h` bit-for-bit. |
+| **3** | **Routed PCBs, Live DRC, Gerbers & Single-Sided PCBA CPL** | **PASS** | Saved `drc.rpt` (timestamps `>= .kicad_pcb`) **and** live `pcbnew.WriteDRCReport()` confirm **0 DRC errors, 0 unconnected pads, 0 footprint errors** on both Main (4L, `81.05×82.55 mm`) and UI (2L, `82.05×69.55 mm`). Both CPLs are **100% Top-only** (`105` Top / `0` Bottom Main; `75` Top / `0` Bottom UI). `J3` (`C202116`) verified at `Rotation = 90.0°` with Pad 1 Heel-Top `Y=35.75 < Pad 50 Y=60.25` and `MP.x=63.30 > 60.05`. Both Gerber ZIPs complete (`13` + `11` files, PTH + NPTH drills, **NO `B_Paste.gbp`**). |
+| **4** | **Mechanical CAD, `CLEARANCE.txt` & Watertight STLs** | **PASS** | `CLEARANCE.txt` ends with **`HITS 0`**, `0` HIT lines, and **33/33 `manifold3d` `0.000 mm³` overlap** checks. All **8/8** `.stl` files in `CAD/` (`2`) and `FAB/3D/` (`6`) verified via `trimesh`: `is_watertight == True`, `volume > 0`, mm-scale extents (`18.20–119.50 mm`). |
+| **5** | **Tayda CNC Drill (32 Features) & Tayda UV Print V2 PDFs** | **PASS** | `CAD/holes.csv` has **32 features** (`< 40` Tayda base cap), min circular pre-coat drill `Ø3.20 mm`, `H3..H7 = Ø7.60 mm`, `J_OUT/J_IN = Ø10.00 mm`, `W1` at `(+9.00, +3.50)` (`47.4×35.4 mm`, `R2.0`). All 5 UV PDFs (`SideA` `90.00×115.50 mm`, `SideB` `84.00×29.00 mm`, `SideC/E` `29.00×110.00 mm`, `1590BB-uv-artwork.pdf` `4` pages) verified via `pdfinfo`/`pdffonts`/stream scan: **PDF 1.7, `0` live fonts, `RDG_WHITE` spot + `WHITE`/`CMYK` OCGs present, `0` `DeviceRGB`/`rg`/`RG`**. |
+| **6** | **Firmware Clean Build (`PlatformIO` `esp32-a1s`)** | **PASS** | Full clean rebuild (`pio run -e esp32-a1s -t clean && pio run -e esp32-a1s`) exited `0` (`[SUCCESS]` in `8.52 s`) with **0 errors, 0 compiler warnings**. RAM `12.0%` (`39,484 / 327,680 B`), Flash `45.5%` (`596,177 / 1,310,720 B`); `firmware.bin` (`596,784 B`), `bootloader.bin` (`17,568 B`), `partitions.bin` (`3,072 B`) present. |
+| **7** | **`PACKAGES/` Integrity & BOM Sync** | **PASS** | `scripts/build_packages.py` exited `0` with **100% `[PASS]`** across all 6 stops (`23` SHA-256 verified fabrication/BOM copies + `7` guides/checklists). `BOM/scentless-apprentice-bom.csv` (`99` rows), 6-tab `.xlsx` (`0` formula errors, `0` stale hits), `BOM/digikey-upload.csv` (`15` rows, `0` blanks, `0` unmatched), and `BOM/mouser-upload.csv` (`11` rows, `0` blanks, `0` unmatched) are 100% synchronized. |
+| **8** | **Visual Sanity, 16-PNG Parity & Three.js 3D Preview** | **PASS** | All **16/16** PNGs in `FAB/RENDERS/` pass `PIL.Image.verify()` and are **byte-identical (SHA-256 16/16 MATCH)** to the artifact `renders/` directory. `scentless-apprentice.blend` (`7,925,960 B`, `BLENDER-v400`) valid. `FAB/RENDERS/interactive-3d-preview.html` (`484,690 B`) passes `node --check` (exit `0`) on all embedded JS and is **byte-identical** (`sha256: 69993d0fd9575954...`) to the mirrored artifact copy. |
 
 ---
 
 ## Detailed Gate-by-Gate Evidence
 
-### Gate 1 — Cleanliness & Zero Legacy Contamination
+### Gate 1 — Cleanliness, Zero Stale V1 Leaks & Zero Legacy Contamination
 
-#### 1.1 Leftover / Scratch File Audit & Cleanup
-- **Found & Removed during QA:**
-  - `FAB/PCB/scentless-apprentice.kicad_pcb` (`203,034 B`, legacy KiCad 10.0 2-layer unrouted board) — **DELETED**
-  - `FAB/PCB/scentless-apprentice.dsn` (`30,081 B`) — **DELETED**
-  - `FAB/PCB/scentless-apprentice.ses` (`37,201 B`) — **DELETED**
-- **Confirmed Absent:**
-  - `CAD/1590BB-lid.dxf` — absent
-  - `FAB/RENDERS/scentless-apprentice.blend1` — absent
-  - `FAB/RENDERS/_textures_tmp/` — absent
-  - Global scan `find . -maxdepth 4 \( -name '*.blend1' -o -name '*_textures_tmp*' -o -name '*.bak' -o -name '*-backups' -o -name '*~' \)` — **0 matches**
+#### 1.1 Working Tree & Artifact Hygiene
+- **Confirmed Absent:** `*.blend1`, `_textures_tmp`, tracked `.pio/` files, `rgb-collector-main.stl`, `rgb-collector-param.stl`, `rgb-halo-main.stl`, `rgb-halo-param.stl`, `UI-PCB-2Layer-TopAndBottom-PCBA`, `01B-UI-Board-2Layer-BothSidesPCBA`.
+- **Cleaned During V2 QA Audit:**
+  - Deleted stray untracked Freerouting log directory `logs/freerouting.log`.
+  - Cleaned a historical V1 comparison sentence (`"Replaces the V1 Waveshare module..."`) and duplicated `pdfman` text in `BOM/other-vendors-cart.md` (Lines 16 & 39).
 
-#### 1.2 Legacy Contamination Grep (`Metal Zone` / `MT2`)
-```text
-rg -i "metal\s*zone|mt2" FAB/PCB CAD BOM firmware
--> ZERO SUBSTRING MATCHES in FAB/PCB, CAD, BOM, firmware
-```
-- **Binary / Packaged Production Artifacts Checked Independently:**
-  - `BOM/scentless-apprentice-bom.xlsx` (all 6 sheets, every cell via `openpyxl`): **0 matches**
-  - `CAD/1590BB-drill.pdf`, `CAD/1590BB-uv-artwork.pdf`, `FAB/PCB/main/scentless-apprentice-main.pdf`, `FAB/PCB/ui/scentless-apprentice-ui.pdf` (via `pdftotext`): **0 matches**
-  - `FAB/RENDERS/interactive-3d-preview.html`: **0 matches**
-- *Informational note (non-production internal architecture doc):* `docs/BLACKSTOMP_PIN_CONTRACT.md` contains one generic pedagogical phrase comparing 6-knob page layouts (`"e.g., for a 6-knob distortion like Metal Zone / Big Muff Deluxe"`). Zero production, manufacturing, firmware, BOM, or UI artifacts contain any legacy reference.
+#### 1.2 Legacy & Stale V1 Grep Sweep
+- **Production Tree (`README.md`, `PACKAGES/`, `BOM/`, `CAD/`, `FAB/PCB/`, `firmware/`):**
+  - Legacy patterns (`Metal Zone`, `\bMT2\b`, `MT-2`): **0 matches**.
+  - Stale V1 patterns (`Waveshare`, `18366`, `The Void`, `17 LED`, `17-LED`, `27 feature`, `27-feature`, `Both-Sides`, `BothSides`, `rgb-collector-main`, `rgb-halo-main`, `rgb-collector-param`, `rgb-halo-param`): **0 matches**.
+  - Enclosure SKU check (`A-5164`): Every matte-black enclosure line specifies **`A-5880`** (`$8.99`); `A-5164` appears strictly in Tayda's official `A-5164-CST-DR1` / `A-5164-CST-UV1` / `UVB` / `UVC` / `UVE` service SKUs and explicit clarification notes that `A-5164` is the bare unfinished aluminum base shell.
+- **Binary / Packaged Files Independently Inspected:**
+  - `BOM/scentless-apprentice-bom.xlsx` (all 6 sheets, every cell via `openpyxl`): **0 matches**.
+  - All 8 PDFs (`CAD/1590BB-drill.pdf`, `CAD/1590BB-uv-Side{A,B,C,E}.pdf`, `CAD/1590BB-uv-artwork.pdf`, `FAB/PCB/{main,ui}/scentless-apprentice-{main,ui}.pdf` via `pdftotext`): **0 matches**.
+  - `FAB/RENDERS/interactive-3d-preview.html`: **0 matches**.
+- *Note on Historical Research Docs (`docs/`):* Earlier V1 trade-study notes in `docs/PARTS_RESEARCH.md` and `docs/RGB_OPTICS_SPEC.md` retain historical V1 option comparisons; all production files (`README.md`, `PACKAGES/`, `BOM/`, `CAD/`, `FAB/`, `firmware/`) are 100% V2-clean.
 
 ---
 
-### Gate 2 — Schematics, ERC & Visual Renders
+### Gate 2 — KiCad 7 Schematics, ERC & Electrical Netlist Verification
 
-**Command:** `/tmp/cadenv/bin/python3 scripts/verify_schematics_erc.py`  
-**Exit Code:** `0`
+**Command:** `/tmp/cadenv/bin/python3 scripts/verify_schematics_erc.py` (Exit Code `0`)  
+*(Note: KiCad 7.0.11 `kicad-cli sch` exposes `export` only; `kicad-cli sch erc` was introduced in KiCad 8, so `scripts/verify_schematics_erc.py` executes native `kicad-cli sch export netlist` + full KiCad ERC matrix + footprint pad audit + domain electrical invariants.)*
 
 ```text
 Schematic: FAB/PCB/main/scentless-apprentice-main.kicad_sch
@@ -64,141 +61,127 @@ Components: 106 | Nets: 91 | Wires: 388 | NoConnects: 23
 
 Schematic: FAB/PCB/ui/scentless-apprentice-ui.kicad_sch
 Netlist:   FAB/PCB/ui/scentless-apprentice-ui.net
-Components: 61 | Nets: 39 | Wires: 205 | NoConnects: 1
+Components: 82 | Nets: 60 | Wires: 350 | NoConnects: 7
 ** ERC messages: 0  Errors 0  Warnings 0
 
-Domain Electrical Invariant Checks: PASS (10/10)
+Domain Electrical Invariant Checks: PASS (11/11)
 ```
 
-| Schematic Render PNG | Format & Resolution | Size | `PIL.Image.verify()` |
-|---|---|---|---|
-| `FAB/RENDERS/schematic-main.png` | PNG `3200×2263` `RGB` | `699,721 B` | **PASS** |
-| `FAB/RENDERS/schematic-ui.png` | PNG `2800×1981` `RGB` | `528,466 B` | **PASS** |
+#### 2.1 `ER-TFT024-3` 4-Wire SPI II Net Audit (`J3`, `Hirose FH12-50S-0.5SH(55)`, `C202116`)
+Independently parsed from `FAB/PCB/ui/scentless-apprentice-ui.net`:
+- **Backlight Anode & Cathode Sink:** `J3.1 = +5V_LED`; `J3.2..J3.5 = /LCD_LED1K../LCD_LED4K` → `R17..R20` (`100 Ω` `0603`, `C22775`) → `/LCD_BL_K` → `Q1.3` (`AO3400A` Drain, `C20917`), `Q1.1 = /LCD_BL_OUT` (with `R21 = 100 kΩ` pull-down to `GND`), `Q1.2 = GND`.
+- **Power & Mode Straps:** `J3.6, 11..32, 43, 48, 49, 50, MP = GND`; `J3.7, 8, 9, 35, 40, 41, 42 = +3V3_DIG` (`IM[3:0] = 4-wire SPI II`).
+- **SPI Signals:** `J3.10 = /LCD_RST`, `J3.34 = /LCD_MOSI`, `J3.36 = /LCD_DC`, `J3.37 = /LCD_SCK`, `J3.38 = /LCD_CS`.
+- **Unused / No-Connect Pins:** `J3.33, 39, 44..47` cleanly isolated.
+
+#### 2.2 `TCA9555PWR` (`U1`, `C465732`) ↔ `firmware/include/board_config.h` Bit-for-Bit Parity
+
+| `U1` Pin | Port Bit | UI Netlist (`scentless-apprentice-ui.net`) | `firmware/include/board_config.h` | Status |
+|---|---|---|---|---|
+| `1` | `/INT` | `/EXP_INT` | `PIN_EXP_INT = 34` | **MATCH** |
+| `2, 3, 21` | `A1, A2, A0` | `GND, GND, GND` (`0x20`) | `TCA9555PWR @ 0x20` | **MATCH** |
+| `4, 5, 6` | `P0.0..P0.2` | `/ENC0_A`, `/ENC0_B`, `/ENC0_SW` | `EXP_BIT_ENC0_{A,B,SW} = 0, 1, 2` | **MATCH** |
+| `7, 8, 9` | `P0.3..P0.5` | `/ENC1_A`, `/ENC1_B`, `/ENC1_SW` | `EXP_BIT_ENC1_{A,B,SW} = 3, 4, 5` | **MATCH** |
+| `10, 11, 13` | `P0.6, P0.7, P1.0` | `/ENC2_A`, `/ENC2_B`, `/ENC2_SW` | `EXP_BIT_ENC2_{A,B,SW} = 6, 7, 8` | **MATCH** |
+| `14, 15, 16` | `P1.1..P1.3` | `/ENC3_A`, `/ENC3_B`, `/ENC3_SW` | `EXP_BIT_ENC3_{A,B,SW} = 9, 10, 11` | **MATCH** |
+| `17, 18, 19` | `P1.4..P1.6` | `/ENC4_A`, `/ENC4_B`, `/ENC4_SW` | `EXP_BIT_ENC4_{A,B,SW} = 12, 13, 14` | **MATCH** |
+| `20` | `P1.7` | `Net-(U1-P17)` → `R1` (`10 kΩ`, `C25804`) → `GND` | `EXP_BIT_SPARE = 15` (`EXP_CONFIG_PORT1 = 0xFF`) | **MATCH** |
+| `22, 23, 24, 12` | `SCL, SDA, VCC, GND` | `/I2C_SCL`, `/I2C_SDA`, `+3V3_DIG`, `GND` | `PIN_I2C_SCL=23`, `PIN_I2C_SDA=18` | **MATCH** |
 
 ---
 
-### Gate 3 — PCBs, Live DRC, Gerbers & JLCPCB PCBA
+### Gate 3 — KiCad 7 Routed PCBs, Live DRC, Gerbers & Single-Sided PCBA CPL
 
-#### 3.1 Board Geometry & Independent Live DRC Verification
-Note: KiCad 7.0.11 `kicad-cli pcb` only exposes the `export` subcommand (CLI `pcb drc` was introduced in KiCad 8), so independent live DRC was executed directly via KiCad 7's native `pcbnew.WriteDRCReport()` API against both `.kicad_pcb` files in addition to parsing the saved `drc.rpt` files.
+#### 3.1 Board Geometry & Independent Live DRC (`pcbnew.WriteDRCReport()`)
+Both saved `drc.rpt` files are newer than their `.kicad_pcb` files (`rpt >= pcb: True`), and fresh live `pcbnew.WriteDRCReport()` runs match identically:
 
-| Board | Layers & `Edge.Cuts` Size | Footprints / Tracks+Vias / Zones | Saved `drc.rpt` Errors / Unconnected / FP Errors | Live `pcbnew.WriteDRCReport` Errors / Unconnected / FP Errors | Non-Blocking Warnings |
-|---|---|---|---|---|---|
-| **Main** (`FAB/PCB/main/scentless-apprentice-main.kicad_pcb`) | 4L, `81.0×82.5 mm` (`81.05×82.55` w/ stroke) | `111` / `1,114` / `9` | **0 / 0 / 0** | **0 / 0 / 0** | `244` (`lib_footprint_issues`: 111, `silk_overlap`: 67, `silk_over_copper`: 48, `silk_edge_clearance`: 10, `isolated_copper`: 8) |
-| **UI** (`FAB/PCB/ui/scentless-apprentice-ui.kicad_pcb`) | 2L, `82.0×24.0 mm` (`82.05×24.05` w/ stroke) | `63` / `780` / `2` | **0 / 0 / 0** | **0 / 0 / 0** | `303` saved / `297` live (`silk_overlap`: 199, `lib_footprint_issues`: 63, `silk_over_copper`: 20, `silk_edge_clearance`: 18, `track_dangling`: 3) |
+| Board | Layers & `Edge.Cuts` Size | Footprints / Tracks+Vias / Zones | Live DRC Errors / Unconnected / FP Errors | Non-Blocking Warnings |
+|---|---|---|---|---|
+| **Main** (`FAB/PCB/main/scentless-apprentice-main.kicad_pcb`) | 4L, `81.05×82.55 mm` | `111` / `1,114` / `9` | **0 / 0 / 0** | `237` (`lib_footprint_issues`: 111, `silk_overlap`: 60, `silk_over_copper`: 48, `silk_edge_clearance`: 10, `isolated_copper`: 8) |
+| **UI** (`FAB/PCB/ui/scentless-apprentice-ui.kicad_pcb`) | 2L, `82.05×69.55 mm` | `86` / `1,092` / `2` | **0 / 0 / 0** | `324` (`silk_overlap`: 199, `lib_footprint_issues`: 86, `silk_over_copper`: 31, `silk_edge_clearance`: 8) |
 
-#### 3.2 Gerber Archive & Silkscreen Audit
-- **`FAB/PCB/main/scentless-apprentice-main-gerbers.zip`** (`159,456 B`, `13` files, **0 empty**, **0 missing layers**):
-  - Copper: `F_Cu.gtl` (`71,734 B`), `In1_Cu.g2` (`127,226 B`), `In2_Cu.g3` (`81,215 B`), `B_Cu.gbl` (`155,983 B`)
-  - Soldermask: `F_Mask.gts` (`16,490 B`), `B_Mask.gbs` (`2,398 B`)
-  - Silkscreen: `F_Silkscreen.gto` (`215,154 B`, `4,138` vector `D01` strokes), `B_Silkscreen.gbo` (`9,880 B`, `153` strokes)
-  - Paste & Outline: `F_Paste.gtp` (`15,178 B`), `Edge_Cuts.gm1` (`1,518 B`)
-  - Drills & Job: `PTH.drl` (`2,082 B`), `NPTH.drl` (`512 B`), `job.gbrjob` (`3,532 B`)
-  - Silkscreen text in `.kicad_pcb`: `SCENTLESS APPRENTICE` (Front & Back), `J1 PWR`, `J2 USB-C`, `J3 IN`, `J4 LCD`, `J5 UI`, `J6 SW`, `J7 OUT`, `U6 ESP32-A1S`, `LED0 ACT`.
-- **`FAB/PCB/ui/scentless-apprentice-ui-gerbers.zip`** (`124,917 B`, `12` files, **0 empty**, **0 missing layers**):
-  - Copper: `F_Cu.gtl` (`252,069 B`), `B_Cu.gbl` (`122,232 B`)
-  - Soldermask: `F_Mask.gts` (`8,278 B`), `B_Mask.gbs` (`3,400 B`)
-  - Silkscreen: `F_Silkscreen.gto` (`82,255 B`, `1,544` strokes), `B_Silkscreen.gbo` (`17,883 B`, `301` strokes)
-  - Paste (Both Sides) & Outline: `F_Paste.gtp` (`6,838 B`), `B_Paste.gbp` (`1,965 B`), `Edge_Cuts.gm1` (`788 B`)
-  - Drills & Job: `PTH.drl` (`1,800 B`), `NPTH.drl` (`394 B`), `job.gbrjob` (`2,730 B`)
-  - Silkscreen text in `.kicad_pcb`: `SCENTLESS APPRENTICE UI`, `MAIN`, `P1`, `P2`, `P3`, `J1 P1`.
+#### 3.2 100% Single-Sided Top-Only PCBA CPL & `J3` Orientation Verification
+- **Main CPL (`FAB/PCB/main/pcba/JLCPCB_CPL_main.csv`):** `105` rows = **`105` Top / `0` Bottom** (`U6` DNP). BOM↔CPL diff = `0`, BOM↔`schematics_bom.json` diff = `0`, `0` invalid LCSC `#`s.
+- **UI CPL (`FAB/PCB/ui/pcba/JLCPCB_CPL_ui.csv`):** `75` rows = **`75` Top / `0` Bottom** (`J1`, `J2`, `SW1–SW5` DNP). BOM↔CPL diff = `0`, BOM↔`schematics_bom.json` diff = `0`, `0` invalid LCSC `#`s.
+- **`J3` (`Hirose FH12-50S-0.5SH(55)`, `C202116`) Live Footprint & CPL Geometry Check:**
+  - Layer: `F.Cu` (`Top`), Center: `(61.900, 48.000) mm`, CPL: `Mid X = 61.9000mm`, `Mid Y = -48.0000mm`, **`Rotation = 90.0°`**.
+  - Pad 1 (Heel-Top): `(60.05, 35.75)` < Pad 50: `(60.05, 60.25)` (`Y_1 < Y_50` verified!).
+  - Mounting Pads `MP`: `(63.30, 33.85)` and `(63.30, 62.15)` (`MP.x = 63.30 > 60.05` — entry faces `+Z` toward glass edge for 180° FPC return!).
 
-#### 3.3 JLCPCB PCBA BOM ↔ CPL ↔ Schematic Netlist Synchronization
+#### 3.3 Gerber Archive Completeness & No `B_Paste.gbp`
+- **`FAB/PCB/main/scentless-apprentice-main-gerbers.zip`:** `13` non-empty files (`F_Cu`, `In1_Cu`, `In2_Cu`, `B_Cu`, `F_Mask`, `B_Mask`, `F_Paste`, `F_Silkscreen`, `B_Silkscreen`, `Edge_Cuts`, `PTH.drl`, `NPTH.drl`, `job.gbrjob`), **`has B_Paste = False`**.
+- **`FAB/PCB/ui/scentless-apprentice-ui-gerbers.zip`:** `11` non-empty files (`F_Cu`, `B_Cu`, `F_Mask`, `B_Mask`, `F_Paste`, `F_Silkscreen`, `B_Silkscreen`, `Edge_Cuts`, `PTH.drl`, `NPTH.drl`, `job.gbrjob`), **`has B_Paste = False`**.
+- **Silkscreen Verification:** Main carries `SCENTLESS APPRENTICE` (`F`/`B`), `J1 PWR`..`J7 OUT`, `U6 ESP32-A1S`, `LED0 ACT`; UI carries `SCENTLESS APPRENTICE UI V2`, `MAIN`, `P1`..`P4`, `J1 UI P1`, `J2 LCD P1`, `J3 FPC 50P (P1 TOP)`.
 
-| Board | BOM Lines | BOM Designators | CPL Rows | Top / Bottom Split | Excluded DNP Parts Verified Absent | Invalid LCSC #s | BOM↔CPL Diff | `schematics_bom.json` Diff |
+---
+
+### Gate 4 — Mechanical CAD, `CLEARANCE.txt` & Watertight STLs
+
+- **`CLEARANCE.txt`:** Final line = **`HITS 0`**, `0` `HIT` lines, **33/33 `manifold3d` exact boolean volume checks = `0.000 mm^3 overlap`**.
+- **Independent `trimesh` Watertightness & Bounds Audit (8/8 STLs PASS):**
+
+| STL File | Watertight | Volume (`mm³`) | Extents (`mm`) | Shells | Faces | Status |
+|---|---|---|---|---|---|---|
+| `CAD/tayda-1590bb-box.stl` | `True` | `52,124.05` | `119.50 × 30.00 × 94.00` | `1` | `5,202` | **PASS** |
+| `CAD/tayda-1590bb-lid.stl` | `True` | `24,223.19` | `119.50 × 4.00 × 94.00` | `1` | `972` | **PASS** |
+| `FAB/3D/chassis.stl` | `True` | `28,112.10` | `81.50 × 28.60 × 85.70` | `1` | `6,234` | **PASS** |
+| `FAB/3D/lcd-clamp.stl` | `True` | `3,488.27` | `42.00 × 4.80 × 58.30` | `1` | `220` | **PASS** |
+| `FAB/3D/rgb-collar.stl` | `True` | `680.17` | `22.61 × 11.65 × 22.61` | `2` | `3,616` | **PASS** |
+| `FAB/3D/rgb-collector.stl` | `True` | `430.89` | `22.61 × 10.45 × 22.61` | `1` | `2,128` | **PASS** |
+| `FAB/3D/rgb-halo.stl` | `True` | `249.28` | `18.20 × 2.20 × 18.20` | `1` | `1,488` | **PASS** |
+| `FAB/3D/rgb-optics-plate.stl` | `True` | `3,400.86` | `118.61 × 46.40 × 10.45` | `10` | `18,080` | **PASS** |
+
+---
+
+### Gate 5 — Tayda CNC Drill (32 Features) & Tayda UV Print V2 PDFs
+
+- **`CAD/holes.csv`:** **32 features** (`< 40` base cap), minimum circular pre-coat drill **`Ø3.20 mm`**:
+  - Encoders `H3..H7`: all **`Ø7.60 mm`** (`H3=(-30.0, 40.0)`, `H4=(-10.0, 40.0)`, `H5=(10.0, 40.0)`, `H6=(30.0, 40.0)`, `H7=(-31.0, 3.5)`).
+  - Audio Jacks: `J_OUT` (Side C, `(-1.5, -38.0)`) = **`Ø10.00 mm`**, `J_IN` (Side E, `(1.5, -38.0)`) = **`Ø10.00 mm`**.
+  - LCD Window `W1` (Side A): **`(+9.00, +3.50)`**, `47.4 × 35.4 mm`, `R2.0 mm`.
+- **Supporting CAD Files:** `CAD/1590BB-top.dxf` (`AC1024`, `46` entities), `CAD/1590BB-walls.dxf` (`AC1024`, `20` entities), `CAD/1590BB-drill.pdf` (PDF 1.3, `1` page A3 `1190.55×841.89 pts`).
+- **Tayda UV Print V2 PDFs (`pdfinfo`, `pdffonts`, decompressed stream inspection):**
+
+| PDF File | PDF Ver | Pages | Dimensions (`mm`) | Live Fonts | `RDG_WHITE` Spot | `WHITE`/`CMYK` OCGs | `DeviceRGB` / `rg`/`RG` | Status |
 |---|---|---|---|---|---|---|---|---|
-| **Main** | `56` | `105` (`0` dups) | `105` (`0` dups) | `105` Top / `0` Bottom | `U6` (absent) | **0** (all `C\d+`) | **0** | **0** (`106` total = `105` PCBA + `U6`) |
-| **UI** | `6` | `56` (`0` dups) | `56` (`0` dups) | `54` Top / `2` Bottom (`U1`, `C1`) | `SW1, SW2, SW3, SW4, J1` (absent) | **0** (all `C\d+`) | **0** | **0** (`61` total = `56` PCBA + 5 DNP) |
-
-#### 3.4 PCB Visual Plot PNGs
-
-| File | Format & Resolution | Size | `PIL.Image.verify()` |
-|---|---|---|---|
-| `FAB/RENDERS/pcb-main-front.png` | PNG `2200×2294` `RGB` | `457,430 B` | **PASS** |
-| `FAB/RENDERS/pcb-main-back.png` | PNG `2200×2294` `RGB` | `192,814 B` | **PASS** |
-| `FAB/RENDERS/pcb-ui-front.png` | PNG `2200×655` `RGB` | `462,319 B` | **PASS** |
-| `FAB/RENDERS/pcb-ui-back.png` | PNG `2200×655` `RGB` | `188,695 B` | **PASS** |
+| `CAD/1590BB-uv-SideA.pdf` | `1.7` | `1` | `90.00 × 115.50` | `0` | `True` | `True / True` | `False / 0` | **PASS** |
+| `CAD/1590BB-uv-SideB.pdf` | `1.7` | `1` | `84.00 × 29.00` | `0` | `True` | `True / True` | `False / 0` | **PASS** |
+| `CAD/1590BB-uv-SideC.pdf` | `1.7` | `1` | `29.00 × 110.00` | `0` | `True` | `True / True` | `False / 0` | **PASS** |
+| `CAD/1590BB-uv-SideE.pdf` | `1.7` | `1` | `29.00 × 110.00` | `0` | `True` | `True / True` | `False / 0` | **PASS** |
+| `CAD/1590BB-uv-artwork.pdf` | `1.7` | `4` | `90.00 × 115.50` (p1) | `0` | `True` | `True / True` | `False / 0` | **PASS** |
 
 ---
 
-### Gate 4 — Mechanical CAD, STLs & 3D Clearance
+### Gate 6 — Firmware Clean Compile (`PlatformIO` `esp32-a1s`)
 
-#### 4.1 Watertight Millimeter STL Verification (`trimesh`)
-
-| STL File | Watertight | Volume (`mm³`) | Extents (`mm`) | Faces | Status |
-|---|---|---|---|---|---|
-| `CAD/tayda-1590bb-box.stl` | `True` | `52,329.19` | `119.50 × 30.00 × 94.00` | `4,542` | **PASS** |
-| `CAD/tayda-1590bb-lid.stl` | `True` | `24,223.19` | `119.50 × 4.00 × 94.00` | `972` | **PASS** |
-| `FAB/3D/chassis.stl` | `True` | `29,712.16` | `81.50 × 28.60 × 85.60` | `5,652` | **PASS** |
-| `FAB/3D/lcd-clamp.stl` | `True` | `3,118.15` | `50.25 × 2.20 × 80.20` | `1,280` | **PASS** |
-| `FAB/3D/rgb-collar-main.stl` | `True` | `1,006.86` | `23.73 × 11.65 × 23.73` | `3,528` | **PASS** |
-| `FAB/3D/rgb-collar-param.stl` | `True` | `680.17` | `22.61 × 11.65 × 22.61` | `3,616` | **PASS** |
-| `FAB/3D/rgb-collector-main.stl` | `True` | `463.87` | `23.73 × 10.45 × 23.73` | `2,040` | **PASS** |
-| `FAB/3D/rgb-collector-param.stl` | `True` | `430.89` | `22.61 × 10.45 × 22.61` | `2,128` | **PASS** |
-| `FAB/3D/rgb-halo-main.stl` | `True` | `542.98` | `23.20 × 2.20 × 23.20` | `1,488` | **PASS** |
-| `FAB/3D/rgb-halo-param.stl` | `True` | `249.28` | `18.20 × 2.20 × 18.20` | `1,488` | **PASS** |
-| `FAB/3D/rgb-optics-plate.stl` | `True` | `3,047.37` | `99.17 × 52.47 × 10.45` | `14,376` | **PASS** |
-
-#### 4.2 Clearance & Tayda CNC / UV Deliverables
-- **`CLEARANCE.txt`:** Final line = `HITS 0`; `0` `HIT` lines; **16/16** `OK   MESH ... 0.000 mm^3 overlap` exact 3D `manifold3d` boolean intersection checks verified.
-- **`CAD/holes.csv`:** `4,490 B`, `27` feature rows (`< 40` Tayda CNC feature limit), full coordinate + pre-coat/post-coat drill schema.
-- **`CAD/TAYDA_DRILL_AND_UV_GUIDE.md`:** `7,546 B`, present and complete.
-- **`CAD/1590BB-top.dxf`:** `21,794 B`, parsed cleanly via `ezdxf` (`AC1024`, `39` modelspace entities).
-- **`CAD/1590BB-walls.dxf`:** `19,635 B`, parsed cleanly via `ezdxf` (`AC1024`, `20` modelspace entities).
-- **`CAD/1590BB-drill.pdf`:** `7,575 B`, `%PDF-1.3`, `1` page (`1190.55 × 841.89 pts` A3 1:1 template).
-- **`CAD/1590BB-uv-artwork.pdf`:** `37,003 B`, `%PDF-1.7`, `4` pages (`255.118 × 327.402 pts`), **`0` fonts** (100% outlined vectors), **`RDG_WHITE` Separation color confirmed present**.
+**Command:** `/tmp/cadenv/bin/pio run -e esp32-a1s -t clean && /tmp/cadenv/bin/pio run -e esp32-a1s` (in `firmware/`)  
+**Result:** `[SUCCESS]` (`8.52 s`, Exit Code `0`), **0 compiler errors, 0 compiler warnings**.
+- **Dependencies:** `espressif32@6.9.0`, `framework-arduinoespressif32@3.20017.241212`, `TFT_eSPI@2.5.43`, `blackstomp@3.9.1-scentless`, `Wire@2.0.0`, `Preferences@2.0.0`.
+- **Memory Usage:** RAM `12.0%` (`39,484 / 327,680 B`), Flash `45.5%` (`596,177 / 1,310,720 B`).
+- **Binaries Verified:** `firmware.bin` (`596,784 B`), `bootloader.bin` (`17,568 B`), `partitions.bin` (`3,072 B`).
 
 ---
 
-### Gate 5 — Firmware Compilation (`esp32-a1s`)
+### Gate 7 — `PACKAGES/` Integrity & BOM Sync
 
-**Command:** `/tmp/cadenv/bin/pio run -e esp32-a1s` (in `firmware/`)  
-**Result:** `========================= [SUCCESS] Took 1.97 seconds =========================` (Exit Code `0`, **0 errors**)
-
-- **Toolchain / Dependencies:** `espressif32@6.9.0`, `framework-arduinoespressif32@3.20017.241212`, `TFT_eSPI@2.5.43`, `blackstomp@3.9.1-scentless`, `Wire@2.0.0`, `Preferences@2.0.0`.
-- **Memory Usage:** RAM `11.5%` (`37,588 / 327,680 B`), Flash `45.3%` (`593,917 / 1,310,720 B`).
-- **Build Artifacts Confirmed:**
-  - `firmware/.pio/build/esp32-a1s/firmware.bin` (`594,528 B`)
-  - `firmware/.pio/build/esp32-a1s/bootloader.bin` (`17,568 B`)
-  - `firmware/.pio/build/esp32-a1s/partitions.bin` (`3,072 B`)
+- **`scripts/build_packages.py` Live Run:** **11/11 automated stop checks `[PASS]`** (`23` SHA-256 verified fabrication/BOM copies + `7` guides/checklists across Stops 1A, 1B, 2, 3, 4, 5, 6).
+- **Master BOM (`BOM/scentless-apprentice-bom.csv`):** `99` lines across Sections A–E; synced 1:1 with `FAB/PCB/schematics_bom.json` (`106` Main + `82` Unified UI = `188` schematic instances; `180` Top-Only SMT).
+- **Excel Workbook (`BOM/scentless-apprentice-bom.xlsx`):** Loads cleanly in `openpyxl` with all `6` tabs (`Summary & Cost` `32×6`, `Full Master BOM` `101×15`, `Off-Board Order Sheet` `36×15`, `Main PCBA (LCSC)` `55×14`, `UI PCBA (LCSC)` `14×14`, `Vendor Split` `29×9`), **0 formula error literals**.
+- **Distributor Upload CSVs:**
+  - `BOM/digikey-upload.csv`: `15` rows, exact headers (`Digi-Key Part Number`, `Manufacturer Part Number`, `Quantity`, `Customer Reference`), **`0` blank cells**, **`0` unmatched rows** vs. Master BOM.
+  - `BOM/mouser-upload.csv`: `11` rows, exact headers (`Mouser Part Number`, `Manufacturer Part Number`, `Quantity`, `Customer Part Number`), **`0` blank cells**, **`0` unmatched rows** vs. Master BOM.
 
 ---
 
-### Gate 6 — BOMs & Distributor Upload CSVs
+### Gate 8 — Visual Sanity, 16-PNG Parity & Three.js 3D Preview
 
-- **`BOM/scentless-apprentice-bom.csv`:** `97` rows across 5 sections (`A`: 4, `B`: 6, `C`: 53 covering `105` unique Main SMT designators + PCB fab, `D`: 7 covering `56` unique UI SMT designators + PCB fab, `E`: 27 off-board parts).
-- **`BOM/scentless-apprentice-bom.xlsx`:** Loads cleanly via `openpyxl` with all `6` tabs (`Summary & Cost` `32×6`, `Full Master BOM` `99×15`, `Off-Board Order Sheet` `39×15`, `Main PCBA (LCSC)` `55×14`, `UI PCBA (LCSC)` `9×14`, `Vendor Split` `29×9`); **0** formula error literals (`#REF!`, `#NAME?`, `#DIV/0!`, `#VALUE!`).
-- **`BOM/digikey-upload.csv`:** **15/15** rows contain valid non-empty `-ND` Digi-Key SKUs (`PEC11R-4220F-S0024-ND`, `PEC11R-4020F-S0024-ND`, `492-1308-ND`, `36-233-ND`, `N145-ND`, `455-1710-ND`, `A100025-ND`, `455-1165-ND`, `455-3358-ND`, `455-2268-ND`, `455-2219-ND`, `455-2266-ND`, `455-3240-ND`, `36-29301-ND`, `RP968-ND`).
-- **`BOM/mouser-upload.csv`:** **11/11** rows contain valid non-empty Mouser SKUs (`652-PEC11R-4220F-S24`, `652-PEC11R-4020F-S24`, `749-PLP5-2-750`, `534-233`, `306-PHR-8`, `306-ASPHSPH24K102`, `306-XHP-2`, `306-ASXHSXH22K152`, `502-12B`, `502-11`, `546-1590WMS100BK-EA`).
-- **`BOM/other-vendors-cart.md`:** `13,767 B` (`148` lines), present and complete.
+- **16/16 PNG Verification (`PIL.Image.verify()` + SHA-256 Parity vs. Artifact `renders/`):** **16/16 PASS, 0 mismatches** (`01-hero-closed.png`..`08-inside-cutaway.png` `1280×720 RGBA`, `cad-drill-template.png` `2977×2105`, `cad-uv-artwork.png` `851×1092`, `pcb-main-{front,back}.png` `2200×2294`, `pcb-ui-{front,back}.png` `2200×1876`, `schematic-main.png` `2400×1697`, `schematic-ui.png` `2400×1697`).
+- **Blender Scene:** `FAB/RENDERS/scentless-apprentice.blend` (`7,925,960 B`, valid `BLENDER-v400` header).
+- **Interactive 3D Viewer:** `FAB/RENDERS/interactive-3d-preview.html` (`484,690 B`) passes `node --check` (exit `0`, clean) on all embedded JS and is **byte-identical** (`sha256: 69993d0fd9575954...`) to the mirrored artifact copy `scentless_apprentice_3d_preview.html`.
 
 ---
 
-### Gate 7 — Blender Cycles Renders & Interactive Three.js 3D Preview
+## Non-Blocking Advisory Notes & Pre-Prototype Bench Scope
 
-| Render / Preview Deliverable | Verification Result | Size |
-|---|---|---|
-| `FAB/RENDERS/01-hero-closed.png` | PNG `1280×720 RGBA` — `PIL.Image.verify()` **PASS** | `1,425,415 B` |
-| `FAB/RENDERS/02-exploded-assembly.png` | PNG `1280×720 RGBA` — `PIL.Image.verify()` **PASS** | `974,413 B` |
-| `FAB/RENDERS/03-bottom-open-battery.png` | PNG `1280×720 RGBA` — `PIL.Image.verify()` **PASS** | `1,098,998 B` |
-| `FAB/RENDERS/04-knobs-rgb-closeup.png` | PNG `1280×720 RGBA` — `PIL.Image.verify()` **PASS** | `1,641,481 B` |
-| `FAB/RENDERS/05-stomp-led-screen.png` | PNG `1280×720 RGBA` — `PIL.Image.verify()` **PASS** | `1,825,170 B` |
-| `FAB/RENDERS/06-back-usbc-dc.png` | PNG `1280×720 RGBA` — `PIL.Image.verify()` **PASS** | `1,330,635 B` |
-| `FAB/RENDERS/07-bracket-3d-parts.png` | PNG `1280×720 RGBA` — `PIL.Image.verify()` **PASS** | `1,287,357 B` |
-| `FAB/RENDERS/08-inside-cutaway.png` | PNG `1280×720 RGBA` — `PIL.Image.verify()` **PASS** | `1,632,820 B` |
-| `FAB/RENDERS/scentless-apprentice.blend` | Valid Blender 4.0 file (`BLENDER-v400` header) — **PASS** | `7,038,624 B` |
-| `FAB/RENDERS/interactive-3d-preview.html` | Non-empty HTML, embedded JS passes `node --check` (exit `0`) — **PASS** | `469,718 B` |
-| Mirrored Artifact Copy (`/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/df84258d-7bc8-478b-a41d-7f997205621d/scentless_apprentice_3d_preview.html`) | Exists, **byte-identical** (`sha256: 9b8aab591f0f3376...`) — **PASS** | `469,718 B` |
-
----
-
-## Non-Blocking Advisory Notes for Manufacturing Handoff
-
-1. **Advisory Note A1 — Non-Error PCB DRC Warnings:** Both PCBs have **0 DRC errors, 0 unconnected pads, and 0 footprint errors**. The remaining warnings are cosmetic/informational (`silk_overlap`, `silk_over_copper`, `silk_edge_clearance`, `lib_footprint_issues` on custom-generated footprints, `8` small `isolated_copper` pour islands on Main, and `3` short `0.55–2.65 mm` `track_dangling` Freerouting stubs on UI). JLCPCB automatically clips silkscreen over solder-mask openings, and none of these affect electrical connectivity (`unconnected = 0`).
-2. **Advisory Note A2 — UI PCB Assembly Side & Outline Text in `BOM/scentless-apprentice-bom.csv` (Row 65) & `BOM/other-vendors-cart.md` (Line 57):** Those two descriptive BOM lines were authored prior to final UI PCB layout and still display `"Top SMT Assembly"` and `"80×23 mm"`. The actual locked production files (`FAB/PCB/ui/scentless-apprentice-ui-gerbers.zip`, `JLCPCB_CPL_ui.csv`, and `README.md`) are authoritative: **`82.0 × 24.0 mm`**, **Both-Sides (Top + Bottom) JLCPCB PCBA** (`54` Top placements + `2` Bottom placements: `U1` `TCA9555PWR` and `C1` `47 µF` electrolytic, with `B_Paste.gbp` included in the Gerber ZIP). When ordering on JLCPCB, always follow `JLCPCB_CPL_ui.csv` and select **Both Sides** SMT assembly for the UI board.
-
----
-
-## Scope & Limits of Digital QA (Pre-Prototype Bench Gate)
-
-This audit proves digital manufacturing readiness across ERC, DRC, Gerber completeness, BOM/CPL parity, watertight CAD geometry, 3D boolean clearance, and firmware compilation. Automated verification **cannot** prove physical enclosure casting tolerances, live thermal dissipation under 9 V / 18 V supply, analog audio noise floor / bypass switching click performance, or RGB diffuser brightness uniformity. Always caliper-verify the physical Tayda `A-5164` shell, confirm `ES8388` chip marking on the `ESP32-A1S V2.3` module, and bench-flash/audio-test both boards outside the enclosure before final drop-in assembly.
+1. **Non-Error PCB DRC Warnings:** Both PCBs have **0 DRC errors, 0 unconnected pads, and 0 footprint errors**. Remaining warnings are strictly cosmetic/library metadata (`silk_overlap`, `silk_over_copper`, `silk_edge_clearance`, `lib_footprint_issues` on custom-generated footprints, and `8` tiny `isolated_copper` pour islands on Main). JLCPCB automatically clips silkscreen over solder-mask openings, and none affect electrical connectivity.
+2. **Scope of Digital QA (Bench Verification Required Before Box-Up):** Digital verification proves ERC, DRC, Gerber/CPL parity, watertight STL geometry, `0.000 mm³` boolean clearance, Tayda CNC/UV PDF compliance, and firmware compilation. Always caliper-verify the physical Tayda `A-5880` casting, confirm `ES8388` chip marking on the external `ESP32-A1S V2.3` module, dry-fit the 180° `ER-TFT024-3` FPC into `J3` (gold contacts DOWN, Pin 1 at Heel-Top), and bench-flash/audio-test both boards outside the enclosure prior to final drop-in assembly.

@@ -3,7 +3,7 @@
 Scentless Apprentice — Master BOM & Distributor Cart Generator.
 
 Reads locked electrical schematic BOM directly from FAB/PCB/schematics_bom.json
-(106 Main PCB + 61 UI PCB = 167 total schematic instances) and combines it with
+(106 Main PCB + 82 UI PCB = 188 total schematic instances; 180 Top-Only SMT) and combines it with
 live-verified off-board, enclosure, 3D-printed, cabling, and hardware specs to
 produce:
   1. BOM/scentless-apprentice-bom.csv   (unified master BOM, Sections A-E)
@@ -78,7 +78,8 @@ LCSC_META: dict[str, dict[str, Any]] = {
     "C7484": {"mfr": "Texas Instruments", "desc": "Single Bus Buffer / 3.3V->5V RGB Data Level Shifter", "tier": "Extended", "price": 0.1269, "date": "2026-12-23", "url": "https://www.lcsc.com/product-detail/C7484.html"},
     "C465732": {"mfr": "Texas Instruments", "desc": "16-Bit I2C GPIO Expander (Addr 0x20, /INT, Internal Pull-Ups)", "tier": "Extended", "price": 0.7396, "date": "2026-12-23", "url": "https://www.lcsc.com/product-detail/C465732.html"},
     "C52941391": {"mfr": "Worldsemi", "desc": "Addressable RGB LED 5050 (Activated Indicator LED [0])", "tier": "Extended", "price": 0.0948, "date": "2026-12-23", "url": "https://www.lcsc.com/product-detail/C52941391.html"},
-    "C2909058": {"mfr": "OPSCO Optoelectronics", "desc": "Addressable RGB LED 2020 (4x/Encoder Halo Ring, LEDs [1..16])", "tier": "Extended", "price": 0.1114, "date": "2026-12-23", "url": "https://www.lcsc.com/product-detail/C2909058.html"},
+    "C2909058": {"mfr": "OPSCO Optoelectronics", "desc": "Addressable RGB LED 2020 (4x/Encoder Halo Ring, LEDs [1..20])", "tier": "Extended", "price": 0.1114, "date": "2026-12-23", "url": "https://www.lcsc.com/product-detail/C2909058.html"},
+    "C202116": {"mfr": "Hirose Electric", "desc": "50-Pin 0.50mm Pitch Bottom-Contact FPC ZIF Connector (BuyDisplay ER-TFT024-3)", "tier": "Extended", "price": 0.7934, "date": "2026-12-24", "url": "https://www.lcsc.com/product-detail/C202116.html"},
     "C165948": {"mfr": "Korean Hroparts Elec", "desc": "USB Type-C 16-Pin SMD Right-Angle Receptacle (Programming/Debug)", "tier": "Extended", "price": 0.1737, "date": "2026-12-23", "url": "https://www.lcsc.com/product-detail/C165948.html"},
     "C265121": {"mfr": "JST", "desc": "JST-PH 8-Pin 2.0mm SMD Right-Angle Header (LCD J4 & UI Bus J5)", "tier": "Extended", "price": 0.4270, "date": "2026-12-23", "url": "https://www.lcsc.com/product-detail/C265121.html"},
     "C295747": {"mfr": "JST", "desc": "JST-PH 2-Pin 2.0mm SMD Right-Angle Header (Footswitch J6)", "tier": "Extended", "price": 0.2055, "date": "2026-12-24", "url": "https://www.lcsc.com/product-detail/C295747.html"},
@@ -86,6 +87,7 @@ LCSC_META: dict[str, dict[str, Any]] = {
     "C144394": {"mfr": "JST", "desc": "JST-XH 3-Pin 2.5mm Vertical TH Header (Input TRS Jack J3)", "tier": "Extended", "price": 0.0484, "date": "2026-12-24", "url": "https://www.lcsc.com/product-detail/C144394.html"},
     "C158012": {"mfr": "JST", "desc": "JST-XH 2-Pin 2.5mm Vertical TH Header (Output TS Jack J7)", "tier": "Extended", "price": 0.0380, "date": "2026-12-23", "url": "https://www.lcsc.com/product-detail/C158012.html"},
     "C15127": {"mfr": "Alpha & Omega Semiconductor", "desc": "P-Channel MOSFET -30V -4A (Reverse Polarity & LCD BL Switch)", "tier": "Basic", "price": 0.0795, "date": "2026-12-23", "url": "https://www.lcsc.com/product-detail/C15127.html"},
+    "C20917": {"mfr": "Alpha & Omega Semiconductor", "desc": "N-Channel MOSFET 30V 5.8A SOT-23 (Low-Side LCD Backlight PWM Sink Q1)", "tier": "Basic", "price": 0.0788, "date": "2026-12-24", "url": "https://www.lcsc.com/product-detail/C20917.html"},
     "C20526": {"mfr": "JSCJ", "desc": "NPN Transistor 40V 200mA (ESP32 Auto-Flash & LCD BL Driver)", "tier": "Basic", "price": 0.0104, "date": "2026-12-23", "url": "https://www.lcsc.com/product-detail/C20526.html"},
     "C8678": {"mfr": "MDD", "desc": "Schottky Barrier Diode 40V 3A (5V Power-OR / USB Isolation)", "tier": "Basic", "price": 0.0347, "date": "2026-12-23", "url": "https://www.lcsc.com/product-detail/C8678.html"},
     "C556185": {"mfr": "Littelfuse / BrightKing", "desc": "Bidirectional TVS Diode 12V 600W (9V Input Surge Protection)", "tier": "Extended", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C556185.html"},
@@ -103,9 +105,9 @@ LCSC_META: dict[str, dict[str, Any]] = {
     "C970655": {"mfr": "Lelon / AISHI", "desc": "SMD Electrolytic Cap 10uF 25V (Audio VREF Bypass)", "tier": "Extended", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C970655.html"},
     "C970600": {"mfr": "Lelon / AISHI", "desc": "SMD Electrolytic Cap 4.7uF 25V (Audio Coupling)", "tier": "Extended", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C970600.html"},
     "C602037": {"mfr": "Samsung Electro-Mechanics", "desc": "MLCC Cap 22uF 25V X5R 0805 (Buck Output / 3.3V Bulk)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C602037.html"},
-    "C15850": {"mfr": "Samsung Electro-Mechanics", "desc": "MLCC Cap 10uF 25V X5R 0805 (Rail & Codec Decoupling)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C15850.html"},
+    "C15850": {"mfr": "Samsung Electro-Mechanics", "desc": "MLCC Cap 10uF 25V X5R 0805 (Rail, Codec & LCD Decoupling)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C15850.html"},
     "C15849": {"mfr": "Samsung Electro-Mechanics", "desc": "MLCC Cap 1uF 16V X5R 0603 (Audio/Ref Decoupling)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C15849.html"},
-    "C14663": {"mfr": "YAGEO", "desc": "MLCC Cap 100nF 50V X7R 0603 (IC & LED Decoupling)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C14663.html"},
+    "C14663": {"mfr": "YAGEO", "desc": "MLCC Cap 100nF 50V X7R 0603 (IC, LED & LCD Decoupling)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C14663.html"},
     "C17249425": {"mfr": "Murata Electronics", "desc": "MLCC Cap 100nF 50V C0G/NP0 1206 (Low-Distortion Guitar Input)", "tier": "Extended", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C17249425.html"},
     "C1589": {"mfr": "Samsung Electro-Mechanics", "desc": "MLCC Cap 10nF 50V X7R 0603 (Encoder Hardware RC Debounce)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C1589.html"},
     "C393026": {"mfr": "TDK", "desc": "MLCC Cap 4.7nF 50V C0G/NP0 0603 (Audio Anti-Aliasing LPF)", "tier": "Extended", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C393026.html"},
@@ -122,6 +124,7 @@ LCSC_META: dict[str, dict[str, Any]] = {
     "C23179": {"mfr": "UNI-ROYAL", "desc": "Thick Film Resistor 470 Ohm 1% 0603", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C23179.html"},
     "C23138": {"mfr": "UNI-ROYAL", "desc": "Thick Film Resistor 330 Ohm 1% 0603 (RGB Bus Series Termination)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C23138.html"},
     "C22962": {"mfr": "UNI-ROYAL", "desc": "Thick Film Resistor 220 Ohm 1% 0603 (UART Series Dampening)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C22962.html"},
+    "C22775": {"mfr": "UNI-ROYAL", "desc": "Thick Film Resistor 100 Ohm 1% 0603 (4x LCD Backlight Cathode Ballast)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C22775.html"},
     "C17901": {"mfr": "UNI-ROYAL", "desc": "Thick Film Resistor 100 Ohm 1% 1206 (Analog 9V RC Filter)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C17901.html"},
     "C25962": {"mfr": "UNI-ROYAL", "desc": "Thick Film Resistor 24.9k Ohm 1% 0603 (5V Buck FB Bottom)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C25962.html"},
     "C23109": {"mfr": "UNI-ROYAL", "desc": "Thick Film Resistor 78.7k Ohm 1% 0603 (5V Buck FB Top)", "tier": "Extended", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C23109.html"},
@@ -157,13 +160,13 @@ def build_section_a_enclosure() -> list[dict[str, Any]]:
             "Order_Qty": 1,
             "Manufacturer": "Tayda Electronics",
             "MPN": "A-5164-CST-DR1",
-            "Description": "Custom CNC Drilling Service for 1590BB (27 features: 25 round holes + LCD rect W1 + USB-C oval W_USB)",
+            "Description": "Custom CNC Drilling Service for 1590BB (32 features: 30 round holes + LCD rect W1 + USB-C oval W_USB)",
             "Primary_Vendor": "Tayda Electronics",
             "Vendor_SKU": "A-5164-CST-DR1",
             "Unit_Price_USD": 4.50,
             "Price_Date": "2026-12-23",
             "URL": "https://www.taydaelectronics.com/1590bb-custom-drill-enclosure-service.html",
-            "Notes": "Base drill $4.50 (+~$3 cutout milling surcharge for W1 & W_USB). Coords in PACKAGES/03-Tayda-Enclosure-CNC-UV/TAYDA_DRILL_AND_UV_GUIDE.md. WARNING: Do NOT order A-5849 (Lawn Green 1590B)!",
+            "Notes": "Base drill $4.50 (+~$3 cutout milling surcharge for W1 & W_USB; 32 features < 40-pt Tayda base cap). Coords in PACKAGES/03-Tayda-Enclosure-CNC-UV/TAYDA_DRILL_AND_UV_GUIDE.md. WARNING: Do NOT order A-5849 (Lawn Green 1590B)!",
         },
         {
             "Section": sec,
@@ -195,7 +198,7 @@ def build_section_a_enclosure() -> list[dict[str, Any]]:
             "Unit_Price_USD": 0.63,
             "Price_Date": "2026-12-24",
             "URL": "https://www.mouser.com/en/ProductDetail/Hammond-Manufacturing/1590WMS100BK-EA?qs=sGAEpiMZZMug9GoBKXZ755hPkQV4%252BCR7Iq8mRp2xs4m17BYQbRjuiA%3D%3D",
-            "Notes": "Optional spare/upgrade (Tayda A-5164 already includes 4 lid screws). 100-pack alt: DigiKey HM3730-ND ($35.43) / Mouser 546-1590MS100BK.",
+            "Notes": "Optional spare/upgrade (Tayda A-5880 already includes 4 lid screws). 100-pack alt: DigiKey HM3730-ND ($35.43) / Mouser 546-1590MS100BK.",
         },
     ]
 
@@ -211,106 +214,74 @@ def build_section_b_3d() -> list[dict[str, Any]]:
             "Order_Qty": 1,
             "Manufacturer": "JLC3DP (Custom)",
             "MPN": "chassis.stl",
-            "Description": "PA12-HP Nylon MJF Dyed Black — 4x light baffles, Waveshare 18366 cradle, LED chimney, 9V cradle, 5x PCB standoffs",
+            "Description": "PA12-HP Nylon MJF Dyed Black — 5x encoder light baffles, ER-TFT024-3 glass cradle, LED chimney, 9V pocket, 4x UI + 5x Main standoffs",
             "Primary_Vendor": "JLCPCB 3D (JLC3DP)",
             "Vendor_SKU": "FAB/3D/chassis.stl",
             "Unit_Price_USD": None,
             "Price_Date": "",
             "URL": "https://jlc3dp.com/",
-            "Notes": "Combine with JLCPCB PCBA shipment. 100% opaque PA12-HP Dyed Black (or Black PETG FDM). Accepts 9x CNC Kitchen M2.5x4 heat-set inserts.",
+            "Notes": "Combine with JLCPCB PCBA shipment. 100% opaque PA12-HP Dyed Black (or Black PETG FDM). Accepts 9x CNC Kitchen M2.5x4 heat-set inserts (4x UI PCB UH1-UH4 + 5x Main PCB MH1-MH5).",
         },
         {
             "Section": sec,
-            "Item": "Rear LCD Retention Clamp Plate",
+            "Item": "Precision Rear LCD Spacer Frame",
             "Designators": "MECH_LCD_CLAMP",
             "Qty_Per_Pedal": 1,
             "Order_Qty": 1,
             "Manufacturer": "JLC3DP (Custom)",
             "MPN": "lcd-clamp.stl",
-            "Description": "PA12-HP Nylon MJF Dyed Black — 2.2mm rear clamp securing Waveshare 18366 via 4x M2.5x6 screws",
+            "Description": "PA12-HP Nylon MJF Dyed Black — 4.8mm C-frame spacer seating BuyDisplay ER-TFT024-3 glass against Unified UI PCB F.Cu w/ open FPC/ZIF bay",
             "Primary_Vendor": "JLCPCB 3D (JLC3DP)",
             "Vendor_SKU": "FAB/3D/lcd-clamp.stl",
             "Unit_Price_USD": None,
             "Price_Date": "",
             "URL": "https://jlc3dp.com/",
-            "Notes": "Order in PA12-HP Dyed Black alongside chassis.stl (live JLC3DP quote at upload).",
+            "Notes": "Order in PA12-HP Dyed Black alongside chassis.stl (live JLC3DP quote at upload). Sandwiched cleanly between ER-TFT024-3 glass back & UI PCB F.Cu.",
         },
         {
             "Section": sec,
-            "Item": "Main Encoder RGB Light Collector (Glossy)",
-            "Designators": "OPT_COL_MAIN",
-            "Qty_Per_Pedal": 1,
-            "Order_Qty": 1,
+            "Item": "Unified Encoder RGB Light Collectors (Glossy)",
+            "Designators": "OPT_COL_M, OPT_COL_P1..P4",
+            "Qty_Per_Pedal": 5,
+            "Order_Qty": 5,
             "Manufacturer": "JLC3DP (Custom)",
-            "MPN": "rgb-collector-main.stl",
-            "Description": "8001 Transparent Resin SLA (Sanded + Clear Oil Spray) — 4-leg high-TIR internal light collector for ENC0",
+            "MPN": "rgb-collector.stl",
+            "Description": "8001 Transparent Resin SLA (Sanded + Clear Oil Spray) — Unified 4-leg high-TIR internal light collector shared across all 5 knobs (ENC0 + ENC1-4)",
             "Primary_Vendor": "JLCPCB 3D (JLC3DP)",
-            "Vendor_SKU": "FAB/3D/rgb-collector-main.stl",
+            "Vendor_SKU": "FAB/3D/rgb-collector.stl",
             "Unit_Price_USD": None,
             "Price_Date": "",
             "URL": "https://jlc3dp.com/",
-            "Notes": "FINISH CRITICAL: Sanded + Clear Oil Spray for clear TIR piping. (Combined 1-plate proto alt: FAB/3D/rgb-optics-plate.stl).",
+            "Notes": "FINISH CRITICAL: Sanded + Clear Oil Spray for glossy TIR piping. Single unified size for all 5 knobs! (Combined 10-shell 1-plate shortcut: FAB/3D/rgb-optics-plate.stl).",
         },
         {
             "Section": sec,
-            "Item": "Param Encoder RGB Light Collectors (Glossy)",
-            "Designators": "OPT_COL_P1..P3",
-            "Qty_Per_Pedal": 3,
-            "Order_Qty": 3,
+            "Item": "Unified 360° RGB Halo Diffuser Rings (Matte Frost)",
+            "Designators": "OPT_HALO_M, OPT_HALO_P1..P4",
+            "Qty_Per_Pedal": 5,
+            "Order_Qty": 5,
             "Manufacturer": "JLC3DP (Custom)",
-            "MPN": "rgb-collector-param.stl",
-            "Description": "8001 Transparent Resin SLA (Sanded + Clear Oil Spray) — 4-leg high-TIR internal light collectors for ENC1-3",
+            "MPN": "rgb-halo.stl",
+            "Description": "8001 Transparent Resin SLA (Sanded Matte ONLY — NO Clear Oil!) — Unified Ø18.2mm top V-prism diffuser halo shared across all 5 knobs",
             "Primary_Vendor": "JLCPCB 3D (JLC3DP)",
-            "Vendor_SKU": "FAB/3D/rgb-collector-param.stl",
+            "Vendor_SKU": "FAB/3D/rgb-halo.stl",
             "Unit_Price_USD": None,
             "Price_Date": "",
             "URL": "https://jlc3dp.com/",
-            "Notes": "FINISH CRITICAL: Sanded + Clear Oil Spray for clear TIR piping.",
-        },
-        {
-            "Section": sec,
-            "Item": "Main Encoder 360° RGB Halo Ring (Matte Frost)",
-            "Designators": "OPT_HALO_MAIN",
-            "Qty_Per_Pedal": 1,
-            "Order_Qty": 1,
-            "Manufacturer": "JLC3DP (Custom)",
-            "MPN": "rgb-halo-main.stl",
-            "Description": "8001 Transparent Resin SLA (Sanded Matte ONLY — NO Clear Oil!) — Ø25mm top V-prism diffuser halo for ENC0",
-            "Primary_Vendor": "JLCPCB 3D (JLC3DP)",
-            "Vendor_SKU": "FAB/3D/rgb-halo-main.stl",
-            "Unit_Price_USD": None,
-            "Price_Date": "",
-            "URL": "https://jlc3dp.com/",
-            "Notes": "FINISH CRITICAL: Order Matte/Sanded ONLY — NO Clear Oil Spray! Frosted matte surface gives seamless 360° diffuse glow.",
-        },
-        {
-            "Section": sec,
-            "Item": "Param Encoder 360° RGB Halo Rings (Matte Frost)",
-            "Designators": "OPT_HALO_P1..P3",
-            "Qty_Per_Pedal": 3,
-            "Order_Qty": 3,
-            "Manufacturer": "JLC3DP (Custom)",
-            "MPN": "rgb-halo-param.stl",
-            "Description": "8001 Transparent Resin SLA (Sanded Matte ONLY — NO Clear Oil!) — Ø18mm top V-prism diffuser halos for ENC1-3",
-            "Primary_Vendor": "JLCPCB 3D (JLC3DP)",
-            "Vendor_SKU": "FAB/3D/rgb-halo-param.stl",
-            "Unit_Price_USD": None,
-            "Price_Date": "",
-            "URL": "https://jlc3dp.com/",
-            "Notes": "FINISH CRITICAL: Order Matte/Sanded ONLY — NO Clear Oil Spray! Prototype 1-plate shortcut: FAB/3D/rgb-optics-plate.stl.",
+            "Notes": "FINISH CRITICAL: Order Matte/Sanded ONLY — NO Clear Oil Spray! Single unified size for all 5 knobs! (Combined 10-shell 1-plate shortcut: FAB/3D/rgb-optics-plate.stl).",
         },
     ]
 
 
 def build_pcb_sections(sch_bom: dict[str, list[dict[str, Any]]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Generate Section C (Main PCB JLCPCB PCBA) and Section D (UI PCB JLCPCB PCBA)."""
+    """Generate Section C (Main PCB JLCPCB PCBA) and Section D (Unified UI PCB JLCPCB PCBA)."""
     sec_c = "C. Pre-Populated Main PCB (4-Layer JLCPCB PCBA)"
-    sec_d = "D. Pre-Populated Top UI PCB (2-Layer JLCPCB PCBA)"
+    sec_d = "D. Pre-Populated Unified UI PCB (2-Layer Top-Only JLCPCB PCBA)"
 
     main_rows: list[dict[str, Any]] = [
         {
             "Section": sec_c,
-            "Item": "Main PCB Fabrication + Top SMT Assembly",
+            "Item": "Main PCB Fabrication + Single-Sided Top SMT Assembly",
             "Designators": "PCB_MAIN",
             "Qty_Per_Pedal": 1,
             "Order_Qty": 5,
@@ -322,25 +293,25 @@ def build_pcb_sections(sch_bom: dict[str, list[dict[str, Any]]]) -> tuple[list[d
             "Unit_Price_USD": None,
             "Price_Date": "",
             "URL": "https://jlcpcb.com/",
-            "Notes": "Upload scentless-apprentice-main-gerbers.zip + pcba/JLCPCB_BOM_main.csv + pcba/JLCPCB_CPL_main.csv (Top-side PCBA). U6 (ESP32-A1S V2.3) is DNP and hand-reflowed after receipt.",
+            "Notes": "Upload scentless-apprentice-main-gerbers.zip + pcba/JLCPCB_BOM_main.csv + pcba/JLCPCB_CPL_main.csv (Top-Side PCBA ONLY: 105 Top / 0 Bottom). U6 (ESP32-A1S V2.3) is DNP and hand-reflowed after receipt.",
         }
     ]
     ui_rows: list[dict[str, Any]] = [
         {
             "Section": sec_d,
-            "Item": "UI PCB Fabrication + Both-Sides SMT Assembly",
+            "Item": "Unified UI PCB Fabrication + Single-Sided Top SMT Assembly",
             "Designators": "PCB_UI",
             "Qty_Per_Pedal": 1,
             "Order_Qty": 5,
             "Manufacturer": "JLCPCB",
             "MPN": "scentless-apprentice-ui",
-            "Description": "2-Layer FR4, 1.6mm, Matte Black w/ White Silkscreen, 82.0x24.0mm (5-board fab MOQ / 2-board Both-Sides PCBA min)",
+            "Description": "2-Layer FR4, 1.6mm, Matte Black w/ White Silkscreen, 82.0x69.5mm (5-board fab MOQ / 2-board Top-Only PCBA min)",
             "Primary_Vendor": "JLCPCB",
             "Vendor_SKU": "FAB/PCB/ui",
             "Unit_Price_USD": None,
             "Price_Date": "",
             "URL": "https://jlcpcb.com/",
-            "Notes": "Upload scentless-apprentice-ui-gerbers.zip + pcba/JLCPCB_BOM_ui.csv + pcba/JLCPCB_CPL_ui.csv (Both-Sides PCBA: 54 Top + 2 Bottom U1/C1). Hand-solder SW1-SW4 (F.Cu) & J1 B8B-PH-K-S (B.Cu facing down) after receipt.",
+            "Notes": "Upload scentless-apprentice-ui-gerbers.zip + pcba/JLCPCB_BOM_ui.csv + pcba/JLCPCB_CPL_ui.csv (100% SINGLE-SIDED TOP PCBA: 75 Top / 0 Bottom incl. 20x SK6812-EC20, TCA9555PWR, Hirose FH12-50S-0.5SH ZIF, AO3400A). Hand-solder SW1-SW4 smooth + SW5 clicky (F.Cu) & J1/J2 B8B-PH-K-S (B.Cu facing down).",
         }
     ]
 
@@ -405,99 +376,83 @@ def build_section_e_offboard() -> list[dict[str, Any]]:
         },
         {
             "Section": sec,
-            "Item": "2.4\" SPI ILI9341 TFT LCD Module (w/ PH2.0 Cable)",
+            "Item": "2.4\" SPI ILI9341 Bare-Glass TFT LCD (No Touch)",
             "Designators": "LCD1",
             "Qty_Per_Pedal": 1,
             "Order_Qty": 1,
-            "Manufacturer": "Waveshare",
-            "MPN": "18366",
-            "Description": "Waveshare 2.4inch LCD Display Module, 240x320 RGB, 4-Wire SPI (ILI9341), 70.5x43.3mm, incl. 8-pin PH2.0 cable",
-            "Primary_Vendor": "Waveshare",
-            "Vendor_SKU": "18366",
-            "Unit_Price_USD": 10.99,
+            "Manufacturer": "BuyDisplay / EastRising",
+            "MPN": "ER-TFT024-3",
+            "Description": "BuyDisplay ER-TFT024-3 2.4\" 240x320 TFT LCD Bare Glass, ILI9341 4-Wire SPI, 50-Pin 0.5mm FPC, 42.72x59.26x2.60mm (SELECT: No Touch Panel)",
+            "Primary_Vendor": "BuyDisplay",
+            "Vendor_SKU": "ER-TFT024-3 (No Touch)",
+            "Unit_Price_USD": 5.31,
             "Price_Date": "2026-12-24",
-            "URL": "https://www.waveshare.com/2.4inch-lcd-module.htm",
-            "Notes": "Included 8-pin PH2.0 cable plugs directly into Main PCB J4 (S8B-PH-SM4-TB). Mounts in chassis.stl cradle behind lcd-clamp.stl.",
+            "URL": "https://www.buydisplay.com/color-2-4-inch-tft-lcd-module-display-touch-panel-240x320-dot-serial-spi",
+            "Notes": "CRITICAL: Select 'No Touch Panel' ($5.31)! 50-pin FPC folds gently 180° around +Z glass edge into UI PCB J3 (Hirose FH12-50S-0.5SH C202116) with conductors facing DOWN (Pin 1 at Heel-Top).",
         },
         {
             "Section": sec,
             "Item": "Main Rotary Encoder (Clicky 24-Detent + Push SW)",
-            "Designators": "SW1 (UI DNP)",
+            "Designators": "SW5 (UI DNP)",
             "Qty_Per_Pedal": 1,
             "Order_Qty": 1,
             "Manufacturer": "Bourns Inc.",
             "MPN": "PEC11R-4220F-S0024",
-            "Description": "Rotary Encoder 24 Detents / 24 PPR w/ SPST-NO Push Switch, 20mm D-flat 6mm shaft, LB=7.0mm M7 bushing",
+            "Description": "Rotary Encoder 24 Detents / 24 PPR w/ SPST-NO Push Switch, 20mm D-flat 6mm shaft, LB=7.0mm M7 bushing (Left of LCD = ENC0 MAIN)",
             "Primary_Vendor": "DigiKey",
             "Vendor_SKU": "PEC11R-4220F-S0024-ND",
             "Unit_Price_USD": 2.69,
             "Price_Date": "2026-12-23",
             "URL": "https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4220F-S0024/4499660",
-            "Notes": "Mouser alt: 652-PEC11R-4220F-S24. Hand-solder onto UI PCB F.Cu (SW1). LB=7.0mm clears 2.4mm lid + halo ring.",
+            "Notes": "Mouser alt: 652-PEC11R-4220F-S24. Hand-solder onto UI PCB F.Cu (SW5, left of LCD). LB=7.0mm clears 2.4mm lid + halo ring.",
         },
         {
             "Section": sec,
             "Item": "Param Rotary Encoders (Smooth 0-Detent + Push SW)",
-            "Designators": "SW2, SW3, SW4 (UI DNP)",
-            "Qty_Per_Pedal": 3,
-            "Order_Qty": 3,
+            "Designators": "SW1, SW2, SW3, SW4 (UI DNP)",
+            "Qty_Per_Pedal": 4,
+            "Order_Qty": 4,
             "Manufacturer": "Bourns Inc.",
             "MPN": "PEC11R-4020F-S0024",
-            "Description": "Rotary Encoder 0 Detents (Smooth) / 24 PPR w/ SPST-NO Push Switch, 20mm D-flat 6mm shaft, LB=7.0mm M7 bushing",
+            "Description": "Rotary Encoder 0 Detents (Smooth) / 24 PPR w/ SPST-NO Push Switch, 20mm D-flat 6mm shaft, LB=7.0mm M7 bushing (Top Row = ENC1-4 P1-P4)",
             "Primary_Vendor": "DigiKey",
             "Vendor_SKU": "PEC11R-4020F-S0024-ND",
             "Unit_Price_USD": 2.64,
             "Price_Date": "2026-12-23",
             "URL": "https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4020F-S0024/4499667",
-            "Notes": "Mouser alt: 652-PEC11R-4020F-S24 ($2.28 live 2026-12-24). Hand-solder onto UI PCB F.Cu (SW2-SW4).",
+            "Notes": "Mouser alt: 652-PEC11R-4020F-S24 ($2.28 live 2026-12-24). Hand-solder onto UI PCB F.Cu (SW1-SW4 across top row).",
         },
         {
             "Section": sec,
-            "Item": "Main Knob — \"The Void\" 20mm Matte Black Aluminum",
-            "Designators": "KNOB_MAIN",
-            "Qty_Per_Pedal": 1,
-            "Order_Qty": 1,
-            "Manufacturer": "Love My Switches",
-            "MPN": "The Void (20mm Matte Black)",
-            "Description": "Solid Machined Sandblasted Matte Black Aluminum Knob, 20.0mm OD x 12.5mm H, 1/4\" smooth bore, NO indicator",
-            "Primary_Vendor": "Love My Switches",
-            "Vendor_SKU": "The Void 20mm Matte Black",
-            "Unit_Price_USD": 2.65,
-            "Price_Date": "2026-12-23",
-            "URL": "https://lovemyswitches.com/no-indicator-aluminum-knob-the-void-1-4-smooth-shaft-20mm/",
-            "Notes": "Indicator-less for endless 360° MAIN encoder; pairs with Ø25mm RGB halo.",
-        },
-        {
-            "Section": sec,
-            "Item": "Param Knobs — \"The Pantherkill\" 15mm Matte Black",
-            "Designators": "KNOB_P1, KNOB_P2, KNOB_P3",
-            "Qty_Per_Pedal": 3,
-            "Order_Qty": 3,
+            "Item": "Matching Knobs — \"The Pantherkill\" 15mm Matte Black (All 5)",
+            "Designators": "KNOB_MAIN, KNOB_P1..P4",
+            "Qty_Per_Pedal": 5,
+            "Order_Qty": 5,
             "Manufacturer": "Love My Switches",
             "MPN": "The Pantherkill (15mm Matte Black)",
-            "Description": "Solid Machined Sandblasted Matte Black Aluminum Knob, 14.9mm OD x 12.7mm H, 1/4\" smooth bore",
+            "Description": "Solid Machined Sandblasted Matte Black Aluminum Knob, 14.9mm OD x 12.7mm H, 1/4\" smooth bore (5 matching knobs for MAIN + P1-P4)",
             "Primary_Vendor": "Love My Switches",
             "Vendor_SKU": "The Pantherkill 15mm Matte Black",
             "Unit_Price_USD": 2.35,
-            "Price_Date": "2026-12-23",
+            "Price_Date": "2026-12-24",
             "URL": "https://lovemyswitches.com/sandblasted-black-aluminum-knob-the-pantherkill-1-4-smooth-shaft-15mm-od/",
-            "Notes": "Matches sandblasted matte black finish of 'The Void'; pairs with Ø18mm RGB halos.",
+            "Notes": "Live verified $2.35 ea (HTTP 200). Unified across all 5 knobs (MAIN + P1-P4); pairs with 5x unified Ø18.2mm frosted RGB halos.",
         },
         {
             "Section": sec,
             "Item": "Brass Shaft Adapter Sleeves (6.0mm -> 1/4\")",
-            "Designators": "SLV1..SLV4",
-            "Qty_Per_Pedal": 4,
-            "Order_Qty": 4,
+            "Designators": "SLV1..SLV5",
+            "Qty_Per_Pedal": 5,
+            "Order_Qty": 5,
             "Manufacturer": "Love My Switches",
             "MPN": "6.0mm-to-1/4in Brass Sleeve",
             "Description": "Split Brass Potentiometer Adapter Sleeve (6.0mm ID to 6.35mm / 1/4\" OD)",
             "Primary_Vendor": "Love My Switches",
             "Vendor_SKU": "6.0mm to 1/4in Brass Sleeve",
             "Unit_Price_USD": 0.54,
-            "Price_Date": "2026-12-23",
+            "Price_Date": "2026-12-24",
             "URL": "https://lovemyswitches.com/potentiometer-adapter-sleeve-6-0mm-knurled-shaft-to-1-4-shaft-adapter/",
-            "Notes": "MANDATORY for wobble-free concentric mounting of 1/4\" LMS knobs on 6.0mm Bourns PEC11R shafts.",
+            "Notes": "MANDATORY for wobble-free concentric mounting of all 5x 1/4\" LMS knobs on 6.0mm Bourns PEC11R shafts.",
         },
         {
             "Section": sec,
@@ -635,13 +590,13 @@ def build_section_e_offboard() -> list[dict[str, Any]]:
             "Order_Qty": 100,
             "Manufacturer": "CNC Kitchen",
             "MPN": "TC-M2,5x4",
-            "Description": "Lead-Free Double-Knurled Brass Heat-Set Inserts M2.5 x 4.0mm (100-pack; uses 5x Main PCB + 4x LCD Clamp = 9/pedal)",
+            "Description": "Lead-Free Double-Knurled Brass Heat-Set Inserts M2.5 x 4.0mm (100-pack; uses 5x Main PCB MH1-MH5 + 4x Unified UI PCB UH1-UH4 = 9/pedal)",
             "Primary_Vendor": "Printed Solid",
             "Vendor_SKU": "TC-M2,5x4 (100-Pack)",
             "Unit_Price_USD": 0.1299,
             "Price_Date": "2026-12-23",
             "URL": "https://www.printedsolid.com/products/cnc-kitchen-threaded-insert?variant=40670885675093",
-            "Notes": "100-pack MOQ = $12.99 upfront ($1.17 amortized/pedal). Matches exact 9 Ø3.6mm pilot holes in FAB/3D/chassis.stl.",
+            "Notes": "100-pack MOQ = $12.99 upfront ($1.17 amortized/pedal). Matches exact 9 Ø3.6mm pilot holes in FAB/3D/chassis.stl (4x UI PCB + 5x Main PCB).",
         },
         {
             "Section": sec,
@@ -651,13 +606,13 @@ def build_section_e_offboard() -> list[dict[str, Any]]:
             "Order_Qty": 10,
             "Manufacturer": "Keystone Electronics",
             "MPN": "29301",
-            "Description": "M2.5 x 0.45 Pan Head Machine Screw, 6.0mm Length Below Head, Ø4.8mm Head, Zinc-Plated Steel (5x Main + 4x LCD + 1 spare)",
+            "Description": "M2.5 x 0.45 Pan Head Machine Screw, 6.0mm Length Below Head, Ø4.8mm Head, Zinc-Plated Steel (5x Main + 4x UI PCB + 1 spare)",
             "Primary_Vendor": "DigiKey",
             "Vendor_SKU": "36-29301-ND",
             "Unit_Price_USD": 0.232,
             "Price_Date": "2026-12-24",
             "URL": "https://www.digikey.com/en/products/detail/keystone-electronics/29301/1532984",
-            "Notes": "DigiKey qty-10 price = $0.232/ea ($2.32/10; qty 1 = $0.31). 6mm is exact for BOTH Main PCB (1.6+4mm) & lcd-clamp.stl (2.2+4mm) — DO NOT use 12mm screws (bottoms out on ceiling!). SS alt: McMaster 92005A066.",
+            "Notes": "DigiKey qty-10 price = $0.232/ea ($2.32/10; qty 1 = $0.31). 6mm is exact for BOTH Main PCB (1.6+4.4mm) & Unified UI PCB (1.6+4.4mm) — DO NOT use longer screws! SS alt: McMaster 92005A066.",
         },
         {
             "Section": sec,
@@ -677,29 +632,29 @@ def build_section_e_offboard() -> list[dict[str, Any]]:
         },
         {
             "Section": sec,
-            "Item": "JST-PH 8-Pin Vertical Header (UI PCB J1 B.Cu)",
-            "Designators": "J1 (UI DNP)",
-            "Qty_Per_Pedal": 1,
-            "Order_Qty": 1,
+            "Item": "JST-PH 8-Pin Vertical Headers (UI PCB J1 & J2 B.Cu)",
+            "Designators": "J1, J2 (UI DNP)",
+            "Qty_Per_Pedal": 2,
+            "Order_Qty": 2,
             "Manufacturer": "JST Sales America Inc.",
             "MPN": "B8B-PH-K-S(LF)(SN)",
-            "Description": "JST-PH 8-Pos 2.00mm Vertical Through-Hole Male Header (Hand-Soldered on UI PCB Bottom Side B.Cu)",
+            "Description": "JST-PH 8-Pos 2.00mm Vertical Through-Hole Male Header (Hand-Soldered on UI PCB Bottom Side B.Cu for UI Bus J1 & LCD SPI J2)",
             "Primary_Vendor": "DigiKey",
             "Vendor_SKU": "455-1710-ND",
             "Unit_Price_USD": 0.35,
             "Price_Date": "2026-12-24",
             "URL": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/B8B-PH-K-S/926617",
-            "Notes": "CRITICAL: Solder on BOTTOM side (B.Cu) of UI PCB pointing downward to mate straight 1:1 with Main PCB J5!",
+            "Notes": "CRITICAL: Solder BOTH J1 & J2 on BOTTOM side (B.Cu) of Unified UI PCB pointing downward to mate straight 1:1 with Main PCB J5 & J4!",
         },
         {
             "Section": sec,
-            "Item": "JST-PH 8-Pin Cable Housings (Main J5 <-> UI J1)",
-            "Designators": "CBL_UI_1, CBL_UI_2",
-            "Qty_Per_Pedal": 2,
-            "Order_Qty": 2,
+            "Item": "JST-PH 8-Pin Cable Housings (Main J5<->UI J1 & J4<->UI J2)",
+            "Designators": "CBL_UI_1..2, CBL_LCD_1..2",
+            "Qty_Per_Pedal": 4,
+            "Order_Qty": 4,
             "Manufacturer": "TE Connectivity / JST",
             "MPN": "1735447-8",
-            "Description": "8-Pos 2.00mm Receptacle Housing (DigiKey In-Stock Direct Sub for Backordered JST PHR-8)",
+            "Description": "8-Pos 2.00mm Receptacle Housing (2x for UI Bus J5<->J1 + 2x for LCD SPI J4<->J2; DigiKey In-Stock Direct Sub for Backordered JST PHR-8)",
             "Primary_Vendor": "DigiKey",
             "Vendor_SKU": "A100025-ND",
             "Unit_Price_USD": 0.14,
@@ -726,18 +681,18 @@ def build_section_e_offboard() -> list[dict[str, Any]]:
         {
             "Section": sec,
             "Item": "JST-PH Pre-Crimped 24AWG Jumper Leads (4\" / 102mm)",
-            "Designators": "W_PH1..W_PH10",
-            "Qty_Per_Pedal": 9,
-            "Order_Qty": 10,
+            "Designators": "W_PH1..W_PH18",
+            "Qty_Per_Pedal": 17,
+            "Order_Qty": 18,
             "Manufacturer": "JST Sales America Inc.",
             "MPN": "ASPHSPH24K102",
-            "Description": "Double-Ended JST-PH Pre-Crimped 24AWG UL1007 Black Leads 4\" (8x for J5<->UI J1 + 1x cut for J6 FS + 1 spare)",
+            "Description": "Double-Ended JST-PH Pre-Crimped 24AWG UL1007 Black Leads 4\" (8x J5<->UI J1 + 8x J4<->UI J2 + 1x cut for J6 FS + 1 spare = 36 contacts)",
             "Primary_Vendor": "DigiKey",
             "Vendor_SKU": "455-3358-ND",
             "Unit_Price_USD": 0.40,
             "Price_Date": "2026-12-24",
             "URL": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASPHSPH24K102/9918854",
-            "Notes": "Zero crimping! Mouser alt: 306-ASPHSPH24K102 ($0.40) or 2\" ultra-short 306-ASPHSPH24K51 ($0.54).",
+            "Notes": "Zero crimping! Each double-ended lead carries 2 crimped PH contacts (16 double-ended leads = 32 contacts for BOTH 8-pin inter-board cables!). Mouser alt: 306-ASPHSPH24K102 ($0.40) or 2\" 306-ASPHSPH24K51 ($0.54).",
         },
         {
             "Section": sec,
@@ -753,7 +708,7 @@ def build_section_e_offboard() -> list[dict[str, Any]]:
             "Unit_Price_USD": 0.20,
             "Price_Date": "2026-12-24",
             "URL": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-5/1125486",
-            "Notes": "Pinout per FAB/PCB/PINOUT.md: 1=DC_9V_POS, 2=GND, 3=BAT_POS, 4=BAT_NEG_SW, 5=GND.",
+            "Notes": "Pinout per FAB/PCB/PINOUT.md: 1=VIN_RAW_IN (+9V sleeve), 2=BAT_SW_POS (DC NC lug), 3=GND (center pin), 4=BAT_SW_POS (Bat Red +), 5=BAT_NEG (Bat Black - -> J3 Pin 2).",
         },
         {
             "Section": sec,
@@ -817,7 +772,7 @@ def build_section_e_offboard() -> list[dict[str, Any]]:
             "Unit_Price_USD": 15.01,
             "Price_Date": "2026-12-24",
             "URL": "https://www.digikey.com/en/products/detail/remington-industries/24UL1007STRRED25/11613788",
-            "Notes": "Optional workshop supply (skip if you already have 22-24 AWG wire; pre-crimped PH/XH leads already wire J1, J3, J5, J6, J7). Black spool: 2328-24UL1007STRBLA25-ND.",
+            "Notes": "Optional workshop supply (skip if you already have 22-24 AWG wire; pre-crimped PH/XH leads already wire J1, J3, J4, J5, J6, J7). Black spool: 2328-24UL1007STRBLA25-ND.",
         },
     ]
 
@@ -826,30 +781,30 @@ def build_section_e_offboard() -> list[dict[str, Any]]:
 # Distributor Upload Carts (100% live-verified SKUs ONLY!)
 # ---------------------------------------------------------------------------
 DIGIKEY_CART: list[dict[str, Any]] = [
-    {"dk_pn": "PEC11R-4220F-S0024-ND", "mpn": "PEC11R-4220F-S0024", "qty": 1, "ref": "UI_SW1_ENC0_MAIN", "desc": "Bourns 24-Detent Clicky Rotary Encoder + SW (20mm D-shaft)", "price": 2.69, "url": "https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4220F-S0024/4499660"},
-    {"dk_pn": "PEC11R-4020F-S0024-ND", "mpn": "PEC11R-4020F-S0024", "qty": 3, "ref": "UI_SW2-SW4_ENC1-3_PARAMS", "desc": "Bourns 0-Detent Smooth Rotary Encoder + SW (20mm D-shaft)", "price": 2.64, "url": "https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4020F-S0024/4499667"},
+    {"dk_pn": "PEC11R-4220F-S0024-ND", "mpn": "PEC11R-4220F-S0024", "qty": 1, "ref": "UI_SW5_ENC0_MAIN", "desc": "Bourns 24-Detent Clicky Rotary Encoder + SW (20mm D-shaft, Left of LCD)", "price": 2.69, "url": "https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4220F-S0024/4499660"},
+    {"dk_pn": "PEC11R-4020F-S0024-ND", "mpn": "PEC11R-4020F-S0024", "qty": 4, "ref": "UI_SW1-SW4_ENC1-4_PARAMS", "desc": "Bourns 0-Detent Smooth Rotary Encoder + SW (20mm D-shaft, Top Row P1-P4)", "price": 2.64, "url": "https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4020F-S0024/4499667"},
     {"dk_pn": "492-1308-ND", "mpn": "PLP5-2-750", "qty": 1, "ref": "LP1_ACT_LED_LIGHTPIPE_19MM", "desc": "Bivar Clear Rigid Light Pipe 19.05mm (0.750in), 5mm Lens", "price": 1.33, "url": "https://www.digikey.com/en/products/detail/bivar-inc/PLP5-2-750/2407218"},
     {"dk_pn": "36-233-ND", "mpn": "233", "qty": 1, "ref": "BAT_SNAP_9V_KEYSTONE_233", "desc": "Keystone 9V Battery Snap Strap w/ 6in Leads", "price": 0.69, "url": "https://www.digikey.com/en/products/detail/keystone-electronics/233/68726"},
     {"dk_pn": "N145-ND", "mpn": "EN22", "qty": 1, "ref": "BAT1_9V_ALKALINE_ENERGIZER", "desc": "Energizer Industrial 9V Alkaline Battery", "price": 3.53, "url": "https://www.digikey.com/en/products/detail/energizer-battery-company/EN22/704825"},
-    {"dk_pn": "455-1710-ND", "mpn": "B8B-PH-K-S", "qty": 1, "ref": "UI_J1_PH8_BCU_HEADER", "desc": "JST-PH 8-Pin 2.0mm Vertical TH Header (UI PCB B.Cu)", "price": 0.35, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/B8B-PH-K-S/926617"},
-    {"dk_pn": "A100025-ND", "mpn": "1735447-8", "qty": 2, "ref": "CBL_MAIN_J5_TO_UI_J1_PH8_HSG", "desc": "TE 8-Pos 2.0mm PH-Compatible Housing (Stocked Sub for JST PHR-8)", "price": 0.14, "url": "https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1735447-8/2077930"},
+    {"dk_pn": "455-1710-ND", "mpn": "B8B-PH-K-S", "qty": 2, "ref": "UI_J1_J2_PH8_BCU_HEADERS", "desc": "JST-PH 8-Pin 2.0mm Vertical TH Header (UI PCB B.Cu: J1 UI Bus & J2 LCD SPI)", "price": 0.35, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/B8B-PH-K-S/926617"},
+    {"dk_pn": "A100025-ND", "mpn": "1735447-8", "qty": 4, "ref": "CBL_MAIN_J4J5_TO_UI_J1J2_PH8_HSG", "desc": "TE 8-Pos 2.0mm PH-Compatible Housing (4x for 2x inter-board cables; sub for PHR-8)", "price": 0.14, "url": "https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1735447-8/2077930"},
     {"dk_pn": "455-1165-ND", "mpn": "PHR-2", "qty": 1, "ref": "CBL_MAIN_J6_FOOTSWITCH_PH2_HSG", "desc": "JST-PH 2-Pin 2.0mm Receptacle Housing (Footswitch)", "price": 0.10, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/PHR-2/608607"},
-    {"dk_pn": "455-3358-ND", "mpn": "ASPHSPH24K102", "qty": 10, "ref": "CBL_PH_PRECRIMP_4IN_8UI_1FS_1SPARE", "desc": "JST-PH Pre-Crimped 24AWG Double-Ended Leads 4in (8 UI + 1 FS cut + 1 spare)", "price": 0.40, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASPHSPH24K102/9918854"},
+    {"dk_pn": "455-3358-ND", "mpn": "ASPHSPH24K102", "qty": 18, "ref": "CBL_PH_PRECRIMP_4IN_16UILCD_1FS_1SPARE", "desc": "JST-PH Pre-Crimped 24AWG Double-Ended Leads 4in (8 UI + 8 LCD + 1 FS cut + 1 spare)", "price": 0.40, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASPHSPH24K102/9918854"},
     {"dk_pn": "455-2268-ND", "mpn": "XHP-5", "qty": 1, "ref": "CBL_MAIN_J1_PWR_XH5_HSG", "desc": "JST-XH 5-Pin 2.5mm Receptacle Housing (9V DC & Battery)", "price": 0.20, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-5/1125486"},
     {"dk_pn": "455-2219-ND", "mpn": "XHP-3", "qty": 1, "ref": "CBL_MAIN_J3_IN_TRS_XH3_HSG", "desc": "JST-XH 3-Pin 2.5mm Receptacle Housing (Input TRS Jack)", "price": 0.10, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-3/1651017"},
     {"dk_pn": "455-2266-ND", "mpn": "XHP-2", "qty": 1, "ref": "CBL_MAIN_J7_OUT_TS_XH2_HSG", "desc": "JST-XH 2-Pin 2.5mm Receptacle Housing (Output TS Jack)", "price": 0.10, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-2/555485"},
     {"dk_pn": "455-3240-ND", "mpn": "ASXHSXH22K152", "qty": 6, "ref": "CBL_XH_PRECRIMP_6IN_CUT_HALF_10LEADS_2SPARE", "desc": "JST-XH Pre-Crimped 22AWG Double-Ended Leads 6in (cut in half = 12 leads)", "price": 0.77, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASXHSXH22K152/6684931"},
-    {"dk_pn": "36-29301-ND", "mpn": "29301", "qty": 10, "ref": "SCR_M25X6_5MAIN_4LCD_1SPARE", "desc": "Keystone M2.5 x 6mm Pan Head Steel Machine Screw (5 Main + 4 LCD + 1 spare)", "price": 0.232, "url": "https://www.digikey.com/en/products/detail/keystone-electronics/29301/1532984"},
+    {"dk_pn": "36-29301-ND", "mpn": "29301", "qty": 10, "ref": "SCR_M25X6_5MAIN_4UI_1SPARE", "desc": "Keystone M2.5 x 6mm Pan Head Steel Machine Screw (5 Main + 4 UI PCB + 1 spare)", "price": 0.232, "url": "https://www.digikey.com/en/products/detail/keystone-electronics/29301/1532984"},
     {"dk_pn": "RP968-ND", "mpn": "RBS-1BK", "qty": 4, "ref": "FEET1-4_RUBBER_BUMPER_0.5IN_MOQ1", "desc": "Essentra 0.50in Black Cylindrical Rubber Bumper Feet (MOQ 1)", "price": 0.23, "url": "https://www.digikey.com/en/products/detail/essentra-components/RBS-1BK/1539581"},
 ]
 
 MOUSER_CART: list[dict[str, Any]] = [
-    {"mouser_pn": "652-PEC11R-4220F-S24", "mpn": "PEC11R-4220F-S0024", "qty": 1, "ref": "UI_SW1_ENC0_MAIN", "desc": "Bourns 24-Detent Clicky Rotary Encoder + SW (20mm D-shaft)", "price": None, "url": "https://www.mouser.com/en/ProductDetail/Bourns/PEC11R-4220F-S0024?qs=Zq5ylnUbLm6NGsQdib%2Ffbw%3D%3D"},
-    {"mouser_pn": "652-PEC11R-4020F-S24", "mpn": "PEC11R-4020F-S0024", "qty": 3, "ref": "UI_SW2-SW4_ENC1-3_PARAMS", "desc": "Bourns 0-Detent Smooth Rotary Encoder + SW (20mm D-shaft)", "price": 2.28, "url": "https://www.mouser.com/en/ProductDetail/Bourns/PEC11R-4020F-S0024?qs=Zq5ylnUbLm5frc1t%252B4GcTQ%3D%3D"},
+    {"mouser_pn": "652-PEC11R-4220F-S24", "mpn": "PEC11R-4220F-S0024", "qty": 1, "ref": "UI_SW5_ENC0_MAIN", "desc": "Bourns 24-Detent Clicky Rotary Encoder + SW (20mm D-shaft, Left of LCD)", "price": None, "url": "https://www.mouser.com/en/ProductDetail/Bourns/PEC11R-4220F-S0024?qs=Zq5ylnUbLm6NGsQdib%2Ffbw%3D%3D"},
+    {"mouser_pn": "652-PEC11R-4020F-S24", "mpn": "PEC11R-4020F-S0024", "qty": 4, "ref": "UI_SW1-SW4_ENC1-4_PARAMS", "desc": "Bourns 0-Detent Smooth Rotary Encoder + SW (20mm D-shaft, Top Row P1-P4)", "price": 2.28, "url": "https://www.mouser.com/en/ProductDetail/Bourns/PEC11R-4020F-S0024?qs=Zq5ylnUbLm5frc1t%252B4GcTQ%3D%3D"},
     {"mouser_pn": "749-PLP5-2-750", "mpn": "PLP5-2-750", "qty": 1, "ref": "LP1_ACT_LED_LIGHTPIPE_19MM", "desc": "Bivar Clear Rigid Light Pipe 19.05mm (0.750in), 5mm Lens", "price": None, "url": "https://www.mouser.com/ProductDetail/Bivar/PLP5-2-750?qs=6qR8IwHvvodJcjz2YNlc0A%3D%3D"},
     {"mouser_pn": "534-233", "mpn": "233", "qty": 1, "ref": "BAT_SNAP_9V_KEYSTONE_233", "desc": "Keystone 9V Battery Snap Strap w/ 6in Leads", "price": None, "url": "https://www.mouser.com/ProductDetail/Keystone-Electronics/233?qs=jLI%2FJnmL0oAUrX2AwUR7sw%3D%3D"},
-    {"mouser_pn": "306-PHR-8", "mpn": "PHR-8", "qty": 2, "ref": "CBL_MAIN_J5_TO_UI_J1_PH8_HSG", "desc": "JST-PH 8-Pin 2.0mm Receptacle Housing (Genuine JST, In Stock)", "price": 0.11, "url": "https://www.mouser.com/c/?q=jst-ph"},
-    {"mouser_pn": "306-ASPHSPH24K102", "mpn": "ASPHSPH24K102", "qty": 10, "ref": "CBL_PH_PRECRIMP_4IN_8UI_1FS_1SPARE", "desc": "JST-PH Pre-Crimped 24AWG Double-Ended Leads 4in (or 2in 306-ASPHSPH24K51)", "price": 0.40, "url": "https://www.mouser.com/ProductDetail/JST-Commercial/ASPHSPH24K102?qs=QpmGXVUTftEPACXqWOB9ig%3D%3D"},
+    {"mouser_pn": "306-PHR-8", "mpn": "PHR-8", "qty": 4, "ref": "CBL_MAIN_J4J5_TO_UI_J1J2_PH8_HSG", "desc": "JST-PH 8-Pin 2.0mm Receptacle Housing (Genuine JST, In Stock; 4x for 2 cables)", "price": 0.11, "url": "https://www.mouser.com/c/?q=jst-ph"},
+    {"mouser_pn": "306-ASPHSPH24K102", "mpn": "ASPHSPH24K102", "qty": 18, "ref": "CBL_PH_PRECRIMP_4IN_16UILCD_1FS_1SPARE", "desc": "JST-PH Pre-Crimped 24AWG Double-Ended Leads 4in (or 2in 306-ASPHSPH24K51)", "price": 0.40, "url": "https://www.mouser.com/ProductDetail/JST-Commercial/ASPHSPH24K102?qs=QpmGXVUTftEPACXqWOB9ig%3D%3D"},
     {"mouser_pn": "306-XHP-2", "mpn": "XHP-2", "qty": 1, "ref": "CBL_MAIN_J7_OUT_TS_XH2_HSG", "desc": "JST-XH 2-Pin 2.5mm Receptacle Housing (Output TS Jack)", "price": None, "url": "https://www.mouser.com/en/ProductDetail/JST-Commercial/XHP-2?qs=QpmGXVUTftGT4osVcj8ZRw%3D%3D"},
     {"mouser_pn": "306-ASXHSXH22K152", "mpn": "ASXHSXH22K152", "qty": 6, "ref": "CBL_XH_PRECRIMP_6IN_CUT_HALF_10LEADS_2SPARE", "desc": "JST-XH Pre-Crimped 22AWG Double-Ended Leads 6in (cut in half = 12 leads)", "price": None, "url": "https://www.mouser.com/en/ProductDetail/JST-Commercial/ASXHSXH22K152?qs=ZcfC38r4PotCtS%2FBSUvSgA%3D%3D"},
     {"mouser_pn": "502-12B", "mpn": "12B", "qty": 1, "ref": "ALT_J_IN_SWITCHCRAFT_12B_TRS", "desc": "ALT: Switchcraft 12B 1/4in Stereo TRS Input Jack (heavy-duty alt to Lumberg KLB 3)", "price": 4.80, "url": "https://www.mouser.com/en/c/connectors/?series=Littel-Jax"},
@@ -1168,8 +1123,8 @@ def write_excel_workbook(
     ws_sum.merge_cells("A2:F2")
     scell = ws_sum["A2"]
     scell.value = (
-        "Synced 1:1 with FAB/PCB/schematics_bom.json (106 Main + 61 UI = 167 PCB instances), "
-        "FAB/3D/ (6 production STLs), and CAD/TAYDA_DRILL_AND_UV_GUIDE.md. "
+        "V2 Synced 1:1 with FAB/PCB/schematics_bom.json (106 Main + 82 UI = 188 PCB instances; 180 Top-Only SMT), "
+        "FAB/3D/ (4 unified production STLs + 10-shell plate), and CAD/TAYDA_DRILL_AND_UV_GUIDE.md (32 CNC features). "
         "Live-verified prices only; blank/dynamic-quote lines are counted explicitly."
     )
     scell.font = Font(name="Calibri", size=9.5, italic=True, color="334E68")
@@ -1178,14 +1133,14 @@ def write_excel_workbook(
     ws_sum.row_dimensions[2].height = 28
 
     ws_sum.append([])
-    ws_sum.append(["BOM Section", "Lines", "Parts / Pedal", "Verified 1-Pedal Cost", "Verified Order Outlay (MOQ)", "Unpriced / Quote Lines"])
+    ws_sum.append(["BOM Section", "Lines", "Parts / Pedal", "Verified Order Outlay (USD)", "Order Qty (Incl. MOQ/Spares)", "Unpriced / Quote Lines"])
     style_header_row(ws_sum, 4, 6, SLATE)
 
     sections = [
         "A. Enclosure & CNC/UV Services (Tayda)",
         "B. 3D-Printed Brackets & Clear SLA RGB Optics (JLCPCB 3D)",
         "C. Pre-Populated Main PCB (4-Layer JLCPCB PCBA)",
-        "D. Pre-Populated Top UI PCB (2-Layer JLCPCB PCBA)",
+        "D. Pre-Populated Unified UI PCB (2-Layer Top-Only JLCPCB PCBA)",
         "E. Off-Board Hardware & External Modules (User Installs)",
     ]
     for i, sec in enumerate(sections, start=1):
@@ -1195,27 +1150,11 @@ def write_excel_workbook(
                 sec,
                 f"=COUNTIF('Full Master BOM'!$A$2:$A${last_m_row}, A{rn_s})",
                 f"=SUMIF('Full Master BOM'!$A$2:$A${last_m_row}, A{rn_s}, 'Full Master BOM'!$D$2:$D${last_m_row})",
-                f"=SUMPRODUCT(('Full Master BOM'!$A$2:$A${last_m_row}=A{rn_s})*ISNUMBER('Full Master BOM'!$K$2:$K${last_m_row})*('Full Master BOM'!$D$2:$D${last_m_row})*IF(ISNUMBER('Full Master BOM'!$K$2:$K${last_m_row}),'Full Master BOM'!$K$2:$K${last_m_row},0))",
                 f"=SUMIF('Full Master BOM'!$A$2:$A${last_m_row}, A{rn_s}, 'Full Master BOM'!$L$2:$L${last_m_row})",
+                f"=SUMIF('Full Master BOM'!$A$2:$A${last_m_row}, A{rn_s}, 'Full Master BOM'!$E$2:$E${last_m_row})",
                 f"=COUNTIFS('Full Master BOM'!$A$2:$A${last_m_row}, A{rn_s}, 'Full Master BOM'!$K$2:$K${last_m_row}, \"\")",
             ]
         )
-        # Note: replace SUMPRODUCT array expression with simple non-CSE Excel-safe formula!
-        # Let's compute 1-pedal verified cost cleanly without CSE array risk by adding a helper?
-        # Even cleaner: use SUMIFS / direct verified sum or let's check: in Excel, IF inside SUMPRODUCT needs CSE in older Excel!
-        # So let's replace col D with =SUMIF on a clean Per-Pedal column OR keep it 100% classic Excel compatible!
-        # Wait: let's compute col D cleanly as numeric-safe SUMIF? No, let's check our Master BOM columns:
-        # Master BOM has col D=Qty_Per_Pedal, E=Order_Qty, K=Unit_Price_USD, L=Ext_Price_USD (=E*K).
-        # Let's use SUMPRODUCT with N() or better yet, keep col D in Summary as Order_Qty Outlay and show Vendor Rollup cleanly without CSE!
-        ws_sum.cell(row=rn_s, column=4, value=f"=SUMIF('Full Master BOM'!$A$2:$A${last_m_row}, A{rn_s}, 'Full Master BOM'!$L$2:$L${last_m_row})")
-
-    # Re-label Row 4 cleanly so there is ZERO CSE array formula anywhere in the workbook!
-    ws_sum.cell(row=4, column=4, value="Verified Order Outlay (USD)")
-    ws_sum.cell(row=4, column=5, value="Order Qty (Incl. MOQ/Spares)")
-
-    for i in range(1, len(sections) + 1):
-        rn_s = 4 + i
-        ws_sum.cell(row=rn_s, column=5, value=f"=SUMIF('Full Master BOM'!$A$2:$A${last_m_row}, A{rn_s}, 'Full Master BOM'!$E$2:$E${last_m_row})")
         for c in range(1, 7):
             cell = ws_sum.cell(row=rn_s, column=c)
             cell.font = body_font
@@ -1265,18 +1204,18 @@ def write_excel_workbook(
     style_header_row(ws_sum, v_hdr_r, 6, SLATE)
 
     vendor_rows = [
-        ("DigiKey", "Upload BOM/digikey-upload.csv ($29.15 core + optional $15.01 24AWG wire spool)"),
-        ("Love My Switches", "Knobs ('The Void' + 3x 'Pantherkill'), 4x sleeves, Lumberg jacks + DC jack"),
-        ("Tayda Electronics", "Box Tool Dashboard (A-5164 + DR1 + UV1; +~$3 cutout milling fee)"),
-        ("Waveshare", "SKU 18366 (2.4in SPI ILI9341 LCD w/ 8-pin PH2.0 cable)"),
-        ("Thomann US / Amplified Parts", "Lehle SWITCH BTN ($13.40) — or $2.25 LMS Soft-Touch drop-in"),
-        ("Printed Solid", "CNC Kitchen TC-M2,5x4 100-pack ($12.99 upfront; uses 9/pedal)"),
+        ("DigiKey", "Upload BOM/digikey-upload.csv ($35.62 core + optional $15.01 24AWG wire spool)"),
+        ("Love My Switches", "5x 'The Pantherkill' knobs ($2.35 ea), 5x brass sleeves ($0.54 ea), Lumberg jacks + DC jack"),
+        ("Tayda Electronics", "Box Tool Dashboard (A-5880 + A-5164-CST-DR1 [32 features] + UV1; +~$3 cutout milling fee)"),
+        ("BuyDisplay", "ER-TFT024-3 2.4in Bare-Glass SPI TFT LCD — SELECT: No Touch Panel ($5.31)"),
+        ("Thomann US / Amplified Parts", "Lehle SWITCH BTN ($13.40) — or $2.70 LMS Soft-Touch drop-in"),
+        ("Printed Solid", "CNC Kitchen TC-M2,5x4 100-pack ($12.99 upfront; uses 9/pedal: 4 UI + 5 Main)"),
         ("Mouser", "Optional 4x black stainless #6-32 cover screws (+ backup distributor cart)"),
-        ("JLCPCB / LCSC", "SMT parts (2-board PCBA min); passives & Extended fees quoted in JLCPCB cart"),
-        ("JLCPCB", "4-Layer Main PCB + 2-Layer UI PCB fab & SMT assembly (live quote)"),
-        ("JLCPCB 3D (JLC3DP)", "6 STLs (PA12-HP Black MJF + 8001 Clear SLA; live quote)"),
+        ("JLCPCB / LCSC", "SMT parts (2-board Top-Only PCBA min); passives & Extended fees quoted in JLCPCB cart"),
+        ("JLCPCB", "4-Layer Main PCB + 2-Layer Unified UI PCB fab & Single-Sided Top PCBA (live quote)"),
+        ("JLCPCB 3D (JLC3DP)", "4 unified STLs (PA12-HP Black MJF + 5x 8001 Glossy Collectors + 5x Matte Halos; live quote)"),
         ("AliExpress / TinyTronics", "ESP32-A1S V2.3 ES8388 external (~$10-$15/ea; order 2)"),
-        ("Amazon / McMaster-Carr", "1.0mm self-adhesive closed-cell EPDM anti-rattle foam strip"),
+        ("Walmart / Hardware", "1.0mm self-adhesive closed-cell EPDM anti-rattle foam strip"),
     ]
     for idx, (vn, vnote) in enumerate(vendor_rows, start=1):
         rr = v_hdr_r + idx
@@ -1303,12 +1242,12 @@ def write_excel_workbook(
     # Critical alerts
     alert_start = v_hdr_r + len(vendor_rows) + 2
     alerts = [
-        "CRITICAL SOURCING & ASSEMBLY ALERTS (READ BEFORE ORDERING):",
+        "CRITICAL SOURCING & ASSEMBLY ALERTS (V2 — READ BEFORE ORDERING):",
         "1. ESP32-A1S (U6): LCSC C277945 is OUT OF STOCK. Source externally and verify V2.3 with ES8388 codec (NEVER legacy AC101!).",
-        "2. Activated LED Light Pipe (LP1): Use Bivar PLP5-2-750 (19.05mm, DK 492-1308-ND / Mouser 749-PLP5-2-750) — NOT shorter PLP5-2-500!",
-        "3. Tayda Service SKUs: Use A-5164-CST-DR1 (CNC Drill) & A-5164-CST-UV1 (UV Print) via Box Tool Dashboard. NEVER buy A-5849 (Lawn Green 1590B) or A-5865 (125B Dark Gray)!",
-        "4. JLC3DP SLA Finishes: Order rgb-collector-*.stl with 'Sanded + Clear Oil Spray' (glossy TIR); order rgb-halo-*.stl with 'Sanded Matte ONLY (NO Oil!)' for diffuse halos.",
-        "5. Chassis Fasteners: chassis.stl uses 9x M2.5x4 heat-set inserts + 9x M2.5x6mm screws (5 Main PCB + 4 LCD clamp). Do NOT put 12mm screws in lcd-clamp.stl!",
+        "2. BuyDisplay ER-TFT024-3: Select 'No Touch Panel' ($5.31). Fold 50-pin FPC gently 180° into UI PCB J3 (Hirose FH12-50S-0.5SH) with gold pads DOWN (Pin 1 at Heel-Top).",
+        "3. BOTH PCBs Are 100% Single-Sided Top-Only PCBA! Select 'Assemble top side' for BOTH Main (105 Top) & Unified UI (75 Top / 0 Bottom). Hand-solder SW1-SW5 (F.Cu) + J1/J2 (B.Cu).",
+        "4. JLC3DP SLA Finishes: Order rgb-collector.stl (Qty 5) with 'Sanded + Clear Oil Spray' (glossy TIR); order rgb-halo.stl (Qty 5) with 'Sanded Matte ONLY (NO Oil!)' for frosted halos.",
+        "5. Tayda & Fasteners: Use A-5880 + A-5164-CST-DR1 (32 features) + A-5164-CST-UV1 via Box Tool Dashboard. chassis.stl uses 9x M2.5x4 inserts + 9x M2.5x6mm screws (4 UI + 5 Main).",
     ]
     for offset, msg in enumerate(alerts):
         ar = alert_start + offset
@@ -1319,7 +1258,7 @@ def write_excel_workbook(
         ac.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1)
         ws_sum.row_dimensions[ar].height = 20
 
-    autofit_columns(ws_sum, {1: 48, 2: 12, 3: 15, 4: 24, 5: 22, 6: 54})
+    autofit_columns(ws_sum, {1: 52, 2: 12, 3: 15, 4: 24, 5: 24, 6: 58})
     wb.save(path)
 
 
@@ -1327,9 +1266,9 @@ def main() -> None:
     BOM_DIR.mkdir(parents=True, exist_ok=True)
     sch_bom = json.loads(SCH_BOM_PATH.read_text(encoding="utf-8"))
 
-    # Strict verification against locked schematics_bom.json
+    # Strict verification against locked schematics_bom.json (V2)
     assert len(sch_bom["main"]) == 106, f"Expected 106 Main PCB parts, got {len(sch_bom['main'])}"
-    assert len(sch_bom["ui"]) == 61, f"Expected 61 UI PCB parts, got {len(sch_bom['ui'])}"
+    assert len(sch_bom["ui"]) == 82, f"Expected 82 UI PCB parts, got {len(sch_bom['ui'])}"
 
     sec_a = build_section_a_enclosure()
     sec_b = build_section_b_3d()
@@ -1338,7 +1277,7 @@ def main() -> None:
 
     # Check exact SMT instance totals (exclude fab line [0])
     assert sum(r["Qty_Per_Pedal"] for r in sec_c[1:]) == 105, "Main PCB SMT count mismatch"
-    assert sum(r["Qty_Per_Pedal"] for r in sec_d[1:]) == 56, "UI PCB SMT count mismatch"
+    assert sum(r["Qty_Per_Pedal"] for r in sec_d[1:]) == 75, "UI PCB SMT count mismatch"
 
     all_rows = sec_a + sec_b + sec_c + sec_d + sec_e
     offboard_rows = sec_a + sec_b + sec_e
@@ -1354,16 +1293,27 @@ def main() -> None:
         for r in all_rows
         if r["Unit_Price_USD"] is not None and r["Designators"] not in ("WIRE_24AWG", "SCR_LID_SPARE")
     )
+    outlay_core_verified = sum(
+        (r["Unit_Price_USD"] or 0.0) * r["Order_Qty"]
+        for r in all_rows
+        if r["Unit_Price_USD"] is not None and r["Designators"] not in ("WIRE_24AWG", "SCR_LID_SPARE")
+    )
     outlay_verified = sum((r["Unit_Price_USD"] or 0.0) * r["Order_Qty"] for r in all_rows if r["Unit_Price_USD"] is not None)
     dk_total = sum(i["price"] * i["qty"] for i in DIGIKEY_CART)
     lms_total = sum(r["Unit_Price_USD"] * r["Order_Qty"] for r in all_rows if r["Primary_Vendor"] == "Love My Switches")
     tayda_total = sum(r["Unit_Price_USD"] * r["Order_Qty"] for r in all_rows if r["Primary_Vendor"] == "Tayda Electronics")
-    print(f"Master BOM: {len(all_rows)} lines (A={len(sec_a)}, B={len(sec_b)}, C={len(sec_c)} [52 LCSC / 105 SMT], D={len(sec_d)} [6 LCSC / 56 SMT], E={len(sec_e)})")
+    bd_total = sum(r["Unit_Price_USD"] * r["Order_Qty"] for r in all_rows if r["Primary_Vendor"] == "BuyDisplay")
+    lcsc_1pedal = sum((r["Unit_Price_USD"] or 0.0) * r["Qty_Per_Pedal"] for r in all_rows if r["Primary_Vendor"] == "JLCPCB / LCSC")
+    lcsc_2board = sum((r["Unit_Price_USD"] or 0.0) * r["Order_Qty"] for r in all_rows if r["Primary_Vendor"] == "JLCPCB / LCSC")
+    lcsc_unpriced = sum(1 for r in all_rows if r["Primary_Vendor"] == "JLCPCB / LCSC" and r["Unit_Price_USD"] is None)
+    print(f"Master BOM: {len(all_rows)} lines (A={len(sec_a)}, B={len(sec_b)}, C={len(sec_c)} [{len(sec_c)-1} LCSC / 105 SMT], D={len(sec_d)} [{len(sec_d)-1} LCSC / 75 SMT], E={len(sec_e)})")
     print(f"DigiKey upload CSV: {len(DIGIKEY_CART)} lines, verified subtotal = ${dk_total:.2f}")
     print(f"Mouser upload CSV:  {len(MOUSER_CART)} lines (backup/alt cart)")
-    print(f"Love My Switches:   ${lms_total:.2f} | Tayda Base: ${tayda_total:.2f}")
+    print(f"Love My Switches:   ${lms_total:.2f} | Tayda Base: ${tayda_total:.2f} | BuyDisplay: ${bd_total:.2f}")
+    print(f"JLCPCB/LCSC priced: ${lcsc_1pedal:.2f} (1-pedal) / ${lcsc_2board:.2f} (2-board min) | unpriced passive lines: {lcsc_unpriced}")
     print(f"Verified 1-pedal core cost (excl. optional wire/spare lid screws & quotes): ${per_pedal_verified:.2f}")
-    print(f"Verified total order outlay (incl. 100-pk inserts, 2x PCBA SMT, optional wire/screws; excl. quotes): ${outlay_verified:.2f}")
+    print(f"Verified Proto #1 core outlay (excl. optional wire/spare lid screws & quotes): ${outlay_core_verified:.2f}")
+    print(f"Verified total order outlay (incl. optional wire/spare lid screws; excl. quotes): ${outlay_verified:.2f}")
 
 
 if __name__ == "__main__":

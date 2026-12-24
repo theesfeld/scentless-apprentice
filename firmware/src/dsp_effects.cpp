@@ -367,15 +367,14 @@ public:
     ScentlessRatPedal()
         : PedalModel(0, "rat", "Scentless Rat", CategoryId::Distortion, false)
     {
-        // Bank 0 (Cyan): P1=Drive, P2=Filter, P3=Level
+        // Bank 1 (Cyan):  P1=Drive, P2=Filter, P3=Scoop, P4=Level
         defineContinuous(0, "DRIVE",  "%",  0.65f, 0.0f, 100.0f);
         defineContinuous(1, "FILTER", "%",  0.42f, 0.0f, 100.0f);
-        defineContinuous(2, "LEVEL",  "%",  0.60f, 0.0f, 100.0f);
-        // Bank 1 (Amber): P1=Mid Scoop, P2=Gate, P3=Clean Mix
-        defineContinuous(3, "SCOOP",  "%",  0.30f, 0.0f, 100.0f);
+        defineContinuous(2, "SCOOP",  "%",  0.30f, 0.0f, 100.0f);
+        defineContinuous(3, "LEVEL",  "%",  0.60f, 0.0f, 100.0f);
+        // Bank 2 (Amber): P1=Gate, P2=Blend, P3=Diode Mode, P4=Tight HPF
         defineContinuous(4, "GATE",   "%",  0.15f, 0.0f, 100.0f);
         defineContinuous(5, "BLEND",  "%",  0.00f, 0.0f, 100.0f);
-        // Bank 2 (Magenta): P1=Diode Mode, P2=Tight HPF
         defineEnum3(6, "DIODE", 0, "SILICON", "TURBO", "ASYM");
         defineToggle(7, "TIGHT", false, "FULL", "TIGHT");
     }
@@ -395,8 +394,8 @@ public:
         bool tight    = (getDiscreteParam(7) == 1);
 
         // Update filter parameters once per 32-sample block
+        float scoopVal = getParam(2);
         float gateVal  = getParam(4);
-        float scoopVal = getParam(3);
         gate_.setThreshold(gateVal * 0.75f);
         if (fabsf(scoopVal - lastScoop_) > 0.01f) {
             midEq_.setPeaking(800.0f, 1.2f, -10.0f * scoopVal);
@@ -410,7 +409,7 @@ public:
         for (int i = 0; i < n; i++) {
             float drive  = smoothParam(0);
             float filter = smoothParam(1);
-            float level  = smoothParam(2);
+            float level  = smoothParam(3);
             float blend  = smoothParam(5);
 
             float dry = inL[i];
@@ -474,12 +473,14 @@ public:
     HighGainStackPedal()
         : PedalModel(1, "metal", "High-Gain Stack", CategoryId::Distortion, false)
     {
+        // Bank 1 (Cyan):  P1=Gain, P2=Bass, P3=Mid, P4=Level
         defineContinuous(0, "GAIN",   "%",  0.75f, 0.0f, 100.0f);
-        defineContinuous(1, "MID",    "dB", 0.35f, -12.0f, 12.0f);
-        defineContinuous(2, "LEVEL",  "%",  0.55f, 0.0f, 100.0f);
-        defineContinuous(3, "BASS",   "dB", 0.58f, -10.0f, 10.0f);
-        defineContinuous(4, "MID FRQ","Hz", 0.45f, 300.0f, 2400.0f);
-        defineContinuous(5, "TREBLE", "dB", 0.60f, -10.0f, 10.0f);
+        defineContinuous(1, "BASS",   "dB", 0.58f, -10.0f, 10.0f);
+        defineContinuous(2, "MID",    "dB", 0.35f, -12.0f, 12.0f);
+        defineContinuous(3, "LEVEL",  "%",  0.55f, 0.0f, 100.0f);
+        // Bank 2 (Amber): P1=Treble, P2=Mid Freq, P3=Gate, P4=Tight
+        defineContinuous(4, "TREBLE", "dB", 0.60f, -10.0f, 10.0f);
+        defineContinuous(5, "MID FRQ","Hz", 0.45f, 300.0f, 2400.0f);
         defineContinuous(6, "GATE",   "%",  0.28f, 0.0f, 100.0f);
         defineToggle(7, "TIGHT", true, "LOOSE", "TIGHT");
     }
@@ -496,7 +497,7 @@ public:
 
     void process(float* inL, float* inR, float* outL, float* outR, int n) override {
         (void)inR;
-        float bVal = getParam(3), mVal = getParam(1), mfVal = getParam(4), tVal = getParam(5);
+        float bVal = getParam(1), mVal = getParam(2), tVal = getParam(4), mfVal = getParam(5);
         float gVal = getParam(6);
         bool tight = (getDiscreteParam(7) == 1);
 
@@ -511,7 +512,7 @@ public:
 
         for (int i = 0; i < n; i++) {
             float gain  = smoothParam(0);
-            float level = smoothParam(2);
+            float level = smoothParam(3);
 
             float x = preHpf_.process(inL[i]);
             if (gVal > 0.02f) x = gate_.process(x);
@@ -550,13 +551,15 @@ public:
     ScreamerOverdrivePedal()
         : PedalModel(2, "808", "808 Screamer", CategoryId::Overdrive, false)
     {
-        defineContinuous(0, "DRIVE",  "%", 0.55f, 0.0f, 100.0f);
-        defineContinuous(1, "TONE",   "%", 0.55f, 0.0f, 100.0f);
-        defineContinuous(2, "LEVEL",  "%", 0.65f, 0.0f, 100.0f);
-        defineContinuous(3, "CLEAN",  "%", 0.20f, 0.0f, 100.0f);
-        defineContinuous(4, "MID HUMP","%",0.65f, 0.0f, 100.0f);
-        defineToggle(6, "CLIP", false, "SYM", "ASYM");
-        defineToggle(7, "FAT",  false, "STD", "FAT");
+        // Bank 1 (Cyan):  P1=Drive, P2=Tone, P3=Clean, P4=Level
+        defineContinuous(0, "DRIVE",   "%", 0.55f, 0.0f, 100.0f);
+        defineContinuous(1, "TONE",    "%", 0.55f, 0.0f, 100.0f);
+        defineContinuous(2, "CLEAN",   "%", 0.20f, 0.0f, 100.0f);
+        defineContinuous(3, "LEVEL",   "%", 0.65f, 0.0f, 100.0f);
+        // Bank 2 (Amber): P1=Mid Hump, P2=Clip, P3=Fat
+        defineContinuous(4, "MID HUMP","%", 0.65f, 0.0f, 100.0f);
+        defineToggle(5, "CLIP", false, "SYM", "ASYM");
+        defineToggle(6, "FAT",  false, "STD", "FAT");
     }
 
     void init() override {
@@ -568,9 +571,9 @@ public:
 
     void process(float* inL, float* inR, float* outL, float* outR, int n) override {
         (void)inR;
-        bool asym = (getDiscreteParam(6) == 1);
-        bool fat  = (getDiscreteParam(7) == 1);
         float hump = getParam(4);
+        bool asym  = (getDiscreteParam(5) == 1);
+        bool fat   = (getDiscreteParam(6) == 1);
 
         if (fat != lastFat_) {
             preHpf_.setHighPass(fat ? 240.0f : 680.0f, 0.707f);
@@ -584,8 +587,8 @@ public:
         for (int i = 0; i < n; i++) {
             float drive = smoothParam(0);
             float tone  = smoothParam(1);
-            float level = smoothParam(2);
-            float clean = smoothParam(3);
+            float clean = smoothParam(2);
+            float level = smoothParam(3);
 
             float dry = inL[i];
             float hp  = preHpf_.process(dry);
@@ -627,12 +630,14 @@ public:
     BluesBreakerPedal()
         : PedalModel(3, "blues", "Blues Breaker", CategoryId::Overdrive, false)
     {
+        // Bank 1 (Cyan):  P1=Gain, P2=Tone, P3=Presence, P4=Level
         defineContinuous(0, "GAIN",  "%",  0.48f, 0.0f, 100.0f);
         defineContinuous(1, "TONE",  "%",  0.58f, 0.0f, 100.0f);
-        defineContinuous(2, "LEVEL", "%",  0.65f, 0.0f, 100.0f);
-        defineContinuous(3, "BASS",  "dB", 0.52f, -8.0f, 8.0f);
-        defineContinuous(4, "PRES",  "dB", 0.55f, -6.0f, 9.0f);
-        defineToggle(6, "BOOST", false, "LOW", "HIGH");
+        defineContinuous(2, "PRES",  "dB", 0.55f, -6.0f, 9.0f);
+        defineContinuous(3, "LEVEL", "%",  0.65f, 0.0f, 100.0f);
+        // Bank 2 (Amber): P1=Bass, P2=Boost
+        defineContinuous(4, "BASS",  "dB", 0.52f, -8.0f, 8.0f);
+        defineToggle(5, "BOOST", false, "LOW", "HIGH");
     }
 
     void init() override {
@@ -644,15 +649,15 @@ public:
 
     void process(float* inL, float* inR, float* outL, float* outR, int n) override {
         (void)inR;
-        bool hiGain = (getDiscreteParam(6) == 1);
-        float b = getParam(3), p = getParam(4);
+        bool hiGain = (getDiscreteParam(5) == 1);
+        float p = getParam(2), b = getParam(4);
         if (fabsf(b - lb_) > 0.01f) { bassShelf_.setLowShelf(160.0f, (b - 0.5f) * 16.0f); lb_ = b; }
         if (fabsf(p - lp_) > 0.01f) { presShelf_.setHighShelf(2800.0f, -6.0f + p * 15.0f); lp_ = p; }
 
         for (int i = 0; i < n; i++) {
             float gain  = smoothParam(0);
             float tone  = smoothParam(1);
-            float level = smoothParam(2);
+            float level = smoothParam(3);
 
             float x = bassShelf_.process(inL[i]);
             float drive = (hiGain ? 2.4f : 1.0f) * (1.2f + 10.0f * gain * gain);
@@ -686,13 +691,15 @@ public:
     OpAmpMuffPedal()
         : PedalModel(4, "muff", "Op-Amp Muff", CategoryId::Fuzz, false)
     {
-        defineContinuous(0, "SUSTAIN", "%", 0.72f, 0.0f, 100.0f);
-        defineContinuous(1, "TONE",    "%", 0.50f, 0.0f, 100.0f);
-        defineContinuous(2, "LEVEL",   "%", 0.62f, 0.0f, 100.0f);
-        defineContinuous(3, "MID",     "dB",0.35f, -10.0f, 6.0f);
-        defineContinuous(4, "SAG/GATE","%", 0.12f, 0.0f, 100.0f);
-        defineToggle(6, "TONE BYP", false, "STACK", "BYPASS");
-        defineToggle(7, "OCTAVE",   false, "OFF",   "OCT+");
+        // Bank 1 (Cyan):  P1=Sustain, P2=Tone, P3=Mid, P4=Level
+        defineContinuous(0, "SUSTAIN", "%",  0.72f, 0.0f, 100.0f);
+        defineContinuous(1, "TONE",    "%",  0.50f, 0.0f, 100.0f);
+        defineContinuous(2, "MID",     "dB", 0.35f, -10.0f, 6.0f);
+        defineContinuous(3, "LEVEL",   "%",  0.62f, 0.0f, 100.0f);
+        // Bank 2 (Amber): P1=Sag/Gate, P2=Tone Bypass, P3=Octave
+        defineContinuous(4, "SAG/GATE","%",  0.12f, 0.0f, 100.0f);
+        defineToggle(5, "TONE BYP", false, "STACK", "BYPASS");
+        defineToggle(6, "OCTAVE",   false, "OFF",   "OCT+");
     }
 
     void init() override {
@@ -705,9 +712,9 @@ public:
 
     void process(float* inL, float* inR, float* outL, float* outR, int n) override {
         (void)inR;
-        bool toneByp = (getDiscreteParam(6) == 1);
-        bool octave  = (getDiscreteParam(7) == 1);
-        float midVal = getParam(3);
+        bool toneByp = (getDiscreteParam(5) == 1);
+        bool octave  = (getDiscreteParam(6) == 1);
+        float midVal = getParam(2);
         if (fabsf(midVal - lastMid_) > 0.01f) {
             midEq_.setPeaking(1000.0f, 1.0f, -10.0f + midVal * 16.0f);
             lastMid_ = midVal;
@@ -716,7 +723,7 @@ public:
         for (int i = 0; i < n; i++) {
             float sust  = smoothParam(0);
             float tone  = smoothParam(1);
-            float level = smoothParam(2);
+            float level = smoothParam(3);
             float sag   = smoothParam(4);
 
             float x = inL[i];
@@ -769,13 +776,15 @@ public:
     AnalogChorusPedal()
         : PedalModel(5, "chorus", "Analog Chorus", CategoryId::Modulation, false)
     {
+        // Bank 1 (Cyan):  P1=Rate, P2=Depth, P3=Tone, P4=Mix
         defineContinuous(0, "RATE",   "Hz", 0.30f, 0.15f, 6.5f);
         defineContinuous(1, "DEPTH",  "%",  0.55f, 0.0f,  100.0f);
-        defineContinuous(2, "MIX",    "%",  0.50f, 0.0f,  100.0f);
-        defineContinuous(3, "TONE",   "%",  0.68f, 0.0f,  100.0f);
+        defineContinuous(2, "TONE",   "%",  0.68f, 0.0f,  100.0f);
+        defineContinuous(3, "MIX",    "%",  0.50f, 0.0f,  100.0f);
+        // Bank 2 (Amber): P1=Spread, P2=Mode, P3=Voice
         defineContinuous(4, "SPREAD", "%",  0.80f, 0.0f,  100.0f);
-        defineToggle(6, "MODE",  false, "CHORUS", "VIB");
-        defineToggle(7, "VOICE", true,  "SINGLE", "DUAL");
+        defineToggle(5, "MODE",  false, "CHORUS", "VIB");
+        defineToggle(6, "VOICE", true,  "SINGLE", "DUAL");
     }
 
     void init() override {
@@ -800,14 +809,14 @@ public:
 
     void process(float* inL, float* inR, float* outL, float* outR, int n) override {
         (void)inR;
-        bool vibrato = (getDiscreteParam(6) == 1);
-        bool dual    = (getDiscreteParam(7) == 1);
+        bool vibrato = (getDiscreteParam(5) == 1);
+        bool dual    = (getDiscreteParam(6) == 1);
 
         for (int i = 0; i < n; i++) {
             float rate   = smoothParam(0);
             float depth  = smoothParam(1);
-            float mix    = smoothParam(2);
-            float tone   = smoothParam(3);
+            float tone   = smoothParam(2);
+            float mix    = smoothParam(3);
             float spread = smoothParam(4);
 
             float lfoHz = 0.15f + rate * rate * 6.35f;
@@ -861,12 +870,14 @@ public:
     OpticalTremoloPedal()
         : PedalModel(6, "trem", "Optical Tremolo", CategoryId::Modulation, false)
     {
+        // Bank 1 (Cyan):  P1=Rate, P2=Depth, P3=Bias, P4=Level
         defineContinuous(0, "RATE",  "Hz", 0.38f, 0.5f, 12.0f);
         defineContinuous(1, "DEPTH", "%",  0.70f, 0.0f, 100.0f);
-        defineContinuous(2, "LEVEL", "%",  0.60f, 0.0f, 100.0f);
-        defineContinuous(3, "BIAS",  "%",  0.50f, 0.0f, 100.0f);
-        defineEnum3(6, "WAVE", 0, "SINE", "TRI", "CHOP");
-        defineToggle(7, "MODE", false, "OPTICAL", "HARMONIC");
+        defineContinuous(2, "BIAS",  "%",  0.50f, 0.0f, 100.0f);
+        defineContinuous(3, "LEVEL", "%",  0.60f, 0.0f, 100.0f);
+        // Bank 2 (Amber): P1=Wave, P2=Mode
+        defineEnum3(4, "WAVE", 0, "SINE", "TRI", "CHOP");
+        defineToggle(5, "MODE", false, "OPTICAL", "HARMONIC");
     }
 
     void init() override {
@@ -884,14 +895,14 @@ public:
 
     void process(float* inL, float* inR, float* outL, float* outR, int n) override {
         (void)inR;
-        int  wave = getDiscreteParam(6);
-        bool harm = (getDiscreteParam(7) == 1);
+        int  wave = getDiscreteParam(4);
+        bool harm = (getDiscreteParam(5) == 1);
 
         for (int i = 0; i < n; i++) {
             float rate  = smoothParam(0);
             float depth = smoothParam(1);
-            float level = smoothParam(2);
-            float bias  = smoothParam(3);
+            float bias  = smoothParam(2);
+            float level = smoothParam(3);
 
             float hz = 0.5f + rate * rate * 11.5f;
             phase_ += hz / kSr;
@@ -944,13 +955,15 @@ public:
     TapeEchoPedal()
         : PedalModel(7, "tape", "Tape Echo", CategoryId::Delay, true) // Trails!
     {
+        // Bank 1 (Cyan):  P1=Time, P2=Feedback, P3=Tape Age, P4=Mix
         defineContinuous(0, "TIME",  "ms", 0.32f, 40.0f, 1150.0f);
         defineContinuous(1, "FDBK",  "%",  0.48f, 0.0f,  95.0f);
-        defineContinuous(2, "MIX",   "%",  0.42f, 0.0f,  100.0f);
-        defineContinuous(3, "AGE",   "%",  0.45f, 0.0f,  100.0f);
+        defineContinuous(2, "AGE",   "%",  0.45f, 0.0f,  100.0f);
+        defineContinuous(3, "MIX",   "%",  0.42f, 0.0f,  100.0f);
+        // Bank 2 (Amber): P1=Wow, P2=Stereo, P3=Tape Sat
         defineContinuous(4, "WOW",   "%",  0.25f, 0.0f,  100.0f);
-        defineToggle(6, "STEREO", true,  "MONO",  "PINGPONG");
-        defineToggle(7, "TAPE",   true,  "CLEAN", "WARM");
+        defineToggle(5, "STEREO", true,  "MONO",  "PINGPONG");
+        defineToggle(6, "TAPE",   true,  "CLEAN", "WARM");
     }
 
     void init() override {
@@ -975,15 +988,15 @@ public:
 
     void process(float* inL, float* inR, float* outL, float* outR, int n) override {
         (void)inR;
-        bool pingPong = (getDiscreteParam(6) == 1);
-        bool warmTape = (getDiscreteParam(7) == 1);
+        bool pingPong = (getDiscreteParam(5) == 1);
+        bool warmTape = (getDiscreteParam(6) == 1);
 
         for (int i = 0; i < n; i++) {
             // Very slow smoothing on delay time simulates authentic tape motor inertia!
             float timeN = smoothParam(0, 0.0005f);
             float fdbk  = smoothParam(1) * 0.92f;
-            float mix   = smoothParam(2);
-            float age   = smoothParam(3);
+            float age   = smoothParam(2);
+            float mix   = smoothParam(3);
             float wow   = smoothParam(4);
 
             wowOsc_.update();
@@ -1037,11 +1050,13 @@ public:
     HallReverbPedal()
         : PedalModel(8, "hall", "Hall Reverb", CategoryId::Reverb, true) // Trails!
     {
+        // Bank 1 (Cyan):  P1=Decay, P2=Tone, P3=Size, P4=Mix
         defineContinuous(0, "DECAY",  "%",  0.65f, 0.0f, 100.0f);
         defineContinuous(1, "TONE",   "%",  0.58f, 0.0f, 100.0f);
-        defineContinuous(2, "MIX",    "%",  0.38f, 0.0f, 100.0f);
-        defineContinuous(3, "PREDLY", "ms", 0.18f, 0.0f, 120.0f);
-        defineContinuous(4, "SIZE",   "%",  0.65f, 0.0f, 100.0f);
+        defineContinuous(2, "SIZE",   "%",  0.65f, 0.0f, 100.0f);
+        defineContinuous(3, "MIX",    "%",  0.38f, 0.0f, 100.0f);
+        // Bank 2 (Amber): P1=Pre-Delay, P2=Mod, P3=Bloom
+        defineContinuous(4, "PREDLY", "ms", 0.18f, 0.0f, 120.0f);
         defineContinuous(5, "MOD",    "%",  0.30f, 0.0f, 100.0f);
         defineToggle(6, "BLOOM", false, "HALL", "CATHEDRAL");
     }
@@ -1079,9 +1094,9 @@ public:
         for (int i = 0; i < n; i++) {
             float decayN  = smoothParam(0);
             float tone    = smoothParam(1);
-            float mix     = smoothParam(2);
-            float preMs   = smoothParam(3) * 115.0f;
-            float size    = 0.45f + smoothParam(4) * 0.55f;
+            float size    = 0.45f + smoothParam(2) * 0.55f;
+            float mix     = smoothParam(3);
+            float preMs   = smoothParam(4) * 115.0f;
             float modAmt  = smoothParam(5);
 
             modOsc_.update();
@@ -1152,12 +1167,14 @@ public:
     TwinAmpSimPedal()
         : PedalModel(9, "amp", "Twin Amp + Cab", CategoryId::AmpSim, false)
     {
+        // Bank 1 (Cyan):  P1=Gain, P2=Bass, P3=Mid, P4=Treble
         defineContinuous(0, "GAIN",   "%",  0.42f, 0.0f, 100.0f);
-        defineContinuous(1, "MASTER", "%",  0.65f, 0.0f, 100.0f);
-        defineContinuous(2, "PRES",   "dB", 0.55f, -6.0f, 9.0f);
-        defineContinuous(3, "BASS",   "dB", 0.55f, -10.0f, 10.0f);
-        defineContinuous(4, "MID",    "dB", 0.45f, -10.0f, 10.0f);
-        defineContinuous(5, "TREBLE", "dB", 0.60f, -10.0f, 10.0f);
+        defineContinuous(1, "BASS",   "dB", 0.55f, -10.0f, 10.0f);
+        defineContinuous(2, "MID",    "dB", 0.45f, -10.0f, 10.0f);
+        defineContinuous(3, "TREBLE", "dB", 0.60f, -10.0f, 10.0f);
+        // Bank 2 (Amber): P1=Master, P2=Presence, P3=Cab Sim, P4=Bright
+        defineContinuous(4, "MASTER", "%",  0.65f, 0.0f, 100.0f);
+        defineContinuous(5, "PRES",   "dB", 0.55f, -6.0f, 9.0f);
         defineToggle(6, "CAB SIM", true,  "OFF", "4x12");
         defineToggle(7, "BRIGHT",  false, "NORM", "BRT");
     }
@@ -1182,7 +1199,7 @@ public:
         (void)inR;
         bool cabOn  = (getDiscreteParam(6) == 1);
         bool bright = (getDiscreteParam(7) == 1);
-        float b = getParam(3), m = getParam(4), t = getParam(5), p = getParam(2);
+        float b = getParam(1), m = getParam(2), t = getParam(3), p = getParam(5);
 
         if (fabsf(b - lb_) > 0.01f) { bass_.setLowShelf(115.0f, (b - 0.5f) * 20.0f); lb_ = b; }
         if (fabsf(m - lm_) > 0.01f) { mid_.setPeaking(580.0f, 0.85f, (m - 0.5f) * 20.0f); lm_ = m; }
@@ -1191,7 +1208,7 @@ public:
 
         for (int i = 0; i < n; i++) {
             float gain   = smoothParam(0);
-            float master = smoothParam(1);
+            float master = smoothParam(4);
 
             float x = inL[i];
             if (bright) x = bright_.process(x);
@@ -1239,15 +1256,17 @@ private:
 class UtilityBoostTunerPedal : public PedalModel {
 public:
     UtilityBoostTunerPedal()
-        : PedalModel(10, "utility", "Boost+Gate/Tune", CategoryId::Utility, false)
+        : PedalModel(UTILITY_PEDAL_ID, "utility", "Boost+Gate/Tune", CategoryId::Utility, false)
     {
+        // Bank 1 (Cyan):  P1=Boost, P2=Bass, P3=Mid, P4=Treble
         defineContinuous(0, "BOOST", "dB", 0.50f, -12.0f, 18.0f);
-        defineContinuous(1, "GATE",  "%",  0.10f, 0.0f,   100.0f);
+        defineContinuous(1, "BASS",  "dB", 0.50f, -12.0f, 12.0f);
         defineContinuous(2, "MID",   "dB", 0.50f, -12.0f, 12.0f);
-        defineContinuous(3, "BASS",  "dB", 0.50f, -12.0f, 12.0f);
-        defineContinuous(4, "TREBLE","dB", 0.50f, -12.0f, 12.0f);
-        defineEnum3(6, "IN PAD", 1, "0dB HI", "+6dB", "+12dB");
-        defineToggle(7, "TUNER", false, "OFF", "MUTE");
+        defineContinuous(3, "TREBLE","dB", 0.50f, -12.0f, 12.0f);
+        // Bank 2 (Amber): P1=Gate, P2=In Pad, P3=Tuner
+        defineContinuous(4, "GATE",  "%",  0.10f, 0.0f,   100.0f);
+        defineEnum3(UTILITY_PARAM_IN_PAD, "IN PAD", 1, "0dB HI", "+6dB", "+12dB");
+        defineToggle(6, "TUNER", false, "OFF", "MUTE");
     }
 
     void init() override {
@@ -1261,7 +1280,7 @@ public:
     }
 
     bool getTunerData(TunerData& out) const override {
-        if (getDiscreteParam(7) == 0) {
+        if (getDiscreteParam(6) == 0) {
             out.valid = false;
             return false;
         }
@@ -1282,6 +1301,8 @@ public:
         out.cents  = (midi - static_cast<float>(nearest)) * 100.0f;
         int noteIdx = ((nearest % 12) + 12) % 12;
         int octave  = (nearest / 12) - 1;
+        if (octave < 0) octave = 0;
+        if (octave > 9) octave = 9;
         snprintf(out.noteName, sizeof(out.noteName), "%s%d", kNotes[noteIdx], octave);
         out.valid = true;
         return true;
@@ -1289,8 +1310,8 @@ public:
 
     void process(float* inL, float* inR, float* outL, float* outR, int n) override {
         (void)inR;
-        float b = getParam(3), m = getParam(2), t = getParam(4), g = getParam(1);
-        bool tunerOn = (getDiscreteParam(7) == 1);
+        float b = getParam(1), m = getParam(2), t = getParam(3), g = getParam(4);
+        bool tunerOn = (getDiscreteParam(6) == 1);
 
         gate_.setThreshold(g * 0.85f);
         if (fabsf(b - lb_) > 0.01f) { bass_.setLowShelf(140.0f, (b - 0.5f) * 24.0f); lb_ = b; }

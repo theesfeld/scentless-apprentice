@@ -357,42 +357,111 @@ def assert_domain_invariants(main_nets, ui_nets):
     if not ({net_of(main_nets, "R16", "1"), net_of(main_nets, "R16", "2")} == {n_io0, n_q3c}):
         errs.append("MCLK FAIL: R16 must sit between Q3 collector and ESP_IO0!")
 
-    # 7. Exact 1:1 pinout match between Main J5 (J_UI) and UI J1 (J_MAIN, B8B-PH-K-S)
+    # 7. Exact 1:1 pinout match between Main J5 (J_UI) <-> UI J1 (J_MAIN) AND Main J4 (J_LCD) <-> UI J2 (J_LCD)
     for p in ["1", "2", "3", "4", "5", "6", "7", "8"]:
         nm = net_of(main_nets, "J5", p)
         nu = net_of(ui_nets, "J1", p)
         if nm != nu:
             errs.append(f"INTERCONNECT FAIL: Pin {p} mismatch Main J5='{nm}' vs UI J1='{nu}'")
+    for p in ["1", "2", "3", "4", "5", "6", "7", "8"]:
+        nm = net_of(main_nets, "J4", p)
+        nu = net_of(ui_nets, "J2", p)
+        if nm != nu:
+            errs.append(f"INTERCONNECT FAIL: Pin {p} mismatch Main J4='{nm}' vs UI J2='{nu}'")
 
-    # 8. Unbroken cross-board 17-LED daisy chain:
+    # 8. Unbroken cross-board 21-LED daisy chain:
     #    Main: U7.Y -> R30 -> D6 (LED_ACT [0]) -> RGB_DATA_5V_CHAIN -> J5.8
-    #    UI:   J1.8 (RGB_DATA_5V_CHAIN) -> D1 ([1]) -> ... -> D16 ([16]) -> NC
+    #    UI:   J1.8 (RGB_DATA_5V_CHAIN) -> D1..D4 (SW5 MAIN) -> D5..D20 (SW1..SW4 P1..P4) -> NC
     if net_of(main_nets, "R30", "2") != net_of(main_nets, "D6", "4"):
         errs.append("RGB FAIL: Main R30.2 must drive D6 (LED_ACT [0]) DIN!")
     if net_of(main_nets, "D6", "2") != "RGB_DATA_5V_CHAIN":
         errs.append("RGB FAIL: Main D6 (LED_ACT [0]) DOUT must drive RGB_DATA_5V_CHAIN!")
     if net_of(ui_nets, "D1", "4") != "RGB_DATA_5V_CHAIN":
         errs.append("RGB FAIL: UI D1 (LED_M1 [1]) DIN must connect to RGB_DATA_5V_CHAIN!")
-    for k in range(1, 16):
+    for k in range(1, 20):
         n_out = net_of(ui_nets, f"D{k}", "2")
         n_in  = net_of(ui_nets, f"D{k+1}", "4")
         if not n_out or n_out != n_in:
             errs.append(f"RGB FAIL: Chain break between UI D{k}.DOUT ('{n_out}') and D{k+1}.DIN ('{n_in}')")
-    if not net_of(ui_nets, "D16", "2").startswith("unconnected-"):
-        errs.append("RGB FAIL: UI D16.DOUT should be NC")
+    d20_out = net_of(ui_nets, "D20", "2")
+    if not d20_out or not d20_out.startswith("unconnected-"):
+        errs.append(f"RGB FAIL: UI D20.DOUT should be NC, got '{d20_out}'")
 
-    # 9. All 12 encoder signals (ENC0..3 x A,B,SW) distinct & properly wired (4 pins each: SW, U1, R, C)
-    for e in range(4):
-        for sfx in ("A", "B", "SW"):
-            ename = f"ENC{e}_{sfx}"
-            nodes = ui_nets.get(ename, [])
-            if len(nodes) != 4:
-                errs.append(f"ENCODER FAIL: {ename} expected 4 pins (SW, U1, R, C), got {len(nodes)}: {nodes}")
+    # 9. All 15 encoder signals (ENC0..4 x A,B,SW) distinct & exact TCA9555PWR 16-bit map (locked to fw-dev #33)
+    expected_u1_map = {
+        "4":  "ENC0_A",  "5":  "ENC0_B",  "6":  "ENC0_SW",
+        "7":  "ENC1_A",  "8":  "ENC1_B",  "9":  "ENC1_SW",
+        "10": "ENC2_A",  "11": "ENC2_B",  "13": "ENC2_SW",
+        "14": "ENC3_A",  "15": "ENC3_B",  "16": "ENC3_SW",
+        "17": "ENC4_A",  "18": "ENC4_B",  "19": "ENC4_SW",
+    }
+    for u_pin, ename in expected_u1_map.items():
+        actual = net_of(ui_nets, "U1", u_pin)
+        if actual != ename:
+            errs.append(f"TCA9555 MAP FAIL: U1 Pin {u_pin} expected '{ename}', got '{actual}'")
+        nodes = ui_nets.get(ename, [])
+        if len(nodes) != 4:
+            errs.append(f"ENCODER FAIL: {ename} expected 4 pins (SW, U1, R, C), got {len(nodes)}: {nodes}")
+    # Verify exact SW ref -> ENC index mapping (SW5=ENC0, SW1..4=ENC1..4)
+    for sw_ref, eidx in [("SW5", 0), ("SW1", 1), ("SW2", 2), ("SW3", 3), ("SW4", 4)]:
+        for sw_pin, sfx in [("A", "A"), ("B", "B"), ("S1", "SW")]:
+            actual = net_of(ui_nets, sw_ref, sw_pin)
+            exp = f"ENC{eidx}_{sfx}"
+            if actual != exp:
+                errs.append(f"ENCODER REF FAIL: {sw_ref}.{sw_pin} expected '{exp}', got '{actual}'")
+    # Verify U1.20 (P1.7) spare tied to GND via R1
+    if net_of(ui_nets, "U1", "20") != net_of(ui_nets, "R1", "1") or net_of(ui_nets, "R1", "2") != "GND":
+        errs.append("TCA9555 FAIL: U1 Pin 20 (P1.7 spare) must tie to GND via R1 (10k)")
 
     # 10. All 10 Main power rails distinct & intact
     for rail in ["GND", "+9V_IN", "+9V_ANALOG", "VREF", "VBUS_5V", "+5V_BUCK", "+5V_BUS", "+5V_LED", "+3V3_DIG", "+3V3_CODEC"]:
         if rail not in main_nets or len(main_nets[rail]) < 2:
             errs.append(f"POWER FAIL: Main rail '{rail}' missing or <2 pins: {main_nets.get(rail)}")
+
+    # 11. Exact ER-TFT024-3 4-wire SPI Mode II 50-pin FPC contract on UI J3 (J_FPC) & Q1 BL driver
+    fpc_exact = {
+        "1":  "+5V_LED",
+        "2":  "LCD_LED1K",
+        "3":  "LCD_LED2K",
+        "4":  "LCD_LED3K",
+        "5":  "LCD_LED4K",
+        "6":  "GND",
+        "7":  "+3V3_DIG",
+        "8":  "+3V3_DIG",
+        "9":  "+3V3_DIG",
+        "10": "LCD_RST",
+        "34": "LCD_MOSI",
+        "35": "+3V3_DIG",
+        "36": "LCD_DC",
+        "37": "LCD_SCK",
+        "38": "LCD_CS",
+        "40": "+3V3_DIG",
+        "41": "+3V3_DIG",
+        "42": "+3V3_DIG",
+        "43": "GND",
+        "48": "GND",
+        "49": "GND",
+        "50": "GND",
+        "MP": "GND",
+    }
+    for p in range(11, 33):
+        fpc_exact[str(p)] = "GND"
+    for p, exp in fpc_exact.items():
+        actual = net_of(ui_nets, "J3", p)
+        if actual != exp:
+            errs.append(f"ER-TFT024-3 FPC FAIL: J3 Pin {p} expected '{exp}', got '{actual}'")
+    for p in ["33", "39", "44", "45", "46", "47"]:
+        actual = net_of(ui_nets, "J3", p)
+        if not actual or not actual.startswith("unconnected-"):
+            errs.append(f"ER-TFT024-3 FPC FAIL: J3 Pin {p} MUST be NC, got '{actual}'")
+    # Backlight low-side N-MOSFET Q1 (AO3400A) + 4x 100R (R17..R20) + 100k gate PD (R21)
+    for idx_k, rref in enumerate(["R17", "R18", "R19", "R20"], start=1):
+        if net_of(ui_nets, rref, "1") != f"LCD_LED{idx_k}K" or net_of(ui_nets, rref, "2") != "LCD_BL_K":
+            errs.append(f"LCD BL FAIL: {rref} must sit between LCD_LED{idx_k}K and LCD_BL_K")
+    if net_of(ui_nets, "Q1", "1") != "LCD_BL_OUT" or net_of(ui_nets, "Q1", "2") != "GND" or net_of(ui_nets, "Q1", "3") != "LCD_BL_K":
+        errs.append(f"LCD BL FAIL: Q1 pins must be G=LCD_BL_OUT, S=GND, D=LCD_BL_K")
+    if net_of(ui_nets, "R21", "1") != "LCD_BL_OUT" or net_of(ui_nets, "R21", "2") != "GND":
+        errs.append("LCD BL FAIL: R21 (100k) must pull Q1 gate (LCD_BL_OUT) to GND")
 
     return errs
 
@@ -412,7 +481,7 @@ def main():
 
     print(main_rpt.read_text())
     print(ui_rpt.read_text())
-    print(f"Domain Electrical Invariant Checks: {'PASS (10/10)' if not inv_errs else 'FAIL'}")
+    print(f"Domain Electrical Invariant Checks: {'PASS (11/11)' if not inv_errs else 'FAIL'}")
     for e in inv_errs:
         print(f"  [INVARIANT ERROR] {e}")
 

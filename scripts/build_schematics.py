@@ -1580,8 +1580,8 @@ def build_main_schematic():
     sch.tie_gnd(sch.pin_pos("J6", "2"), dy=2.54, dx=-2.54)
     sch.tie_gnd(sch.pin_pos("J6", "MP"), dy=2.54)
 
-    # 6D: J4 (J_LCD — Waveshare 18366 8-pin JST-PH 1:1)
-    sch.place(CONN8M_SYM, "J4", "WAVESHARE_18366_LCD", 548.64, 223.52, rot=0,
+    # 6D: J4 (J_LCD — 8-pin JST-PH 1:1 to Unified UI Board J2 for ER-TFT024-3)
+    sch.place(CONN8M_SYM, "J4", "LCD_SPI_UI_J2", 548.64, 223.52, rot=0,
               footprint=FP_PH8, lcsc="C265121", mpn="S8B-PH-SM4-TB(LF)(SN)", func="J_LCD",
               ref_pos=(548.64, 208.28, 0), val_pos=(556.26, 223.52, 0))
     for pnum, sig, kind in [
@@ -1605,7 +1605,7 @@ def build_main_schematic():
         else:
             sch.stub_label(pp, sig, dx=-10.16, justify="right")
 
-    # 6E: J5 (J_UI — Inter-Board 8-pin JST-PH to Top UI PCB J1)
+    # 6E: J5 (J_UI — Inter-Board 8-pin JST-PH to Unified UI PCB J1)
     sch.place(CONN8M_SYM, "J5", "UI_BOARD_PH8", 548.64, 307.34, rot=0,
               footprint=FP_PH8, lcsc="C265121", mpn="S8B-PH-SM4-TB(LF)(SN)", func="J_UI",
               ref_pos=(548.64, 292.10, 0), val_pos=(556.26, 307.34, 0))
@@ -1635,32 +1635,40 @@ def build_main_schematic():
         else:
             sch.stub_label(pp, sig, dx=-10.16, justify="right")
 
-    sch.note("J5 (J_UI) 1:1 to UI Board J1: 1:+5V_LED 2:+3V3_DIG 3,4:GND 5:SDA 6:SCL 7:INT 8:RGB_CHAIN (D6 DOUT)", 408.94, 358.14, 1.15)
+    sch.note("J4 (J_LCD) 1:1 -> UI J2 (ER-TFT024-3 4-wire SPI + BL PWM)\nJ5 (J_UI)  1:1 -> UI J1 (5V_LED, 3V3, GNDx2, SDA, SCL, INT, RGB_CHAIN from D6 DOUT)", 408.94, 358.14, 1.15)
     return sch
 
 
 # ---------------------------------------------------------------------------
-# BOARD 2: Top UI / RGB Collar / Encoder PCB (82.0 x 24.0 mm)
+# BOARD 2: Unified Front-Panel UI / RGB / Encoder / LCD FPC PCB (82.0 x 69.5 mm)
+# 100% Single-Sided F.Cu JLCPCB Economic PCBA (SW1..SW5, J1, J2 hand-soldered DNP)
 # Standard KiCad Numeric References:
-#   J1=J_MAIN (B8B-PH-K-S TH on B.Cu, DNP), U1=TCA9555PWR
-#   SW1..SW4=ENC0..ENC3 (Bourns PEC11R, DNP)
-#   D1..D16=SK6812-EC20 [1..16] (fed by Main Board D6 LED_ACT [0] DOUT!)
-#   R1..R16 (10k), C1..C23 (47uF, 100nF, 10nF)
+#   J1=J_MAIN (B8B-PH-K-S TH on B.Cu, DNP) <-> Main J5
+#   J2=J_LCD  (B8B-PH-K-S TH on B.Cu, DNP) <-> Main J4
+#   J3=J_FPC  (Hirose FH12-50S-0.5SH(55) C202116 on F.Cu) <-> ER-TFT024-3 4-wire SPI II
+#   U1=TCA9555PWR (C465732, 0x20, F.Cu), Q1=AO3400A (C20917, F.Cu LCD BL low-side FET)
+#   SW1..SW4=ENC1..ENC4 (Param 1..4 Smooth, DNP), SW5=ENC0 (MAIN Clicky, DNP)
+#   D1..D20=SK6812-EC20 [1..20] (fed by Main Board D6 LED_ACT [0] DOUT!)
+#   R1 (10k P1.7 spare), R2..R16 (15x 10k enc PU), R17..R20 (4x 100R BL), R21 (100k BL gate PD)
+#   C1 (47uF), C2..C3 (100nF), C4..C18 (15x 10nF enc RC), C19..C28 (10x 100nF LED),
+#   C29 (10uF 0805 LCD), C30..C31 (2x 100nF LCD)
 # ---------------------------------------------------------------------------
 def build_ui_schematic():
     sch = SchematicBuilder(
-        title="Scentless Apprentice — Top UI / Encoders / 16-LED Collar PCB (2L)",
-        rev="1.0",
-        paper="A3",
-        page_w=420.0,
-        page_h=297.0,
+        title="Scentless Apprentice — Unified UI / 5-Enc / 20-LED / LCD PCB (2L)",
+        rev="2.0",
+        paper="A2",
+        page_w=594.0,
+        page_h=420.0,
         seed_prefix="scentless-apprentice-ui",
     )
 
     R_SYM       = sch.register_lib("Device", "R")
     C_SYM       = sch.register_lib("Device", "C")
     CP_SYM      = sch.register_lib("Device", "C_Polarized")
+    Q_NFET      = sch.register_lib("Transistor_FET", "AO3400A")
     CONN8_SYM   = sch.register_lib("Connector_Generic", "Conn_01x08")
+    CONN50M_SYM = sch.register_lib("Connector_Generic_MountingPin", "Conn_01x50_MountingPin")
     EXP_SYM     = sch.register_lib("Interface_Expansion", "TCA9555PWR")
     LED2020_SYM = sch.register_lib("LED", "WS2812B", out_lib_id="Scentless:SK6812_EC20")
     mp_pin_node = parse_sexp(
@@ -1674,21 +1682,25 @@ def build_ui_schematic():
 
     FP_R0603   = "Resistor_SMD:R_0603_1608Metric"
     FP_C0603   = "Capacitor_SMD:C_0603_1608Metric"
+    FP_C0805   = "Capacitor_SMD:C_0805_2012Metric"
     FP_E5x5    = "Capacitor_SMD:CP_Elec_5x5.4"
+    FP_SOT23   = "Package_TO_SOT_SMD:SOT-23"
     FP_PH8_TH  = "Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical"
+    FP_FPC50   = "Connector_FFC-FPC:Hirose_FH12-50S-0.5SH_1x50-1MP_P0.50mm_Horizontal"
     FP_TSSOP24 = "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm"
     FP_ENC     = "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
     FP_LED2020 = "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm"
 
     # =========================================================================
-    # BLOCK 1: J1 (J_MAIN) & U1 (TCA9555PWR @ 0x20)
+    # BLOCK 1: J1 (J_MAIN), J2 (J_LCD) & U1 (TCA9555PWR @ 0x20, 15 Active Bits)
     # =========================================================================
-    sch.section_box("1. J1 (J_MAIN) & TCA9555PWR EXPANDER (0x20)", 15.24, 15.24, 152.40, 279.40)
+    sch.section_box("1. INTER-BOARD HEADERS (J1/J2) & TCA9555PWR EXPANDER (0x20)", 15.24, 15.24, 165.10, 398.78)
 
-    sch.place(CONN8_SYM, "J1", "B8B-PH-K-S (B.Cu TH)", 40.64, 53.34, rot=180,
+    # J1: 8-pin UI Bus <-> Main PCB J5
+    sch.place(CONN8_SYM, "J1", "B8B-PH-K-S (UI Bus B.Cu)", 38.10, 50.80, rot=180,
               footprint=FP_PH8_TH, lcsc="DNP (JST B8B-PH-K-S B.Cu)", mpn="B8B-PH-K-S(LF)(SN)",
               func="J_MAIN", dnp=True,
-              ref_pos=(40.64, 38.10, 0), val_pos=(40.64, 71.12, 0))
+              ref_pos=(38.10, 35.56, 0), val_pos=(38.10, 68.58, 0))
     for pnum, sig, kind in [
         ("1", "+5V_LED",           "rail5"),
         ("2", "+3V3_DIG",          "rail3"),
@@ -1712,13 +1724,37 @@ def build_ui_schematic():
         else:
             sch.stub_label(pp, sig, dx=10.16)
 
+    # J2: 8-pin LCD SPI/BL Bus <-> Main PCB J4
+    sch.place(CONN8_SYM, "J2", "B8B-PH-K-S (LCD SPI B.Cu)", 38.10, 114.30, rot=180,
+              footprint=FP_PH8_TH, lcsc="DNP (JST B8B-PH-K-S B.Cu)", mpn="B8B-PH-K-S(LF)(SN)",
+              func="J_LCD", dnp=True,
+              ref_pos=(38.10, 99.06, 0), val_pos=(38.10, 132.08, 0))
+    for pnum, sig, kind in [
+        ("1", "+3V3_DIG",   "rail3"),
+        ("2", "GND",        "gnd"),
+        ("3", "LCD_MOSI",   "lbl"),
+        ("4", "LCD_SCK",    "lbl"),
+        ("5", "LCD_CS",     "lbl"),
+        ("6", "LCD_DC",     "lbl"),
+        ("7", "LCD_RST",    "lbl"),
+        ("8", "LCD_BL_OUT", "lbl"),
+    ]:
+        pp = sch.pin_pos("J2", pnum)
+        if kind == "rail3":
+            sch.tie_rail(pp, sig, dy=0.0, dx=12.70, rot=270)
+        elif kind == "gnd":
+            sch.tie_gnd(pp, dy=0.0, dx=7.62, rot=90)
+        else:
+            sch.stub_label(pp, sig, dx=10.16)
+
+    # Bulk + Local Decoupling for UI Power Rails (all on F.Cu!)
     for idx, (ref, func, val, fp, lcsc, mpn, rail) in enumerate([
         ("C1", "C_UI_5V_BLK", "47uF 16V", FP_E5x5,  "C72515", "RVT1C470M0505",     "+5V_LED"),
         ("C2", "C_UI_5V_HF",  "100nF",    FP_C0603, "C14663", "CC0603KRX7R9BB104", "+5V_LED"),
         ("C3", "C_UI_3V3",    "100nF",    FP_C0603, "C14663", "CC0603KRX7R9BB104", "+3V3_DIG"),
     ]):
-        cx = snap(96.52 + idx * 17.78)
-        cy = 48.26
+        cx = snap(104.14 + idx * 17.78)
+        cy = 50.80
         sym = CP_SYM if "47uF" in val else C_SYM
         sch.place(sym, ref, val, cx, cy, rot=0,
                   footprint=fp, lcsc=lcsc, mpn=mpn, func=func,
@@ -1727,9 +1763,18 @@ def build_ui_schematic():
         sch.tie_gnd(sch.pin_pos(ref, "2"), dy=2.54)
 
     for idx, rname in enumerate(["+5V_LED", "+3V3_DIG", "GND"]):
-        sch.add_pwr_flag_on_rail(rname, 33.02 + idx * 20.32, 91.44)
+        sch.add_pwr_flag_on_rail(rname, 104.14 + idx * 17.78, 114.30)
 
-    ex, ey = 83.82, 177.80
+    # U1: TCA9555PWR (C465732, TSSOP-24, 0x20, A0=A1=A2=GND)
+    # Exact 16-bit map locked to firmware/include/board_config.h (#33):
+    #   P0.0..P0.2 (Pins 4,5,6)   = ENC0_A, ENC0_B, ENC0_SW (SW5 MAIN)
+    #   P0.3..P0.5 (Pins 7,8,9)   = ENC1_A, ENC1_B, ENC1_SW (SW1 P1)
+    #   P0.6..P0.7 (Pins 10,11)   = ENC2_A, ENC2_B          (SW2 P2)
+    #   P1.0       (Pin 13)       = ENC2_SW                 (SW2 P2)
+    #   P1.1..P1.3 (Pins 14,15,16)= ENC3_A, ENC3_B, ENC3_SW (SW3 P3)
+    #   P1.4..P1.6 (Pins 17,18,19)= ENC4_A, ENC4_B, ENC4_SW (SW4 P4)
+    #   P1.7       (Pin 20)       = SPARE -> R1 (10k) -> GND
+    ex, ey = 86.36, 264.16
     sch.place(EXP_SYM, "U1", "TCA9555PWR", ex, ey, rot=0,
               footprint=FP_TSSOP24, lcsc="C465732", mpn="TCA9555PWR", func="U_EXP",
               ref_pos=(ex + 7.62, ey - 27.94, 0), val_pos=(ex + 7.62, ey - 25.40, 0))
@@ -1750,45 +1795,52 @@ def build_ui_schematic():
     sch.tie_gnd((x_addr, p_a0[1]), dy=2.54)
 
     for pnum, sig in [
-        ("4",  "ENC0_A"), ("5",  "ENC0_B"), ("6",  "ENC0_SW"),
-        ("7",  "ENC1_A"), ("8",  "ENC1_B"), ("9",  "ENC1_SW"),
-        ("13", "ENC2_A"), ("14", "ENC2_B"), ("15", "ENC2_SW"),
-        ("16", "ENC3_A"), ("17", "ENC3_B"), ("18", "ENC3_SW"),
+        ("4",  "ENC0_A"),  ("5",  "ENC0_B"),  ("6",  "ENC0_SW"),
+        ("7",  "ENC1_A"),  ("8",  "ENC1_B"),  ("9",  "ENC1_SW"),
+        ("10", "ENC2_A"),  ("11", "ENC2_B"),  ("13", "ENC2_SW"),
+        ("14", "ENC3_A"),  ("15", "ENC3_B"),  ("16", "ENC3_SW"),
+        ("17", "ENC4_A"),  ("18", "ENC4_B"),  ("19", "ENC4_SW"),
     ]:
         sch.stub_label(sch.pin_pos("U1", pnum), sig, dx=12.70)
 
-    for idx, (pnum, rref, func) in enumerate([
-        ("10", "R1", "R_SP06"), ("11", "R2", "R_SP07"),
-        ("19", "R3", "R_SP16"), ("20", "R4", "R_SP17"),
-    ]):
-        pp = sch.pin_pos("U1", pnum)
-        rx = snap(pp[0] + 10.16 + (idx % 2) * 17.78)
-        sch.place(R_SYM, rref, "10k", rx, pp[1], rot=90,
-                  footprint=FP_R0603, lcsc="C25804", mpn="0603WAF1002T5E", func=func,
-                  ref_pos=(rx, pp[1] - 2.54, 0), val_pos=(rx, pp[1] + 2.54, 0), hide_val=True)
-        sch.wire(pp, sch.pin_pos(rref, "1"))
-        sch.tie_gnd(sch.pin_pos(rref, "2"), dy=0.0, dx=2.54, rot=90)
+    # P1.7 (Pin 20): spare tied to GND via R1 (10k)
+    pp20 = sch.pin_pos("U1", "20")
+    rx20 = snap(pp20[0] + 15.24)
+    sch.place(R_SYM, "R1", "10k", rx20, pp20[1], rot=90,
+              footprint=FP_R0603, lcsc="C25804", mpn="0603WAF1002T5E", func="R_SP17",
+              ref_pos=(rx20, pp20[1] - 2.54, 0), val_pos=(rx20, pp20[1] + 2.54, 0), hide_val=True)
+    sch.wire(pp20, sch.pin_pos("R1", "1"))
+    sch.tie_gnd(sch.pin_pos("R1", "2"), dy=0.0, dx=5.08, rot=90)
 
-    sch.note("U1 (TCA9555PWR) 7-bit I2C Addr = 0x20 (A0=A1=A2=GND).\nES8388 Codec = 0x10. Spare P06/07/16/17 tied via 10k.", 20.32, 269.24, 1.15)
+    sch.note(
+        "U1 (TCA9555PWR, LCSC C465732) 7-bit I2C Addr = 0x20 (A0=A1=A2=GND).\n"
+        "ES8388 Codec = 0x10. 15 active encoder bits (P0.0..P1.6); P1.7 tied GND via R1 (10k).\n"
+        "100% SINGLE-SIDED F.Cu JLCPCB Economic PCBA (SW1..SW5, J1, J2 TH DNP).",
+        20.32, 386.08, 1.15,
+    )
 
     # =========================================================================
-    # BLOCK 2: 4x Bourns PEC11R Encoders (SW1..SW4, DNP) + 12x RC Debounce
+    # BLOCK 2: 5x Bourns PEC11R Encoders (SW1..SW5, DNP) + 15x RC Debounce
     # =========================================================================
-    sch.section_box("2. 4x PEC11R ENCODERS [DNP] & 12x RC DEBOUNCE", 157.48, 15.24, 279.40, 279.40)
+    sch.section_box("2. 5x PEC11R ENCODERS [DNP] & 15x RC DEBOUNCE (10k + 10nF)", 170.18, 15.24, 307.34, 398.78)
 
+    # Locked PCB refs from CAD/pcb_mechanical_interface.json v3.0:
+    #   SW1..SW4 = ENC1..ENC4 (Param 1..4 Smooth, top row)
+    #   SW5      = ENC0       (MAIN Clicky, left of LCD)
     enc_defs = [
-        ("SW1", "ENC_MAIN", "PEC11R-4220F-S0024 (Clicky)", "PEC11R-4220F-S0024", 48.26),
-        ("SW2", "ENC_P1",   "PEC11R-4020F-S0024 (Smooth)", "PEC11R-4020F-S0024", 111.76),
-        ("SW3", "ENC_P2",   "PEC11R-4020F-S0024 (Smooth)", "PEC11R-4020F-S0024", 175.26),
-        ("SW4", "ENC_P3",   "PEC11R-4020F-S0024 (Smooth)", "PEC11R-4020F-S0024", 238.76),
+        ("SW5", 0, "ENC_MAIN", "PEC11R-4220F-S0024 (Clicky)", "PEC11R-4220F-S0024",  53.34),
+        ("SW1", 1, "ENC_P1",   "PEC11R-4020F-S0024 (Smooth)", "PEC11R-4020F-S0024", 129.54),
+        ("SW2", 2, "ENC_P2",   "PEC11R-4020F-S0024 (Smooth)", "PEC11R-4020F-S0024", 205.74),
+        ("SW3", 3, "ENC_P3",   "PEC11R-4020F-S0024 (Smooth)", "PEC11R-4020F-S0024", 281.94),
+        ("SW4", 4, "ENC_P4",   "PEC11R-4020F-S0024 (Smooth)", "PEC11R-4020F-S0024", 358.14),
     ]
-    r_idx = 5
+    r_idx = 2
     c_idx = 4
-    for eidx, (eref, efunc, eval_str, empn, ey) in enumerate(enc_defs):
-        ex = 195.58
-        sch.place(ENC_SYM, eref, eval_str, ex, ey, rot=0,
+    for eref, eidx, efunc, eval_str, empn, ey in enc_defs:
+        ex_e = 213.36
+        sch.place(ENC_SYM, eref, eval_str, ex_e, ey, rot=0,
                   footprint=FP_ENC, lcsc="DNP (DigiKey Bourns)", mpn=empn, func=efunc,
-                  dnp=True, ref_pos=(ex, ey - 10.16, 0), val_pos=(ex, ey - 7.62, 0))
+                  dnp=True, ref_pos=(ex_e, ey - 10.16, 0), val_pos=(ex_e, ey - 7.62, 0))
         sch.tie_gnd(sch.pin_pos(eref, "C"),  dy=0.0, dx=-5.08, rot=270)
         sch.tie_gnd(sch.pin_pos(eref, "S2"), dy=2.54, dx=5.08, rot=0)
         sch.tie_gnd(sch.pin_pos(eref, "MP"), dy=2.54, dx=0.0, rot=0)
@@ -1799,7 +1851,7 @@ def build_ui_schematic():
 
         for cidx_ch, sfx in enumerate(["A", "B", "SW"]):
             sig = f"ENC{eidx}_{sfx}"
-            fx = snap(231.14 + cidx_ch * 17.78)
+            fx = snap(254.00 + cidx_ch * 17.78)
             fy = ey
             rref = f"R{r_idx}"
             cref = f"C{c_idx}"
@@ -1817,21 +1869,32 @@ def build_ui_schematic():
             sch.stub_label((fx, fy), sig, dx=-5.08, justify="right")
 
     # =========================================================================
-    # BLOCK 3: 16-LED Collar RGB Chain (D1..D16 = SK6812-EC20, Indices [1..16])
+    # BLOCK 3: 20-LED Collar RGB Chain (D1..D20 = SK6812-EC20, Indices [1..20])
     # Fed by Main Board D6 (LED_ACT [0]) DOUT via J1 Pin 8 (RGB_DATA_5V_CHAIN)!
     # =========================================================================
-    sch.section_box("3. 16-LED COLLAR RGB CHAIN (D1..D16 = [1..16])", 284.48, 15.24, 406.40, 241.30)
+    sch.section_box("3. 20-LED COLLAR RGB CHAIN (D1..D20 = LED[1..20])", 309.88, 15.24, 449.58, 398.78)
 
     clusters = [
-        ("ENC0 Main Collar [1..4] (from Main LED_ACT [0] DOUT)", [("D1","LED_M1"),   ("D2","LED_M2"),   ("D3","LED_M3"),   ("D4","LED_M4")],   "RGB_DATA_5V_CHAIN", "RGB_D05", ["C_LED_M1",  "C_LED_M2"],  48.26),
-        ("ENC1 Param 1 Collar [5..8]",                           [("D5","LED_P1_1"), ("D6","LED_P1_2"), ("D7","LED_P1_3"), ("D8","LED_P1_4")], "RGB_D05",           "RGB_D09", ["C_LED_P1A", "C_LED_P1B"], 99.06),
-        ("ENC2 Param 2 Collar [9..12]",                          [("D9","LED_P2_1"), ("D10","LED_P2_2"),("D11","LED_P2_3"),("D12","LED_P2_4")],"RGB_D09",           "RGB_D13", ["C_LED_P2A", "C_LED_P2B"], 149.86),
-        ("ENC3 Param 3 Collar [13..16]",                         [("D13","LED_P3_1"),("D14","LED_P3_2"),("D15","LED_P3_3"),("D16","LED_P3_4")],"RGB_D13",           None,      ["C_LED_P3A", "C_LED_P3B"], 200.66),
+        ("ENC0 (SW5) MAIN Collar [1..4] (from Main LED_ACT [0] DOUT)",
+         [("D1","LED_M1"),   ("D2","LED_M2"),   ("D3","LED_M3"),   ("D4","LED_M4")],
+         "RGB_DATA_5V_CHAIN", "RGB_D05", ["C_LED_M1",  "C_LED_M2"],   53.34),
+        ("ENC1 (SW1) Param 1 Collar [5..8]",
+         [("D5","LED_P1_1"), ("D6","LED_P1_2"), ("D7","LED_P1_3"), ("D8","LED_P1_4")],
+         "RGB_D05",           "RGB_D09", ["C_LED_P1A", "C_LED_P1B"], 124.46),
+        ("ENC2 (SW2) Param 2 Collar [9..12]",
+         [("D9","LED_P2_1"), ("D10","LED_P2_2"),("D11","LED_P2_3"),("D12","LED_P2_4")],
+         "RGB_D09",           "RGB_D13", ["C_LED_P2A", "C_LED_P2B"], 195.58),
+        ("ENC3 (SW3) Param 3 Collar [13..16]",
+         [("D13","LED_P3_1"),("D14","LED_P3_2"),("D15","LED_P3_3"),("D16","LED_P3_4")],
+         "RGB_D13",           "RGB_D17", ["C_LED_P3A", "C_LED_P3B"], 266.70),
+        ("ENC4 (SW4) Param 4 Collar [17..20] (D20.DOUT = NC)",
+         [("D17","LED_P4_1"),("D18","LED_P4_2"),("D19","LED_P4_3"),("D20","LED_P4_4")],
+         "RGB_D17",           None,      ["C_LED_P4A", "C_LED_P4B"], 337.82),
     ]
     for title, led_items, din_lbl, dout_lbl, cfuncs, cy in clusters:
-        sch.note(title, 289.56, snap(cy - 15.24), 1.15)
+        sch.note(title, 314.96, snap(cy - 15.24), 1.15)
         for i, (lref, lfunc) in enumerate(led_items):
-            lx = snap(307.34 + i * 22.86)
+            lx = snap(342.90 + i * 22.86)
             sch.place(LED2020_SYM, lref, "SK6812-EC20", lx, cy, rot=0,
                       footprint=FP_LED2020, lcsc="C2909058", mpn="SK6812-EC20", func=lfunc,
                       ref_pos=(snap(lx + 6.35), snap(cy - 6.35), 0), val_pos=(lx, cy + 10.16, 0), hide_val=True)
@@ -1851,14 +1914,160 @@ def build_ui_schematic():
         for ci, cfunc in enumerate(cfuncs):
             cref = f"C{c_idx}"
             c_idx += 1
-            cx = snap(391.16 + ci * 10.16)
+            cx = snap(429.26 + ci * 10.16)
             sch.place(C_SYM, cref, "100nF", cx, cy, rot=0,
                       footprint=FP_C0603, lcsc="C14663", mpn="CC0603KRX7R9BB104", func=cfunc,
                       ref_pos=(cx, cy - 6.35, 0), val_pos=(cx, cy + 6.35, 0), hide_val=True)
             sch.tie_rail(sch.pin_pos(cref, "1"), "+5V_LED", dy=-2.54)
             sch.tie_gnd(sch.pin_pos(cref, "2"), dy=2.54)
 
-    sch.note("D1..D16 = 16x SK6812-EC20 (C2909058), Pin 1=VDD, 2=DOUT, 3=GND, 4=DIN.\nLED[0] (LED_ACT WS2812B-B-V6) sits on Main PCB toe bridge and drives J1.8!", 289.56, 236.22, 1.05)
+    sch.note("D1..D20 = 20x SK6812-EC20 (C2909058), Pin 1=VDD, 2=DOUT, 3=GND, 4=DIN.\nLED[0] (LED_ACT WS2812B-B-V6) sits on Main PCB toe bridge and drives J1.8!", 314.96, 386.08, 1.10)
+
+    # =========================================================================
+    # BLOCK 4: BuyDisplay ER-TFT024-3 50-Pin ZIF (J3 / J_FPC) & BL Driver (Q1)
+    # Verified 1:1 against EastRising ER-TFT024-3_Interfacing.pdf (4-wire SPI II)
+    # =========================================================================
+    sch.section_box("4. ER-TFT024-3 50-PIN FPC ZIF (J3/J_FPC) & BACKLIGHT DRIVER", 454.66, 15.24, 579.12, 363.22)
+
+    # J3 (J_FPC): Hirose FH12-50S-0.5SH(55) (LCSC C202116) on F.Cu
+    fx_z, fy_z = 551.18, 152.40
+    sch.place(CONN50M_SYM, "J3", "FH12-50S-0.5SH(55)", fx_z, fy_z, rot=0,
+              footprint=FP_FPC50, lcsc="C202116", mpn="FH12-50S-0.5SH(55)", func="J_FPC",
+              ref_pos=(fx_z + 5.08, fy_z - 63.50, 0), val_pos=(fx_z + 10.16, fy_z + 63.50, 0))
+
+    # Pin 1 (LEDA): +5V_LED
+    sch.tie_rail(sch.pin_pos("J3", "1"), "+5V_LED", dy=-2.54, dx=-10.16)
+
+    # Pins 2..5 (LED1K..LED4K): each via 100R (C22775) to LCD_BL_K (Q1 Drain)
+    for idx_k, (pnum, rref, rfunc, ksig) in enumerate([
+        ("2", "R17", "R_BL_K1", "LCD_LED1K"),
+        ("3", "R18", "R_BL_K2", "LCD_LED2K"),
+        ("4", "R19", "R_BL_K3", "LCD_LED3K"),
+        ("5", "R20", "R_BL_K4", "LCD_LED4K"),
+    ]):
+        sch.stub_label(sch.pin_pos("J3", pnum), ksig, dx=-10.16, justify="right")
+
+    # Pin 6 (IM0): GND
+    sch.tie_gnd(sch.pin_pos("J3", "6"), dy=0.0, dx=-7.62, rot=270)
+
+    # Pins 7, 8, 9 (IM1, IM2, IM3): +3V3_DIG (4-wire 8-bit SPI Mode II!)
+    p7 = sch.pin_pos("J3", "7")
+    p8 = sch.pin_pos("J3", "8")
+    p9 = sch.pin_pos("J3", "9")
+    x_im = snap(p7[0] - 12.70)
+    sch.wire(p7, (x_im, p7[1]))
+    sch.wire(p8, (x_im, p8[1]))
+    sch.wire(p9, (x_im, p9[1]))
+    sch.wire((x_im, p7[1]), (x_im, p9[1]))
+    sch.tie_rail((x_im, p7[1]), "+3V3_DIG", dy=0.0, dx=-5.08, rot=90)
+
+    # Pin 10 (RESET): LCD_RST
+    sch.stub_label(sch.pin_pos("J3", "10"), "LCD_RST", dx=-10.16, justify="right")
+
+    # Pins 11..32 (VSYNC, HSYNC, DOTCLK, DE, DB17..DB0): GND bus
+    p11 = sch.pin_pos("J3", "11")
+    p32 = sch.pin_pos("J3", "32")
+    x_db_gnd = snap(p11[0] - 7.62)
+    for pnum in range(11, 33):
+        pp = sch.pin_pos("J3", str(pnum))
+        sch.wire(pp, (x_db_gnd, pp[1]))
+    sch.wire((x_db_gnd, p11[1]), (x_db_gnd, p32[1]))
+    sch.tie_gnd((x_db_gnd, p32[1]), dy=0.0, dx=-5.08, rot=270)
+
+    # Pin 33 (SDO): NC
+    sch.no_connect(sch.pin_pos("J3", "33"))
+    # Pin 34 (SDI): LCD_MOSI
+    sch.stub_label(sch.pin_pos("J3", "34"), "LCD_MOSI", dx=-10.16, justify="right")
+    # Pin 35 (RD): +3V3_DIG (MUST be tied HIGH!)
+    sch.tie_rail(sch.pin_pos("J3", "35"), "+3V3_DIG", dy=0.0, dx=-10.16, rot=90)
+    # Pin 36 (WR(D/C)): LCD_DC
+    sch.stub_label(sch.pin_pos("J3", "36"), "LCD_DC",   dx=-10.16, justify="right")
+    # Pin 37 (D/C(SCL)): LCD_SCK
+    sch.stub_label(sch.pin_pos("J3", "37"), "LCD_SCK",  dx=-10.16, justify="right")
+    # Pin 38 (CSX): LCD_CS
+    sch.stub_label(sch.pin_pos("J3", "38"), "LCD_CS",   dx=-10.16, justify="right")
+    # Pin 39 (TE): NC
+    sch.no_connect(sch.pin_pos("J3", "39"))
+
+    # Pins 40, 41, 42 (VDDI, VDDI, VCI): +3V3_DIG bus
+    p40 = sch.pin_pos("J3", "40")
+    p41 = sch.pin_pos("J3", "41")
+    p42 = sch.pin_pos("J3", "42")
+    x_vdd = snap(p40[0] - 10.16)
+    sch.wire(p40, (x_vdd, p40[1]))
+    sch.wire(p41, (x_vdd, p41[1]))
+    sch.wire(p42, (x_vdd, p42[1]))
+    sch.wire((x_vdd, p40[1]), (x_vdd, p42[1]))
+    sch.tie_rail((x_vdd, p40[1]), "+3V3_DIG", dy=0.0, dx=-5.08, rot=90)
+
+    # Pin 43 (GND)
+    sch.tie_gnd(sch.pin_pos("J3", "43"), dy=0.0, dx=-7.62, rot=270)
+    # Pins 44..47 (XR, YD, XL, YU touch unused): NC
+    for pnum in ["44", "45", "46", "47"]:
+        sch.no_connect(sch.pin_pos("J3", pnum))
+    # Pins 48, 49, 50 (GND) + MP (GND)
+    p48 = sch.pin_pos("J3", "48")
+    p49 = sch.pin_pos("J3", "49")
+    p50 = sch.pin_pos("J3", "50")
+    x_g2 = snap(p48[0] - 7.62)
+    sch.wire(p48, (x_g2, p48[1]))
+    sch.wire(p49, (x_g2, p49[1]))
+    sch.wire(p50, (x_g2, p50[1]))
+    sch.wire((x_g2, p48[1]), (x_g2, p50[1]))
+    sch.tie_gnd((x_g2, p50[1]), dy=2.54)
+    sch.tie_gnd(sch.pin_pos("J3", "MP"), dy=2.54)
+
+    # Backlight Low-Side N-MOSFET Driver (Q1 AO3400A C20917 + R17..R20 4x100R C22775 + R21 100k C25803)
+    y_blk_bus = 292.10
+    for idx_k, (rref, rfunc, ksig) in enumerate([
+        ("R17", "R_BL_K1", "LCD_LED1K"),
+        ("R18", "R_BL_K2", "LCD_LED2K"),
+        ("R19", "R_BL_K3", "LCD_LED3K"),
+        ("R20", "R_BL_K4", "LCD_LED4K"),
+    ]):
+        rx_k = snap(467.36 + idx_k * 12.70)
+        sch.place(R_SYM, rref, "100R", rx_k, snap(y_blk_bus - 12.70), rot=0,
+                  footprint=FP_R0603, lcsc="C22775", mpn="0603WAF1000T5E", func=rfunc,
+                  ref_pos=(rx_k + 2.54, y_blk_bus - 13.97, 0), val_pos=(rx_k + 2.54, y_blk_bus - 11.43, 0))
+        sch.stub_label(sch.pin_pos(rref, "1"), ksig, dy=-5.08, rot=90)
+        sch.wire(sch.pin_pos(rref, "2"), (rx_k, y_blk_bus))
+    sch.wire((467.36, y_blk_bus), (505.46, y_blk_bus))
+    sch.label("LCD_BL_K", (472.44, y_blk_bus))
+
+    qx, qy = 502.92, 312.42
+    sch.place(Q_NFET, "Q1", "AO3400A", qx, qy, rot=0,
+              footprint=FP_SOT23, lcsc="C20917", mpn="AO3400A", func="Q_LCD_BL",
+              ref_pos=(qx + 6.35, qy - 1.27, 0), val_pos=(qx + 6.35, qy + 1.27, 0))
+    sch.wire((505.46, y_blk_bus), sch.pin_pos("Q1", "3"))  # Drain = LCD_BL_K
+    sch.tie_gnd(sch.pin_pos("Q1", "2"), dy=5.08)           # Source = GND
+    p_qg = sch.pin_pos("Q1", "1")                          # Gate = LCD_BL_OUT
+    sch.wire(p_qg, (467.36, p_qg[1]))
+    sch.label("LCD_BL_OUT", (467.36, p_qg[1]))
+    sch.place(R_SYM, "R21", "100k", 480.06, snap(p_qg[1] + 10.16), rot=0,
+              footprint=FP_R0603, lcsc="C25803", mpn="0603WAF1003T5E", func="R_BL_GPD",
+              ref_pos=(469.90, p_qg[1] + 8.89, 0), val_pos=(469.90, p_qg[1] + 11.43, 0))
+    sch.wire((480.06, p_qg[1]), sch.pin_pos("R21", "1"))
+    sch.tie_gnd(sch.pin_pos("R21", "2"), dy=2.54)
+
+    # LCD VDDI/VCI Local Decoupling right beside J3 Pins 40..42 (10uF 0805 + 2x 100nF 0603)
+    for idx_c, (cref, cfunc, cval, cfp, clcsc, cmpn) in enumerate([
+        ("C29", "C_LCD_BLK", "10uF 25V", FP_C0805, "C15850", "CL21A106KAYNNNE"),
+        ("C30", "C_LCD_HF1", "100nF",    FP_C0603, "C14663", "CC0603KRX7R9BB104"),
+        ("C31", "C_LCD_HF2", "100nF",    FP_C0603, "C14663", "CC0603KRX7R9BB104"),
+    ]):
+        cx_l = snap(530.86 + idx_c * 15.24)
+        cy_l = 312.42
+        sch.place(C_SYM, cref, cval, cx_l, cy_l, rot=0,
+                  footprint=cfp, lcsc=clcsc, mpn=cmpn, func=cfunc,
+                  ref_pos=(cx_l + 2.54, cy_l - 1.27, 0), val_pos=(cx_l + 2.54, cy_l + 1.27, 0))
+        sch.tie_rail(sch.pin_pos(cref, "1"), "+3V3_DIG", dy=-2.54)
+        sch.tie_gnd(sch.pin_pos(cref, "2"), dy=2.54)
+
+    sch.note(
+        "ER-TFT024-3 4-Wire 8-Bit SPI II (IM3..IM1=H, IM0=L, RD=H). BL: +5V_LED->4x100R (18mA/ch)->Q1.\n"
+        "J3 (FH12-50S-0.5SH) mouth faces +X_kb (+Z_cad Right) to receive 180-deg folded FPC.",
+        459.74, 355.60, 1.00,
+    )
     return sch
 
 

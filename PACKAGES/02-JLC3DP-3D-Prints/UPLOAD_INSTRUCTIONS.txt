@@ -1,5 +1,5 @@
 ================================================================================
-STOP 2 — JLC3DP 3D-PRINTED CHASSIS & CLEAR SLA RGB OPTICS
+STOP 2 — JLC3DP 3D-PRINTED CHASSIS & UNIFIED CLEAR SLA RGB OPTICS (V2)
 ================================================================================
 Portal: https://jlc3dp.com/
 Log in with your SAME JLCPCB account so all 3D prints ship in the same box
@@ -8,16 +8,17 @@ as Stop 1A & Stop 1B PCBs!
 Units: ALL STL files are 100% watertight solid meshes in MILLIMETERS (mm).
 
 --------------------------------------------------------------------------------
-FOLDER A: PA12-HP-Black-MJF/  (Opaque Black Mechanical Carrier & LCD Clamp)
+FOLDER A: PA12-HP-Black-MJF/  (Opaque Black Mechanical Carrier & LCD Spacer)
 --------------------------------------------------------------------------------
   Material / Process : MJF -> PA12-HP Nylon -> Dyed Black (100% light-tight!)
                        (Budget fallback: FDM Black PETG)
   Files & Quantities :
-    1. chassis.stl     -> Qty: 1  (81.50 x 28.60 x 85.60 mm)
-    2. lcd-clamp.stl   -> Qty: 1  (50.25 x  2.20 x 80.20 mm)
+    1. chassis.stl     -> Qty: 1  (81.50 x 28.60 x 85.70 mm; 5 baffles, 9 M2.5 bosses)
+    2. lcd-clamp.stl   -> Qty: 1  (42.00 x  4.80 x 58.30 mm; ER-TFT024-3 C-frame spacer)
 
 --------------------------------------------------------------------------------
 OPTICS CHOICE — USE OPTION A (RECOMMENDED) OR OPTION B (SINGLE-PLATE SHORTCUT)
+All 5 encoders (MAIN + P1-P4) now share ONE unified collector & halo geometry!
 --------------------------------------------------------------------------------
 *** OPTION A (RECOMMENDED — EXACT FACTORY FINISHES, ZERO POST-PROCESSING): ***
 
@@ -25,15 +26,13 @@ OPTICS CHOICE — USE OPTION A (RECOMMENDED) OR OPTION B (SINGLE-PLATE SHORTCUT)
     Material / Process : SLA -> 8001 Transparent Resin
     Surface Finish     : SANDED + CLEAR OIL SPRAY  (GLOSSY! DO NOT MIX WITH HALOS!)
     Files & Quantities :
-      1. rgb-collector-main.stl  -> Qty: 1  (23.73 x 10.45 x 23.73 mm)
-      2. rgb-collector-param.stl -> Qty: 3  (22.61 x 10.45 x 22.61 mm)
+      1. rgb-collector.stl       -> Qty: 5  (22.61 x 10.45 x 22.61 mm; all 5 knobs!)
 
   FOLDER C: 8001-SLA-Matte-Frosted-NO-Oil/  (VELVETY 360-DEG DIFFUSER HALOS)
     Material / Process : SLA -> 8001 Transparent Resin
     Surface Finish     : SANDED / MATTE ONLY — NO CLEAR OIL!  (CRITICAL!)
     Files & Quantities :
-      1. rgb-halo-main.stl       -> Qty: 1  (23.20 x  2.20 x 23.20 mm)
-      2. rgb-halo-param.stl      -> Qty: 3  (18.20 x  2.20 x 18.20 mm)
+      1. rgb-halo.stl            -> Qty: 5  (18.20 x  2.20 x 18.20 mm; all 5 knobs!)
 
 *** OPTION B (SINGLE-PLATE PROTOTYPE SHORTCUT — SKIP FOLDERS B & C): ***
 
@@ -41,9 +40,9 @@ OPTICS CHOICE — USE OPTION A (RECOMMENDED) OR OPTION B (SINGLE-PLATE SHORTCUT)
     Material / Process : SLA -> 8001 Transparent Resin
     Surface Finish     : SANDED / MATTE ONLY (NO Clear Oil!)
     Files & Quantities :
-      1. rgb-optics-plate.stl    -> Qty: 1  (99.17 x 52.47 x 10.45 mm; 8 bodies)
-    Post-Receipt Step  : After delivery, detach the 8 pieces and manually brush
-                         clear gloss acrylic lacquer ONLY onto the 4 internal
-                         collectors, leaving the 4 external halo rings matte!
+      1. rgb-optics-plate.stl    -> Qty: 1  (118.61 x 46.40 x 10.45 mm; 10 shells = 5+5)
+    Post-Receipt Step  : After delivery, separate the 10 pieces and manually brush
+                         clear gloss acrylic lacquer ONLY onto the 5 internal
+                         collectors, leaving the 5 external halo rings matte!
 
 Now check out Stops 1A + 1B + 2 together in your combined JLCPCB cart!

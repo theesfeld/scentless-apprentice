@@ -7,7 +7,7 @@
 namespace PedalState {
 
 enum class UiMode : uint8_t {
-    Play         = 0, // Main stage screen (active pedal + 3 rotary dial arcs)
+    Play         = 0, // Main stage screen (active pedal + 4 rotary dial columns)
     BrowseCat    = 1, // Level 1 Hierarchical Overlay: Effect Categories
     BrowsePedal  = 2  // Level 2 Hierarchical Overlay: Pedal Models in Category
 };
@@ -21,9 +21,9 @@ struct RuntimeSnapshot {
     int                   browseCatIndex;
     int                   browsePedalIndex;
 
-    // Active virtual bank (0..2) for each of the 3 parameter knobs (P1, P2, P3)
+    // Active virtual bank (0..2) for each of the 4 parameter knobs (P1..P4)
     uint8_t               knobBank[DspEffects::NUM_PARAM_KNOBS];
-    // Last-touched knob highlight (0..2, or -1 if none) + timestamp
+    // Last-touched knob highlight (0..3, or -1 if none) + timestamp
     int8_t                highlightedKnob;
     uint32_t              highlightUntilMs;
 
@@ -71,7 +71,7 @@ void tickHousekeeping();
 // Show transient status toast on LCD bottom strip
 void showToast(const char* msg, uint32_t durationMs = 1800);
 
-// Compute current collar RGB color for a given param knob (0..2)
+// Compute current collar RGB color for a given param knob (0..3)
 BoardConfig::RgbColor getKnobCollarColor(const RuntimeSnapshot& snap, int knobIndex);
 
 // Compute current Activated LED color (returns BLACK when bypassed!)

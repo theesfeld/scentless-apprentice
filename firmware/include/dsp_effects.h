@@ -8,9 +8,14 @@
 
 namespace DspEffects {
 
-constexpr int MAX_PARAMS_PER_PEDAL = 9; // 3 physical knobs x up to 3 virtual banks
-constexpr int NUM_PARAM_KNOBS      = 3;
-constexpr int NUM_PARAM_BANKS      = 3;
+constexpr int NUM_PARAM_KNOBS       = BoardConfig::NUM_PARAM_KNOBS; // 4 live param knobs (ENC1..ENC4)
+constexpr int NUM_PARAM_BANKS       = 3;                            // Cyan (B1), Amber (B2), Magenta (B3)
+constexpr int MAX_PARAMS_PER_EFFECT = NUM_PARAM_KNOBS * NUM_PARAM_BANKS; // 12 virtual slots (4x3)
+constexpr int MAX_PARAMS_PER_PEDAL  = MAX_PARAMS_PER_EFFECT;
+
+// Utility pedal (id=10) Input Headroom Pad parameter index (shared with main.cpp ES8388 sync)
+constexpr int UTILITY_PEDAL_ID      = 10;
+constexpr int UTILITY_PARAM_IN_PAD  = 5;
 
 enum class CategoryId : uint8_t {
     Distortion = 0,

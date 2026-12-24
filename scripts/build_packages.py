@@ -1,24 +1,22 @@
 #!/usr/bin/env python3
 """
-Build the complete, ready-to-upload vendor PACKAGES/ directory for Scentless Apprentice.
+Build the complete, ready-to-upload vendor PACKAGES/ directory for Scentless Apprentice V2.
 
 Populates PACKAGES/ cleanly from authoritative FAB/, CAD/, and BOM/ sources,
 generates per-vendor UPLOAD_INSTRUCTIONS.txt files and the live-verified
 ORDER_LINKS_CHECKLIST.md, and runs automated format/parity verification on every file.
 
 Usage:
-    python3 scripts/build_packages.py
+    /tmp/cadenv/bin/python3 scripts/build_packages.py
 """
 
 from __future__ import annotations
 
 import csv
 import hashlib
-import os
 import re
 import shutil
 import struct
-import sys
 import zipfile
 from collections import Counter
 from pathlib import Path
@@ -51,7 +49,7 @@ def write_text(dst: Path, content: str) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Instruction & Checklist Templates
+# Instruction & Checklist Templates (V2)
 # ---------------------------------------------------------------------------
 
 STOP_01A_INSTRUCTIONS = """
@@ -60,14 +58,14 @@ STOP 1A — JLCPCB MAIN BOARD (4-LAYER + SINGLE-SIDED TOP PCBA)
 ================================================================================
 Portal: https://jlcpcb.com/
 Combine in ONE JLCPCB cart with:
-  - Stop 1B (01B-UI-Board-2Layer-BothSidesPCBA)
+  - Stop 1B (01B-UI-PCB-2Layer-Top-PCBA)
   - Stop 2  (02-JLC3DP-3D-Prints)
 to save ~$15-$20 on international freight!
 
 FILES IN THIS FOLDER TO UPLOAD:
   1. Gerber ZIP : scentless-apprentice-main-gerbers.zip  (13 files, 4-layer)
   2. BOM CSV    : JLCPCB_BOM_main.csv                    (56 rows / 52 unique LCSC parts)
-  3. CPL CSV    : JLCPCB_CPL_main.csv                    (105 Top placements)
+  3. CPL CSV    : JLCPCB_CPL_main.csv                    (105 Top placements, 0 Bottom)
 
 EXACT JLCPCB FABRICATION SETTINGS:
   - Layers              : 4
@@ -81,7 +79,7 @@ EXACT JLCPCB FABRICATION SETTINGS:
 
 EXACT JLCPCB SMT ASSEMBLY SETTINGS:
   - PCB Assembly        : ON
-  - Assembly Side       : Assemble top side  (100% of 105 SMT parts are on Top / F.Cu)
+  - Assembly Side       : Assemble top side  (100% Single-Sided Top PCBA: 105 Top / 0 Bottom)
   - PCBA Qty            : 2                  (minimum; gives 1 build + 1 spare)
   - Confirm Parts Place : YES
 
@@ -97,47 +95,54 @@ CRITICAL PRE-CHECKOUT DFM CHECKS:
 
 STOP_01B_INSTRUCTIONS = """
 ================================================================================
-STOP 1B — JLCPCB TOP UI / RGB COLLAR BOARD (2-LAYER + BOTH-SIDES PCBA)
+STOP 1B — JLCPCB UNIFIED UI / RGB / LCD-FPC BOARD (2-LAYER + TOP-ONLY PCBA!)
 ================================================================================
 Portal: https://jlcpcb.com/
 Add to the SAME JLCPCB cart as Stop 1A (Main Board) and Stop 2 (JLC3DP)!
 
 FILES IN THIS FOLDER TO UPLOAD:
-  1. Gerber ZIP : scentless-apprentice-ui-gerbers.zip  (12 files, 2-layer w/ F+B Paste)
-  2. BOM CSV    : JLCPCB_BOM_ui.csv                    (6 unique LCSC parts)
-  3. CPL CSV    : JLCPCB_CPL_ui.csv                    (56 placements: 54 Top + 2 Bottom)
+  1. Gerber ZIP : scentless-apprentice-ui-gerbers.zip  (11 files, 2-layer, Top Paste ONLY)
+  2. BOM CSV    : JLCPCB_BOM_ui.csv                    (11 unique LCSC parts)
+  3. CPL CSV    : JLCPCB_CPL_ui.csv                    (75 Top placements, 0 Bottom!)
 
 EXACT JLCPCB FABRICATION SETTINGS:
   - Layers              : 2
-  - Dimensions          : 82.0 x 24.0 mm               (auto-detected)
+  - Dimensions          : 82.0 x 69.5 mm               (auto-detected)
   - PCB Thickness       : 1.6 mm
   - PCB Qty             : 5                            (standard MOQ)
   - PCB Color           : Matte Black                  (CRITICAL: absorbs stray light)
   - Silkscreen          : White                        (CRITICAL: white reflective rings
-                                                        inside LED chambers boost halo +15-20%!)
-  - Surface Finish      : LeadFree HASL or ENIG-RoHS
+                                                        inside all 5 LED chambers boost halo!)
+  - Surface Finish      : LeadFree HASL or ENIG-RoHS   (ENIG recommended for 0.5mm ZIF J3)
 
 EXACT JLCPCB SMT ASSEMBLY SETTINGS:
   - PCB Assembly        : ON
-  - Assembly Side       : ASSEMBLE BOTH SIDES (Top + Bottom)   <-- CRITICAL!
-      * Top side (54)   : 16x SK6812-EC20 (D1-D16), 16x 10k, 10x 100nF, 12x 10nF
-      * Bottom side (2) : U1 (TCA9555PWR) + C1 (47 uF / 16 V)
+  - Assembly Side       : ASSEMBLE TOP SIDE ONLY       <-- 100% SINGLE-SIDED V2 PCBA!
+      * Top side (75)   : 20x SK6812-EC20 (D1-D20), U1 (TCA9555PWR),
+                          J3 (Hirose FH12-50S-0.5SH(55) 50-pin FPC ZIF),
+                          Q1 (AO3400A), 4x 100R (R17-R20), 16x 10k (R1-R16),
+                          1x 100k (R21), 15x 10nF, 14x 100nF, 1x 10uF, 1x 47uF (C1)
+      * Bottom side (0) : ZERO bottom SMT parts! (Saves double-sided assembly cost!)
   - PCBA Qty            : 2                            (minimum; gives 1 build + 1 spare)
   - Confirm Parts Place : YES
 
 CRITICAL PRE-CHECKOUT DFM CHECKS:
-  1. SW1-SW4 (Bourns PEC11R encoders on Top F.Cu) and J1 (B8B-PH-K-S on Bottom
-     B.Cu pointing downward) are INTENTIONALLY EXCLUDED (DNP) for hand-soldering.
+  1. 7 Through-Hole parts are INTENTIONALLY EXCLUDED (DNP) for hand-soldering:
+     - Top Side (F.Cu)    : SW1-SW4 (Bourns PEC11R-4020F smooth Param 1-4)
+                            + SW5 (Bourns PEC11R-4220F clicky MAIN, left of LCD)
+     - Bottom Side (B.Cu) : J1 (UI Bus B8B-PH-K-S) & J2 (LCD SPI B8B-PH-K-S)
+                            pointing downward toward Main PCB J5 & J4!
   2. In JLCPCB's 3D DFM preview, verify:
-     - Bottom side shows U1 (TCA9555PWR) and C1 (47 uF) cleanly placed.
-     - Top side shows all 16x SK6812-EC20 (D1-D16) corner notches matching pin-1
-       markers on the PCB.
+     - J3 (Hirose FH12-50S-0.5SH(55) C202116) cable mouth faces RIGHT (+X_kb) toward
+       the glass edge, with Pin 1 at Heel-Top (Y_kb = 35.75 mm).
+     - U1 (TCA9555PWR), C1 (47 uF), and Q1 (AO3400A) sit cleanly on Top (F.Cu).
+     - All 20x SK6812-EC20 (D1-D20) corner notches match pin-1 markers on the PCB.
   3. Click "Save to Cart", then proceed to Stop 2 (JLC3DP) before paying!
 """
 
 STOP_02_INSTRUCTIONS = """
 ================================================================================
-STOP 2 — JLC3DP 3D-PRINTED CHASSIS & CLEAR SLA RGB OPTICS
+STOP 2 — JLC3DP 3D-PRINTED CHASSIS & UNIFIED CLEAR SLA RGB OPTICS (V2)
 ================================================================================
 Portal: https://jlc3dp.com/
 Log in with your SAME JLCPCB account so all 3D prints ship in the same box
@@ -146,16 +151,17 @@ as Stop 1A & Stop 1B PCBs!
 Units: ALL STL files are 100% watertight solid meshes in MILLIMETERS (mm).
 
 --------------------------------------------------------------------------------
-FOLDER A: PA12-HP-Black-MJF/  (Opaque Black Mechanical Carrier & LCD Clamp)
+FOLDER A: PA12-HP-Black-MJF/  (Opaque Black Mechanical Carrier & LCD Spacer)
 --------------------------------------------------------------------------------
   Material / Process : MJF -> PA12-HP Nylon -> Dyed Black (100% light-tight!)
                        (Budget fallback: FDM Black PETG)
   Files & Quantities :
-    1. chassis.stl     -> Qty: 1  (81.50 x 28.60 x 85.60 mm)
-    2. lcd-clamp.stl   -> Qty: 1  (50.25 x  2.20 x 80.20 mm)
+    1. chassis.stl     -> Qty: 1  (81.50 x 28.60 x 85.70 mm; 5 baffles, 9 M2.5 bosses)
+    2. lcd-clamp.stl   -> Qty: 1  (42.00 x  4.80 x 58.30 mm; ER-TFT024-3 C-frame spacer)
 
 --------------------------------------------------------------------------------
 OPTICS CHOICE — USE OPTION A (RECOMMENDED) OR OPTION B (SINGLE-PLATE SHORTCUT)
+All 5 encoders (MAIN + P1-P4) now share ONE unified collector & halo geometry!
 --------------------------------------------------------------------------------
 *** OPTION A (RECOMMENDED — EXACT FACTORY FINISHES, ZERO POST-PROCESSING): ***
 
@@ -163,15 +169,13 @@ OPTICS CHOICE — USE OPTION A (RECOMMENDED) OR OPTION B (SINGLE-PLATE SHORTCUT)
     Material / Process : SLA -> 8001 Transparent Resin
     Surface Finish     : SANDED + CLEAR OIL SPRAY  (GLOSSY! DO NOT MIX WITH HALOS!)
     Files & Quantities :
-      1. rgb-collector-main.stl  -> Qty: 1  (23.73 x 10.45 x 23.73 mm)
-      2. rgb-collector-param.stl -> Qty: 3  (22.61 x 10.45 x 22.61 mm)
+      1. rgb-collector.stl       -> Qty: 5  (22.61 x 10.45 x 22.61 mm; all 5 knobs!)
 
   FOLDER C: 8001-SLA-Matte-Frosted-NO-Oil/  (VELVETY 360-DEG DIFFUSER HALOS)
     Material / Process : SLA -> 8001 Transparent Resin
     Surface Finish     : SANDED / MATTE ONLY — NO CLEAR OIL!  (CRITICAL!)
     Files & Quantities :
-      1. rgb-halo-main.stl       -> Qty: 1  (23.20 x  2.20 x 23.20 mm)
-      2. rgb-halo-param.stl      -> Qty: 3  (18.20 x  2.20 x 18.20 mm)
+      1. rgb-halo.stl            -> Qty: 5  (18.20 x  2.20 x 18.20 mm; all 5 knobs!)
 
 *** OPTION B (SINGLE-PLATE PROTOTYPE SHORTCUT — SKIP FOLDERS B & C): ***
 
@@ -179,23 +183,23 @@ OPTICS CHOICE — USE OPTION A (RECOMMENDED) OR OPTION B (SINGLE-PLATE SHORTCUT)
     Material / Process : SLA -> 8001 Transparent Resin
     Surface Finish     : SANDED / MATTE ONLY (NO Clear Oil!)
     Files & Quantities :
-      1. rgb-optics-plate.stl    -> Qty: 1  (99.17 x 52.47 x 10.45 mm; 8 bodies)
-    Post-Receipt Step  : After delivery, detach the 8 pieces and manually brush
-                         clear gloss acrylic lacquer ONLY onto the 4 internal
-                         collectors, leaving the 4 external halo rings matte!
+      1. rgb-optics-plate.stl    -> Qty: 1  (118.61 x 46.40 x 10.45 mm; 10 shells = 5+5)
+    Post-Receipt Step  : After delivery, separate the 10 pieces and manually brush
+                         clear gloss acrylic lacquer ONLY onto the 5 internal
+                         collectors, leaving the 5 external halo rings matte!
 
 Now check out Stops 1A + 1B + 2 together in your combined JLCPCB cart!
 """
 
 STOP_03_INSTRUCTIONS = """
 ================================================================================
-STOP 3 — TAYDA ELECTRONICS 1590BB ENCLOSURE, CNC DRILLING & UV PRINT
+STOP 3 — TAYDA ELECTRONICS 1590BB ENCLOSURE, 32-FEATURE CNC DRILLING & UV PRINT
 ================================================================================
 Order Portal (ORDER FIRST — ~10-15 business days lead time):
   Tayda Box Tool Dashboard : https://drill.taydakits.com/dashboard
 
 Direct Tayda Product Reference Pages:
-  - Enclosure (Matte Black Sand Texture 1590BB) : SKU A-5880
+  - Enclosure (Matte Black Sand Texture 1590BB) : SKU A-5880 ($8.99)
     https://www.taydaelectronics.com/matte-black-sand-texture-1590bb-style-aluminum-diecast-enclosure.html
     (Note: base unfinished 1590BB is SKU A-5164 at
      https://www.taydaelectronics.com/1590bb-style-aluminum-diecast-enclosure.html;
@@ -214,10 +218,17 @@ SKU SAFETY WARNING:
   Inside the Tayda Box Tool Dashboard (https://drill.taydakits.com/dashboard), select
   1590BB + Matte Black Sand Texture (A-5880) + Custom Drill + UV Print together.
 
-STEP-BY-STEP UPLOAD:
-  1. CNC DRILLING (27 features — Portrait 1590BB, right-side up, blank lid on bottom):
-     - Copy-paste all 27 coordinates verbatim from TAYDA_DRILL_AND_UV_GUIDE.md
-       (also tabulated in holes.csv).
+STEP-BY-STEP UPLOAD (V2 — 32 FEATURES):
+  1. CNC DRILLING (32 features — Portrait 1590BB, right-side up, blank lid on bottom):
+     - Copy-paste all 32 coordinates verbatim from TAYDA_DRILL_AND_UV_GUIDE.md
+       (also tabulated in holes.csv):
+       * Side A (28 features): H1 (footswitch), H2 (activated LED), H3-H6 (Param 1-4),
+         H7 (MAIN clicky at -31.00, +3.50), 20x Ø3.20 mm optical leg holes (O1..O4, O0),
+         and W1 ER-TFT024-3 LCD window at (+9.00, +3.50) [47.4 x 35.4 mm, R2.0].
+       * Side B (2 features): J_DC (+22.50, +4.60, Ø13.10) + W_USB (-18.00, +4.87).
+       * Side C (1 feature) : J_OUT (-1.50, -38.00, Ø10.00).
+       * Side E (1 feature) : J_IN  (+1.50, -38.00, Ø10.00).
+     - 32 features is well under Tayda's 40-point base CNC cap!
      - ALL diameters ALREADY include Tayda's mandatory +0.40 mm pre-coat oversize,
        and every round drill is >= 3.20 mm (> 3.00 mm Tayda min).
        DO NOT ADD ANOTHER +0.40 mm!
@@ -236,17 +247,17 @@ LOCAL CNC / HAND DRILLING FILES (ALSO INCLUDED IN THIS FOLDER):
   - 1590BB-drill.pdf  : 1:1 printable A3 drill template with 100 mm calibration bar
   - 1590BB-top.dxf    : 2D CAD DXF of Top Face (Side A)
   - 1590BB-walls.dxf  : 2D CAD DXF of Side Walls (Sides B, C, E)
-  - holes.csv         : Full coordinate table (pre-coat Tayda + post-coat target sizes)
+  - holes.csv         : Full 32-feature coordinate table (pre-coat Tayda + post-coat targets)
 """
 
 STOP_04_INSTRUCTIONS = """
 ================================================================================
-STOP 4 — DIGI-KEY BOM UPLOAD (ENCODERS, LIGHT PIPE, HARNESSES, SCREWS, FEET)
+STOP 4 — DIGI-KEY BOM UPLOAD (5 ENCODERS, LIGHT PIPE, 2x PH8 HARNESSES, SCREWS)
 ================================================================================
 Portal: https://www.digikey.com/en/mylists  (Digi-Key myLists / BOM Manager)
 
 FILE IN THIS FOLDER TO UPLOAD:
-  - digikey-upload.csv  (15 live-verified -ND SKUs, $29.15 core subtotal,
+  - digikey-upload.csv  (15 live-verified -ND SKUs, $35.62 core subtotal,
                          zero overlap with Love My Switches!)
 
 EXACT CSV HEADERS (AUTO-MAP 1:1 IN DIGI-KEY MYLISTS):
@@ -258,16 +269,20 @@ UPLOAD STEPS:
   3. Verify all 15 lines resolve to exact Digi-Key SKUs and quantities, then
      click "Add List to Cart".
 
-KEY PART HIGHLIGHTS & SANITY CHECKS:
-  - Encoders     : 1x PEC11R-4220F-S0024-ND (clicky MAIN) + 3x PEC11R-4020F-S0024-ND (smooth P1-P3)
+KEY PART HIGHLIGHTS & SANITY CHECKS (V2):
+  - 5x Encoders  : 1x PEC11R-4220F-S0024-ND (SW5 clicky MAIN left of LCD)
+                   + 4x PEC11R-4020F-S0024-ND (SW1-SW4 smooth Param 1-4 top row)
   - Light Pipe   : 1x 492-1308-ND (Bivar PLP5-2-750, 19.05 mm / 0.750" — reaches Main PCB D6!)
-  - UI J1 Header : 1x 455-1710-ND (B8B-PH-K-S; hand-solder on UI PCB BOTTOM B.Cu!)
-  - Zero-Crimp   : 2x A100025-ND (TE 1735447-8, in-stock direct sub for backordered PHR-8),
-                   1x 455-1165-ND (PHR-2), 10x 455-3358-ND (4" PH pre-crimped leads),
+  - UI J1 & J2   : 2x 455-1710-ND (B8B-PH-K-S; hand-solder BOTH on UI PCB BOTTOM B.Cu!)
+  - Zero-Crimp   : 4x A100025-ND (TE 1735447-8, in-stock sub for backordered PHR-8 -> 2x cables:
+                     Main J5<->UI J1 AND Main J4<->UI J2!),
+                   1x 455-1165-ND (PHR-2 for Footswitch J6),
+                   18x 455-3358-ND (4" double-ended PH pre-crimped leads = 36 contacts:
+                     8 UI bus + 8 LCD SPI + 1 FS cut + 1 spare),
                    455-2268-ND (XHP-5), 455-2219-ND (XHP-3), 455-2266-ND (XHP-2),
                    6x 455-3240-ND (6" XH pre-crimped leads — cut in half for 12 single leads!)
   - Screws       : 10x 36-29301-ND (Keystone 29301 M2.5 x 6 mm — exact for ALL 9 inserts:
-                   5x Main PCB + 4x LCD clamp + 1 spare; NEVER use 12 mm screws!)
+                   4x Unified UI PCB UH1-UH4 + 5x Main PCB MH1-MH5 + 1 spare!)
   - Rubber Feet  : 4x RP968-ND (Essentra RBS-1BK 12.7 mm black, MOQ 1; multi-pedal
                    alt: 56-sheet 3M SJ-5012 SKU SJ5012-0-ND at $7.67)
   - 9V Battery   : 1x N145-ND (Energizer EN22) + 1x 36-233-ND (Keystone 233 snap)
@@ -281,16 +296,16 @@ STOP 5 — MOUSER BACKUP / ALTERNATE BOM UPLOAD (OPTIONAL)
 Portal: https://www.mouser.com/en/bomtool/  (Mouser FORTE BOM Tool)
 
 FILE IN THIS FOLDER TO UPLOAD:
-  - mouser-upload.csv  (11 verified Mouser SKUs)
+  - mouser-upload.csv  (11 verified Mouser SKUs, updated for V2 quantities)
 
 EXACT CSV HEADERS (AUTO-MAP 1:1 IN MOUSER BOM TOOL):
   Mouser Part Number,Manufacturer Part Number,Quantity,Customer Part Number
 
 WHEN TO USE THIS FILE:
   Upload mouser-upload.csv ONLY if you want to:
-    1. Substitute Mouser for Digi-Key on encoders, Bivar PLP5-2-750 light pipe,
-       9V battery snap, and pre-crimped JST harnesses; OR
-    2. Order genuine JST 306-PHR-8 housings (in stock at Mouser if you prefer
+    1. Substitute Mouser for Digi-Key on the 5 encoders (1x clicky + 4x smooth),
+       Bivar PLP5-2-750 light pipe, 9V battery snap, and pre-crimped JST harnesses; OR
+    2. Order 4x genuine JST 306-PHR-8 housings (in stock at Mouser if you prefer
        JST brand over Digi-Key's in-stock TE 1735447-8 sub); OR
     3. Upgrade to Switchcraft 502-12B (TRS) / 502-11 (TS) jacks (note: verify
        enclosure wall clearance vs compact Lumberg KLB 3 / KLBM 3); OR
@@ -301,23 +316,24 @@ NOTE: mouser-upload.csv is an alternate/supplement cart — do NOT order both
       Stop 4 (Digi-Key) and Stop 5 (Mouser) in full unless you want spares!
 """
 
-STOP_06_CHECKLIST = """# Scentless Apprentice — Live-Verified Direct Order Links Checklist
+STOP_06_CHECKLIST = """# Scentless Apprentice V2 — Live-Verified Direct Order Links Checklist
 
-> **Verified:** 2026-12-24 (Every URL below was live-audited via HTTP / search verification — zero 404s, zero generic brand homepages!)  
-> **Lead-Time Order Tip:** Place **Tayda (10–15 business days)** and **`ESP32-A1S` V2.3 (`ES8388`) (7–14 days)** first, then **JLCPCB + JLC3DP together in one cart (5–8 days)**, then **Digi-Key, Love My Switches, Waveshare, Lehle, Printed Solid, and EPDM foam (2–5 days)**.
+> **Verified:** 2026-12-24 (Every BuyDisplay, Love My Switches, Printed Solid, and LCSC URL below was live-verified HTTP 200 — zero 404s, zero generic brand homepages!)  
+> **Lead-Time Order Tip:** Place **Tayda (10–15 business days)**, **BuyDisplay `ER-TFT024-3` (7–14 days)**, and **`ESP32-A1S` V2.3 (`ES8388`) (7–14 days)** first, then **JLCPCB + JLC3DP together in one cart (5–8 days)**, then **Digi-Key, Love My Switches, Lehle, Printed Solid, and EPDM foam (2–5 days)**.
 
 ---
 
 ## Stop 1 & Stop 2 — JLCPCB PCBs + JLC3DP 3D Prints *(Combine in ONE Cart!)*
 
-- [ ] **JLCPCB (Stop 1A Main 4L Top PCBA + Stop 1B UI 2L Both-Sides PCBA):** https://jlcpcb.com/  
-  Upload packages from `PACKAGES/01-JLCPCB-PCBs/01A-Main-Board-4Layer-TopPCBA/` and `PACKAGES/01-JLCPCB-PCBs/01B-UI-Board-2Layer-BothSidesPCBA/`.
-- [ ] **JLC3DP (Stop 2 PA12-HP Black MJF + 8001 Clear SLA Optics):** https://jlc3dp.com/  
-  Upload packages from `PACKAGES/02-JLC3DP-3D-Prints/` (keep **Glossy Oiled** collectors and **Matte Frosted NO Oil** halos strictly separate!).
+- [ ] **JLCPCB (Stop 1A Main 4L Top PCBA + Stop 1B Unified UI 2L Top-Only PCBA):** https://jlcpcb.com/  
+  Upload packages from `PACKAGES/01-JLCPCB-PCBs/01A-Main-Board-4Layer-TopPCBA/` and `PACKAGES/01-JLCPCB-PCBs/01B-UI-PCB-2Layer-Top-PCBA/`.  
+  **BOTH boards are 100% Single-Sided Top-Only PCBA!** (`105` Top on Main, `75` Top / `0` Bottom on UI!)
+- [ ] **JLC3DP (Stop 2 PA12-HP Black MJF + Unified 8001 Clear SLA Optics):** https://jlc3dp.com/  
+  Upload packages from `PACKAGES/02-JLC3DP-3D-Prints/`: `chassis.stl` (×1), `lcd-clamp.stl` (×1), **`rgb-collector.stl` (×5, Glossy Oiled)**, and **`rgb-halo.stl` (×5, Matte Frosted NO Oil)** — or single-plate shortcut `rgb-optics-plate.stl` (×1, 10 shells)!
 
 ---
 
-## Stop 3 — Tayda Electronics *(Enclosure + CNC Drill + UV Print)*
+## Stop 3 — Tayda Electronics *(Enclosure + 32-Feature CNC Drill + UV Print)*
 
 - [ ] **Tayda Box Tool Dashboard *(Order All 3 Together Here)*:** https://drill.taydakits.com/dashboard
 - [ ] `1×` **1590BB Matte Black Sand Texture Enclosure (`A-5880`, `$8.99`):**  
@@ -325,7 +341,7 @@ STOP_06_CHECKLIST = """# Scentless Apprentice — Live-Verified Direct Order Lin
   *(Reference: bare unfinished 1590BB is `A-5164` at https://www.taydaelectronics.com/1590bb-style-aluminum-diecast-enclosure.html — all 1590BB custom drill/UV services use the `A-5164-CST-*` SKU prefix!)*
 - [ ] `1×` **1590BB Custom CNC Drill Service (`A-5164-CST-DR1`, `$4.50` base + `~$3` cutout milling):**  
   https://www.taydaelectronics.com/1590bb-custom-drill-enclosure-service.html  
-  *(Enter all 27 pre-oversized coordinates from `PACKAGES/03-Tayda-Enclosure-CNC-UV/TAYDA_DRILL_AND_UV_GUIDE.md`.)*
+  *(Enter all **32** pre-oversized coordinates — `H1..H7`, `20×` optical legs, `W1` at `(+9.00, +3.50)`, `J_DC`, `W_USB`, `J_OUT`, `J_IN` — from `PACKAGES/03-Tayda-Enclosure-CNC-UV/TAYDA_DRILL_AND_UV_GUIDE.md`.)*
 - [ ] `1×` **1590BB Side A Top Face UV Print (`A-5164-CST-UV1`, `$4.99`):**  
   https://www.taydaelectronics.com/1590bb-uv-printing-service.html  
   *(Upload `PACKAGES/03-Tayda-Enclosure-CNC-UV/1590BB-uv-SideA.pdf` directly!)*
@@ -339,17 +355,17 @@ STOP_06_CHECKLIST = """# Scentless Apprentice — Live-Verified Direct Order Lin
 
 ## Stop 4 & Stop 5 — Digi-Key Primary BOM Upload & Mouser Backup
 
-- [ ] **Digi-Key myLists / BOM Manager *(Upload `PACKAGES/04-DigiKey-Upload/digikey-upload.csv` — 15 SKUs, `$29.15`)*:**  
+- [ ] **Digi-Key myLists / BOM Manager *(Upload `PACKAGES/04-DigiKey-Upload/digikey-upload.csv` — 15 SKUs, `$35.62`)*:**  
   https://www.digikey.com/en/mylists
-  - `1×` `PEC11R-4220F-S0024-ND` (`$2.69`) — https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4220F-S0024/4499660
-  - `3×` `PEC11R-4020F-S0024-ND` (`$2.64` ea = `$7.92`) — https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4020F-S0024/4499667
+  - `1×` `PEC11R-4220F-S0024-ND` (`$2.69`, `SW5` Clicky MAIN left of LCD) — https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4220F-S0024/4499660
+  - `4×` `PEC11R-4020F-S0024-ND` (`$2.64` ea = `$10.56`, `SW1–SW4` Smooth P1–P4 top row) — https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4020F-S0024/4499667
   - `1×` `492-1308-ND` (`Bivar PLP5-2-750`, `19.05 mm`, `$1.33`) — https://www.digikey.com/en/products/detail/bivar-inc/PLP5-2-750/2407218
   - `1×` `36-233-ND` (`Keystone 233` 9V snap, `$0.69`) — https://www.digikey.com/en/products/detail/keystone-electronics/233/68726
   - `1×` `N145-ND` (`Energizer EN22` 9V battery, `$3.53`) — https://www.digikey.com/en/products/detail/energizer-battery-company/EN22/704825
-  - `1×` `455-1710-ND` (`JST B8B-PH-K-S` UI `J1` B.Cu header, `$0.35`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/B8B-PH-K-S/926617
-  - `2×` `A100025-ND` (`TE 1735447-8` 8-pin PH housing, `$0.14` ea = `$0.28`) — https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1735447-8/2077930
-  - `1×` `455-1165-ND` (`JST PHR-2` housing, `$0.10`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/PHR-2/608607
-  - `10×` `455-3358-ND` (`JST ASPHSPH24K102` 4" PH pre-crimped leads, `$0.40` ea = `$4.00`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASPHSPH24K102/9918854
+  - `2×` `455-1710-ND` (`JST B8B-PH-K-S` UI `J1` & `J2` B.Cu headers, `$0.35` ea = `$0.70`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/B8B-PH-K-S/926617
+  - `4×` `A100025-ND` (`TE 1735447-8` 8-pin PH housings for 2× cables, `$0.14` ea = `$0.56`) — https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1735447-8/2077930
+  - `1×` `455-1165-ND` (`JST PHR-2` footswitch housing, `$0.10`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/PHR-2/608607
+  - `18×` `455-3358-ND` (`JST ASPHSPH24K102` 4" double-ended PH leads, `$0.40` ea = `$7.20`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASPHSPH24K102/9918854
   - `1×` `455-2268-ND` (`JST XHP-5` housing, `$0.20`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-5/1125486
   - `1×` `455-2219-ND` (`JST XHP-3` housing, `$0.10`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-3/1651017
   - `1×` `455-2266-ND` (`JST XHP-2` housing, `$0.10`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-2/555485
@@ -361,13 +377,11 @@ STOP_06_CHECKLIST = """# Scentless Apprentice — Live-Verified Direct Order Lin
 
 ---
 
-## Stop 5B — Love My Switches *(All 7 Links Live HTTP 200 — `$17.62` Core)*
+## Stop 5B — Love My Switches *(All 7 Links Live HTTP 200 — `$20.21` Core)*
 
-- [ ] `1×` **No Indicator Aluminum Knob — "The Void" (20 mm OD, Matte Black, 1/4" Smooth)** — **`$2.65`**  
-  https://lovemyswitches.com/no-indicator-aluminum-knob-the-void-1-4-smooth-shaft-20mm/
-- [ ] `3×` **Sandblasted Black Aluminum Knob — "The Pantherkill" (15 mm OD, 1/4" Smooth)** — **`$2.35` ea (`$7.05`)**  
+- [ ] **`5×`** **Sandblasted Black Aluminum Knob — "The Pantherkill" (`14.9 mm` OD, `1/4"` Smooth)** — **`$2.35` ea (`$11.75`)** *(all 5 matching knobs!)*  
   https://lovemyswitches.com/sandblasted-black-aluminum-knob-the-pantherkill-1-4-smooth-shaft-15mm-od/
-- [ ] `4×` **Brass Potentiometer Adapter Sleeve (6.0 mm → 1/4") — MANDATORY!** — **`$0.54` ea (`$2.16`)**  
+- [ ] **`5×`** **Brass Potentiometer Adapter Sleeve (`6.0 mm → 1/4"`) — MANDATORY!** — **`$0.54` ea (`$2.70`)**  
   https://lovemyswitches.com/potentiometer-adapter-sleeve-6-0mm-knurled-shaft-to-1-4-shaft-adapter/
 - [ ] `1×` **Lumberg `KLB 3` 1/4" Stereo TRS Input Jack** — **`$2.05`**  
   https://lovemyswitches.com/1-4-stereo-jack-lumberg-klb-3/
@@ -381,10 +395,10 @@ STOP_06_CHECKLIST = """# Scentless Apprentice — Live-Verified Direct Order Lin
 
 ---
 
-## Stop 6 — Specialty Modules, Pro Footswitch, Brass Inserts & 1 mm Foam Tape
+## Stop 6 — BuyDisplay Bare-Glass LCD, Pro Footswitch, ESP32-A1S, Brass Inserts & Foam
 
-- [ ] `1×` **Waveshare `18366` 2.4" SPI TFT LCD Module (`240×320` ILI9341, includes 8-pin PH2.0 cable)** — **`$10.99`**  
-  https://www.waveshare.com/2.4inch-lcd-module.htm
+- [ ] `1×` **BuyDisplay `ER-TFT024-3` 2.4" Bare-Glass SPI TFT LCD (`240×320` ILI9341, 50-pin FPC — SELECT: `No Touch Panel`)** — **`$5.31`** *(Live HTTP 200)*  
+  https://www.buydisplay.com/color-2-4-inch-tft-lcd-module-display-touch-panel-240x320-dot-serial-spi
 - [ ] `1×` **Lehle `SWITCH BTN` Silent Momentary Footswitch (Order Code `3000`, EAN `4260142210408`)** — **`$13.40`** *(Skip if using LMS alt above)*  
   - **Thomann US (Direct Product Page):** https://www.thomannmusic.com/lehle_switch_btn.htm
   - **Lehle Official Store / Specs:** https://www.lehle.com/lehle-switch-btn
@@ -395,7 +409,7 @@ STOP_06_CHECKLIST = """# Scentless Apprentice — Live-Verified Direct Order Lin
   - **AliExpress Backup *(explicit ES8388 V2.3 listing — select bare module variant)*:**  
     https://www.aliexpress.com/item/4000130915903.html
   - **CRITICAL WARNING:** Confirm the vendor explicitly ships **`ES8388` (V2.3)** — **NEVER** legacy `AC101` (V1.3)! Order the bare castellated SMD-38 module, NOT the full red Audio-Kit dev board (unless desoldering).
-- [ ] `1 pack` *(100-pack; uses 9/pedal = `$1.17` amortized)* **`CNC Kitchen TC-M2,5x4` Short Brass Heat-Set Inserts (`M2.5 × 4.0 mm`)** — **`$12.99`**  
+- [ ] `1 pack` *(100-pack; uses 9/pedal = `$1.17` amortized: 4 UI + 5 Main)* **`CNC Kitchen TC-M2,5x4` Short Brass Heat-Set Inserts (`M2.5 × 4.0 mm`)** — **`$12.99`** *(Live HTTP 200)*  
   - **Printed Solid (Direct `M2.5 × 4.0` Variant Pre-Selected!):**  
     https://www.printedsolid.com/products/cnc-kitchen-threaded-insert?variant=40670885675093
 - [ ] `1 roll` **1.0 mm Thick × 15–25 mm Wide Self-Adhesive Closed-Cell Black Foam Tape (EPDM / EVA / Neoprene)** — **`~$6–$10`**  
@@ -422,6 +436,7 @@ def verify_jlcpcb_board(
     expected_layers: dict[str, int],
     must_exclude: list[str],
     required_gerber_suffixes: list[str],
+    forbidden_gerber_suffixes: list[str] | None = None,
 ) -> None:
     zpath = folder / zip_name
     with zipfile.ZipFile(zpath) as zf:
@@ -429,6 +444,9 @@ def verify_jlcpcb_board(
     for suf in required_gerber_suffixes:
         if not any(n.endswith(suf) for n in znames):
             raise AssertionError(f"{zpath.name} missing required gerber file ending in {suf}")
+    for suf in (forbidden_gerber_suffixes or []):
+        if any(n.endswith(suf) for n in znames):
+            raise AssertionError(f"{zpath.name} contains unexpected gerber file ending in {suf}")
 
     with (folder / bom_name).open(newline="", encoding="utf-8") as f:
         bom_rows = list(csv.DictReader(f))
@@ -472,7 +490,7 @@ def verify_jlcpcb_board(
     )
 
 
-def verify_stl(path: Path) -> str:
+def verify_stl(path: Path, expected_shells: int | None = None) -> str:
     size = path.stat().st_size
     with path.open("rb") as f:
         f.read(80)
@@ -483,8 +501,11 @@ def verify_stl(path: Path) -> str:
 
         mesh = trimesh.load(str(path), force="mesh")
         assert mesh.is_watertight and mesh.is_volume, f"Non-watertight STL: {path.name}"
+        shells = len(mesh.split(only_watertight=False))
+        if expected_shells is not None:
+            assert shells == expected_shells, f"{path.name}: expected {expected_shells} shells, got {shells}"
         ext = mesh.extents
-        return f"tris={ntri}, watertight=True, {ext[0]:.2f}x{ext[1]:.2f}x{ext[2]:.2f} mm"
+        return f"tris={ntri}, shells={shells}, watertight=True, {ext[0]:.2f}x{ext[1]:.2f}x{ext[2]:.2f} mm"
     except ImportError:
         return f"tris={ntri}, binary_valid=True"
 
@@ -503,6 +524,12 @@ def verify_uv_pdf(path: Path, expected_pages: int) -> None:
         )
     except ImportError:
         pass
+
+
+def verify_holes_csv(path: Path, expected_features: int) -> None:
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == expected_features, f"{path.name}: expected {expected_features} features, got {len(rows)}"
 
 
 def verify_vendor_csv(path: Path, expected_headers: list[str], expected_rows: int) -> None:
@@ -545,8 +572,8 @@ def build_packages() -> None:
     ))
     write_text(d_1a / "UPLOAD_INSTRUCTIONS.txt", STOP_01A_INSTRUCTIONS)
 
-    # --- Stop 1B: JLCPCB UI PCB ---
-    d_1b = PACKAGES_DIR / "01-JLCPCB-PCBs" / "01B-UI-Board-2Layer-BothSidesPCBA"
+    # --- Stop 1B: JLCPCB Unified UI PCB (100% Single-Sided Top-Only PCBA!) ---
+    d_1b = PACKAGES_DIR / "01-JLCPCB-PCBs" / "01B-UI-PCB-2Layer-Top-PCBA"
     copied_pairs.append(copy_verified(
         REPO_ROOT / "FAB/PCB/ui/scentless-apprentice-ui-gerbers.zip",
         d_1b / "scentless-apprentice-ui-gerbers.zip",
@@ -561,22 +588,20 @@ def build_packages() -> None:
     ))
     write_text(d_1b / "UPLOAD_INSTRUCTIONS.txt", STOP_01B_INSTRUCTIONS)
 
-    # --- Stop 2: JLC3DP 3D Prints ---
+    # --- Stop 2: JLC3DP 3D Prints (Unified V2 STLs) ---
     d_2 = PACKAGES_DIR / "02-JLC3DP-3D-Prints"
     stl_map = [
-        ("FAB/3D/chassis.stl", d_2 / "PA12-HP-Black-MJF" / "chassis.stl"),
-        ("FAB/3D/lcd-clamp.stl", d_2 / "PA12-HP-Black-MJF" / "lcd-clamp.stl"),
-        ("FAB/3D/rgb-collector-main.stl", d_2 / "8001-SLA-Glossy-Oiled" / "rgb-collector-main.stl"),
-        ("FAB/3D/rgb-collector-param.stl", d_2 / "8001-SLA-Glossy-Oiled" / "rgb-collector-param.stl"),
-        ("FAB/3D/rgb-halo-main.stl", d_2 / "8001-SLA-Matte-Frosted-NO-Oil" / "rgb-halo-main.stl"),
-        ("FAB/3D/rgb-halo-param.stl", d_2 / "8001-SLA-Matte-Frosted-NO-Oil" / "rgb-halo-param.stl"),
-        ("FAB/3D/rgb-optics-plate.stl", d_2 / "Shortcut-Single-Plate" / "rgb-optics-plate.stl"),
+        ("FAB/3D/chassis.stl", d_2 / "PA12-HP-Black-MJF" / "chassis.stl", 1),
+        ("FAB/3D/lcd-clamp.stl", d_2 / "PA12-HP-Black-MJF" / "lcd-clamp.stl", 1),
+        ("FAB/3D/rgb-collector.stl", d_2 / "8001-SLA-Glossy-Oiled" / "rgb-collector.stl", 1),
+        ("FAB/3D/rgb-halo.stl", d_2 / "8001-SLA-Matte-Frosted-NO-Oil" / "rgb-halo.stl", 1),
+        ("FAB/3D/rgb-optics-plate.stl", d_2 / "Shortcut-Single-Plate" / "rgb-optics-plate.stl", 10),
     ]
-    for src_rel, dst in stl_map:
+    for src_rel, dst, _ in stl_map:
         copied_pairs.append(copy_verified(REPO_ROOT / src_rel, dst))
     write_text(d_2 / "UPLOAD_INSTRUCTIONS.txt", STOP_02_INSTRUCTIONS)
 
-    # --- Stop 3: Tayda Enclosure CNC + UV ---
+    # --- Stop 3: Tayda Enclosure CNC + UV (32 features) ---
     d_3 = PACKAGES_DIR / "03-Tayda-Enclosure-CNC-UV"
     tayda_map = [
         ("CAD/1590BB-uv-SideA.pdf", d_3 / "1590BB-uv-SideA.pdf"),
@@ -615,7 +640,7 @@ def build_packages() -> None:
     write_text(d_6 / "ORDER_LINKS_CHECKLIST.md", STOP_06_CHECKLIST)
 
     # --- Automated Verification Pass ---
-    print("Running automated package verification...")
+    print("Running automated V2 package verification...")
 
     verify_jlcpcb_board(
         d_1a,
@@ -638,18 +663,19 @@ def build_packages() -> None:
         "scentless-apprentice-ui-gerbers.zip",
         "JLCPCB_BOM_ui.csv",
         "JLCPCB_CPL_ui.csv",
-        expected_layers={"Top": 54, "Bottom": 2},
-        must_exclude=["SW1", "SW2", "SW3", "SW4", "J1"],
+        expected_layers={"Top": 75},
+        must_exclude=["SW1", "SW2", "SW3", "SW4", "SW5", "J1", "J2"],
         required_gerber_suffixes=[
             "-F_Cu.gtl", "-B_Cu.gbl", "-F_Mask.gts", "-B_Mask.gbs",
-            "-F_Paste.gtp", "-B_Paste.gbp", "-F_Silkscreen.gto",
-            "-B_Silkscreen.gbo", "-Edge_Cuts.gm1", "-PTH.drl", "-NPTH.drl",
+            "-F_Paste.gtp", "-F_Silkscreen.gto", "-B_Silkscreen.gbo",
+            "-Edge_Cuts.gm1", "-PTH.drl", "-NPTH.drl",
         ],
+        forbidden_gerber_suffixes=["-B_Paste.gbp"],
     )
-    print("  [PASS] Stop 1B: JLCPCB UI PCB (2L gerbers + 6 LCSC / 54 Top + 2 Bottom CPL, SW1-4/J1 DNP)")
+    print("  [PASS] Stop 1B: JLCPCB Unified UI PCB (2L Top-Only gerbers + 11 LCSC / 75 Top / 0 Bottom CPL, SW1-5 & J1-2 DNP)")
 
-    for _, dst in stl_map:
-        info = verify_stl(dst)
+    for _, dst, expected_shells in stl_map:
+        info = verify_stl(dst, expected_shells=expected_shells)
         print(f"  [PASS] Stop 2:  {dst.relative_to(d_2)} ({info})")
 
     verify_uv_pdf(d_3 / "1590BB-uv-SideA.pdf", expected_pages=1)
@@ -657,7 +683,8 @@ def build_packages() -> None:
     verify_uv_pdf(d_3 / "1590BB-uv-SideC.pdf", expected_pages=1)
     verify_uv_pdf(d_3 / "1590BB-uv-SideE.pdf", expected_pages=1)
     verify_uv_pdf(d_3 / "1590BB-uv-artwork-ALL-SIDES.pdf", expected_pages=4)
-    print("  [PASS] Stop 3:  Tayda UV PDFs (SideA/B/C/E 1-page + ALL-SIDES 4-page, RDG_WHITE, 0 fonts, 0 RGB)")
+    verify_holes_csv(d_3 / "holes.csv", expected_features=32)
+    print("  [PASS] Stop 3:  Tayda 32-feature holes.csv + UV PDFs (SideA/B/C/E 1-page + ALL-SIDES 4-page, RDG_WHITE, 0 fonts, 0 RGB)")
 
     verify_vendor_csv(
         d_4 / "digikey-upload.csv",

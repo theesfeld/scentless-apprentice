@@ -2275,7 +2275,7 @@
         (effects (font (size 0.65 0.65) (thickness 0.11)))
       (tstamp cce1ffc1-8fef-41c1-ae4c-35697f4b86fc)
     )
-    (fp_text value "WAVESHARE_18366_LCD" (at 0 5.8 90) (layer "F.Fab") hide
+    (fp_text value "LCD_SPI_UI_J2" (at 0 5.8 90) (layer "F.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp d199b75d-d6fd-49a7-8f67-e55f504eb630)
     )

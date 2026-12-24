@@ -62,11 +62,12 @@ struct EncoderChannel {
     bool     swLongFired;
 };
 
-static EncoderChannel _enc[4] = {
+static EncoderChannel _enc[BoardConfig::NUM_ENCODERS] = {
     { BoardConfig::EXP_BIT_ENC0_A, BoardConfig::EXP_BIT_ENC0_B, BoardConfig::EXP_BIT_ENC0_SW, true,  3, 0, 0, false, false, 0, 0, false },
     { BoardConfig::EXP_BIT_ENC1_A, BoardConfig::EXP_BIT_ENC1_B, BoardConfig::EXP_BIT_ENC1_SW, false, 3, 0, 0, false, false, 0, 0, false },
     { BoardConfig::EXP_BIT_ENC2_A, BoardConfig::EXP_BIT_ENC2_B, BoardConfig::EXP_BIT_ENC2_SW, false, 3, 0, 0, false, false, 0, 0, false },
     { BoardConfig::EXP_BIT_ENC3_A, BoardConfig::EXP_BIT_ENC3_B, BoardConfig::EXP_BIT_ENC3_SW, false, 3, 0, 0, false, false, 0, 0, false },
+    { BoardConfig::EXP_BIT_ENC4_A, BoardConfig::EXP_BIT_ENC4_B, BoardConfig::EXP_BIT_ENC4_SW, false, 3, 0, 0, false, false, 0, 0, false },
 };
 
 // Hardware FALLING ISR on GPIO34 (EXP_INT) — wakes Core 0 i2c_control_task immediately!
@@ -136,20 +137,25 @@ static bool probeAndConfigureExpander()
         return false;
     }
 
-    // Configure as TI TCA9555 (primary locked BOM part, C465732):
-    // P00..P05 & P10..P15 = Inputs (1); P06, P07, P16, P17 = Outputs driven LOW (0)
-    // Mask 0x3F = 0b0011_1111 (strictly avoids GPA7/GPB7 output-only MCP23017 erratum too!)
+    // Configure as TI TCA9555PWR (locked BOM part @ 0x20):
+    //   Port 0 (bits 0..7):  P0.0..P0.7 all inputs (ENC0, ENC1, ENC2 A/B) -> 0xFF
+    //   Port 1 (bits 8..15): P1.0..P1.6 inputs (ENC2 SW, ENC3, ENC4); P1.7 spare tied to GND -> 0xFF (hi-Z)
     bool ok = true;
     ok &= i2cWriteReg(TCA_REG_OUTPUT_0, 0x00);
     ok &= i2cWriteReg(TCA_REG_OUTPUT_1, 0x00);
     ok &= i2cWriteReg(TCA_REG_POL_0,    0x00); // Normal polarity
     ok &= i2cWriteReg(TCA_REG_POL_1,    0x00);
-    ok &= i2cWriteReg(TCA_REG_CONFIG_0, 0x3F); // Bits 0..5 inputs, 6..7 outputs
-    ok &= i2cWriteReg(TCA_REG_CONFIG_1, 0x3F); // Bits 0..5 inputs, 6..7 outputs
+    ok &= i2cWriteReg(TCA_REG_CONFIG_0, BoardConfig::EXP_CONFIG_PORT0);
+    ok &= i2cWriteReg(TCA_REG_CONFIG_1, BoardConfig::EXP_CONFIG_PORT1);
 
-    // Verify TCA9555 by reading back CONFIG_0/CONFIG_1
-    uint8_t cfg0 = 0, cfg1 = 0;
-    if (ok && i2cReadReg2(TCA_REG_CONFIG_0, cfg0, cfg1) && cfg0 == 0x3F && cfg1 == 0x3F) {
+    // Verify TCA9555PWR by reading back CONFIG_0/CONFIG_1 and POL_0/POL_1
+    uint8_t cfg0 = 0, cfg1 = 0, pol0 = 0xFF, pol1 = 0xFF;
+    if (ok &&
+        i2cReadReg2(TCA_REG_CONFIG_0, cfg0, cfg1) &&
+        i2cReadReg2(TCA_REG_POL_0, pol0, pol1) &&
+        cfg0 == BoardConfig::EXP_CONFIG_PORT0 &&
+        cfg1 == BoardConfig::EXP_CONFIG_PORT1 &&
+        pol0 == 0x00 && pol1 == 0x00) {
         _detectedChip = ExpanderChip::TCA9555;
         // Perform initial read to clear any latched /INT
         uint8_t p0 = 0xFF, p1 = 0xFF;
@@ -159,17 +165,18 @@ static bool probeAndConfigureExpander()
         return true;
     }
 
-    // Fallback: configure Microchip MCP23017 (MIRROR=1, ODR=1 open-drain active-low /INT)
+    // Legacy fallback: Microchip MCP23017 (MIRROR=1, ODR=1 open-drain active-low /INT)
+    // Note: post-2022 MCP23017 has GPA7 output-only, so TCA9555PWR is mandatory for 5-knob Rev 2 hardware.
     ok = true;
     ok &= i2cWriteReg(MCP_REG_IOCON,    0x44); // MIRROR=1 (bit6), ODR=1 (bit2)
-    ok &= i2cWriteReg(MCP_REG_IODIRA,   0x3F); // GPA0..5 inputs, GPA6..7 outputs
-    ok &= i2cWriteReg(MCP_REG_IODIRB,   0x3F); // GPB0..5 inputs, GPB6..7 outputs
-    ok &= i2cWriteReg(MCP_REG_GPPUA,    0x3F); // Enable internal pull-ups on GPA0..5
-    ok &= i2cWriteReg(MCP_REG_GPPUB,    0x3F); // Enable internal pull-ups on GPB0..5
+    ok &= i2cWriteReg(MCP_REG_IODIRA,   0xFF); // GPA0..7 inputs
+    ok &= i2cWriteReg(MCP_REG_IODIRB,   0x7F); // GPB0..6 inputs, GPB7 spare
+    ok &= i2cWriteReg(MCP_REG_GPPUA,    0xFF);
+    ok &= i2cWriteReg(MCP_REG_GPPUB,    0x7F);
     ok &= i2cWriteReg(MCP_REG_INTCONA,  0x00); // Interrupt on any pin change vs previous
     ok &= i2cWriteReg(MCP_REG_INTCONB,  0x00);
-    ok &= i2cWriteReg(MCP_REG_GPINTENA, 0x3F);
-    ok &= i2cWriteReg(MCP_REG_GPINTENB, 0x3F);
+    ok &= i2cWriteReg(MCP_REG_GPINTENA, 0xFF);
+    ok &= i2cWriteReg(MCP_REG_GPINTENB, 0x7F);
 
     if (ok) {
         _detectedChip = ExpanderChip::MCP23017;
@@ -195,7 +202,7 @@ static bool readExpanderPort(uint16_t& outPort)
     return true;
 }
 
-// Compute velocity-sensitive software acceleration step for smooth weighted encoders (P1..P3)
+// Compute velocity-sensitive software acceleration step for smooth weighted encoders (P1..P4)
 static float computeVelocityStep(uint32_t dtMs)
 {
     if (dtMs <= 14) return 0.060f; // Rapid sweep (6% per step)
@@ -206,7 +213,7 @@ static float computeVelocityStep(uint32_t dtMs)
 
 static void processEncodersFromPort(uint16_t port, uint32_t nowMs)
 {
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < BoardConfig::NUM_ENCODERS; i++) {
         EncoderChannel& e = _enc[i];
 
         // 1. Gray-code quadrature decoding
@@ -279,7 +286,7 @@ static void i2c_control_task(void* arg)
 
     // Seed initial encoder AB states from boot port read
     uint16_t initPort = _lastPort;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < BoardConfig::NUM_ENCODERS; i++) {
         uint8_t a = (initPort >> _enc[i].bitA) & 0x01;
         uint8_t b = (initPort >> _enc[i].bitB) & 0x01;
         _enc[i].prevAB = static_cast<uint8_t>((a << 1) | b);
@@ -308,7 +315,7 @@ static void i2c_control_task(void* arg)
                 }
             } else {
                 // Still advance long-press timer for any currently held encoder button without touching I2C!
-                for (int i = 0; i < 4; i++) {
+                for (int i = 0; i < BoardConfig::NUM_ENCODERS; i++) {
                     if (_enc[i].swStable && !_enc[i].swLongFired &&
                         (nowMs - _enc[i].swPressStartMs) >= BoardConfig::LONG_PRESS_MS) {
                         _enc[i].swLongFired = true;

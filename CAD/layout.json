@@ -54,69 +54,22 @@
   },
   "encoders": [
     {
-      "id": "ENC0",
-      "name": "MAIN",
-      "role": "Main Menu / Category & Pedal Selector (24-Detent Clicky + Push)",
-      "mpn": "PEC11R-4220F-S0024",
-      "knob": "LMS The Void (20.0mm Matte Black, No Indicator)",
-      "x": 40.0,
-      "z": -29.5,
-      "bushing_drill_precoat": 7.6,
-      "bushing_finished": 7.2,
-      "opt_radius": 10.4,
-      "opt_xy_offset": 7.35,
-      "opt_drill_precoat": 3.4,
-      "opt_post_d": 2.8,
-      "led_dx": 7.8,
-      "led_dz": 7.35,
-      "halo_od": 23.2,
-      "halo_id": 14.0,
-      "knob_od": 20.0,
-      "knob_h": 12.5,
-      "baffle_r": 12.2,
-      "led_indices": [
-        1,
-        2,
-        3,
-        4
-      ]
-    },
-    {
       "id": "ENC1",
+      "pcb_ref": "SW1",
+      "drill_ref": "H3",
       "name": "PARAM 1",
-      "role": "Parameter 1 Smooth Push-Encoder (Banks 1-3)",
+      "uv_label": "P1",
+      "role": "Parameter 1 Smooth Push-Encoder (Live Parameter Row)",
       "mpn": "PEC11R-4020F-S0024",
-      "knob": "LMS The Pantherkill (14.9mm Matte Black)",
       "x": 40.0,
-      "z": -7.0,
-      "bushing_drill_precoat": 7.6,
-      "bushing_finished": 7.2,
-      "opt_radius": 7.9,
-      "opt_xy_offset": 5.59,
-      "opt_drill_precoat": 3.2,
-      "opt_post_d": 2.6,
-      "led_dx": 7.8,
-      "led_dz": 6.5,
-      "halo_od": 18.2,
-      "halo_id": 12.8,
-      "knob_od": 14.9,
-      "knob_h": 12.7,
-      "baffle_r": 9.7,
+      "z": -30.0,
       "led_indices": [
         5,
         6,
         7,
         8
-      ]
-    },
-    {
-      "id": "ENC2",
-      "name": "PARAM 2",
-      "role": "Parameter 2 Smooth Push-Encoder (Banks 1-3)",
-      "mpn": "PEC11R-4020F-S0024",
+      ],
       "knob": "LMS The Pantherkill (14.9mm Matte Black)",
-      "x": 40.0,
-      "z": 12.5,
       "bushing_drill_precoat": 7.6,
       "bushing_finished": 7.2,
       "opt_radius": 7.9,
@@ -129,22 +82,25 @@
       "halo_id": 12.8,
       "knob_od": 14.9,
       "knob_h": 12.7,
-      "baffle_r": 9.7,
+      "baffle_r": 9.7
+    },
+    {
+      "id": "ENC2",
+      "pcb_ref": "SW2",
+      "drill_ref": "H4",
+      "name": "PARAM 2",
+      "uv_label": "P2",
+      "role": "Parameter 2 Smooth Push-Encoder (Live Parameter Row)",
+      "mpn": "PEC11R-4020F-S0024",
+      "x": 40.0,
+      "z": -10.0,
       "led_indices": [
         9,
         10,
         11,
         12
-      ]
-    },
-    {
-      "id": "ENC3",
-      "name": "PARAM 3",
-      "role": "Parameter 3 Smooth Push-Encoder (Banks 1-3)",
-      "mpn": "PEC11R-4020F-S0024",
+      ],
       "knob": "LMS The Pantherkill (14.9mm Matte Black)",
-      "x": 40.0,
-      "z": 32.0,
       "bushing_drill_precoat": 7.6,
       "bushing_finished": 7.2,
       "opt_radius": 7.9,
@@ -157,52 +113,157 @@
       "halo_id": 12.8,
       "knob_od": 14.9,
       "knob_h": 12.7,
-      "baffle_r": 9.7,
+      "baffle_r": 9.7
+    },
+    {
+      "id": "ENC3",
+      "pcb_ref": "SW3",
+      "drill_ref": "H5",
+      "name": "PARAM 3",
+      "uv_label": "P3",
+      "role": "Parameter 3 Smooth Push-Encoder (Live Parameter Row)",
+      "mpn": "PEC11R-4020F-S0024",
+      "x": 40.0,
+      "z": 10.0,
       "led_indices": [
         13,
         14,
         15,
         16
-      ]
+      ],
+      "knob": "LMS The Pantherkill (14.9mm Matte Black)",
+      "bushing_drill_precoat": 7.6,
+      "bushing_finished": 7.2,
+      "opt_radius": 7.9,
+      "opt_xy_offset": 5.59,
+      "opt_drill_precoat": 3.2,
+      "opt_post_d": 2.6,
+      "led_dx": 7.8,
+      "led_dz": 6.5,
+      "halo_od": 18.2,
+      "halo_id": 12.8,
+      "knob_od": 14.9,
+      "knob_h": 12.7,
+      "baffle_r": 9.7
+    },
+    {
+      "id": "ENC4",
+      "pcb_ref": "SW4",
+      "drill_ref": "H6",
+      "name": "PARAM 4",
+      "uv_label": "P4",
+      "role": "Parameter 4 Smooth Push-Encoder (Live Parameter Row)",
+      "mpn": "PEC11R-4020F-S0024",
+      "x": 40.0,
+      "z": 30.0,
+      "led_indices": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "knob": "LMS The Pantherkill (14.9mm Matte Black)",
+      "bushing_drill_precoat": 7.6,
+      "bushing_finished": 7.2,
+      "opt_radius": 7.9,
+      "opt_xy_offset": 5.59,
+      "opt_drill_precoat": 3.2,
+      "opt_post_d": 2.6,
+      "led_dx": 7.8,
+      "led_dz": 6.5,
+      "halo_od": 18.2,
+      "halo_id": 12.8,
+      "knob_od": 14.9,
+      "knob_h": 12.7,
+      "baffle_r": 9.7
+    },
+    {
+      "id": "ENC0",
+      "pcb_ref": "SW5",
+      "drill_ref": "H7",
+      "name": "MAIN",
+      "uv_label": "MAIN",
+      "role": "Main Menu / Category & Pedal Selector (24-Detent Clicky + Push)",
+      "mpn": "PEC11R-4220F-S0024",
+      "x": 3.5,
+      "z": -31.0,
+      "led_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "knob": "LMS The Pantherkill (14.9mm Matte Black)",
+      "bushing_drill_precoat": 7.6,
+      "bushing_finished": 7.2,
+      "opt_radius": 7.9,
+      "opt_xy_offset": 5.59,
+      "opt_drill_precoat": 3.2,
+      "opt_post_d": 2.6,
+      "led_dx": 7.8,
+      "led_dz": 6.5,
+      "halo_od": 18.2,
+      "halo_id": 12.8,
+      "knob_od": 14.9,
+      "knob_h": 12.7,
+      "baffle_r": 9.7
     }
   ],
+  "rgb_optics_stls": {
+    "unified_size": true,
+    "count": 5,
+    "collector": "FAB/3D/rgb-collector.stl",
+    "halo": "FAB/3D/rgb-halo.stl",
+    "collar_combined": "FAB/3D/rgb-collar.stl",
+    "print_plate_5x": "FAB/3D/rgb-optics-plate.stl"
+  },
   "lcd": {
-    "module": "Waveshare 18366 (2.4in SPI ILI9341, 8-pin PH2.0)",
+    "module": "BuyDisplay ER-TFT024-3 (2.4in bare-glass ILI9341 4-wire SPI, 50-pin 0.5mm FPC)",
     "window_precoat_mm": {
       "cx": 3.5,
-      "cz": 0.0,
+      "cz": 9.0,
       "sx": 35.4,
       "sz": 47.4,
       "r": 2.0
     },
-    "pcb_mm": {
+    "active_area_mm": {
       "cx": 3.5,
-      "cz": 2.35,
-      "sx": 43.3,
-      "sz": 70.5,
-      "ph2_side": "-Z (Output/Left)"
+      "cz": 9.0,
+      "sx": 36.72,
+      "sz": 48.96
     },
-    "mount_holes_xz": [
-      [
-        -15.65,
-        -30.4
+    "glass_mm": {
+      "cx": 3.5,
+      "cz": 11.65,
+      "sx": 42.72,
+      "sz": 59.26,
+      "t": 2.6,
+      "x_span": [
+        -17.86,
+        24.86
       ],
-      [
-        -15.65,
-        35.1
+      "z_span": [
+        -17.98,
+        41.28
       ],
-      [
-        22.65,
-        -30.4
-      ],
-      [
-        22.65,
-        35.1
-      ]
-    ],
+      "fpc_side": "+Z (Right / Input wall, 180 deg U-bend R=2.0 mm)"
+    },
+    "fpc_zif": {
+      "ref": "J_FPC",
+      "mpn": "Hirose FH12-50S-0.5SH(55)",
+      "lcsc": "C202116",
+      "cx": 3.5,
+      "cz": 22.5,
+      "sx": 29.5,
+      "sz": 5.0,
+      "h": 2.0,
+      "mouth_facing": "+Z (Right)"
+    },
+    "y_gasket_top": -2.4,
     "y_glass_top": -2.9,
-    "y_pcb_bot": -7.0,
-    "y_clamp_bot": -9.2
+    "y_glass_bot": -5.5,
+    "y_clamp_top": -5.55,
+    "y_clamp_bot": -10.35
   },
   "activated_led": {
     "x": -24.0,
@@ -256,7 +317,7 @@
     "front_face_x_cad": 56.8
   },
   "battery_9v": {
-    "orientation": "Transverse along Z, directly against removable bottom lid for 5-second swap",
+    "orientation": "Transverse along Z (shifted +2.0 mm right), directly against removable bottom lid for 5-second swap",
     "x_span": [
       -12.5,
       14.0
@@ -266,8 +327,8 @@
       -13.5
     ],
     "z_span": [
-      -27.5,
-      27.5
+      -25.5,
+      29.5
     ],
     "snap_clip": "Keystone 233 (on -Z end)"
   },
@@ -381,11 +442,11 @@
       "y_bot_mm": -12.0,
       "outer_polygon_xz": [
         [
-          27.5,
+          -18.0,
           -41.0
         ],
         [
-          27.5,
+          -18.0,
           41.0
         ],
         [
@@ -408,20 +469,38 @@
       "align_holes": [
         {
           "id": "UH1",
-          "x": 30.0,
-          "z": -18.25,
+          "x": 28.0,
+          "z": -37.5,
           "drill_mm": 2.7,
-          "role": "Baffle Alignment Pin Left"
+          "courtyard_d_mm": 5.6,
+          "role": "Heel-Left M2.5 UI Mount"
         },
         {
           "id": "UH2",
-          "x": 30.0,
-          "z": 22.25,
+          "x": 28.0,
+          "z": 37.5,
           "drill_mm": 2.7,
-          "role": "Baffle Alignment Pin Right"
+          "courtyard_d_mm": 5.6,
+          "role": "Heel-Right M2.5 UI Mount"
+        },
+        {
+          "id": "UH3",
+          "x": -14.5,
+          "z": -36.5,
+          "drill_mm": 2.7,
+          "courtyard_d_mm": 5.6,
+          "role": "Toe-Left M2.5 UI Mount"
+        },
+        {
+          "id": "UH4",
+          "x": 28.0,
+          "z": 13.5,
+          "drill_mm": 2.7,
+          "courtyard_d_mm": 5.6,
+          "role": "Heel-Mid-Right M2.5 UI Mount"
         }
       ]
     }
   },
-  "total_tayda_features": 27
+  "total_tayda_features": 32
 }

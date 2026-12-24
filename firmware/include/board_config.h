@@ -14,9 +14,9 @@ namespace BoardConfig {
 
 // --- Firmware Metadata ---
 constexpr const char* FW_NAME    = "Scentless Apprentice";
-constexpr const char* FW_VERSION = "1.0.0";
+constexpr const char* FW_VERSION = "2.0.0";
 
-// --- Shared I2C Bus (ES8388 @ 0x10 + TCA9555/MCP23017 @ 0x20) ---
+// --- Shared I2C Bus (ES8388 @ 0x10 + TCA9555PWR @ 0x20) ---
 constexpr int      PIN_I2C_SDA       = 18;
 constexpr int      PIN_I2C_SCL       = 23;
 constexpr uint32_t I2C_CLOCK_HZ      = 100000; // 100 kHz, mutex-protected
@@ -40,23 +40,39 @@ constexpr uint8_t  I2C_ADDR_EXPANDER = 0x20;
 // --- I2C Encoder Expander Interrupt (Active-LOW, ext. 10k pull-up) ---
 constexpr int      PIN_EXP_INT       = 34;  // Input-only, hardware FALLING ISR
 
-// --- Universal 12-Pin Expander Bit Map (TCA9555 & post-2022 MCP23017 safe) ---
-// Port 0 (bits 0..7): bits 6 & 7 unused (GPA7 is output-only on MCP23017)
-// Port 1 (bits 8..15): bits 14 & 15 unused (GPB7 is output-only on MCP23017)
-constexpr uint8_t  EXP_BIT_ENC0_A    = 0;   // P00 / GPA0 — Main Clicky Encoder A
-constexpr uint8_t  EXP_BIT_ENC0_B    = 1;   // P01 / GPA1 — Main Clicky Encoder B
-constexpr uint8_t  EXP_BIT_ENC0_SW   = 2;   // P02 / GPA2 — Main Encoder Push SW
-constexpr uint8_t  EXP_BIT_ENC1_A    = 3;   // P03 / GPA3 — Param 1 Smooth Encoder A
-constexpr uint8_t  EXP_BIT_ENC1_B    = 4;   // P04 / GPA4 — Param 1 Smooth Encoder B
-constexpr uint8_t  EXP_BIT_ENC1_SW   = 5;   // P05 / GPA5 — Param 1 Push SW
-constexpr uint8_t  EXP_BIT_ENC2_A    = 8;   // P10 / GPB0 — Param 2 Smooth Encoder A
-constexpr uint8_t  EXP_BIT_ENC2_B    = 9;   // P11 / GPB1 — Param 2 Smooth Encoder B
-constexpr uint8_t  EXP_BIT_ENC2_SW   = 10;  // P12 / GPB2 — Param 2 Push SW
-constexpr uint8_t  EXP_BIT_ENC3_A    = 11;  // P13 / GPB3 — Param 3 Smooth Encoder A
-constexpr uint8_t  EXP_BIT_ENC3_B    = 12;  // P14 / GPB4 — Param 3 Smooth Encoder B
-constexpr uint8_t  EXP_BIT_ENC3_SW   = 13;  // P15 / GPB5 — Param 3 Push SW
+// --- 5-Knob Encoder Layout ---
+// ENC0 (MAIN):    Clicky 24-detent PEC11R-4220F-S0024 (left of 2.4" LCD, menu nav)
+// ENC1..4 (P1-4): 4x Smooth PEC11R-4020F-S0024 (top row, live sound-shaping knobs)
+constexpr int      NUM_ENCODERS      = 5;
+constexpr int      NUM_PARAM_KNOBS   = 4;
 
-// --- 2.4" SPI ILI9341 Display (Native HSPI, 320 x 240 Landscape) ---
+// --- Locked TCA9555PWR (0x20) 16-Bit Input Map (bits 0..15) ---
+// Port 0 (bits 0..7):  P0.0..P0.7 — ENC0 (Main), ENC1 (P1), ENC2 A/B (P2)
+// Port 1 (bits 8..15): P1.0..P1.6 — ENC2 SW (P2), ENC3 (P3), ENC4 (P4); P1.7 spare (GND)
+constexpr uint8_t  EXP_BIT_ENC0_A    = 0;   // P0.0 — Main Clicky Encoder A
+constexpr uint8_t  EXP_BIT_ENC0_B    = 1;   // P0.1 — Main Clicky Encoder B
+constexpr uint8_t  EXP_BIT_ENC0_SW   = 2;   // P0.2 — Main Encoder Push SW
+constexpr uint8_t  EXP_BIT_ENC1_A    = 3;   // P0.3 — Param 1 Smooth Encoder A
+constexpr uint8_t  EXP_BIT_ENC1_B    = 4;   // P0.4 — Param 1 Smooth Encoder B
+constexpr uint8_t  EXP_BIT_ENC1_SW   = 5;   // P0.5 — Param 1 Push SW
+constexpr uint8_t  EXP_BIT_ENC2_A    = 6;   // P0.6 — Param 2 Smooth Encoder A
+constexpr uint8_t  EXP_BIT_ENC2_B    = 7;   // P0.7 — Param 2 Smooth Encoder B
+constexpr uint8_t  EXP_BIT_ENC2_SW   = 8;   // P1.0 — Param 2 Push SW
+constexpr uint8_t  EXP_BIT_ENC3_A    = 9;   // P1.1 — Param 3 Smooth Encoder A
+constexpr uint8_t  EXP_BIT_ENC3_B    = 10;  // P1.2 — Param 3 Smooth Encoder B
+constexpr uint8_t  EXP_BIT_ENC3_SW   = 11;  // P1.3 — Param 3 Push SW
+constexpr uint8_t  EXP_BIT_ENC4_A    = 12;  // P1.4 — Param 4 Smooth Encoder A
+constexpr uint8_t  EXP_BIT_ENC4_B    = 13;  // P1.5 — Param 4 Smooth Encoder B
+constexpr uint8_t  EXP_BIT_ENC4_SW   = 14;  // P1.6 — Param 4 Push SW
+constexpr uint8_t  EXP_BIT_SPARE     = 15;  // P1.7 — Unused spare (tied to GND)
+
+// TCA9555PWR direction masks (1 = input): all 16 pins configured as high-Z inputs
+// so P1.7 (tied directly to GND on PCB) has zero risk of output contention or floating /INT.
+constexpr uint8_t  EXP_CONFIG_PORT0  = 0xFF;
+constexpr uint8_t  EXP_CONFIG_PORT1  = 0xFF;
+constexpr uint16_t EXP_ACTIVE_MASK   = 0x7FFF; // Bits 0..14 active, bit 15 spare
+
+// --- 2.4" BuyDisplay ER-TFT024-3 ILI9341 (Native HSPI, 4-Wire SPI II, 320x240) ---
 constexpr int      PIN_LCD_SCK       = 14;  // HSPI_CLK
 constexpr int      PIN_LCD_MOSI      = 13;  // HSPI_MOSI
 constexpr int      PIN_LCD_CS        = 15;  // HSPI_CS0 (ext. 10k pull-up)
@@ -70,14 +86,24 @@ constexpr uint8_t  LCD_BL_DEFAULT    = 220;
 constexpr int      LCD_WIDTH         = 320;
 constexpr int      LCD_HEIGHT        = 240;
 
-// --- Unified Addressable RGB Bus (GPIO2 -> SN74AHCT1G125 -> 17 GRB LEDs) ---
+// BuyDisplay ER-TFT024-3 landscape rotation (FPC tail exiting right / +Z):
+//   1 -> ILI9341 MADCTL = 0x28 (MV | BGR) — standard landscape
+//   3 -> ILI9341 MADCTL = 0xE8 (MX | MY | MV | BGR) — 180-deg flipped landscape
+// Override via build flag -DLCD_ROTATION_LANDSCAPE=3 for an instant 180-deg flip.
+#ifndef LCD_ROTATION_LANDSCAPE
+#define LCD_ROTATION_LANDSCAPE 1
+#endif
+
+// --- Unified Addressable RGB Bus (GPIO2 -> SN74AHCT1G125 -> 21 GRB LEDs, 800 kbps) ---
 constexpr int      PIN_RGB_DATA      = 2;   // Boot strap LOW w/ 10k pulldown
-constexpr int      RGB_LED_COUNT     = 17;
-constexpr int      RGB_IDX_ACTIVATED = 0;   // LED[0]: Super-Bright WS2812B-B-V6
-constexpr int      RGB_IDX_MAIN_START = 1;  // LED[1..4]: Main Knob Collar (4x)
-constexpr int      RGB_IDX_P1_START   = 5;  // LED[5..8]: Param 1 Collar (4x)
-constexpr int      RGB_IDX_P2_START   = 9;  // LED[9..12]: Param 2 Collar (4x)
-constexpr int      RGB_IDX_P3_START   = 13; // LED[13..16]: Param 3 Collar (4x)
+constexpr int      NUM_RGB_LEDS      = 21;  // 1x Activated + 5x 4-LED Knob Halo Rings
+constexpr int      RGB_LED_COUNT     = NUM_RGB_LEDS;
+constexpr int      RGB_IDX_ACTIVATED  = 0;  // LED[0]:      Activated LED (WS2812B-B-V6, Main PCB)
+constexpr int      RGB_IDX_MAIN_START = 1;  // LED[1..4]:   ENC0 (MAIN) Halo Ring (4x SK6812-EC20)
+constexpr int      RGB_IDX_P1_START   = 5;  // LED[5..8]:   ENC1 (PARAM 1) Halo Ring (4x SK6812-EC20)
+constexpr int      RGB_IDX_P2_START   = 9;  // LED[9..12]:  ENC2 (PARAM 2) Halo Ring (4x SK6812-EC20)
+constexpr int      RGB_IDX_P3_START   = 13; // LED[13..16]: ENC3 (PARAM 3) Halo Ring (4x SK6812-EC20)
+constexpr int      RGB_IDX_P4_START   = 17; // LED[17..20]: ENC4 (PARAM 4) Halo Ring (4x SK6812-EC20)
 constexpr int      RGB_LEDS_PER_COLLAR = 4;
 
 // Brightness caps per docs/RGB_OPTICS_SPEC.md §7.3 (keeps resin <34 C, <250 mA)

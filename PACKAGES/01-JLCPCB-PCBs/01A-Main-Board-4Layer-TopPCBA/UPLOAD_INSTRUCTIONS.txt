@@ -3,14 +3,14 @@ STOP 1A — JLCPCB MAIN BOARD (4-LAYER + SINGLE-SIDED TOP PCBA)
 ================================================================================
 Portal: https://jlcpcb.com/
 Combine in ONE JLCPCB cart with:
-  - Stop 1B (01B-UI-Board-2Layer-BothSidesPCBA)
+  - Stop 1B (01B-UI-PCB-2Layer-Top-PCBA)
   - Stop 2  (02-JLC3DP-3D-Prints)
 to save ~$15-$20 on international freight!
 
 FILES IN THIS FOLDER TO UPLOAD:
   1. Gerber ZIP : scentless-apprentice-main-gerbers.zip  (13 files, 4-layer)
   2. BOM CSV    : JLCPCB_BOM_main.csv                    (56 rows / 52 unique LCSC parts)
-  3. CPL CSV    : JLCPCB_CPL_main.csv                    (105 Top placements)
+  3. CPL CSV    : JLCPCB_CPL_main.csv                    (105 Top placements, 0 Bottom)
 
 EXACT JLCPCB FABRICATION SETTINGS:
   - Layers              : 4
@@ -24,7 +24,7 @@ EXACT JLCPCB FABRICATION SETTINGS:
 
 EXACT JLCPCB SMT ASSEMBLY SETTINGS:
   - PCB Assembly        : ON
-  - Assembly Side       : Assemble top side  (100% of 105 SMT parts are on Top / F.Cu)
+  - Assembly Side       : Assemble top side  (100% Single-Sided Top PCBA: 105 Top / 0 Bottom)
   - PCBA Qty            : 2                  (minimum; gives 1 build + 1 spare)
   - Confirm Parts Place : YES
 

@@ -1,38 +1,38 @@
-# Scentless Apprentice
+# Scentless Apprentice (V2)
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Enclosure-Tayda%201590BB%20(Right--Side%20Up)-111827?style=for-the-badge" alt="Tayda 1590BB"/>
-  <img src="https://img.shields.io/badge/MCU%20%26%20Audio-ESP32--A1S%20ES8388-0ea5e9?style=for-the-badge" alt="ESP32-A1S ES8388"/>
+  <img src="https://img.shields.io/badge/Controls-5%20Push--Encoders%20(4%20Param%20%2B%20Side%20Master)-0ea5e9?style=for-the-badge" alt="5 Push-Encoders"/>
+  <img src="https://img.shields.io/badge/RGB%20Optics-21%20LEDs%20(5%20Unified%20Halos%20%2B%20Act)-ec4899?style=for-the-badge" alt="21 RGB LEDs"/>
+  <img src="https://img.shields.io/badge/PCBA-Single--Side%20Top%20PCBA%20%C3%972-f59e0b?style=for-the-badge" alt="Single-Side Top PCBA x2"/>
+  <img src="https://img.shields.io/badge/Tayda%201590BB-32%20CNC%20Features%20%2B%20UV-111827?style=for-the-badge" alt="32 Tayda CNC Features"/>
+  <img src="https://img.shields.io/badge/3D%20Clearance-HITS%200%20%7C%2033%2F33%200.000%20mm%C2%B3-16a34a?style=for-the-badge" alt="3D Clearance 0 Hits"/>
   <img src="https://img.shields.io/badge/KiCad%20ERC-0%20Errors%20%7C%200%20Warnings-16a34a?style=for-the-badge" alt="ERC 0 Errors"/>
   <img src="https://img.shields.io/badge/KiCad%20DRC-0%20Errors%20%7C%200%20Unrouted-16a34a?style=for-the-badge" alt="DRC 0 Errors"/>
-  <img src="https://img.shields.io/badge/3D%20Clearance-0%20Hits%20(0.000%20mm%C2%B3)-16a34a?style=for-the-badge" alt="3D Clearance 0 Hits"/>
   <img src="https://img.shields.io/badge/Firmware-PlatformIO%20Pass%20(11%20Models)-7c3aed?style=for-the-badge" alt="PlatformIO Pass"/>
-  <img src="https://img.shields.io/badge/PCBA-JLCPCB%204L%20%2B%202L-f59e0b?style=for-the-badge" alt="JLCPCB PCBA"/>
-  <img src="https://img.shields.io/badge/USB--C-Flash%20%26%20Serial%20CLI-ec4899?style=for-the-badge" alt="USB-C"/>
 </p>
 
-> **Studio-Grade Multi-Effect Digital Guitar Pedal in a Standard 1590BB Enclosure**  
+> **Studio-Grade Multi-Effect Digital Guitar Pedal in a Standard 1590BB Enclosure (V2 Production Architecture)**  
 > **Core Engine:** AI-Thinker `ESP32-A1S` V2.3 (`ES8388` 24-bit Stereo Codec + 8 MB PSRAM) running dual-core FreeRTOS DSP (adapted from Blackstomp) with **11 pedal models across 8 categories**  
-> **UI & Optics:** 2.4" `320 × 240` SPI IPS/TFT LCD + **4 push-button rotary encoders** (1 larger clicky Main browser + 3 smooth weighted Parameter knobs) surrounded by seamless **360° color-changing RGB light-pipe halos** + **super-bright multi-color Activated LED** + silent momentary footswitch  
-> **Enclosure & Power:** Right-side-up Tayda 1590BB (`A-5880` Matte Black Sand Texture), tool-free 4-screw blank bottom lid for **5-second 9 V battery swaps**, automatic Boss 9 V DC priority over battery, and rear **USB-C** single-cable flashing & pedal management
+> **UI & Optics:** Bare-glass 2.4" `BuyDisplay ER-TFT024-3` (`320 × 240` ILI9341 4-wire SPI LCD, 50-pin FPC direct into Unified UI PCB) + **5 push-button rotary encoders** (**4 smooth live Parameter knobs `P1–P4`** across the top row directly above `4× 80 px` LCD gauge columns + **1 clicky 24-detent `MAIN` selector** to the left of the LCD) — all 5 wearing matching **`14.9 mm` matte black knurled aluminum knobs** surrounded by **5 unified seamless 360° color-changing RGB light-pipe halos (`20× SK6812-EC20`)** + **super-bright multi-color Activated LED (`LED[0]`, `21` RGB LEDs total)** + silent momentary footswitch  
+> **Enclosure & Power:** Right-side-up Tayda 1590BB (`A-5880` Matte Black Sand Texture, **32 CNC features**), **100% Single-Sided Top-Only PCBA on BOTH boards**, tool-free 4-screw blank bottom lid for **5-second 9 V battery swaps**, automatic Boss 9 V DC priority over battery, and rear **USB-C** single-cable flashing & pedal management
 
 <p align="center">
-  <img src="FAB/RENDERS/01-hero-closed.png" alt="Scentless Apprentice — Closed Studio Hero Render" width="100%"/>
+  <img src="FAB/RENDERS/01-hero-closed.png" alt="Scentless Apprentice V2 — Closed Studio Hero Render" width="100%"/>
 </p>
 
 ---
 
 ## Plain-English Quick Start (How Everything Fits Together)
 
-Never ordered a custom PCB or 3D-printed chassis before? Here is the whole build in plain English:
+Never ordered a custom PCB or 3D-printed chassis before? Here is the entire V2 build in plain English:
 
-1. **You do NOT hand-solder tiny surface-mount parts.** JLCPCB builds **both PCBs pre-populated** (161 surface-mount parts already soldered by machine!). You only solder the `ESP32-A1S` module onto the Main PCB, the 4 encoders + 1 pin header onto the Top UI PCB, and attach short pre-crimped plug-in wires to the jacks, 9 V socket, and footswitch.
-2. **One 3D-printed drop-in bracket holds everything rock-solid (zero rattle).** The 2.4" screen, super-bright Activated LED light pipe, RGB knob light baffles, both PCBs, and the 9 V battery cradle all lock into a single black PA12-HP nylon carrier (`FAB/3D/chassis.stl`). Closing the blank 4-screw bottom plate gently compresses 1 mm foam strips to hold the entire stack tight — and **zero wires attach to the bottom plate**, so swapping a 9 V battery takes 5 seconds.
-3. **How the 4 push-knobs & glowing RGB collars work on stage:**
-   - **Left larger clicky knob (`MAIN`):** Turn to scroll **Effect Types** (`DISTORTION`, `OVERDRIVE`, `FUZZ`, `MODULATION`, `DELAY`, `REVERB`, `AMP SIM`, `UTILITY`) → press to enter → turn & press to load any pedal model.
-   - **Right 3 smooth weighted knobs (`P1`, `P2`, `P3`):** Control the active pedal's parameters. **Press any knob to cycle its virtual knob bank or mode switch** (so 3 physical knobs can control up to 9 knobs/toggles!) — its **glowing 360° RGB collar immediately changes color** (`Cyan` → `Amber` → `Magenta` → `Emerald`) to match the gauges on the 2.4" LCD so you always know which knob it currently is.
-   - **Super-bright Activated LED:** Lights up in the active effect's signature color when engaged and goes **completely dark `(0, 0, 0)`** on bypass.
-4. **Update or load/unload pedals over USB-C without opening the box:** Plug any USB-C cable into the rear port to flash firmware (`pio run -t upload`) or control presets over the 115200-baud Serial CLI — safe even if a 9 V Boss power supply is plugged in at the same time.
+1. **You do NOT hand-solder tiny surface-mount parts — and BOTH boards are single-sided Top-Only PCBA.** JLCPCB builds **both PCBs pre-populated on the Top side only** (**180** machine-soldered SMT components total: `105` Top on the 4-layer Main PCB + `75` Top / `0` Bottom on the 2-layer Unified UI PCB, including the 50-pin Hirose LCD FPC ZIF socket!). You only reflow the `ESP32-A1S` module onto the Main PCB, hand-solder the 5 encoders (`F.Cu`) + 2 pin headers (`B.Cu`) onto the Unified UI PCB, fold the bare-glass LCD ribbon gently into its ZIF latch, and plug in zero-crimp harnesses.
+2. **One 3D-printed drop-in bracket holds everything rock-solid (zero rattle).** The 2.4" `ER-TFT024-3` bare-glass screen, precision rear C-frame LCD spacer (`lcd-clamp.stl`), super-bright Activated LED light pipe, all 5 RGB knob light baffles, both PCBs, and the 9 V battery cradle all lock into a single black PA12-HP nylon carrier (`FAB/3D/chassis.stl`). Closing the blank 4-screw bottom plate gently compresses 1 mm foam strips to lock the stack tight — and **zero wires attach to the bottom plate**, so swapping a 9 V battery takes 5 seconds.
+3. **How the 5 push-knobs & glowing RGB collars work on stage:**
+   - **Left clicky Master knob (`MAIN` / `ENC0`):** Turn to browse pedal models in the active category; short-press to open the **8-Category browser** (`DISTORTION`, `OVERDRIVE`, `FUZZ`, `MODULATION`, `DELAY`, `REVERB`, `AMP SIM`, `UTILITY`) → turn & press to hot-swap any pedal with a 15 ms click-free crossfade. Its 360° halo tracks the **Effect Category color**.
+   - **Top-row 4 smooth live Parameter knobs (`P1–P4` / `ENC1–ENC4`):** Aligned directly above the **4× `80 px` rotary gauge columns** on the 2.4" LCD for immediate hands-on tweaking. **Press any knob to cycle its virtual bank or mode switch** (up to **12 parameters** across 3 banks per pedal!) — its **glowing 360° RGB collar immediately changes color** (`Cyan` Bank 1 → `Amber` Bank 2 → `Magenta` Bank 3 → `Emerald/Slate` Toggle) to match the active column on screen.
+   - **Super-bright Activated LED (`LED[0]`):** Lights up in the active effect's signature color when engaged and goes **completely dark `(0, 0, 0)`** on bypass.
+4. **Update or load/unload pedals over USB-C without opening the box:** Plug any USB-C cable into the rear port to flash firmware (`pio run -t upload`) or control presets/LEDs over the 115200-baud Serial CLI — safe even if a 9 V Boss power supply is plugged in at the same time.
 
 ---
 
@@ -41,17 +41,17 @@ Never ordered a custom PCB or 3D-printed chassis before? Here is the whole build
 1. [Visual Preview & Review Gallery](#1-visual-preview--review-gallery)
 2. [Baby-Steps Ordering Guide ("Send-Out Map" — 6 Simple Stops)](#2-baby-steps-ordering-guide-send-out-map--6-simple-stops)
    - [Before You Order: Critical Alerts & Prototype #1 Cost Rollup](#before-you-order-critical-alerts--prototype-1-cost-rollup)
-   - [Stop 1 — JLCPCB: Pre-Populated PCBs (2 Boards)](#stop-1--jlcpcb-jlcpcbcom--pre-populated-pcbs-2-boards)
-   - [Stop 2 — JLC3DP: 3D-Printed Chassis & Clear SLA RGB Optics (Combine with Stop 1!)](#stop-2--jlc3dp-jlc3dpcom--3d-printed-chassis--clear-sla-rgb-optics-combine-with-stop-1)
-   - [Stop 3 — Tayda Electronics: 1590BB Enclosure, CNC Drilling & UV Print](#stop-3--tayda-electronics-taydaelectronicscom--drilltaydakitscom)
-   - [Stop 4 — Digi-Key: Encoders, Light Pipe, Zero-Crimp Harnesses & Screws](#stop-4--digi-key-digikeycom-bom-upload)
-   - [Stop 5 — Love My Switches: Matte Black Knobs, Sleeves & Compact Jacks](#stop-5--love-my-switches-lovemyswitchescom)
-   - [Stop 6 — Specialty Modules, Brass Inserts & EPDM Foam](#stop-6--specialty-modules-brass-inserts--epdm-foam)
+   - [Stop 1 — JLCPCB: Pre-Populated Single-Sided Top-Only PCBs (2 Boards)](#stop-1--jlcpcb-jlcpcbcom--pre-populated-single-sided-top-only-pcbs-2-boards)
+   - [Stop 2 — JLC3DP: 3D-Printed Chassis & Unified Clear SLA RGB Optics (Combine with Stop 1!)](#stop-2--jlc3dp-jlc3dpcom--3d-printed-chassis--unified-clear-sla-rgb-optics-combine-with-stop-1)
+   - [Stop 3 — Tayda Electronics: 1590BB Enclosure, 32-Feature CNC Drilling & UV Print](#stop-3--tayda-electronics-taydaelectronicscom--drilltaydakitscom)
+   - [Stop 4 — Digi-Key: 5 Encoders, Light Pipe, Zero-Crimp Harnesses & Screws](#stop-4--digi-key-digikeycom-bom-upload)
+   - [Stop 5 — Love My Switches: 5 Matching Matte Black Knobs, Sleeves & Compact Jacks](#stop-5--love-my-switches-lovemyswitchescom)
+   - [Stop 6 — BuyDisplay Bare-Glass LCD, Pro Footswitch, ESP32-A1S, Inserts & Foam](#stop-6--buydisplay-bare-glass-lcd-pro-footswitch-esp32-a1s-inserts--foam)
 3. [Step-by-Step Build, Bench Test & USB-C Flashing Guide](#3-step-by-step-build-bench-test--usb-c-flashing-guide)
    - [Phase 1: Receiving & Pre-Flight Inspection](#phase-1-receiving--pre-flight-inspection)
-   - [Phase 2: Hand-Soldering & Brass Heat-Set Inserts](#phase-2-hand-soldering--brass-heat-set-inserts)
+   - [Phase 2: Hand-Soldering, 50-Pin FPC Seating & Brass Heat-Set Inserts](#phase-2-hand-soldering-50-pin-fpc-seating--brass-heat-set-inserts)
    - [Phase 3: Open-Bench Power Bring-Up & USB-C Flashing (Before Boxing!)](#phase-3-open-bench-power-bring-up--usb-c-flashing-before-boxing)
-   - [Phase 4: Exact Off-Board Wiring Table](#phase-4-exact-off-board-wiring-table)
+   - [Phase 4: Exact Off-Board & Inter-Board Wiring Table](#phase-4-exact-off-board--inter-board-wiring-table)
    - [Phase 5: Mechanical Drop-In Assembly & 5-Second Battery Swap](#phase-5-mechanical-drop-in-assembly--5-second-battery-swap)
 4. [Key Electrical & Mechanical Engineering Notes](#4-key-electrical--mechanical-engineering-notes)
 5. [Scaling Prototype #1 to Commercial Production](#5-scaling-prototype-1-to-commercial-production)
@@ -63,7 +63,7 @@ Never ordered a custom PCB or 3D-printed chassis before? Here is the whole build
 ## 1. Visual Preview & Review Gallery
 
 ### Interactive 3D Assembly & Bracket Viewer (Three.js)
-- **[`FAB/RENDERS/interactive-3d-preview.html`](FAB/RENDERS/interactive-3d-preview.html)** — Download and open directly in any web browser (zero server needed!) to orbit, zoom, drag the **0–100% Exploded View** slider, toggle **X-Ray Shell** and 10 part layers, and click live **Pedal Mode / Press P1–P3** buttons to preview the glowing RGB collars and 2.4" LCD UI.
+- **[`FAB/RENDERS/interactive-3d-preview.html`](FAB/RENDERS/interactive-3d-preview.html)** — Download and open directly in any web browser (zero server needed!) to orbit, zoom, drag the **0–100% Exploded View** slider, toggle **X-Ray Shell** and part layers, and click live **Pedal Mode / Press P1–P4** controls to preview all 5 glowing RGB collars and the 4-column 2.4" LCD stage UI.
 
 ### Blender Cycles 3D Renders ([`FAB/RENDERS/scentless-apprentice.blend`](FAB/RENDERS/scentless-apprentice.blend))
 
@@ -71,21 +71,21 @@ Never ordered a custom PCB or 3D-printed chassis before? Here is the whole build
   <tr>
     <td align="center" width="50%">
       <img src="FAB/RENDERS/02-exploded-assembly.png" alt="Exploded Assembly"/><br/>
-      <b>02 — 8-Layer Exploded Assembly</b>
+      <b>02 — Multi-Layer Exploded Assembly (V2 Unified UI Stack)</b>
     </td>
     <td align="center" width="50%">
       <img src="FAB/RENDERS/07-bracket-3d-parts.png" alt="3D-Printed Bracket and Clear SLA RGB Optics"/><br/>
-      <b>07 — Drop-In PA12 Bracket, LCD Clamp &amp; Clear SLA RGB Optics</b>
+      <b>07 — Drop-In PA12 Carrier, LCD Spacer Frame &amp; 5× Unified SLA RGB Optics</b>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="FAB/RENDERS/04-knobs-rgb-closeup.png" alt="Knobs and RGB Halos Close-Up"/><br/>
-      <b>04 — Clicky Main Knob + 3 Weighted Knobs &amp; 360° RGB Halos</b>
+      <img src="FAB/RENDERS/04-knobs-rgb-closeup.png" alt="5 Knobs and RGB Halos Close-Up"/><br/>
+      <b>04 — 4 Live Param Knobs (Top) + Side Clicky Master &amp; 360° RGB Halos</b>
     </td>
     <td align="center" width="50%">
-      <img src="FAB/RENDERS/05-stomp-led-screen.png" alt="Stomp, Activated LED, and 2.4 inch LCD"/><br/>
-      <b>05 — Lehle Stomp, Crystal Activated LED &amp; 2.4" Stage UI</b>
+      <img src="FAB/RENDERS/05-stomp-led-screen.png" alt="Stomp, Activated LED, and 2.4 inch 4-Column LCD"/><br/>
+      <b>05 — Lehle Stomp, Crystal Activated LED &amp; 4-Column 2.4" Stage UI</b>
     </td>
   </tr>
   <tr>
@@ -101,11 +101,11 @@ Never ordered a custom PCB or 3D-printed chassis before? Here is the whole build
   <tr>
     <td align="center" width="50%">
       <img src="FAB/RENDERS/08-inside-cutaway.png" alt="Internal Cutaway"/><br/>
-      <b>08 — Shell-Hidden Interior Packaging Cutaway</b>
+      <b>08 — Shell-Hidden Interior Packaging Cutaway (ER-TFT024-3 + 180° FPC)</b>
     </td>
     <td align="center" width="50%">
       <img src="FAB/RENDERS/pcb-main-front.png" alt="Main 4-Layer PCB Front"/><br/>
-      <b>Main 4-Layer PCB (0 DRC Errors, Solid L2 GND Plane)</b>
+      <b>Main 4-Layer PCB (0 DRC Errors, 105 Top SMT, Solid L2 GND Plane)</b>
     </td>
   </tr>
 </table>
@@ -116,21 +116,21 @@ Never ordered a custom PCB or 3D-printed chassis before? Here is the whole build
   <tr>
     <td align="center" width="50%">
       <img src="FAB/RENDERS/schematic-main.png" alt="Main PCB Schematic"/><br/>
-      <b><a href="FAB/RENDERS/schematic-main.png">Main PCB Schematic</a></b> (0 ERC Errors, 106 parts)
+      <b><a href="FAB/RENDERS/schematic-main.png">Main PCB Schematic</a></b> (0 ERC Errors, 106 components)
     </td>
     <td align="center" width="50%">
-      <img src="FAB/RENDERS/schematic-ui.png" alt="Top UI PCB Schematic"/><br/>
-      <b><a href="FAB/RENDERS/schematic-ui.png">Top UI PCB Schematic</a></b> (0 ERC Errors, 61 parts)
+      <img src="FAB/RENDERS/schematic-ui.png" alt="Unified UI PCB Schematic"/><br/>
+      <b><a href="FAB/RENDERS/schematic-ui.png">Unified UI PCB Schematic</a></b> (0 ERC Errors, 82 components)
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="FAB/RENDERS/pcb-ui-front.png" alt="Top UI PCB Front"/><br/>
-      <b><a href="FAB/RENDERS/pcb-ui-front.png">Top UI PCB Front</a></b> (4× Encoders + 16× RGB LEDs)
+      <img src="FAB/RENDERS/pcb-ui-front.png" alt="Unified UI PCB Front"/><br/>
+      <b><a href="FAB/RENDERS/pcb-ui-front.png">Unified UI PCB Front</a></b> (75 Top SMT: 20× LEDs, <code>U1</code>, 50-pin <code>J3</code> ZIF, <code>Q1</code> + 5× Encoders)
     </td>
     <td align="center" width="50%">
-      <img src="FAB/RENDERS/pcb-ui-back.png" alt="Top UI PCB Back"/><br/>
-      <b><a href="FAB/RENDERS/pcb-ui-back.png">Top UI PCB Back</a></b> (<code>U1</code> TCA9555PWR + <code>C1</code> + <code>J1</code>)
+      <img src="FAB/RENDERS/pcb-ui-back.png" alt="Unified UI PCB Back"/><br/>
+      <b><a href="FAB/RENDERS/pcb-ui-back.png">Unified UI PCB Back</a></b> (0 SMT on B.Cu — Single-Sided Top PCBA! Hand-solder <code>J1</code> &amp; <code>J2</code> TH)
     </td>
   </tr>
   <tr>
@@ -140,7 +140,7 @@ Never ordered a custom PCB or 3D-printed chassis before? Here is the whole build
     </td>
     <td align="center" width="50%">
       <img src="FAB/RENDERS/cad-uv-artwork.png" alt="Tayda UV Print V2 Artwork"/><br/>
-      <b><a href="CAD/1590BB-uv-artwork.pdf">Tayda UV Print V2 Artwork</a></b> (<code>RDG_WHITE</code> + CMYK)
+      <b><a href="CAD/1590BB-uv-artwork.pdf">Tayda UV Print V2 Artwork</a></b> (<code>RDG_WHITE</code> + CMYK, P1–P4 + MAIN)
     </td>
   </tr>
 </table>
@@ -149,7 +149,7 @@ Never ordered a custom PCB or 3D-printed chassis before? Here is the whole build
 
 <p align="center">
   <img src="FAB/RENDERS/cad-drill-template.png" alt="Tayda 1590BB 1:1 CNC and Manual Drill Sheet" width="100%"/><br/>
-  <b><a href="CAD/1590BB-drill.pdf">CAD/1590BB-drill.pdf</a></b> — All 27 Tayda CNC coordinates (with mandatory <code>+0.40 mm</code> pre-coat oversize) + 100 mm calibration bar
+  <b><a href="CAD/1590BB-drill.pdf">CAD/1590BB-drill.pdf</a></b> — All 32 Tayda CNC coordinates (<code>H1–H7</code>, 20× optical holes, <code>W1</code> at <code>+9.00, +3.50</code>, with mandatory <code>+0.40 mm</code> pre-coat oversize) + 100 mm calibration bar
 </p>
 
 ---
@@ -160,42 +160,43 @@ Everything needed to build Prototype #1 comes from **6 simple vendor stops** —
 
 | Ready-to-Upload Folder | Vendor Website | What's Inside |
 | :--- | :--- | :--- |
-| **[`PACKAGES/01-JLCPCB-PCBs/`](PACKAGES/01-JLCPCB-PCBs/)** | [jlcpcb.com](https://jlcpcb.com/) | `01A-Main-Board-4Layer-TopPCBA/` & `01B-UI-Board-2Layer-BothSidesPCBA/` (Gerber ZIPs + BOM + CPL + exact click settings) |
-| **[`PACKAGES/02-JLC3DP-3D-Prints/`](PACKAGES/02-JLC3DP-3D-Prints/)** | [jlc3dp.com](https://jlc3dp.com/) | Pre-sorted by exact surface finish (`PA12-HP-Black-MJF/`, `8001-SLA-Glossy-Oiled/`, `8001-SLA-Matte-Frosted-NO-Oil/`, `Shortcut-Single-Plate/`) |
-| **[`PACKAGES/03-Tayda-Enclosure-CNC-UV/`](PACKAGES/03-Tayda-Enclosure-CNC-UV/)** | [drill.taydakits.com/dashboard](https://drill.taydakits.com/dashboard) | Single-page **`1590BB-uv-SideA.pdf`** (+ optional Side B/C/E PDFs), copy-paste CNC table, `holes.csv`, 1:1 drill PDF, DXFs |
-| **[`PACKAGES/04-DigiKey-Upload/`](PACKAGES/04-DigiKey-Upload/)** | [digikey.com/en/mylists](https://www.digikey.com/en/mylists) | `digikey-upload.csv` (15 live-verified `-ND` SKUs, 1-click upload) |
+| **[`PACKAGES/01-JLCPCB-PCBs/`](PACKAGES/01-JLCPCB-PCBs/)** | [jlcpcb.com](https://jlcpcb.com/) | `01A-Main-Board-4Layer-TopPCBA/` & **`01B-UI-PCB-2Layer-Top-PCBA/`** (Gerber ZIPs + BOM + CPL + exact Top-Only settings) |
+| **[`PACKAGES/02-JLC3DP-3D-Prints/`](PACKAGES/02-JLC3DP-3D-Prints/)** | [jlc3dp.com](https://jlc3dp.com/) | Pre-sorted by exact surface finish (`PA12-HP-Black-MJF/`, `8001-SLA-Glossy-Oiled/` ×5, `8001-SLA-Matte-Frosted-NO-Oil/` ×5, `Shortcut-Single-Plate/` 10 shells) |
+| **[`PACKAGES/03-Tayda-Enclosure-CNC-UV/`](PACKAGES/03-Tayda-Enclosure-CNC-UV/)** | [drill.taydakits.com/dashboard](https://drill.taydakits.com/dashboard) | Single-page **`1590BB-uv-SideA.pdf`** (+ optional Side B/C/E PDFs), 32-feature copy-paste CNC table, `holes.csv`, 1:1 drill PDF, DXFs |
+| **[`PACKAGES/04-DigiKey-Upload/`](PACKAGES/04-DigiKey-Upload/)** | [digikey.com/en/mylists](https://www.digikey.com/en/mylists) | `digikey-upload.csv` (15 live-verified `-ND` SKUs, `$35.62` core, 1-click upload) |
 | **[`PACKAGES/05-Mouser-Backup-Upload/`](PACKAGES/05-Mouser-Backup-Upload/)** | [mouser.com/en/bomtool](https://www.mouser.com/en/bomtool/) | `mouser-upload.csv` (11 live-verified Mouser backup/alt SKUs) |
-| **[`PACKAGES/06-Direct-Order-Links/`](PACKAGES/06-Direct-Order-Links/)** | Direct vendor checkouts | [`ORDER_LINKS_CHECKLIST.md`](PACKAGES/06-Direct-Order-Links/ORDER_LINKS_CHECKLIST.md) — every direct HTTP 200 clickable product URL |
+| **[`PACKAGES/06-Direct-Order-Links/`](PACKAGES/06-Direct-Order-Links/)** | Direct vendor checkouts | [`ORDER_LINKS_CHECKLIST.md`](PACKAGES/06-Direct-Order-Links/ORDER_LINKS_CHECKLIST.md) — every live-verified direct product URL |
 
-> **Pro Tip — Order in Lead-Time Order:** Place **Stop 3 (Tayda CNC/UV, ~10–15 business days)** and the **`ESP32-A1S` V2.3 (`ES8388`) module in Stop 6 (~7–14 days)** first, then **Stops 1 + 2 together in one JLCPCB cart (~5–8 business days)** to save `~$15–$20` on shipping, and finally **Stops 4, 5, and remaining Stop 6 items (~2–5 business days)**.
+> **Pro Tip — Order in Lead-Time Order:** Place **Stop 3 (Tayda CNC/UV, ~10–15 business days)**, **BuyDisplay `ER-TFT024-3` (~7–14 days)**, and **`ESP32-A1S` V2.3 (`ES8388`) in Stop 6 (~7–14 days)** first, then **Stops 1 + 2 together in one JLCPCB cart (~5–8 business days)** to save `~$15–$20` on shipping, and finally **Stops 4, 5, and remaining Stop 6 items (~2–5 business days)**.
 
 ### Complete BOM Package Files (`BOM/`)
 - **[`BOM/scentless-apprentice-bom.xlsx`](BOM/scentless-apprentice-bom.xlsx)** — 6-tab Excel master workbook (`Summary & Cost`, `Full Master BOM`, `Off-Board Order Sheet`, `Main PCBA (LCSC)`, `UI PCBA (LCSC)`, `Vendor Split`)
-- **[`BOM/scentless-apprentice-bom.csv`](BOM/scentless-apprentice-bom.csv)** — Unified master BOM (Sections A–E, 97 lines)
+- **[`BOM/scentless-apprentice-bom.csv`](BOM/scentless-apprentice-bom.csv)** — Unified master BOM (Sections A–E, 99 lines)
 - **[`BOM/other-vendors-cart.md`](BOM/other-vendors-cart.md)** — Printable checkout checklist with live-verified direct product links
 - **[`BOM/digikey-upload.csv`](BOM/digikey-upload.csv)** & **[`BOM/mouser-upload.csv`](BOM/mouser-upload.csv)** — Direct BOM-uploader CSVs
 
 ### Before You Order: Critical Alerts & Prototype #1 Cost Rollup
 
 1. **`ESP32-A1S` (`U6`) MUST be V2.3 (`ES8388` codec):** LCSC `C277945` is out of stock, so `U6` is **DNP** on the Main PCB. Order **2 pcs** (1 build + 1 spare) externally and confirm the vendor explicitly ships **`ES8388` (V2.3)** — **NEVER** legacy `AC101` (V1.3)!
-2. **UI PCB Is Double-Sided PCBA:** `U1` (`TCA9555PWR`) and `C1` (`47 µF`) sit on the **Bottom** (`B.Cu`) while `16× SK6812-EC20` + passives sit on the **Top** (`F.Cu`). Select **Both Sides (Top + Bottom)** on JLCPCB for the UI board!
-3. **Two Different Clear SLA Finishes at JLC3DP (Do NOT Mix!):** Order the **4 Collectors** with **Sanded + Clear Oil Spray** (glossy high-TIR light piping) and the **4 Halo Rings** with **Matte / Sanded ONLY — NO Clear Oil!** (frosted 360° diffuse glow).
-4. **Exact Tayda SKUs:** Enclosure = **`A-5880`** (Matte Black Sand Texture 1590BB; note `A-5164` is bare unfinished aluminum, while Tayda's 1590BB service SKUs use the `A-5164-CST-DR1` / `A-5164-CST-UV1` prefix). **NEVER** add `A-5849` (Lawn Green 1590B) or `A-5865` (125B Matte Dark Gray).
-5. **Fastener Length (`M2.5 × 6 mm` Everywhere):** Use `M2.5 × 6 mm` screws for all 9 heat-set inserts (`5×` Main PCB + `4×` LCD clamp). **Never** install `12 mm` screws in `lcd-clamp.stl` — they will bottom out into the enclosure ceiling!
+2. **BuyDisplay `ER-TFT024-3` — Select "No Touch Panel" (`$5.31`):** V2 uses a bare-glass 2.4" ILI9341 TFT whose 50-pin `0.50 mm` FPC folds gently 180° directly into the pre-soldered Hirose `FH12-50S-0.5SH(55)` ZIF (`J3`) on the Unified UI PCB!
+3. **BOTH PCBs Are 100% Single-Sided Top-Only PCBA:** Select **`Assemble top side`** on JLCPCB for **both** the 4-layer Main PCB (`105` Top / `0` Bottom) AND the 2-layer Unified UI PCB (`75` Top / `0` Bottom)! Zero double-sided assembly fees!
+4. **Two Different Clear SLA Finishes at JLC3DP (Unified Size for All 5 Knobs — Do NOT Mix!):** Order **`rgb-collector.stl` (Qty 5)** with **Sanded + Clear Oil Spray** (glossy high-TIR light piping) and **`rgb-halo.stl` (Qty 5)** with **Matte / Sanded ONLY — NO Clear Oil!** (velvety Ø18.2 mm 360° diffuse glow).
+5. **Exact Tayda SKUs:** Enclosure = **`A-5880`** (Matte Black Sand Texture 1590BB; note `A-5164` is bare unfinished aluminum, while Tayda's 1590BB service SKUs use the `A-5164-CST-DR1` / `A-5164-CST-UV1` prefix). **NEVER** add `A-5849` (Lawn Green 1590B) or `A-5865` (125B Matte Dark Gray).
+6. **Fastener Length (`M2.5 × 6 mm` Everywhere):** Use `M2.5 × 6 mm` screws for all **9×** heat-set inserts (**`4×` Unified UI PCB `UH1–UH4`** + **`5×` Main PCB `MH1–MH5`**). Never use longer screws!
 
 | Stop | Vendor | Verified 1-Pedal Core | Proto #1 Outlay (Incl. MOQ) | Lead Time / Quote Notes |
 | :---: | :--- | :---: | :---: | :--- |
-| **1** | **JLCPCB** (2 PCBs + PCBA) | `$6.51` *(verified actives)* | `$13.02` *(2-board PCBA min)* | + Live PCB fab quote (5-board MOQ), 41 passive lines & Extended feeder fees |
-| **2** | **JLC3DP** (PA12 + 8001 SLA) | *Live Quote* | *Live Quote* | **Ship in same cart as Stop 1** (~5–8 business days combined) |
-| **3** | **Tayda** (`A-5880` + CNC + UV) | `$18.48` | `$18.48` | + `~$3` cutout milling surcharge (`W1` + `W_USB`); ~10–15 business days |
-| **4** | **Digi-Key** (`digikey-upload.csv`) | `$27.76` | `$29.15` | 15 live-verified SKUs (incl. spare screw & JST leads); 2–3 business days |
-| **5** | **Love My Switches** | `$17.62` | `$17.62` | +`$2.70` (or `$3.50` Pro) if choosing optional budget soft-touch footswitch; 3–5 days |
-| **6** | **Waveshare + Lehle + Inserts + A1S + Foam** | `$25.56` *(priced)* | `$37.38` *(priced)* | Waveshare `$10.99`, Lehle `$13.40`, CNC Kitchen 100-pk `$12.99` (`$1.17`/pedal) + external `ESP32-A1S` (`~$10–$15` ea ×2) + EPDM foam (`~$5–$8`) |
-| — | **Verified Priced Core Subtotal** | **`$95.93`** | **`$115.65`** | *Excludes live JLCPCB/JLC3DP quotes, external ESP32-A1S, EPDM foam & shipping* |
+| **1** | **JLCPCB** (2 Top-Only PCBs + PCBA) | `$7.84` *(verified actives/ZIF)* | `$15.68` *(2-board PCBA min)* | + Live PCB fab quote (5-board MOQ), 44 passive lines & Extended feeder fees |
+| **2** | **JLC3DP** (PA12 + 5×/5× 8001 SLA) | *Live Quote* | *Live Quote* | **Ship in same cart as Stop 1** (~5–8 business days combined) |
+| **3** | **Tayda** (`A-5880` + 32-feat CNC + UV) | `$18.48` | `$18.48` | + `~$3` cutout milling surcharge (`W1` + `W_USB`); ~10–15 business days |
+| **4** | **Digi-Key** (`digikey-upload.csv`) | `$34.22` | `$35.62` | 15 live-verified SKUs (5 encoders, 2× PH8 cables, screws, feet); 2–3 business days |
+| **5** | **Love My Switches** | `$20.21` | `$20.21` | `5×` Pantherkill + `5×` sleeves + Lumberg jacks/DC (+`$2.70` opt budget FS); 3–5 days |
+| **6** | **BuyDisplay + Lehle + Inserts + A1S + Foam** | `$19.88` *(priced)* | `$31.70` *(priced)* | BuyDisplay `$5.31`, Lehle `$13.40`, CNC Kitchen 100-pk `$12.99` (`$1.17`/pedal) + external `ESP32-A1S` (`~$10–$15` ea ×2) + EPDM foam (`~$6–$10`) |
+| — | **Verified Priced Core Subtotal** | **`$100.63`** | **`$121.69`** | *Excludes live JLCPCB/JLC3DP quotes, external ESP32-A1S, EPDM foam, optional wire/lid screws & shipping* |
 
 ---
 
-### Stop 1 — JLCPCB (`jlcpcb.com`) — Pre-Populated PCBs (2 Boards)
+### Stop 1 — JLCPCB (`jlcpcb.com`) — Pre-Populated Single-Sided Top-Only PCBs (2 Boards)
 
 Go to **[jlcpcb.com](https://jlcpcb.com/)** and add **both boards** from **`PACKAGES/01-JLCPCB-PCBs/`** to your cart (do **not** check out until you add Stop 2's 3D prints to the same cart!).
 
@@ -210,70 +211,68 @@ Go to **[jlcpcb.com](https://jlcpcb.com/)** and add **both boards** from **`PACK
    - **PCB Color:** `Matte Black` *(or `Black`)*
    - **Surface Finish:** **`ENIG-RoHS`** *(recommended for flat hand-reflow of the castellated `ESP32-A1S`)* or `LeadFree HASL`
 3. Toggle **PCB Assembly** → **ON**:
-   - **Assembly Side:** **`Assemble top side`** *(Single-Sided Top PCBA — 100% of populated parts are on `F.Cu`)*
+   - **Assembly Side:** **`Assemble top side`** *(100% Single-Sided Top PCBA — `105` Top / `0` Bottom)*
    - **PCBA Qty:** `2` *(minimum; gives you 1 build + 1 spare)*
    - **Confirm Parts Placement:** Check **Yes**
 4. Click **Next** and upload:
-   - **BOM File:** **`PACKAGES/01-JLCPCB-PCBs/01A-Main-Board-4Layer-TopPCBA/JLCPCB_BOM_main.csv`** *(52 unique LCSC parts, 105 placements)*
+   - **BOM File:** **`PACKAGES/01-JLCPCB-PCBs/01A-Main-Board-4Layer-TopPCBA/JLCPCB_BOM_main.csv`** *(52 unique LCSC parts, 105 Top placements)*
    - **CPL File:** **`PACKAGES/01-JLCPCB-PCBs/01A-Main-Board-4Layer-TopPCBA/JLCPCB_CPL_main.csv`**
 5. Verify in JLCPCB's 3D DFM viewer:
    - **`U6` (`ESP32-A1S`) is intentionally DNP** (empty castellated pads — you will reflow it yourself in Phase 2!).
    - Verify pin-1 dot orientations on `U1` (`LMR51430XFDDCR`), `U2` (`TLV1117LV33DCYR`), `U3` (`USBLC6-2SC6`), `U4` (`CH340C`), `U5` (`OPA1678IDR`), `U7` (`SN74AHCT1G125DBVR`), electrolytic caps, and the pin-1 corner notch on **`D6` (`WS2812B-B-V6`)**.
 6. Click **Save to Cart**.
 
-#### Board 2: Top UI / RGB Collar PCB (`82.0 × 24.0 mm`)
+#### Board 2: Unified UI / RGB / LCD-FPC PCB (`82.0 × 69.5 mm`)
 1. Start a new PCB quote, click **Add Gerber File**, and upload:
-   - **`PACKAGES/01-JLCPCB-PCBs/01B-UI-Board-2Layer-BothSidesPCBA/scentless-apprentice-ui-gerbers.zip`**
+   - **`PACKAGES/01-JLCPCB-PCBs/01B-UI-PCB-2Layer-Top-PCBA/scentless-apprentice-ui-gerbers.zip`**
 2. Select these exact fabrication settings:
    - **Layers:** `2`
    - **PCB Thickness:** `1.6 mm`
    - **PCB Qty:** `5`
-   - **PCB Color:** **`Matte Black`** *(critical: absorbs stray light outside the baffle chambers)*
-   - **Silkscreen:** **`White`** *(critical: white reflective silkscreen rings inside the 4 LED chambers bounce +15–20% extra light up into the clear collectors!)*
-   - **Surface Finish:** `LeadFree HASL` or `ENIG-RoHS`
+   - **PCB Color:** **`Matte Black`** *(critical: absorbs stray light outside the 5 baffle chambers)*
+   - **Silkscreen:** **`White`** *(critical: white reflective silkscreen rings inside all 5 LED chambers boost halo brightness!)*
+   - **Surface Finish:** **`ENIG-RoHS`** *(recommended for the fine `0.50 mm`-pitch `J3` Hirose FPC ZIF)* or `LeadFree HASL`
 3. Toggle **PCB Assembly** → **ON**:
-   - **Assembly Side:** **`Assemble both sides (Top + Bottom)`** *(CRITICAL! `U1` `TCA9555PWR` & `C1` `47 µF` are on the **Bottom**, while `16× SK6812-EC20` & passives are on the **Top**!)*
+   - **Assembly Side:** **`Assemble top side`** *(100% SINGLE-SIDED TOP PCBA! All `75` SMT parts sit on `F.Cu` and `0` on `B.Cu` — saving double-sided assembly cost!)*
    - **PCBA Qty:** `2`
    - **Confirm Parts Placement:** Check **Yes**
 4. Click **Next** and upload:
-   - **BOM File:** **`PACKAGES/01-JLCPCB-PCBs/01B-UI-Board-2Layer-BothSidesPCBA/JLCPCB_BOM_ui.csv`** *(6 unique LCSC parts, 56 placements)*
-   - **CPL File:** **`PACKAGES/01-JLCPCB-PCBs/01B-UI-Board-2Layer-BothSidesPCBA/JLCPCB_CPL_ui.csv`**
+   - **BOM File:** **`PACKAGES/01-JLCPCB-PCBs/01B-UI-PCB-2Layer-Top-PCBA/JLCPCB_BOM_ui.csv`** *(11 unique LCSC parts, 75 Top placements)*
+   - **CPL File:** **`PACKAGES/01-JLCPCB-PCBs/01B-UI-PCB-2Layer-Top-PCBA/JLCPCB_CPL_ui.csv`**
 5. Verify in JLCPCB's 3D DFM viewer:
-   - **Bottom side:** `U1` (`TCA9555PWR`) and `C1` (`47 µF / 16 V`) are placed cleanly.
-   - **Top side:** All **16× `SK6812-EC20`** (`D1–D16`) corner notches align with the footprint pin-1 markers, plus `16× 10 kΩ`, `10× 100 nF`, and `12× 10 nF`.
-   - **`SW1–SW4` (Bourns encoders) and `J1` (`B8B-PH-K-S`) are intentionally DNP** — you will hand-solder them in Phase 2!
+   - **Top side (`75` parts):** `20× SK6812-EC20` (`D1–D20`, corner notches matching pin-1 markers), `U1` (`TCA9555PWR`), `C1` (`47 µF / 16 V`), **`J3` (`Hirose FH12-50S-0.5SH(55)` `C202116`, mouth facing RIGHT `+X_kb`, Pin 1 at Heel-Top)**, `Q1` (`AO3400A`), `4× 100 Ω` (`R17–R20`), `16× 10 kΩ` (`R1–R16`), `1× 100 kΩ` (`R21`), `15× 10 nF`, `14× 100 nF`, and `1× 10 µF`.
+   - **Bottom side (`0` SMT parts):** Completely clear of SMT!
+   - **7 Through-Hole parts are intentionally DNP** for hand-soldering in Phase 2: `SW1–SW4` smooth + `SW5` clicky encoders (`F.Cu`) and **`J1` & `J2`** (`B8B-PH-K-S` on `B.Cu`).
 6. Click **Save to Cart** — then go straight to **Stop 2** before paying!
 
 ---
 
-### Stop 2 — JLC3DP (`jlc3dp.com`) — 3D-Printed Chassis & Clear SLA RGB Optics (Combine with Stop 1!)
+### Stop 2 — JLC3DP (`jlc3dp.com`) — 3D-Printed Chassis & Unified Clear SLA RGB Optics (Combine with Stop 1!)
 
 Log into **[jlc3dp.com](https://jlc3dp.com/)** with the **same JLCPCB account** so these ship in the exact same box as your PCBs. All files are pre-sorted by finish inside **`PACKAGES/02-JLC3DP-3D-Prints/`**:
 
-#### Part A: Opaque Black Mechanical Carrier & LCD Clamp (`PA12-HP-Black-MJF/`)
+#### Part A: Opaque Black Mechanical Carrier & LCD Spacer (`PA12-HP-Black-MJF/`)
 Upload both files and select **`MJF` → `PA12-HP Nylon` → `Dyed Black`** *(matte black, 100% light-tight, `> 170 °C` HDT; Black PETG FDM is an acceptable budget fallback)*:
 
 | Upload File | Qty | Material & Finish | Role |
 | :--- | :---: | :--- | :--- |
-| **`PACKAGES/02-JLC3DP-3D-Prints/PA12-HP-Black-MJF/chassis.stl`** | **1** | **`PA12-HP Nylon` (MJF, Dyed Black)** | Anti-rattle drop-in carrier: 4 light-baffle chambers, Waveshare LCD cradle, Activated LED chimney, 9 V battery bay, 5× Main PCB standoffs, bottom EPDM rails |
-| **`PACKAGES/02-JLC3DP-3D-Prints/PA12-HP-Black-MJF/lcd-clamp.stl`** | **1** | **`PA12-HP Nylon` (MJF, Dyed Black)** | 2.2 mm rear retention clamp locking the Waveshare `18366` LCD via 4× `M2.5 × 6 mm` screws |
+| **`PACKAGES/02-JLC3DP-3D-Prints/PA12-HP-Black-MJF/chassis.stl`** | **1** | **`PA12-HP Nylon` (MJF, Dyed Black)** | Anti-rattle drop-in carrier (`81.50 × 28.60 × 85.70 mm`): 5 light-baffle chambers (`ENC0` + `ENC1–ENC4`), `ER-TFT024-3` bare-glass ceiling cradle, Activated LED chimney, shifted 9 V battery pocket, 4× UI + 5× Main M2.5 bosses, bottom EPDM rails |
+| **`PACKAGES/02-JLC3DP-3D-Prints/PA12-HP-Black-MJF/lcd-clamp.stl`** | **1** | **`PA12-HP Nylon` (MJF, Dyed Black)** | `4.8 mm` rear C-frame spacer (`42.00 × 4.80 × 58.30 mm`) seating `ER-TFT024-3` gently against the 0.50 mm ceiling gasket against Unified UI PCB `F.Cu` with wide-open FPC/ZIF bay |
 
-#### Part B: Clear SLA RGB Light Pipes & 360° Halos (`8001 Transparent Resin`)
+#### Part B: Unified Clear SLA RGB Light Pipes & 360° Halos (`8001 Transparent Resin`)
 
-Choose **Option A (Recommended for Maximum 360° Uniformity)** or **Option B (1-Plate Prototype Shortcut)**:
+All **5 encoders** (`MAIN` + `P1–P4`) share **one unified optical geometry**! Choose **Option A (Recommended)** or **Option B (1-Plate Prototype Shortcut)**:
 
-- **Option A — Individual Parts with Exact Factory Finishes (Recommended!):**
+- **Option A — Individual Unified Parts with Exact Factory Finishes (Recommended!):**
 
 | Upload File | Qty | Material | Surface Finish (**DO NOT MIX!**) | Role |
 | :--- | :---: | :--- | :--- | :--- |
-| **`PACKAGES/02-JLC3DP-3D-Prints/8001-SLA-Glossy-Oiled/rgb-collector-main.stl`** | **1** | **`8001 Transparent Resin` (SLA)** | **`Sanded + Clear Oil Spray`** *(glossy!)* | High-TIR 4-leg internal light collector for Main `ENC0` |
-| **`PACKAGES/02-JLC3DP-3D-Prints/8001-SLA-Glossy-Oiled/rgb-collector-param.stl`** | **3** | **`8001 Transparent Resin` (SLA)** | **`Sanded + Clear Oil Spray`** *(glossy!)* | High-TIR 4-leg internal light collectors for `ENC1–ENC3` |
-| **`PACKAGES/02-JLC3DP-3D-Prints/8001-SLA-Matte-Frosted-NO-Oil/rgb-halo-main.stl`** | **1** | **`8001 Transparent Resin` (SLA)** | **`Sanded / Matte ONLY — NO Clear Oil!`** | Velvety frosted Ø23.2 mm 360° V-prism halo ring for Main `ENC0` |
-| **`PACKAGES/02-JLC3DP-3D-Prints/8001-SLA-Matte-Frosted-NO-Oil/rgb-halo-param.stl`** | **3** | **`8001 Transparent Resin` (SLA)** | **`Sanded / Matte ONLY — NO Clear Oil!`** | Velvety frosted Ø18.2 mm 360° V-prism halo rings for `ENC1–ENC3` |
+| **`PACKAGES/02-JLC3DP-3D-Prints/8001-SLA-Glossy-Oiled/rgb-collector.stl`** | **5** | **`8001 Transparent Resin` (SLA)** | **`Sanded + Clear Oil Spray`** *(glossy!)* | Unified high-TIR 4-leg internal light collectors for **all 5 knobs** (`MAIN` + `P1–P4`) |
+| **`PACKAGES/02-JLC3DP-3D-Prints/8001-SLA-Matte-Frosted-NO-Oil/rgb-halo.stl`** | **5** | **`8001 Transparent Resin` (SLA)** | **`Sanded / Matte ONLY — NO Clear Oil!`** | Unified velvety frosted `Ø18.2 mm` 360° V-prism halo rings for **all 5 knobs** (`MAIN` + `P1–P4`) |
 
 - **Option B — Single-Plate Prototype Shortcut:**
-  - Upload **`PACKAGES/02-JLC3DP-3D-Prints/Shortcut-Single-Plate/rgb-optics-plate.stl`** (`Qty: 1`) in **`8001 Transparent Resin` (SLA) — Sanded / Matte ONLY**.
-  - After it arrives, snap the 8 pieces off the sprue and brush **clear gloss acrylic lacquer ONLY onto the 4 internal collectors**, leaving the 4 external halo rings matte frosted.
+  - Upload **`PACKAGES/02-JLC3DP-3D-Prints/Shortcut-Single-Plate/rgb-optics-plate.stl`** (`Qty: 1`, `10` optical bodies = 5 collectors + 5 halos) in **`8001 Transparent Resin` (SLA) — Sanded / Matte ONLY**.
+  - After it arrives, separate the 10 pieces and brush **clear gloss acrylic lacquer ONLY onto the 5 internal collectors**, leaving the 5 external halo rings matte frosted.
 
 Now **check out Stops 1 + 2 together** in your combined JLCPCB cart!
 
@@ -281,16 +280,16 @@ Now **check out Stops 1 + 2 together** in your combined JLCPCB cart!
 
 ### Stop 3 — Tayda Electronics (`taydaelectronics.com` + `drill.taydakits.com`)
 
-Order the enclosure, CNC drilling, and UV artwork together in one job using **`PACKAGES/03-Tayda-Enclosure-CNC-UV/`**:
+Order the enclosure, **32-feature** CNC drilling, and UV artwork together in one job using **`PACKAGES/03-Tayda-Enclosure-CNC-UV/`**:
 
 1. Open the **Tayda Box Tool Dashboard**: **[drill.taydakits.com/dashboard](https://drill.taydakits.com/dashboard)**
-2. Start a new **1590BB** custom enclosure order (Portrait orientation, right-side up, lid on bottom):
+2. Start a new **1590BB** custom enclosure order (Portrait orientation, right-side up, blank lid on bottom):
    - **Enclosure (`1×`):** **`A-5880`** — [1590BB Matte Black Sand Texture](https://www.taydaelectronics.com/matte-black-sand-texture-1590bb-style-aluminum-diecast-enclosure.html) (**`$8.99`**, includes blank bottom lid & 4× `#6-32` screws). *(Note: `A-5164` is the bare unfinished aluminum version, while Tayda's CNC/UV service SKUs use the `A-5164-CST-*` prefix.)*
-   - **CNC Drilling Service (`1×`):** **`A-5164-CST-DR1`** — [1590BB Custom Drill Service](https://www.taydaelectronics.com/1590bb-custom-drill-enclosure-service.html) (**`$4.50`** base + `~$3` cutout milling surcharge for `W1` LCD rect & `W_USB` oval).
-     - Copy-paste all **27 features** verbatim from **[`PACKAGES/03-Tayda-Enclosure-CNC-UV/TAYDA_DRILL_AND_UV_GUIDE.md`](PACKAGES/03-Tayda-Enclosure-CNC-UV/TAYDA_DRILL_AND_UV_GUIDE.md)** (also in **[`CAD/holes.csv`](CAD/holes.csv)**).
-     - **Important:** Every diameter ALREADY includes Tayda's mandatory **`+0.40 mm` pre-coat powder-coat oversize** (`Ø7.60 mm` M7 encoders, `Ø10.00 mm` 3/8-32 jacks, `Ø12.90 mm` footswitch, `Ø13.10 mm` DC jack, `Ø4.40 mm` Bivar pipe, `Ø3.40/3.20 mm` optical holes). **Do NOT add another `+0.40 mm`!**
+   - **CNC Drilling Service (`1×`):** **`A-5164-CST-DR1`** — [1590BB Custom Drill Service](https://www.taydaelectronics.com/1590bb-custom-drill-enclosure-service.html) (**`$4.50`** base + `~$3` cutout milling surcharge for `W1` LCD rect & `W_USB` oval; 32 features is well under Tayda's 40-point base cap!).
+     - Copy-paste all **32 features** (`H1..H7`, `20×` optical holes `O0..O4`, `W1` `ER-TFT024-3` at `(+9.00, +3.50)`, `J_DC`, `W_USB`, `J_OUT`, `J_IN`) verbatim from **[`PACKAGES/03-Tayda-Enclosure-CNC-UV/TAYDA_DRILL_AND_UV_GUIDE.md`](PACKAGES/03-Tayda-Enclosure-CNC-UV/TAYDA_DRILL_AND_UV_GUIDE.md)** (also in **[`CAD/holes.csv`](CAD/holes.csv)**).
+     - **Important:** Every diameter ALREADY includes Tayda's mandatory **`+0.40 mm` pre-coat powder-coat oversize** (`Ø7.60 mm` M7 encoders, `Ø10.00 mm` 3/8-32 jacks, `Ø12.90 mm` footswitch, `Ø13.10 mm` DC jack, `Ø4.40 mm` Bivar pipe, `Ø3.20 mm` optical holes). **Do NOT add another `+0.40 mm`!**
    - **UV Printing Service (`1×`):** **`A-5164-CST-UV1`** — [1590BB Side A UV Printing Service](https://www.taydaelectronics.com/1590bb-uv-printing-service.html) (**`$4.99`**).
-     - Upload the ready-to-go **single-page** **`PACKAGES/03-Tayda-Enclosure-CNC-UV/1590BB-uv-SideA.pdf`** (`90.00 × 115.50 mm` Portrait, `WHITE` `RDG_WHITE` spot underbase + `CMYK`, 100% vector outlines, zero live fonts, with `← OUT` and `IN →` arrows aligned directly over the side jacks!).
+     - Upload the ready-to-go **single-page** **`PACKAGES/03-Tayda-Enclosure-CNC-UV/1590BB-uv-SideA.pdf`** (`90.00 × 115.50 mm` Portrait, `WHITE` `RDG_WHITE` spot underbase + `CMYK`, 100% vector outlines, zero live fonts, `P1–P4` + `MAIN` labels + `← OUT` / `IN →` arrows).
      - *(Optional wall labels: individual single-page PDFs `1590BB-uv-SideB.pdf`, `1590BB-uv-SideC.pdf`, and `1590BB-uv-SideE.pdf` are also ready in the same folder if you add Side B/C/E UV printing.)*
      - Pre-flight the PDF in Tayda's PDF Analyzer tool (`pdfman` / `pdfman`) and verify the 2D unfolded box preview before paying.
    - **SKU Warning:** **NEVER** add `A-5849` (Lawn Green 1590B) or `A-5865` (125B Matte Dark Gray) to your cart!
@@ -303,37 +302,36 @@ Order the enclosure, CNC drilling, and UV artwork together in one job using **`P
 ### Stop 4 — Digi-Key (`digikey.com` BOM Upload)
 
 1. Go to **[Digi-Key BOM Manager](https://www.digikey.com/en/mylists)** (or **Fast Add**).
-2. Upload **`PACKAGES/04-DigiKey-Upload/digikey-upload.csv`** — **15 live-verified `-ND` SKUs (`$29.15` core subtotal)**, zero overlap with Love My Switches:
+2. Upload **`PACKAGES/04-DigiKey-Upload/digikey-upload.csv`** — **15 live-verified `-ND` SKUs (`$35.62` core subtotal)**, zero overlap with Love My Switches:
 
 | Qty | Digi-Key SKU | MPN | What It Is |
 | :---: | :--- | :--- | :--- |
-| **1** | `PEC11R-4220F-S0024-ND` | `PEC11R-4220F-S0024` | **Clicky** 24-detent + push Main Encoder (`SW1` / `ENC0`) |
-| **3** | `PEC11R-4020F-S0024-ND` | `PEC11R-4020F-S0024` | **Smooth** 0-detent + push Param Encoders (`SW2–SW4` / `ENC1–ENC3`) |
+| **1** | `PEC11R-4220F-S0024-ND` | `PEC11R-4220F-S0024` | **Clicky** 24-detent + push Master Encoder (`SW5` / `ENC0`, left of LCD) |
+| **4** | `PEC11R-4020F-S0024-ND` | `PEC11R-4020F-S0024` | **Smooth** 0-detent + push Param Encoders (`SW1–SW4` / `ENC1–ENC4`, top row `P1–P4`) |
 | **1** | `492-1308-ND` | `PLP5-2-750` | **Bivar `PLP5-2-750`** `19.05 mm` (`0.750"`) rigid polycarbonate Activated LED light pipe (`LP1`) |
 | **1** | `36-233-ND` | `233` | Keystone 9 V battery snap with 6" leads |
 | **1** | `N145-ND` | `EN22` | Energizer Industrial 9 V alkaline battery *(skip if buying locally)* |
-| **1** | `455-1710-ND` | `B8B-PH-K-S` | JST-PH 8-pin vertical TH header (hand-solder on **UI PCB Bottom `B.Cu`** at `J1`) |
-| **2** | `A100025-ND` | `1735447-8` | 8-pin 2.0 mm PH receptacle housings (`Main J5 ↔ UI J1`; in-stock TE direct sub for backordered `PHR-8`) |
+| **2** | `455-1710-ND` | `B8B-PH-K-S` | JST-PH 8-pin vertical TH headers (hand-solder **BOTH `J1` & `J2`** on **UI PCB Bottom `B.Cu`**!) |
+| **4** | `A100025-ND` | `1735447-8` | 8-pin 2.0 mm PH receptacle housings (`2×` for `Main J5 ↔ UI J1` + `2×` for `Main J4 ↔ UI J2`; in-stock TE sub for `PHR-8`) |
 | **1** | `455-1165-ND` | `PHR-2` | JST-PH 2-pin housing (`Main J6` footswitch) |
-| **10** | `455-3358-ND` | `ASPHSPH24K102` | Pre-crimped 4" 24 AWG JST-PH jumper leads (**zero crimping!** 8× UI bus + 1× cut for FS + 1 spare) |
+| **18** | `455-3358-ND` | `ASPHSPH24K102` | Pre-crimped 4" 24 AWG double-ended JST-PH leads (**zero crimping!** `8×` UI bus + `8×` LCD SPI + `1×` cut for FS + `1` spare = 36 contacts) |
 | **1** | `455-2268-ND` | `XHP-5` | JST-XH 5-pin housing (`Main J1` 9 V DC & battery) |
 | **1** | `455-2219-ND` | `XHP-3` | JST-XH 3-pin housing (`Main J3` input TRS jack) |
 | **1** | `455-2266-ND` | `XHP-2` | JST-XH 2-pin housing (`Main J7` output TS jack) |
 | **6** | `455-3240-ND` | `ASXHSXH22K152` | Pre-crimped 6" 22 AWG JST-XH leads (**zero crimping!** Cut in half → 12 single leads for `J1/J3/J7` + 2 spares) |
-| **10** | `36-29301-ND` | `29301` | Keystone **`M2.5 × 6 mm`** pan-head steel screws (`5×` Main PCB + `4×` LCD clamp + 1 spare) |
+| **10** | `36-29301-ND` | `29301` | Keystone **`M2.5 × 6 mm`** pan-head steel screws (`4×` Unified UI PCB + `5×` Main PCB + `1` spare) |
 | **4** | `RP968-ND` | `RBS-1BK` | Essentra Ø12.7 mm black rubber feet (MOQ 1 drop-in match to **3M `SJ-5012`**; for multi-pedal runs add 56-sheet 3M `SJ-5012` SKU **`SJ5012-0-ND`**, `$7.67`) |
 
-> **Mouser Backup / Alternate Cart (`PACKAGES/05-Mouser-Backup-Upload/mouser-upload.csv`):** If you prefer Mouser (or want genuine JST `306-PHR-8` housings, shorter 2" `306-ASPHSPH24K51` PH leads, Switchcraft `502-12B`/`502-11` jacks, or 4× spare black stainless `#6-32` lid screws `546-1590WMS100BK-EA`), upload `mouser-upload.csv` to **[Mouser BOM Tool](https://www.mouser.com/en/bomtool/)**.
+> **Mouser Backup / Alternate Cart (`PACKAGES/05-Mouser-Backup-Upload/mouser-upload.csv`):** If you prefer Mouser (or want `4×` genuine JST `306-PHR-8` housings, shorter 2" `306-ASPHSPH24K51` PH leads, Switchcraft `502-12B`/`502-11` jacks, or 4× spare black stainless `#6-32` lid screws `546-1590WMS100BK-EA`), upload `mouser-upload.csv` to **[Mouser BOM Tool](https://www.mouser.com/en/bomtool/)**.
 
 ---
 
 ### Stop 5 — Love My Switches (`lovemyswitches.com`)
 
-Add these exact live-verified items at **[lovemyswitches.com](https://lovemyswitches.com/)** (**`$17.62` core subtotal**, or **`$20.32`** with the optional budget footswitch):
+Add these exact live-verified items (all HTTP 200) at **[lovemyswitches.com](https://lovemyswitches.com/)** (**`$20.21` core subtotal**, or **`$22.91`** with the optional budget footswitch):
 
-- [ ] **`1×`** [No Indicator Aluminum Knob — **"The Void"** (`20 mm` OD, Sandblasted Matte Black, `1/4"` Smooth)](https://lovemyswitches.com/no-indicator-aluminum-knob-the-void-1-4-smooth-shaft-20mm/) — **`$2.65`** *(Main `ENC0`)*
-- [ ] **`3×`** [Sandblasted Black Aluminum Knob — **"The Pantherkill"** (`14.9 mm` OD, `1/4"` Smooth)](https://lovemyswitches.com/sandblasted-black-aluminum-knob-the-pantherkill-1-4-smooth-shaft-15mm-od/) — **`$2.35` ea (`$7.05`)** *(`ENC1–ENC3`)*
-- [ ] **`4×`** [Brass Potentiometer Adapter Sleeve (`6.0 mm → 1/4"`)](https://lovemyswitches.com/potentiometer-adapter-sleeve-6-0mm-knurled-shaft-to-1-4-shaft-adapter/) — **`$0.54` ea (`$2.16`)** — **MANDATORY!** *(prevents wobble on Bourns `6.0 mm` shafts)*
+- [ ] **`5×`** [Sandblasted Black Aluminum Knob — **"The Pantherkill"** (`14.9 mm` OD, `1/4"` Smooth)](https://lovemyswitches.com/sandblasted-black-aluminum-knob-the-pantherkill-1-4-smooth-shaft-15mm-od/) — **`$2.35` ea (`$11.75`)** *(5 matching knobs for `MAIN` + `P1–P4`!)*
+- [ ] **`5×`** [Brass Potentiometer Adapter Sleeve (`6.0 mm → 1/4"`)](https://lovemyswitches.com/potentiometer-adapter-sleeve-6-0mm-knurled-shaft-to-1-4-shaft-adapter/) — **`$0.54` ea (`$2.70`)** — **MANDATORY!** *(prevents wobble on all 5 Bourns `6.0 mm` shafts)*
 - [ ] **`1×`** [Lumberg **`KLB 3`** 1/4" Stereo TRS Input Jack](https://lovemyswitches.com/1-4-stereo-jack-lumberg-klb-3/) — **`$2.05`** *(compact insulated body; Ring switches 9 V battery GND)*
 - [ ] **`1×`** [Lumberg **`KLBM 3`** 1/4" Mono TS Output Jack](https://lovemyswitches.com/1-4-mono-jack-lumberg-klbm-3/) — **`$2.22`**
 - [ ] **`1×`** [Lumberg **`NEB/J 21 C`** Isolated Switched 2.1 mm 9 V DC Jack](https://lovemyswitches.com/lumberg-switched-dc-power-jack-2-1mm/) — **`$1.49`** *(isolated nylon body — prevents `+9 V` outer sleeve from shorting to enclosure!)*
@@ -341,43 +339,48 @@ Add these exact live-verified items at **[lovemyswitches.com](https://lovemyswit
 
 ---
 
-### Stop 6 — Specialty Modules, Brass Inserts & EPDM Foam
+### Stop 6 — BuyDisplay Bare-Glass LCD, Pro Footswitch, ESP32-A1S, Inserts & Foam
 
 Full verified links & backup vendors are also collected in **[`PACKAGES/06-Direct-Order-Links/ORDER_LINKS_CHECKLIST.md`](PACKAGES/06-Direct-Order-Links/ORDER_LINKS_CHECKLIST.md)**:
 
 | Item | Qty | Exact Spec / SKU | Direct Verified Link | Est. Price | Critical Note |
 | :--- | :---: | :--- | :--- | :---: | :--- |
-| **2.4" SPI TFT LCD** | **1** | **Waveshare `18366`** (`240 × 320` ILI9341, 4-wire SPI) | [Waveshare `18366`](https://www.waveshare.com/2.4inch-lcd-module.htm) | `$10.99` | **Includes the exact 8-pin PH2.0 cable** that plugs straight 1:1 into Main PCB `J4`! |
+| **2.4" Bare-Glass SPI TFT LCD** | **1** | **BuyDisplay `ER-TFT024-3`** (`240 × 320` ILI9341, 4-wire SPI, 50-pin FPC) | [BuyDisplay `ER-TFT024-3`](https://www.buydisplay.com/color-2-4-inch-tft-lcd-module-display-touch-panel-240x320-dot-serial-spi) | **`$5.31`** | **SELECT: `No Touch Panel`!** 50-pin FPC folds 180° straight into Unified UI PCB `J3` (`Hirose FH12-50S-0.5SH`). |
 | **Pro Momentary Footswitch** | **1** | **Lehle `SWITCH BTN`** (Order **`3000`**, EAN `4260142210408`) | [Thomann US](https://www.thomannmusic.com/lehle_switch_btn.htm) / [Lehle](https://www.lehle.com/lehle-switch-btn) | `$13.40` *(Thomann)* | Silent 1M-cycle momentary switch w/ wire leads. *(Skip if using `$2.70` LMS alt in Stop 5.)* |
 | **ESP32-A1S Audio Module** | **2** *(1+spare)* | Ai-Thinker **`ESP32-A1S` V2.3 (`ES8388`)** bare SMD-38 | [AliExpress Primary](https://www.aliexpress.com/item/1005001593671860.html) / [AliExpress V2.3 Alt](https://www.aliexpress.com/item/4000130915903.html) | `~$10–$15` ea | **CRITICAL:** Verify **`ES8388` chip / V2.3** marking — **NEVER `AC101` (V1.3)!** Buy bare module, not full dev board. |
-| **Brass Heat-Set Inserts** | **1 pk** *(uses 9)* | **`CNC Kitchen TC-M2,5x4`** (`M2.5 × 4.0 mm` short, 100-pk) | [Printed Solid (M2.5×4 Pre-Selected)](https://www.printedsolid.com/products/cnc-kitchen-threaded-insert?variant=40670885675093) | `$12.99` (`$1.17`/pedal) | Matches all 9× `Ø3.6 mm` pilot bosses in `FAB/3D/chassis.stl`. |
-| **Anti-Rattle Foam Tape** | **1 roll** | **1.0 mm thick × 15 mm wide** adhesive closed-cell black foam | [Walmart 1 mm × 15 mm Roll](https://www.walmart.com/ip/Uxcell-15mm-Width-1mm-Thick-Black-Single-Sided-Adhesive-Foam-Seal-Tape-2-Meter-Long-2Pcs/191843235) | `~$5–$8` | Fills the exact `1.00 mm` bottom-lid compression gap (`Y = -32.0 .. -31.0 mm`) & cushions the 9 V battery. |
+| **Brass Heat-Set Inserts** | **1 pk** *(uses 9)* | **`CNC Kitchen TC-M2,5x4`** (`M2.5 × 4.0 mm` short, 100-pk) | [Printed Solid (M2.5×4 Pre-Selected)](https://www.printedsolid.com/products/cnc-kitchen-threaded-insert?variant=40670885675093) | `$12.99` (`$1.17`/pedal) | Matches all **9×** `Ø3.6 mm` pilot bosses in `FAB/3D/chassis.stl` (`4×` UI PCB + `5×` Main PCB). |
+| **Anti-Rattle Foam Tape** | **1 roll** | **1.0 mm thick × 15 mm wide** adhesive closed-cell black foam | [Walmart 1 mm × 15 mm Roll](https://www.walmart.com/ip/Sponge-Tape-EVA-Single-Sided-Sealing-Foam-Tape-10M-Length-15mm-Width-1mm-Thick-Black/536546434) | `~$6–$10` | Fills the exact `1.00 mm` bottom-lid compression gap (`Y = -32.0 .. -31.0 mm`) & cushions the 9 V battery. |
 
 ---
 
 ## 3. Step-by-Step Build, Bench Test & USB-C Flashing Guide
 
-> **Golden Rule:** Reflow, hand-solder, power-test, **flash over USB-C**, and play guitar through the boards **OPEN ON THE BENCH** before screwing anything into the aluminum enclosure!
+> **Golden Rule:** Reflow, hand-solder, seat the 50-pin LCD FPC, power-test, **flash over USB-C**, and play guitar through the boards **OPEN ON THE BENCH** before bolting anything into the aluminum enclosure!
 
 ### Phase 1: Receiving & Pre-Flight Inspection
 
-1. **Measure Your Real Tayda 1590BB Shell (`A-5880`):** Use digital calipers to measure actual top-wall thickness (target `~2.35–2.55 mm` coated), internal cavity depth (target `~29.75 mm`), and verify all 27 CNC holes against `CAD/TAYDA_DRILL_AND_UV_GUIDE.md`. Test-fit `Bivar PLP5-2-750` (`19.05 mm` length) in `H2` and verify one M7 encoder bushing clears `H3–H6` cleanly.
+1. **Measure Your Real Tayda 1590BB Shell (`A-5880`):** Use digital calipers to measure actual top-wall thickness (target `~2.35–2.55 mm` coated), internal cavity depth (target `~29.60–29.75 mm`), and verify all **32 CNC holes** (`H1–H7`, `20×` optical holes, `W1` at `(+9.00, +3.50)`, side jacks, DC, USB-C) against `CAD/TAYDA_DRILL_AND_UV_GUIDE.md`. Test-fit `Bivar PLP5-2-750` (`19.05 mm` length) in `H2` and verify an M7 encoder bushing clears `H3–H7` cleanly.
 2. **Inspect the `ESP32-A1S` Module (`U6`):** Confirm **V2.3 / `ES8388`** before reflowing! Locate **Pin 1 (`GND`)** on the castellated edge and verify it aligns with the **Pin 1** silkscreen mark on Main PCB `U6` (Pin 1–19 on one side, Pin 20–38 on the opposite side; analog pins `21–26` face the toe/audio bridge, UART/EN pins `35–37` face the heel/`CH340C`).
-3. **Inspect JLC3DP Optics:** Verify the **4× collectors** are **glossy clear (oiled)** and the **4× halo rings** are **matte frosted (NO clear oil)**.
+3. **Inspect `BuyDisplay ER-TFT024-3` (`LCD1`) & JLC3DP Optics:** Confirm bare-glass **No Touch Panel** (`42.72 × 59.26 × 2.60 mm`) with undamaged 50-pin `0.50 mm` FPC. Confirm all **5× unified collectors** are **glossy clear (oiled)** and all **5× unified halo rings (`Ø18.2 mm`)** are **matte frosted (NO clear oil)**.
 
-### Phase 2: Hand-Soldering & Brass Heat-Set Inserts
+### Phase 2: Hand-Soldering, 50-Pin FPC Seating & Brass Heat-Set Inserts
 
 1. **Reflow `U6` (`ESP32-A1S` V2.3) onto Main PCB (`F.Cu`):**
    - Tack two opposite corner castellated pads first, verify all 38 pads align squarely, then solder each castellated pad cleanly with flux + fine chisel tip (or hot air). Inspect under magnification for zero bridges on `IO12` (Pin 8) and `IO5` (Pin 29).
-2. **Hand-Solder Top UI PCB DNP Parts:**
-   - **Top Side (`F.Cu`):** Solder **`SW1`** (`PEC11R-4220F` **clicky** 24-detent) into **`ENC0` (Main, leftmost)**, and **`SW2–SW4`** (`PEC11R-4020F` **smooth** 0-detent) into **`ENC1–ENC3`**. Ensure every encoder body sits 100% flat against the PCB, then clip the bottom leads cleanly to **`≤ 2.1 mm`** below `B.Cu`.
-   - **Bottom Side (`B.Cu`):** Solder **`J1` (`B8B-PH-K-S`)** onto the **BOTTOM (`B.Cu`)** of the UI PCB so the shrouded header pins point **downward** toward Main PCB `J5`!
+2. **Hand-Solder Unified UI PCB DNP Parts (7 Through-Hole Parts):**
+   - **Top Side (`F.Cu`):** Solder **`SW1–SW4`** (`PEC11R-4020F` **smooth** 0-detent) across the top row (`ENC1–ENC4` / `P1–P4`), and **`SW5`** (`PEC11R-4220F` **clicky** 24-detent) at `ENC0` (`MAIN`, left of LCD). Ensure every encoder body sits 100% flat against the PCB, then clip the bottom leads cleanly to **`≤ 1.2 mm`** below `B.Cu` (so they clear the 9 V battery and DC jack!).
+   - **Bottom Side (`B.Cu`):** Solder **BOTH `J1` (UI Bus) & `J2` (LCD SPI)** (`2× B8B-PH-K-S`) onto the **BOTTOM (`B.Cu`)** of the Unified UI PCB so both shrouded 8-pin headers point **downward** toward Main PCB `J5` & `J4`!
 3. **Install 9× Brass Heat-Set Inserts in `FAB/3D/chassis.stl`:**
-   - Using a soldering iron set to `~210–230 °C` (for PA12-HP Nylon), press **9× `CNC Kitchen TC-M2,5x4`** inserts straight and flush into the 9 pilot bosses:
+   - Using a soldering iron set to `~210–230 °C` (for PA12-HP Nylon), press **9× `CNC Kitchen TC-M2,5x4`** inserts straight and flush into all 9 pilot bosses:
+     - **4× Unified UI PCB bosses** (`UH1–UH4`)
      - **5× Main PCB standoffs** (`MH1–MH5`)
-     - **4× LCD clamp bosses** (`lcd-clamp.stl`)
    - Verify an **`M2.5 × 6 mm`** screw (`36-29301-ND`) threads smoothly into every insert.
-   - **WARNING:** Use **`M2.5 × 6 mm` screws ONLY** for all 9 positions. **NEVER** use `12 mm` screws in `lcd-clamp.stl` — they will punch through and bottom out against the enclosure ceiling!
+   - **WARNING:** Use **`M2.5 × 6 mm` screws ONLY** for all 9 positions (`1.6 mm` PCB + `4.4 mm` engagement). Never use longer screws!
+4. **Seat the `ER-TFT024-3` 50-Pin FPC into UI PCB `J3` (`Hirose FH12-50S-0.5SH(55)`):**
+   - Flip open the black locking actuator on **`J3`** gently with a plastic spudger.
+   - Fold the `ER-TFT024-3` 50-pin FPC **gently 180°** around the `+Z` glass edge (**never crease sharply** — keep a smooth `~2.0 mm` radius loop!).
+   - Slide the stiffened FPC end straight into `J3` from the RIGHT (`+X_kb`) with the **gold conductors facing DOWN** onto the bottom-contact `F.Cu` ZIF fingers and **Pin 1 (`LEDA`) at Heel-Top (`Y_kb = 35.75 mm`)** (Pin 50 `GND` at Toe-Bottom `Y_kb = 60.25 mm`).
+   - Close the Hirose flip-lock actuator firmly until flat and visually verify the FPC edge is 100% square and parallel to the connector body.
 
 ### Phase 3: Open-Bench Power Bring-Up & USB-C Flashing (Before Boxing!)
 
@@ -404,22 +407,23 @@ Full verified links & backup vendors are also collected in **[`PACKAGES/06-Direc
      0x10000 .pio/build/esp32-a1s/firmware.bin
    ```
 4. **Bench Subsystems & Audio Verification:**
-   - Unplug USB-C, plug in the **Waveshare `18366` LCD** (`J4` using its included 8-pin PH2.0 cable), the **Top UI PCB** (`J5 ↔ UI J1` straight 1:1 8-pin PH2.0 harness), and the **footswitch** (`J6`), then reconnect USB-C.
-   - Type `STATUS` in the 115200-baud Serial Monitor (see [`firmware/README.md`](firmware/README.md) for all JSON CLI commands: `LIST`, `LOAD <slug>`, `SET <p> <v>`, `BYPASS`, `LED`, `GAIN`, `STATUS`, `SAVE`).
+   - Unplug USB-C, connect **BOTH** straight 1:1 8-pin PH2.0 cables (**`Main J5 ↔ UI J1`** UI Bus AND **`Main J4 ↔ UI J2`** LCD SPI/Backlight) and the **footswitch** (`J6`), verify the `ER-TFT024-3` FPC is locked in `UI J3`, then reconnect USB-C.
+   - Type `STATUS` and `TEST-LED CHASE` in the 115200-baud Serial Monitor (see [`firmware/README.md`](firmware/README.md) for all JSON CLI commands: `LIST`, `LOAD <slug>`, `SET <0..11> <v>`, `BYPASS`, `LED`, `TEST-LED`, `GAIN`, `STATUS`, `SAVE`).
    - Verify:
-     - `ES8388` (`0x10`) and `TCA9555` (`0x20`) both detect cleanly at boot.
-     - 2.4" LCD displays the active pedal UI with smooth `20 kHz` PWM backlight.
-     - Turning/pressing `ENC0` browses the 8 categories & 11 models; pressing `ENC1–ENC3` cycles virtual knob banks and changes their 4-LED RGB halos (`Cyan` / `Amber` / `Magenta` / `Emerald`).
+     - `ES8388` (`0x10`) and `TCA9555PWR` (`0x20`) both detect cleanly at boot.
+     - 2.4" `ER-TFT024-3` LCD displays the **4-column stage UI** (`4× 80 px` gauges) with smooth `20 kHz` PWM backlight (`Q1` `AO3400A` low-side sink).
+     - `TEST-LED CHASE` walks cleanly through all **21 RGB LEDs** (`LED[0]` Main `D6` → `LED[1..4]` `SW5` MAIN → `LED[5..20]` `SW1–SW4` `P1–P4`).
+     - Turning/pressing `SW5` (`MAIN`) browses the 8 categories & 11 models; turning/pressing **`SW1–SW4` (`P1–P4`)** adjusts live parameters and cycles virtual knob banks (`Cyan` / `Amber` / `Magenta` / `Emerald`) on both the 4 LCD columns and their 4-LED RGB halos.
      - Pressing the footswitch toggles bypass and **immediately turns `D6` (`LED[0]`) completely OFF `(0, 0, 0)`** when bypassed!
    - Plug in a **9 V center-negative guitar PSU** (you can leave USB-C connected simultaneously — dual `SS34` ORing guarantees zero back-feed to your PC!):
      - Verify `+5V_BUS = 5.00 V`, `+9V_ANALOG ≈ 8.50 V`, `VREF ≈ 4.25 V`, and **`OUT_TIP = 0.000 V DC`**!
      - Connect guitar + amp via `J3`/`J7` harness and audition analog bypass (`BYPASS 1`) and all 11 DSP models (`rat`, `metal`, `808`, `blues`, `muff`, `chorus`, `trem`, `tape`, `hall`, `amp`, `utility`).
 
-### Phase 4: Exact Off-Board Wiring Table
+### Phase 4: Exact Off-Board & Inter-Board Wiring Table
 
-Build all harnesses by snapping the pre-crimped Digi-Key JST-XH (`455-3240-ND`, cut in half) and JST-PH (`455-3358-ND`) leads directly into their housings (**zero crimping required!**). Full pinout details and IC maps live in **[`FAB/PCB/PINOUT.md`](FAB/PCB/PINOUT.md)**.
+Build all harnesses by snapping the pre-crimped Digi-Key JST-XH (`455-3240-ND`, cut in half) and JST-PH (`455-3358-ND`) leads directly into their housings (**zero crimping required!**). Full pinout details, `J3` 50-pin FPC table, and IC maps live in **[`FAB/PCB/PINOUT.md`](FAB/PCB/PINOUT.md)**.
 
-| Main PCB Header | Connector Type | Pin | Net Name | Exact Off-Board Destination | Critical Wiring Rule |
+| Main PCB Header | Connector Type | Pin | Net Name | Exact Destination | Critical Wiring Rule |
 | :--- | :--- | :-: | :--- | :--- | :--- |
 | **`J1`** (`J_PWR`) | JST-XH 5-Pin (`XHP-5`) | **1** | `VIN_RAW_IN` | `J_DC` (`NEB/J 21 C`) **Outer Sleeve (`+9 V` common)** | Feeds `F1` PPTC → `D1` TVS → `Q1` reverse-polarity P-MOSFET |
 | | | **2** | `BAT_SW_POS` | `J_DC` (`NEB/J 21 C`) **Switched NC lug** | Opens mechanically when DC plug is inserted (**auto DC priority, 0 V drop!**) |
@@ -433,8 +437,8 @@ Build all harnesses by snapping the pre-crimped Digi-Key JST-XH (`455-3240-ND`, 
 | | | **2** | `GND` | `J_OUT` (`KLBM 3` TS) **Sleeve** | Output ground return & chassis bond |
 | **`J6`** (`J_SW`) | JST-PH 2-Pin (`PHR-2`) | **1** | `FS_SW` *(via 1k)* | `FS1` (Lehle / LMS Momentary) **Lug 1** | Active-LOW momentary input (`GPIO19`) |
 | | | **2** | `GND` | `FS1` (Lehle / LMS Momentary) **Lug 2** | Switch ground return |
-| **`J4`** (`J_LCD`) | JST-PH 8-Pin | **1–8** | `VCC..BL` | Waveshare `18366` 2.4" LCD | **Exact 1:1 pinout** — plug Waveshare's included 8-pin PH2.0 cable straight in! |
-| **`J5`** (`J_UI`) | JST-PH 8-Pin (`A100025-ND`) | **1–8** | `+5V_LED`..`RGB` | Top UI PCB **`J1`** (`B8B-PH-K-S` on `B.Cu`) | **Straight 1:1** (`1:+5V_LED, 2:+3V3_DIG, 3:GND, 4:GND, 5:SDA, 6:SCL, 7:EXP_INT, 8:RGB_DATA_5V_CHAIN`) |
+| **`J4`** (`J_LCD`) | JST-PH 8-Pin (`A100025-ND`) | **1–8** | `+3V3`..`BL` | Unified UI PCB **`J2`** (`B8B-PH-K-S` on `B.Cu`) | **Straight 1:1** (`1:+3V3_DIG, 2:GND, 3:LCD_MOSI, 4:LCD_SCK, 5:LCD_CS, 6:LCD_DC, 7:LCD_RST, 8:LCD_BL_OUT`) |
+| **`J5`** (`J_UI`) | JST-PH 8-Pin (`A100025-ND`) | **1–8** | `+5V_LED`..`RGB` | Unified UI PCB **`J1`** (`B8B-PH-K-S` on `B.Cu`) | **Straight 1:1** (`1:+5V_LED, 2:+3V3_DIG, 3:GND, 4:GND, 5:I2C_SDA, 6:I2C_SCL, 7:EXP_INT, 8:RGB_DATA_5V_CHAIN`) |
 
 > **Why Boss 9 V DC Priority & TRS Ground Switching Matter:**  
 > - **Auto DC Priority (`J_DC` `NEB/J 21 C`):** Inserting a 9 V Boss barrel plug physically lifts the jack's switched NC leaf spring, disconnecting `BAT_POS` (`J1` Pin 2/4) with **zero diode voltage drop** and **zero risk of back-charging** a 9 V alkaline battery.  
@@ -444,18 +448,25 @@ Build all harnesses by snapping the pre-crimped Digi-Key JST-XH (`455-3240-ND`, 
 
 1. **Press-Fit the Activated LED Light Pipe:** Push **`Bivar PLP5-2-750`** from outside the top face (`Side A`) into hole `H2` until the `Ø5.0 mm` clear lens flange seats flush.
 2. **Install Panel Jacks & Footswitch:** Mount `J_IN` (`KLB 3`, Side E), `J_OUT` (`KLBM 3`, Side C), **`J_DC` (`NEB/J 21 C`, Side B — isolated nylon body!)**, and `FS1` (Lehle / LMS momentary switch, `H1` toe) with their pre-soldered JST harnesses attached.
-3. **Mount LCD into the PA12 Carrier:** Apply thin 1 mm EPDM cushion strips around the LCD bezel window if desired, seat the **Waveshare `18366` LCD** into the `FAB/3D/chassis.stl` cradle (PH2.0 cable exiting toward `-Z` / output side), place **`FAB/3D/lcd-clamp.stl`** behind it, and tighten **`4× M2.5 × 6 mm`** screws into the 4 heat-set inserts.
-4. **Load Optics & Top UI PCB into the Carrier:** Drop the **4× glossy oiled Clear SLA collectors** (`1×` Main + `3×` Param) into their keyed pockets inside the black PA12 light-baffle chambers of `chassis.stl`, then seat the **Top UI PCB** onto the two alignment pins (`UH1`/`UH2`).
-5. **Drop Carrier Subassembly into the Right-Side-Up 1590BB:** Slide the entire `chassis.stl` + LCD + collectors + Top UI PCB straight down into the inverted cast box. All **4 M7 encoder bushings** pass through `H3–H6`, all **16 clear collector posts** protrude `+1.0 mm` through their `Ø3.40/3.20 mm` optical holes, and the Bivar light pipe seats cleanly inside its opaque PA12 chimney.
-6. **Torque Metal-to-Metal M7 Nuts & Snap On Frosted Halos:**
+3. **Seat Bare-Glass LCD, C-Frame Spacer & 5× Collectors into the PA12 Carrier:**
+   - Apply thin `0.5 mm` black foam/tape light-seal gasket around the ceiling LCD aperture if desired, then seat **`BuyDisplay ER-TFT024-3`** face-down in the `FAB/3D/chassis.stl` glass pocket with its 50-pin FPC exiting cleanly through the open `+Z` slot.
+   - Drop **`FAB/3D/lcd-clamp.stl`** (4.8 mm C-frame spacer) onto the back perimeter of the LCD glass (its open central & `+Z` bay clears the FPC, Hirose ZIF `J3`, and `Q1`/`R17–R21` completely!).
+   - Drop all **5× glossy oiled Clear SLA collectors** (`rgb-collector.stl`) into their 5 keyed pockets inside the black PA12 light-baffle chambers of `chassis.stl`.
+4. **Fold 50-Pin FPC & Bolt Unified UI PCB onto the Carrier:**
+   - Loop the `ER-TFT024-3` 50-pin FPC gently 180° into Unified UI PCB `J3` (conductors **DOWN**, Pin 1 at Heel-Top) and lock the Hirose flip-latch.
+   - Lower the **Unified UI PCB** onto the 4× `chassis.stl` UI bosses (`UH1–UH4`) so `SW1–SW5` drop into their 5 baffle chambers and `lcd-clamp.stl` sandwiches gently against the LCD back. Secure with **`4× M2.5 × 6 mm`** screws (`36-29301-ND`).
+5. **Drop Carrier Subassembly into the Right-Side-Up 1590BB:**
+   - Slide the entire `chassis.stl` + LCD + spacer + 5 collectors + Unified UI PCB straight down into the inverted cast box. All **5 M7 encoder bushings** pass through `H3–H7`, all **20 clear collector posts** protrude `+1.0 mm` through their `Ø3.20 mm` optical holes, and the Bivar light pipe seats cleanly inside its opaque PA12 chimney.
+6. **Torque Metal-to-Metal M7 Nuts & Snap On 5× Frosted Halos:**
    - Install Bourns M7 washers + hex nuts directly onto the solid aluminum top face and torque firmly with a 10 mm deep socket (**zero plastic carries mechanical load!**).
-   - Press the **4× matte frosted external 360° halo rings** (`1×` Main `Ø23.2 mm` + `3×` Param `Ø18.2 mm`) straight over the tightened M7 nuts onto the 4 protruding collector posts until flush with the top face.
-7. **Fit Brass Sleeves & Matte Black Aluminum Knobs:**
-   - Slide the **4× brass `6.0 mm → 1/4"` sleeves** onto the Bourns `PEC11R` shafts.
-   - **Shaft Length Tip (`L = 20 mm`):** Because "The Void" (`12.5 mm H`) and "The Pantherkill" (`12.7 mm H`) have `~11 mm` bore depth, trim **`~1.8 mm`** off the aluminum encoder shaft tips with a flush cutter/Dremel so the knob skirt sits sleekly at `Y = +3.4 mm` (`1.2 mm` above the halo ring — place a `1.2 mm` spacer card on the halo while tightening each set screw so push-clicks never rub the halo!).
+   - Press all **5× matte frosted external 360° halo rings** (`rgb-halo.stl`, `Ø18.2 mm`) straight over the tightened M7 nuts onto the 4 protruding collector posts per knob until flush with the top face.
+7. **Fit 5× Brass Sleeves & 5× Matching Matte Black Aluminum Knobs:**
+   - Slide the **5× brass `6.0 mm → 1/4"` sleeves** onto the Bourns `PEC11R` shafts.
+   - **Shaft Length Tip (`L = 20 mm`):** Because "The Pantherkill" (`12.7 mm H`) has `~11.2 mm` bore depth, trim **`~1.8 mm`** off the aluminum encoder shaft tips with a flush cutter/Dremel so the knob skirt sits sleekly `~1.2 mm` above the halo ring (place a `1.2 mm` spacer card on the halo while tightening each set screw so push-clicks never rub the halo!).
 8. **Bolt Main PCB & Plug In All 6 Harnesses:**
+   - Plug **BOTH** straight 1:1 8-pin PH2.0 cables onto Unified UI PCB **`J1`** (UI Bus) & **`J2`** (LCD SPI) before lowering the Main PCB (much easier access!).
    - Align the Main PCB USB-C receptacle (`J2`) gently into the `W_USB` rear cutout, lower onto the **5× `chassis.stl` standoffs (`MH1–MH5`)**, and secure with **`5× M2.5 × 6 mm`** screws.
-   - Plug in all 6 keyed JST connectors: **`J1`** (DC/Bat), **`J3`** (In TRS), **`J4`** (Waveshare LCD), **`J5`** (UI bus → `UI J1`), **`J6`** (Footswitch), and **`J7`** (Out TS).
+   - Plug all 6 keyed JST connectors into the Main PCB: **`J1`** (DC/Bat), **`J3`** (In TRS), **`J4`** (LCD SPI → `UI J2`), **`J5`** (UI Bus → `UI J1`), **`J6`** (Footswitch), and **`J7`** (Out TS).
 9. **Apply Bottom-Lid EPDM Compression Rails & Close the Pedal:**
    - Stick **1.0 mm self-adhesive black EPDM foam strips** onto the inside of the **blank bottom lid** along the `chassis.stl` compression rails (`Y = -32.0 .. -31.0 mm`) and across the 9 V battery bay.
    - Snap a 9 V battery onto `BAT_SNAP`, drop it into the open-bottom transverse cradle, and fasten the 4× `#6-32` lid screws.
@@ -465,10 +476,11 @@ Build all harnesses by snapping the pre-crimped Digi-Key JST-XH (`455-3240-ND`, 
 
 ## 4. Key Electrical & Mechanical Engineering Notes
 
-Deep-dive specifications are documented in [`docs/ANALOG_POWER_ARCHITECTURE.md`](docs/ANALOG_POWER_ARCHITECTURE.md), [`docs/RGB_OPTICS_SPEC.md`](docs/RGB_OPTICS_SPEC.md), [`docs/BLACKSTOMP_PIN_CONTRACT.md`](docs/BLACKSTOMP_PIN_CONTRACT.md), and [`FAB/PCB/PINOUT.md`](FAB/PCB/PINOUT.md). Key design decisions locked into Rev 1:
+Deep-dive specifications are documented in [`docs/ANALOG_POWER_ARCHITECTURE.md`](docs/ANALOG_POWER_ARCHITECTURE.md), [`docs/RGB_OPTICS_SPEC.md`](docs/RGB_OPTICS_SPEC.md), [`docs/BLACKSTOMP_PIN_CONTRACT.md`](docs/BLACKSTOMP_PIN_CONTRACT.md), [`docs/SCHEMATIC_NETLIST_SPEC.md`](docs/SCHEMATIC_NETLIST_SPEC.md), and [`FAB/PCB/PINOUT.md`](FAB/PCB/PINOUT.md). Key design decisions locked into V2:
 
-- **Silent Momentary Footswitch (NOT a Latching 3PDT):** Uses a silent **Lehle `SWITCH BTN`** (or `$2.25` LMS soft-touch) wired active-LOW to `GPIO19` (`1 kΩ` series `R40` + `10 kΩ` pull-up + `100 nF` hardware debounce). Short press toggles bypass; long press (`≥ 700 ms`) triggers **Tap Tempo** (Delay/Mod) or **NVS Preset Save**.
+- **Silent Momentary Footswitch (NOT a Latching 3PDT):** Uses a silent **Lehle `SWITCH BTN`** (or `$2.70` LMS soft-touch) wired active-LOW to `GPIO19` (`1 kΩ` series `R40` + `10 kΩ` pull-up + `100 nF` hardware debounce). Short press toggles bypass; long press (`≥ 700 ms`) triggers **Tap Tempo** (Delay/Mod) or **NVS Preset Save**.
 - **ES8388 Codec Internal Analog Bypass (No Mechanical Relay):** Zero relay coil draw and zero mechanical click. Drive/Fuzz/Mod/Amp/Utility models use ES8388 hardware **`analogBypass()`** (routing dry guitar straight through the codec's internal analog mixer path); Delay (`tape`) and Reverb (`hall`) use **`analogSoftBypass()`** so echoes and reverb tails ring out naturally after stepping off.
+- **Direct Bare-Glass `ER-TFT024-3` FPC Integration + Dedicated Low-Side PWM Backlight:** By eliminating a bulky breakout PCB, the `2.60 mm`-thick bare glass sits flush inside `chassis.stl` while its 50-pin FPC loops 180° into `Hirose FH12-50S-0.5SH(55)` (`C202116`) on the Unified UI PCB (`IM[3:0] = 1110`, `RD = +3V3` for 4-wire 8-bit SPI Mode II). Four individual `100 Ω` 0603 ballast resistors (`R17–R20`, `18 mA/ch = 72 mA` total) feed low-side `Q1` (`AO3400A`, `C20917`) driven by `20 kHz` active-HIGH PWM from `GPIO4` (zero audible whine!).
 - **WiFi & Bluetooth Strictly OFF During Audio Playback:** `main.cpp` immediately shuts down Bluetooth (`btStop()`, `esp_bt_controller_disable()`) and never starts WiFi — completely eliminating `350+ mA` RF transmit current spikes and audible RF whine in high-gain distortion patches.
 - **ESP32-A1S Strapping Safety & `IO0` MCLK Isolation:**
   - `GPIO15` (`LCD_CS`, Pin 10) has a `10 kΩ` pull-up (`R38`) keeping `MTDO` HIGH at boot.
@@ -480,41 +492,41 @@ Deep-dive specifications are documented in [`docs/ANALOG_POWER_ARCHITECTURE.md`]
   - True **`0.991 MΩ`** guitar input impedance (`10 MΩ || 1.1 MΩ`), `BAT54S` ESD clamp, and strictly **C0G/NP0** small signal capacitors (zero piezoelectric foot-stomp microphonics).
   - Output buffer `U5B` is cleanly biased to **`VREF ≈ +4.25 V`** (`10 kΩ/10 kΩ` + `47 µF`), passively sums `LOUT1`/`ROUT1` (`SPOLN`/`SPORN`) via `2.2 kΩ` 1% resistors, and drives **`OUT_TIP`** through **`C31 = 22 µF / 25 V`** DC blocker + **`100 kΩ`** anti-pop bleed + **`470 Ω`** short/cable-capacitance isolation (`0.000 V DC` at the output jack!).
 - **`LMR51430XFDDCR` 500 kHz Forced-PWM Buck + `TLV1117LV33DCYR` LDO Thermal Budget:**
-  - TI **`LMR51430XFDDCR`** (`C5219260`) runs in **500 kHz Forced-PWM (FPWM)** across the full `0–3 A` load range — unlike Eco-mode/PFM bucks, it never drops into the `5–25 kHz` audible band at light load! Cuts total enclosed pedal heat by **~65%** (`0.75 W` typical / `1.15 W` stage / `1.70 W` worst-case peak) and drops typical 9 V PSU draw to **`299 mA`** (runs comfortably on a standard 300 mA isolated pedalboard output!).
-  - Buck outputs `5.32 V` through `SS34` ORing diode → **`5.00 V`** `+5V_BUS`, cleanly OR'd with USB-C `VBUS` via a second `SS34` (zero back-feed in either direction).
-  - TI **`TLV1117LV33DCYR`** (`C15578`, SOT-223, `1 A`, `455 mV` dropout, `65 dB` PSRR) prevents the USB-C flashing brownouts common with `AMS1117-3.3`, followed by a dedicated `600 Ω` ferrite π-filter (`FB2`) feeding `+3V3_CODEC`.
-- **True 5 V RGB Level Shifter (`SN74AHCT1G125DBVR`) + Unified 17-LED Chain + `Bivar PLP5-2-750`:**
-  - TI **`SN74AHCT1G125DBVR`** (`C7484`, TTL `VIH_min = 2.0 V`) translates `3.3 V` ESP32 RMT (`GPIO2`) to full `5.0 V` CMOS logic through a `330 Ω` series damper (`R30`), powered from a ferrite-isolated `+5V_LED` rail (`FB1` + `470 µF` local charge reservoir trapping `1.1 kHz` LED PWM spikes).
+  - TI **`LMR51430XFDDCR`** (`C5219260`) runs in **500 kHz Forced-PWM (FPWM)** across the full `0–3 A` load range — never dropping into the audible band at light load! Buck outputs `5.32 V` through `SS34` ORing diode → **`5.00 V`** `+5V_BUS`, cleanly OR'd with USB-C `VBUS` via a second `SS34` (zero back-feed in either direction).
+  - TI **`TLV1117LV33DCYR`** (`C15578`, SOT-223, `1 A`, `455 mV` dropout, `65 dB` PSRR) prevents USB-C flashing brownouts, followed by a dedicated `600 Ω` ferrite π-filter (`FB2`) feeding `+3V3_CODEC`.
+- **True 5 V RGB Level Shifter (`SN74AHCT1G125DBVR`) + Unified 21-LED Chain + `Bivar PLP5-2-750`:**
+  - TI **`SN74AHCT1G125DBVR`** (`C7484`, TTL `VIH_min = 2.0 V`) translates `3.3 V` ESP32 RMT (`GPIO2`) to full `5.0 V` CMOS logic through a `330 Ω` series damper (`R30`), powered from a ferrite-isolated `+5V_LED` rail (`FB1` + `470 µF` local charge reservoir).
   - **LED `[0]`:** Main PCB `D6` (`WS2812B-B-V6`, dead-coaxial `0.88 mm` under the `19.05 mm` **`Bivar PLP5-2-750`** polycarbonate pipe inside an opaque PA12 chimney; firmware forces `(0, 0, 0)` OFF immediately on bypass!).
-  - **LEDs `[1..16]`:** `D6.DOUT` routes straight through `J5` Pin 8 → `UI J1` Pin 8 → `16× SK6812-EC20` (`4/knob`, capped at `~68%` brightness in firmware for stage clarity and low thermal rise — `~30–34 °C` vs `53 °C` SLA HDT).
+  - **LEDs `[1..20]`:** `D6.DOUT` routes straight through `Main J5` Pin 8 → `UI J1` Pin 8 → **`20× SK6812-EC20`** (`4/knob` across all 5 knobs: `LED[1..4]` `SW5` MAIN, `LED[5..20]` `SW1–SW4` `P1–P4`; capped at `~68%` brightness in firmware for stage clarity and low thermal rise).
 
 ---
 
 ## 5. Scaling Prototype #1 to Commercial Production
 
-Once Prototype #1 is physically validated, this architecture scales cleanly to **100 – 10,000+ units** with zero mechanical redesign:
+Once Prototype #1 is physically validated, this V2 architecture scales cleanly to **100 – 10,000+ units** with zero mechanical redesign:
 
-1. **Injection-Molded Optical Polycarbonate (`Makrolon LED2245` / `Lexan OQ`, `HDT = 130 °C`, Zero UV Yellowing):** Add `1.0°` mold draft to the exact same collector/halo CAD models in a 2-cavity family aluminum mold (mirror-polished cavity for collectors, VDI-27/30 EDM frosted cavity for halos).
-2. **Injection-Molded Chassis & LCD Clamp:** Move `chassis.stl` and `lcd-clamp.stl` to matte-black `UL94V-0` ABS/PC with molded-in brass threaded bosses (eliminating manual heat-set insertion).
-3. **Turnkey Single-Stop PCBA:** Consign reels of verified `ESP32-A1S` V2.3 (`ES8388`) modules directly to your contract manufacturer's parts library so `U6` is pick-and-placed on the reflow line, and switch `SW1–SW4` + `J1` to wave/selective solder.
-4. **Enclosures & Bulk Consumables:** Transition from Tayda Box Tool to batch CNC-drilled/powder-coated/screen-printed 1590BB lots (all 27 features are CNC-friendly) and bulk packs of `Bivar PLP5-2-750` (`< $0.30` at volume) and 3M `SJ-5012` feet (`SJ5012-0-ND`).
+1. **Single-Family Optical Tooling (Huge V2 Advantage!):** Because all 5 knobs share **one unified collector** and **one unified halo**, injection molding into optical polycarbonate (`Makrolon LED2245` / `Lexan OQ`, `HDT = 130 °C`, zero UV yellowing) only needs **one 2-cavity family mold** (mirror-polished cavity for `rgb-collector`, VDI-27/30 EDM frosted cavity for `rgb-halo`).
+2. **Injection-Molded Chassis & LCD Spacer:** Move `chassis.stl` and `lcd-clamp.stl` to matte-black `UL94V-0` ABS/PC with molded-in brass threaded bosses (eliminating manual heat-set insertion).
+3. **100% Single-Sided Turnkey PCBA:** Both PCBs are already 100% single-sided Top SMT! Consign reels of verified `ESP32-A1S` V2.3 (`ES8388`) modules directly to your contract manufacturer so `U6` is pick-and-placed on the reflow line, and wave/selective-solder `SW1–SW5` + `J1/J2`.
+4. **Enclosures & Bare-Glass Display Volume Pricing:** Transition from Tayda Box Tool to batch CNC-drilled/powder-coated/screen-printed 1590BB lots (all 32 features are CNC-friendly) and volume reels of `ER-TFT024-3`, `Bivar PLP5-2-750`, and 3M `SJ-5012` feet (`SJ5012-0-ND`).
 
 ---
 
 ## 6. Honest Verification Summary (What Is Proved vs. What Requires Prototype #1)
 
-### What Automated CAD, EDA & Firmware Checks PROVED
-- **KiCad Schematics ERC:** **0 Errors, 0 Warnings** on both [`FAB/PCB/main/erc.rpt`](FAB/PCB/main/erc.rpt) (106 components, 91 nets, 388 wires) and [`FAB/PCB/ui/erc.rpt`](FAB/PCB/ui/erc.rpt) (61 components, 39 nets, 205 wires).
-- **KiCad Routed PCBs DRC:** **0 Errors, 0 Unconnected Pads, 0 Footprint Errors** on both [`FAB/PCB/main/drc.rpt`](FAB/PCB/main/drc.rpt) (4-layer `JLC04161H-7628`) and [`FAB/PCB/ui/drc.rpt`](FAB/PCB/ui/drc.rpt) (2-layer). Remaining DRC entries are strictly non-blocking `warning`-level silkscreen clearances (including intentional white reflective LED chamber circles on UI), local footprint library-table references, and minor copper-fill/stub warnings.
-- **3D Mechanical Fit & Interference (`CLEARANCE.txt`):** **AABB `HITS 0`** and exact **`manifold3d` boolean intersection volume `0.000 mm³` overlap** across all 16 tested solid mesh pairs (`chassis`, `lcd-clamp`, `box-shell`, `lid-shell`, `main-pcb-solid`, `battery-9v`, `footswitch`, `jack-in`, `jack-out`, `dc-jack`, `usb-c`, `esp32-a1s`, `lcd-ph2-socket`, `lcd-ph2-cable`, `act-led-5050`).
-- **3D Print Fabrication Meshes:** All production STLs in `FAB/3D/` verified closed/watertight manifold geometry ready for JLC3DP MJF & SLA slicing.
-- **Firmware Compilation:** PlatformIO (`pio run -e esp32-a1s`) compiles cleanly with zero errors into flashable `bootloader.bin`, `partitions.bin`, and `firmware.bin` (`~595 KB`) with 8 MB PSRAM, HSPI `TFT_eSPI`, mutex-protected I2C (`ES8388` + `TCA9555`), hardware RMT 17-LED RGB driver, and all 11 DSP pedal models.
+### What Automated CAD, EDA, Packaging & Firmware Checks PROVED
+- **KiCad Schematics ERC:** **0 Errors, 0 Warnings** on both [`FAB/PCB/main/erc.rpt`](FAB/PCB/main/erc.rpt) (`106` components, `91` nets, `388` wires) and [`FAB/PCB/ui/erc.rpt`](FAB/PCB/ui/erc.rpt) (`82` components, `60` nets, `350` wires).
+- **KiCad Routed PCBs DRC:** **0 Errors, 0 Unconnected Pads, 0 Footprint Errors** on both [`FAB/PCB/main/drc.rpt`](FAB/PCB/main/drc.rpt) (4-layer `JLC04161H-7628`, `105` Top SMT) and [`FAB/PCB/ui/drc.rpt`](FAB/PCB/ui/drc.rpt) (2-layer, `75` Top SMT / `0` Bottom). Remaining DRC entries are strictly non-blocking `warning`-level silkscreen clearances (including intentional white reflective LED chamber circles on UI) and minor copper-fill warnings.
+- **3D Mechanical Fit & Interference (`CLEARANCE.txt`):** **AABB `HITS 0`** and exact **`manifold3d` boolean intersection volume `0.000 mm³` overlap** across all **33/33** tested solid mesh pairs (`chassis`, `lcd-clamp`, `box-shell`, `lid-shell`, `ui-pcb-solid`, `main-pcb-solid`, `lcd-glass`, `lcd-fpc-bend`, `lcd-fpc-return`, `lcd-fpc-zif`, `enc-bodies-all5`, `enc-pins-all5`, `ui-j1-hdr`, `ui-j2-hdr`, `battery-9v`, `footswitch`, `jack-in`, `jack-out`, `dc-jack`, `usb-c`, `esp32-a1s`, `act-led-5050`).
+- **3D Print Fabrication Meshes & Vendor Packages (`scripts/build_packages.py`):** All production STLs in `FAB/3D/` verified closed/watertight manifold geometry (`1` shell each for `chassis`, `lcd-clamp`, `rgb-collector`, `rgb-halo`; `10` shells for `rgb-optics-plate`). All 23 SHA-256 package copies, Gerber ZIPs (verified zero `B.Paste` on UI), BOM/CPL parity, 32-feature `holes.csv`, and Tayda UV V2 PDFs (`RDG_WHITE`, 0 live fonts, 0 RGB) pass automated checks.
+- **Firmware Compilation:** PlatformIO (`pio run -e esp32-a1s`) compiles cleanly with zero errors into flashable `bootloader.bin`, `partitions.bin`, and `firmware.bin` (`583 KB`) with 8 MB PSRAM, HSPI `ER-TFT024-3` 4-column UI, mutex-protected I2C (`ES8388` + `TCA9555PWR` 5-encoder map), hardware RMT 21-LED RGB driver + `TEST-LED` CLI, and all 11 DSP pedal models.
 
 ### What Software & CAD Verification CANNOT Prove (Verify Physically on Prototype #1!)
 - **No Physical Enclosure Fit Test Yet:** Real die-cast Tayda 1590BB shells have casting draft variance, corner boss fillet tolerance, powder-coat thickness variation, and `±0.5 mm` CNC drill tolerance. **Measure your physical shell with calipers** and dry-fit the carrier before final assembly.
-- **No Electrical Lab Bring-Up Yet:** Power-rail sequencing, `LMR51430` switching ripple under real 17-LED PWM load, steady-state thermal rise of `U1`/`U2` inside a sealed 1590BB, USB-C `CH340C` auto-reset reliability across your OS/cable, and real 9 V alkaline battery runtime must be measured on the physical prototype.
+- **No Physical `ER-TFT024-3` FPC Loop & ZIF Seating Test Yet:** Real-world 180° bend stiffness of the BuyDisplay 50-pin FPC, `Hirose FH12-50S-0.5SH(55)` contact alignment (Pin 1 Heel-Top, conductors DOWN), `LCD_ROTATION_LANDSCAPE` orientation (`1` vs `3`), and `lcd-clamp.stl` cushion pressure must be verified physically on the bench.
+- **No Electrical Lab Bring-Up Yet:** Power-rail sequencing, `LMR51430` switching ripple under real 21-LED + 72 mA LCD backlight PWM load, steady-state thermal rise of `U1`/`U2`/`Q1` inside a sealed 1590BB, USB-C `CH340C` auto-reset reliability across your OS/cable, and real 9 V alkaline battery runtime must be measured on Prototype #1.
 - **No Listening or Noise-Floor Test Yet:** Real-world guitar pickup noise floor, high-gain hiss/whine audit, `ES8388` input headroom with hot humbuckers (`GAIN 0..4`), `analogBypass()` tone transparency, and zero-pop footswitch/plug switching can only be confirmed with a real guitar and amplifier.
-- **No Physical Optical or Ergonomic Test Yet:** Real-world 360° glow uniformity of JLC3DP's oiled collectors + frosted halos, `PLP5-2-750` stage brightness vs. LCD glare, `PEC11R` push-click feel, and shaft trim clearance must be inspected visually and by hand on Prototype #1.
+- **No Physical Optical or Ergonomic Test Yet:** Real-world 360° glow uniformity of JLC3DP's 5× oiled collectors + 5× frosted halos, `PLP5-2-750` stage brightness vs. LCD glare, `PEC11R` push-click feel, and shaft trim clearance must be inspected visually and by hand on Prototype #1.
 
 ---
 
@@ -522,32 +534,32 @@ Once Prototype #1 is physically validated, this architecture scales cleanly to *
 
 ```text
 scentless-apprentice/
-├── README.md                          # You are here — complete ordering, build & verification guide
-├── CLEARANCE.txt                      # Automated AABB + manifold3d 0.000 mm³ clearance report
+├── README.md                          # You are here — complete V2 ordering, build & verification guide
+├── CLEARANCE.txt                      # Automated AABB + manifold3d 0.000 mm³ clearance report (33/33 pairs)
 ├── PACKAGES/                          # Ready-to-upload vendor bundles (01..06) + ORDER_LINKS_CHECKLIST.md
 ├── BOM/
 │   ├── scentless-apprentice-bom.xlsx  # 6-tab master Excel BOM & cost workbook
-│   ├── scentless-apprentice-bom.csv   # Unified master CSV BOM (97 lines)
+│   ├── scentless-apprentice-bom.csv   # Unified master CSV BOM (99 lines)
 │   ├── other-vendors-cart.md          # Direct-link vendor checkout checklist
-│   ├── digikey-upload.csv             # Ready-to-upload Digi-Key BOM (15 SKUs, $29.15)
+│   ├── digikey-upload.csv             # Ready-to-upload Digi-Key BOM (15 SKUs, $35.62)
 │   └── mouser-upload.csv              # Ready-to-upload Mouser backup/alt BOM (11 SKUs)
 ├── CAD/
-│   ├── TAYDA_DRILL_AND_UV_GUIDE.md    # Exact copy-paste 27-feature Tayda CNC & UV guide
+│   ├── TAYDA_DRILL_AND_UV_GUIDE.md    # Exact copy-paste 32-feature Tayda CNC & UV guide
 │   ├── 1590BB-uv-SideA.pdf (+B/C/E)   # Single-page Tayda UV V2 upload PDFs (RDG_WHITE + CMYK)
 │   ├── 1590BB-uv-artwork.pdf          # Combined 4-page Tayda UV V2 reference PDF
 │   ├── 1590BB-drill.pdf               # 1:1 printable drill template w/ 100 mm calibration bar
 │   ├── 1590BB-top.dxf / walls.dxf     # 2D CAD drill drawings for local CNC shops
-│   ├── holes.csv                      # Machine-readable drill table (pre-coat & post-coat)
-│   ├── layout.json                    # Master mechanical layout coordinate specification
-│   └── pcb_mechanical_interface.json  # Locked mechanical <-> PCB interface contract
+│   ├── holes.csv                      # Machine-readable 32-feature drill table (pre-coat & post-coat)
+│   ├── layout.json                    # Master mechanical layout coordinate specification (V2)
+│   └── pcb_mechanical_interface.json  # Locked mechanical <-> PCB interface contract (v3.0)
 ├── FAB/
-│   ├── 3D/                            # JLC3DP STLs (chassis, lcd-clamp, collectors, halos, optics-plate)
+│   ├── 3D/                            # JLC3DP STLs (chassis, lcd-clamp, rgb-collector, rgb-halo, optics-plate)
 │   ├── PCB/
-│   │   ├── PINOUT.md                  # Complete connector pinouts, wire harnesses & IC maps
+│   │   ├── PINOUT.md                  # Complete V2 connector pinouts, 50-pin FPC map, harnesses & IC maps
 │   │   ├── main/                      # 4-layer Main PCB Gerbers ZIP, JLCPCB BOM/CPL, KiCad files, ERC/DRC
-│   │   └── ui/                        # 2-layer Top UI PCB Gerbers ZIP, JLCPCB BOM/CPL, KiCad files, ERC/DRC
+│   │   └── ui/                        # 2-layer Unified UI PCB Gerbers ZIP, JLCPCB BOM/CPL (Top-Only!), ERC/DRC
 │   └── RENDERS/                       # Three.js interactive 3D HTML, 8 Blender Cycles PNGs, .blend, PCB/Sch PNGs
-├── firmware/                          # PlatformIO ESP32-A1S (ES8388) dual-core DSP firmware & README
-├── docs/                              # Architecture specs (Power/Analog, RGB Optics, Pin Contract, Parts, 1590BB)
-└── scripts/                           # Parametric CAD, PCB, schematic, BOM, render & verification generators
+├── firmware/                          # PlatformIO ESP32-A1S (ES8388) dual-core DSP firmware & README (V2)
+├── docs/                              # Architecture specs (Power/Analog, RGB Optics, Pin Contract, Schematics)
+└── scripts/                           # Parametric CAD, PCB, schematic, BOM, package, render & verification scripts
 ```

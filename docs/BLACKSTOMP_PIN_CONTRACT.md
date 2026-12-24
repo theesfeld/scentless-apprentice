@@ -175,13 +175,13 @@ Verified directly in `codec.cpp` lines 700–702 and 822–881 + ES8388 Rev. 5.0
 
 ## 3. Clean, Conflict-Free Pin Contract for Scentless Apprentice
 
-Because all 4 rotary push-encoders are offloaded to a single 16-bit I2C GPIO expander sharing the ES8388 I2C bus, **every single peripheral gets dedicated, conflict-free hardware pins** with **zero strapping hazards** and **zero compromises**!
+Because all 5 rotary push-encoders are offloaded to a single 16-bit I2C GPIO expander (`TCA9555PWR`) sharing the ES8388 I2C bus, **every single peripheral gets dedicated, conflict-free hardware pins** with **zero strapping hazards** and **zero compromises**!
 
 ### 3.1 Master Pin Assignment Summary
 
 | Subsystem | Signal | ESP32 GPIO | Mod Pin | Hardware Conditioning & Verification Notes |
 |---|---|---|---|---|
-| **Shared I2C Bus** | `I2C_SDA` | **GPIO18** | Pin 30 | ES8388 (`0x10`) + Expander (`0x20`). Add external **`4.7 kΩ` pull-up** to `3.3V` (parallel w/ internal `10 kΩ` = `3.2 kΩ` on `2974`; clean `4.7 kΩ` on `3378`). Run at `100 kHz` (max `400 kHz`), mutex-protected! |
+| **Shared I2C Bus** | `I2C_SDA` | **GPIO18** | Pin 30 | ES8388 (`0x10`) + `TCA9555PWR` (`0x20`). Add external **`4.7 kΩ` pull-up** to `3.3V` (parallel w/ internal `10 kΩ` = `3.2 kΩ` on `2974`; clean `4.7 kΩ` on `3378`). Run at `100 kHz` (max `400 kHz`), mutex-protected! |
 | **Shared I2C Bus** | `I2C_SCL` | **GPIO23** | Pin 31 | Same as above (`4.7 kΩ` ext. pull-up to `3.3V`). Zero bus activity during steady-state audio playback (interrupt-driven!). |
 | **Encoder Expander** | `EXP_INT` | **GPIO34** | Pin 5 | Input-only, zero strap, hardware `FALLING` ISR. **External `10 kΩ` pull-up to `3.3V` MANDATORY** (GPIO34 has no internal pull-up; expander `INT` is active-low open-drain). |
 | **2.4" SPI ILI9341** | `LCD_SCK` | **GPIO14** | Pin 7 | Native `HSPI_CLK` IOMUX (up to `40 MHz` DMA). Boot glitch safely ignored because `LCD_CS` is pulled HIGH! |
@@ -189,8 +189,8 @@ Because all 4 rotary push-encoders are offloaded to a single 16-bit I2C GPIO exp
 | **2.4" SPI ILI9341** | `LCD_CS` | **GPIO15** | Pin 10 | Native `HSPI_CS0` IOMUX. **External `10 kΩ` pull-up to `3.3V` MANDATORY** — keeps ILI9341 deselected at boot AND keeps `MTDO` strapping pin cleanly HIGH! |
 | **2.4" SPI ILI9341** | `LCD_DC` | **GPIO21** | Pin 34 | Clean bidirectional GPIO, zero strap. |
 | **2.4" SPI ILI9341** | `LCD_RST` | **GPIO22** | Pin 33 | Clean bidirectional GPIO, zero strap. Software-controlled clean reset pulse at boot. |
-| **2.4" SPI ILI9341** | `LCD_BL` | **GPIO4** | Pin 12 | Clean bidirectional GPIO, LEDC PWM -> low-side N-MOSFET / NPN backlight switch. **External `10 kΩ` pull-down on gate/base** prevents white flash at power-on! |
-| **Unified RGB Bus** | `RGB_DATA` | **GPIO2** | Pin 11 | ESP32 **RMT hardware TX** -> **`SN74AHCT1G125DBVR`** (`3.3V→5V` level shifter) -> `330 Ω` series -> RGB chain (Status LED + 4 Encoder Collars). **External `10 kΩ` pull-down on GPIO2** enforces boot strap idle-LOW (`IO2=0` for UART flash) AND holds strip in RESET while booting! |
+| **2.4" SPI ILI9341** | `LCD_BL` | **GPIO4** | Pin 12 | Clean bidirectional GPIO, 20 kHz LEDC PWM -> Main `Q4/Q5` -> UI `Q1` (`AO3400A`) low-side backlight switch (`4× 100 Ω`). **External `10 kΩ` pull-down** prevents white flash at power-on! |
+| **Unified RGB Bus** | `RGB_DATA` | **GPIO2** | Pin 11 | ESP32 **RMT hardware TX** -> **`SN74AHCT1G125DBVR`** (`3.3V→5V` level shifter) -> `330 Ω` series -> 21-LED RGB chain (Status LED + 5 Encoder Collars). **External `10 kΩ` pull-down on GPIO2** enforces boot strap idle-LOW (`IO2=0` for UART flash) AND holds strip in RESET while booting! |
 | **Footswitch** | `FOOTSW` | **GPIO19** | Pin 32 | Active-LOW momentary NO switch to `GND`. External **`10 kΩ` pull-up to `3.3V` + `1 kΩ` series + `100 nF` to `GND`** debounce/ESD filter. Matches Blackstomp `D1_PIN_ES8388 = 19`! |
 | **USB-C Flashing** | `UART_TXD` | **GPIO1** | Pin 36 | Via `100–470 Ω` to USB-UART bridge `RXD`. |
 | **USB-C Flashing** | `UART_RXD` | **GPIO3** | Pin 37 | Via `100–470 Ω` to USB-UART bridge `TXD`. |
@@ -207,45 +207,45 @@ Because all 4 rotary push-encoders are offloaded to a single 16-bit I2C GPIO exp
 | Device | 7-Bit I2C Address (Arduino `Wire`) | 8-Bit Write / Read | Hardware Strap | Conflict Check |
 |---|---|---|---|---|
 | **ES8388 Audio Codec** (internal) | **`0x10`** (`0b0010000`) | `0x20` / `0x21` | `CE`/`AD0` pulled LOW via internal `R28 = 10 kΩ` | Fixed inside ESP32-A1S |
-| **I2C Encoder Expander** (`MCP23017` or `TCA9555`) | **`0x20`** (`0b0100000`) | `0x40` / `0x41` | `A2 = GND, A1 = GND, A0 = GND` (`0x20–0x27` available) | **ZERO CONFLICT** (`0x10 ≠ 0x20`) |
+| **I2C Encoder Expander** (`TCA9555PWR`, `C465732`) | **`0x20`** (`0b0100000`) | `0x40` / `0x41` | `A2 = GND, A1 = GND, A0 = GND` (`0x20–0x27` available) | **ZERO CONFLICT** (`0x10 ≠ 0x20`) |
 
-> **CRITICAL SILICON ERRATUM (`MCP23017` vs `TCA9555`):**
-> - **If using Microchip `MCP23017-E/SO`:** Per Microchip's 2022 datasheet revision (DS20001952D), **`GPA7` and `GPB7` are OUTPUT-ONLY** on current silicon! Do **NOT** wire any encoder channel or push-switch to `GPA7` or `GPB7`! Tie `/RESET` (Pin 18) to `3.3V` via `10 kΩ` (it has NO internal pull-up!). Enable `IOCON.MIRROR = 1` and `IOCON.ODR = 1` (open-drain active-LOW) so both ports share a single `INTA` wire to `GPIO34` (`EXP_INT`).
-> - **If using TI `TCA9555` / NXP `PCA9555`:** All 16 pins (`P00–P07`, `P10–P17`) are full bidirectional inputs with a single native active-LOW open-drain `/INT` pin; **external `10 kΩ` pull-ups are required on all 12 encoder lines** (no internal pull-ups).
-> - **Recommended Universal 12-Pin Mapping (Safe on BOTH `MCP23017` and `TCA9555`!):**
+> **V2 LOCKED EXPANDER CONTRACT (`TCA9555PWR`, LCSC `C465732`):**
+> - Because V2 drives **5 rotary push-encoders (15 active signals)**, **TI `TCA9555PWR` (`C465732`) is MANDATORY** (do NOT substitute post-2022 `MCP23017`, whose `GPA7`/`GPB7` are output-only!). All 16 pins (`P0.0–P0.7`, `P1.0–P1.7`) on `TCA9555PWR` are full bidirectional inputs with a single native active-LOW open-drain `/INT` pin (`EXP_INT` -> `GPIO34`).
+> - External **`10 kΩ` pull-ups + `10 nF` debounce capacitors** are populated on all 15 active encoder lines; spare `P1.7` (Pin 20) is tied to `GND` via `R1 = 10 kΩ`.
+> - **Locked V2 16-Bit Map (100% synced with `firmware/include/board_config.h` & `FAB/PCB/ui/`):**
 
-| Expander Pin (`MCP23017` / `TCA9555`) | Signal | Encoder Function | Hardware Filtering |
-|---|---|---|---|
-| `GPA0` / `P00` | `ENC0_A` | **Main Menu Encoder (Clicky, 24 detents)** — Phase A | `10 kΩ` pull-up to `3.3V` + `10 nF` to `GND` |
-| `GPA1` / `P01` | `ENC0_B` | **Main Menu Encoder (Clicky)** — Phase B | `10 kΩ` pull-up + `10 nF` to `GND` |
-| `GPA2` / `P02` | `ENC0_SW` | **Main Menu Encoder** — Push Switch (Active-LOW) | `10 kΩ` pull-up + `10 nF` to `GND` |
-| `GPA3` / `P03` | `ENC1_A` | **Param Encoder 1 (Smooth)** — Phase A | `10 kΩ` pull-up + `10 nF` to `GND` |
-| `GPA4` / `P04` | `ENC1_B` | **Param Encoder 1 (Smooth)** — Phase B | `10 kΩ` pull-up + `10 nF` to `GND` |
-| `GPA5` / `P05` | `ENC1_SW` | **Param Encoder 1** — Push Switch (Active-LOW, Page Cycle) | `10 kΩ` pull-up + `10 nF` to `GND` |
-| `GPA6` / `P06` | — | Unused (configure as Output LOW or tie via `10 kΩ`) | — |
-| `GPA7` / `P07` | — | **Unused — OUTPUT-ONLY on post-2022 MCP23017!** | — |
-| `GPB0` / `P10` | `ENC2_A` | **Param Encoder 2 (Smooth)** — Phase A | `10 kΩ` pull-up + `10 nF` to `GND` |
-| `GPB1` / `P11` | `ENC2_B` | **Param Encoder 2 (Smooth)** — Phase B | `10 kΩ` pull-up + `10 nF` to `GND` |
-| `GPB2` / `P12` | `ENC2_SW` | **Param Encoder 2** — Push Switch (Active-LOW, Page Cycle) | `10 kΩ` pull-up + `10 nF` to `GND` |
-| `GPB3` / `P13` | `ENC3_A` | **Param Encoder 3 (Smooth)** — Phase A | `10 kΩ` pull-up + `10 nF` to `GND` |
-| `GPB4` / `P14` | `ENC3_B` | **Param Encoder 3 (Smooth)** — Phase B | `10 kΩ` pull-up + `10 nF` to `GND` |
-| `GPB5` / `P15` | `ENC3_SW` | **Param Encoder 3** — Push Switch (Active-LOW, Page Cycle) | `10 kΩ` pull-up + `10 nF` to `GND` |
-| `GPB6` / `P16` | — | Unused (configure as Output LOW or spare) | — |
-| `GPB7` / `P17` | — | **Unused — OUTPUT-ONLY on post-2022 MCP23017!** | — |
+| Expander Pin (`TCA9555PWR`) | Bit | Signal | Encoder Function | Hardware Filtering |
+|---|---|---|---|---|
+| `P0.0` (Pin 4) | 0 | `ENC0_A` | **`SW5` MAIN Selector (Clicky, left of LCD)** — Phase A | `10 kΩ` PU to `3.3V` + `10 nF` to `GND` |
+| `P0.1` (Pin 5) | 1 | `ENC0_B` | **`SW5` MAIN Selector (Clicky)** — Phase B | `10 kΩ` PU + `10 nF` to `GND` |
+| `P0.2` (Pin 6) | 2 | `ENC0_SW` | **`SW5` MAIN Selector** — Push Switch (Active-LOW) | `10 kΩ` PU + `10 nF` to `GND` |
+| `P0.3` (Pin 7) | 3 | `ENC1_A` | **`SW1` Param 1 (Smooth, Top Row)** — Phase A | `10 kΩ` PU + `10 nF` to `GND` |
+| `P0.4` (Pin 8) | 4 | `ENC1_B` | **`SW1` Param 1 (Smooth)** — Phase B | `10 kΩ` PU + `10 nF` to `GND` |
+| `P0.5` (Pin 9) | 5 | `ENC1_SW` | **`SW1` Param 1** — Push Switch (Active-LOW, Bank Cycle) | `10 kΩ` PU + `10 nF` to `GND` |
+| `P0.6` (Pin 10) | 6 | `ENC2_A` | **`SW2` Param 2 (Smooth, Top Row)** — Phase A | `10 kΩ` PU + `10 nF` to `GND` |
+| `P0.7` (Pin 11) | 7 | `ENC2_B` | **`SW2` Param 2 (Smooth)** — Phase B | `10 kΩ` PU + `10 nF` to `GND` |
+| `P1.0` (Pin 13) | 8 | `ENC2_SW` | **`SW2` Param 2** — Push Switch (Active-LOW, Bank Cycle) | `10 kΩ` PU + `10 nF` to `GND` |
+| `P1.1` (Pin 14) | 9 | `ENC3_A` | **`SW3` Param 3 (Smooth, Top Row)** — Phase A | `10 kΩ` PU + `10 nF` to `GND` |
+| `P1.2` (Pin 15) | 10 | `ENC3_B` | **`SW3` Param 3 (Smooth)** — Phase B | `10 kΩ` PU + `10 nF` to `GND` |
+| `P1.3` (Pin 16) | 11 | `ENC3_SW` | **`SW3` Param 3** — Push Switch (Active-LOW, Bank Cycle) | `10 kΩ` PU + `10 nF` to `GND` |
+| `P1.4` (Pin 17) | 12 | `ENC4_A` | **`SW4` Param 4 (Smooth, Top Row)** — Phase A | `10 kΩ` PU + `10 nF` to `GND` |
+| `P1.5` (Pin 18) | 13 | `ENC4_B` | **`SW4` Param 4 (Smooth)** — Phase B | `10 kΩ` PU + `10 nF` to `GND` |
+| `P1.6` (Pin 19) | 14 | `ENC4_SW` | **`SW4` Param 4** — Push Switch (Active-LOW, Bank Cycle) | `10 kΩ` PU + `10 nF` to `GND` |
+| `P1.7` (Pin 20) | 15 | `SPARE` | Tied to `GND` via `R1 (10 kΩ)` (configured Hi-Z input) | `10 kΩ` PD to `GND` |
 
-### 3.3 Unified Addressable RGB Bus (`GPIO2` + `SN74AHCT1G125` + RMT)
+### 3.3 Unified 21-LED Addressable RGB Bus (`GPIO2` + `SN74AHCT1G125` + RMT)
 
 - **Boot Safety:** `GPIO2` is sampled LOW during UART download (`IO0=0, IO2=0`). Because `SN74AHCT1G125DBVR` has a pure high-Z CMOS input (`±1 µA` max), adding a `10 kΩ` pull-down resistor from `GPIO2` to `GND` guarantees `GPIO2 = 0 V` during reset and flashing while also holding the `5 V` `RGB_DATA_5V` line LOW (`RESET`) until firmware boots.
 - **Level-Shifting Margin:** Powered from `+5V_LED`, `SN74AHCT1G125` has TTL input threshold `VIH(min) = 2.0 V`, `VIL(max) = 0.8 V` — driven cleanly by 3.3 V ESP32 logic (`VOH ≈ 3.1–3.3 V`), outputting crisp rail-to-rail `0 V / 5.0 V` pulses (`> 0.7 × 5 V = 3.5 V` WS2812B/SK6812 `VIH` requirement) through a `330 Ω` series damping resistor.
-- **Protocol Uniformity Rule:** Keep ALL LEDs on the single daisy chain in the **same 800 kHz GRB family** (`WS2812B-2020` / `SK6812MINI-E` / `WS2812B-5050` — all 800 kHz GRB!). Do NOT mix `APA106`/`PL9823` (different timing/RGB order) onto the same data wire as `WS2812B`/`SK6812` without per-pixel color-order remapping.
-- **ESP32 RMT Compatibility:** ESP32 has 8 hardware RMT channels routable to any output GPIO including `GPIO2`. RMT transmits the entire ~17–18 LED frame (`18 × 24 bits × 1.25 µs ≈ 540 µs`) in hardware via DMA/RAM without disabling interrupts — **zero audio dropouts on Core 1!**
+- **21-LED Chain Order (`NUM_RGB_LEDS = 21`):** `LED[0]` = Main PCB `D6` (`WS2812B-B-V6` Activated Status) -> `J5.8` -> `UI J1.8` -> `LED[1..4]` (`D1..D4`, `SW5` MAIN) -> `LED[5..8]` (`D5..D8`, `SW1` P1) -> `LED[9..12]` (`D9..D12`, `SW2` P2) -> `LED[13..16]` (`D13..D16`, `SW3` P3) -> `LED[17..20]` (`D17..D20`, `SW4` P4, `D20.DOUT = NC`). All 21 LEDs share 800 kHz GRB timing.
+- **ESP32 RMT Compatibility:** ESP32 hardware RMT transmits the full 21-LED frame (`21 × 24 bits × 1.25 µs ≈ 630 µs`) via DMA/RAM without disabling interrupts — **zero audio dropouts on Core 1!**
 
 ### 3.4 USB-C UART Auto-Flash Requirements
 
 - **USB-C Receptacle:** Mandatory independent **`5.1 kΩ` pull-down resistors on `CC1` and `CC2`** to `GND` (never tie CC1 & CC2 together) + `USBLC6-2SC6` ESD array on `D+`/`D-`/`VBUS`.
-- **USB-UART Bridge (`CH340C` crystal-less or `CP2102N`):**
+- **USB-UART Bridge (`CH340C` crystal-less):**
   - Classic ESP32 has **no native USB peripheral**; flashing requires UART0 (`TXD0`/`RXD0`) + `DTR`/`RTS` auto-reset.
-  - Standard Espressif dual-NPN (`UMH3N` or 2× `MMBT3904` + 2× `10 kΩ` base resistors) cross-coupled `DTR`/`RTS` circuit driving `EN` (`Pin 35`, with `1 µF` to `GND`) and `IO0` (`Pin 6`, through **`1 kΩ` series resistor** close to Pin 6 to isolate `33.8688 MHz` MCLK from transistor collector capacitance).
+  - Standard Espressif dual-NPN (2× `MMBT3904` + 2× `10 kΩ` base resistors) cross-coupled `DTR`/`RTS` circuit driving `EN` (`Pin 35`, with `1 µF` to `GND`) and `IO0` (`Pin 6`, through **`1 kΩ` series resistor** close to Pin 6 to isolate `33.8688 MHz` MCLK from transistor collector capacitance).
   - Power multiplexing via Schottky diode-OR (zero back-feed into PC USB or 9V battery/supply; see `docs/ANALOG_POWER_ARCHITECTURE.md`).
 
 ---
@@ -284,9 +284,9 @@ Because all 4 rotary push-encoders are offloaded to a single 16-bit I2C GPIO exp
 │                                                                            │
 │  [i2c_control_task | Priority 5]                                           │
 │   • Woken by GPIO34 (EXP_INT) FALLING ISR via xTaskNotifyFromISR()         │
-│   • Takes i2cMutex -> reads 16-bit MCP23017/TCA9555 port (0x20)            │
-│   • Gray-code state machine for all 4 encoders (w/ velocity acceleration   │
-│     on the 3 smooth parameter encoders!) + short/long push-switch detect   │
+│   • Takes i2cMutex -> reads 16-bit TCA9555PWR port (0x20)                  │
+│   • Gray-code state machine for all 5 encoders (w/ velocity acceleration   │
+│     on the 4 smooth parameter encoders!) + short/long push-switch detect   │
 │   • Debounces GPIO19 Footswitch (short = bypass toggle via i2cMutex ->     │
 │     analogBypass/analogSoftBypass; long = tap tempo / tuner / save)        │
 │                                                                            │
@@ -294,44 +294,42 @@ Because all 4 rotary push-encoders are offloaded to a single 16-bit I2C GPIO exp
 │   • Drives GPIO2 via ESP32 RMT hardware (800 kHz GRB, zero IRQ disable!)   │
 │   • LED 0 (Activated Status): OFF (0,0,0) in bypass; bright category color │
 │     when active (or flashes tempo / tuner pitch!)                          │
-│   • LEDs 1..N (Encoder Collars): Each smooth parameter knob glows in the   │
-│     exact color of its currently active virtual-knob page!                 │
+│   • LEDs 1..4 (SW5 MAIN): tracks Effect Category color                     │
+│   • LEDs 5..20 (SW1..SW4 Param 1..4): each knob glows in its Bank color!   │
 │                                                                            │
 │  [ui_display_task | Priority 3]                                            │
-│   • Drives 2.4" SPI ILI9341 on HSPI (40 MHz DMA, TFT_eSPI / LovyanGFX)     │
-│   • Dirty-rect partial updates only (~2-5 ms); PWM backlight on GPIO4      │
-│   • Renders 2-level Category -> Pedal menu + 3 live color-coded knob arcs  │
+│   • Drives 2.4" bare-glass BuyDisplay ER-TFT024-3 (ILI9341 4-wire SPI II)  │
+│     over HSPI (40 MHz DMA) via Main J4 <-> UI J2 <-> Hirose 50-pin J3      │
+│   • Dirty-rect partial updates only (~2-5 ms); 20 kHz BL PWM on GPIO4      │
+│   • Renders 2-level Category -> Pedal menu + 4 live color-coded columns    │
 │                                                                            │
 │  [nvs_storage_task | Priority 1]                                           │
-│   • 2-second debounced auto-save of active pedal + per-pedal virtual       │
-│     knob settings to ESP32 NVS (Preferences)                               │
+│   • 2-second debounced auto-save of active pedal + per-pedal 12-float      │
+│     (4x3) virtual knob settings to ESP32 NVS (Preferences, schema v2)      │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 4.3 4-Push-Encoder UX & Virtual Knob Architecture
+### 4.3 5-Push-Encoder UX & 4-Column Virtual Knob Architecture (V2)
 
-1. **Encoder 0 — Main Menu Encoder (Clicky / 24-Detent + Push Switch):**
-   - **Normal Play Screen:** Turning scrolls the **Pedal Sub-Type** list within the current Category (previewing name & category color); **short press** loads the highlighted pedal (with 15 ms crossfade); **long press (≥ 600 ms)** jumps up to **Level 1 Category Selection** (*Drive/Fuzz*, *Modulation*, *Delay*, *Reverb*, *Filter/Synth*, *Dynamics/Utility*, *System Settings*) where turning selects the Category and short-pressing enters its Sub-Type list.
-   - **Main Encoder RGB Collar** (if fitted in optics spec): glows softly in the active **Category Color** (matching the LCD header bar & Activated LED hue).
-2. **Encoders 1, 2, 3 — Smooth Weighted Parameter Push-Encoders (0-Detent + Push Switch + Color-Coded RGB Collars):**
-   - Every pedal model defines up to **9 virtual parameters** grouped into **up to 3 Pages × 3 Knobs** (e.g., for a 6-knob distortion like Metal Zone / Big Muff Deluxe: Page 1 [Cyan] = *Gain, Level, Tone*; Page 2 [Amber] = *Low, Mid, Mid Freq*; Page 3 [Magenta] = *High, Gate, Mix*).
-   - **Turning** any smooth encoder adjusts its mapped virtual parameter (`0.0–1.0` normalized float, with optional fine/coarse velocity acceleration based on step Δt) — because encoders are endless, switching pedals or pages **never causes parameter-jump glitches** (unlike physical potentiometers!).
-   - **Pressing** any parameter encoder cycles its **virtual knob page** (either per-encoder slot cycling `P1 → P4 → P7` OR synchronized 3-knob page cycling `Page 1 → Page 2 → Page 3`, skipping unused slots automatically!).
-   - **Instant Visual Feedback:** Each encoder's 360° RGB collar immediately shifts to the active page's color (e.g., **Cyan = Page 1**, **Amber = Page 2**, **Magenta = Page 3**, **Dim/Off = Unused Slot**), matching the exact color-coded dial arc and label drawn on the 2.4" ILI9341 display!
-3. **Activated Super-Bright Status LED (Index 0 on `RGB_DATA`):**
-   - **Bypassed:** Sends `(0, 0, 0)` (completely dark — note WS2812/SK6812 latches its last frame, so firmware MUST explicitly transmit a zero frame on bypass!).
-   - **Active:** Full-brightness category-coded color (e.g., Crimson/Red = Drive/Fuzz, Electric Blue = Modulation, Emerald Green = Delay, Violet = Reverb, Gold = Filter/Dynamics), using `analogBypass(false)` for Drive/Mod/Filter and `analogSoftBypass(false/true)` for Delay/Reverb trails!
+1. **Encoder 0 (`SW5`) — Main Menu Encoder (Clicky / 24-Detent + Push Switch, Left of LCD):**
+   - **Normal Play Screen:** Turning scrolls the **Pedal Sub-Type** list within the current Category; **short press** loads the highlighted pedal (15 ms crossfade); **long press (≥ 600 ms)** jumps up to **Level 1 Category Selection**.
+   - **Main Encoder RGB Collar (`LED[1..4]`):** glows in the active **Category Color**.
+2. **Encoders 1–4 (`SW1..SW4`) — 4× Smooth Weighted Parameter Push-Encoders (Top Row + Color-Coded RGB Collars `LED[5..20]`):**
+   - Every pedal model defines up to **12 virtual parameters** grouped into **up to 3 Banks × 4 Knobs** (`Bank 1` = Cyan, `Bank 2` = Amber, `Bank 3` = Magenta), directly aligned above the 4× `80 px` columns on the `ER-TFT024-3` landscape screen!
+   - **Pressing** any parameter encoder cycles that knob's active Bank (`B1 → B2 → B3`), immediately shifting its 360° RGB collar and matching column card color.
+3. **Activated Super-Bright Status LED (`LED[0]` on Main PCB `D6`):**
+   - **Bypassed:** Explicitly transmits `(0, 0, 0)` (completely dark).
+   - **Active:** Full-brightness category-coded color under `Bivar PLP5-2-750` light pipe.
 4. **PSRAM Pre-Allocation Rule:**
-   - ESP32-A1S v2.3 has **8 MB PSRAM** (`ps_malloc()`). Allocate a **single shared static DSP scratch pool** (e.g., `2 MB` in PSRAM for stereo delay lines / reverb FDN buffers) once at boot in `setup()`, and hand slices to each `EffectModel::init()`. This guarantees **zero heap fragmentation** across unlimited pedal switches!
+   - Single static `2 MB` PSRAM scratch pool allocated once at boot (`zero heap fragmentation`).
 
 ---
 
 ## 5. Pre-PCB Verification Checklist
 
 - [x] Verified all 38 pins of AI-Thinker ESP32-A1S (v2.3 ES8388) directly from official datasheet & internal schematics (`ESP32-A1S_V2.3.pdf` pp. 11–16).
-- [x] Verified Blackstomp (`codec.cpp` L626, L720–729) enables **ONLY `LOUT1`/`ROUT1`** (`SPOLN` Pin 26 / `SPORN` Pin 24), which are **internally AC-coupled via `1 µF`** (`C24`/`C23`), while `HPOUTL`/`HPOUTR` (`LOUT2`/`ROUT2`) are powered OFF.
-- [x] Verified `LINEINL`/`LINEINR` (Pins 22/21) have **NO internal AC coupling caps** and sit at `VMID ≈ 1.65 V DC` (`20 kΩ` Zin) → external high-Z buffer + series coupling caps mandatory.
-- [x] Verified ES8388 7-bit I2C address is **`0x10`** (`AD0=0` via internal `R28=10kΩ`), leaving **`0x20`** completely conflict-free for `MCP23017`/`TCA9555`.
-- [x] Verified post-2022 `MCP23017` `GPA7`/`GPB7` output-only silicon erratum and kept all 12 encoder lines strictly on `GPA0–5` / `GPB0–5`.
-- [x] Verified `GPIO12` (`MTDI`) left completely NC, `GPIO5` (`I2S_BCK`) left completely NC, `GPIO15` (`LCD_CS`) pulled HIGH via `10 kΩ`, `GPIO2` (`RGB_DATA`) pulled LOW via `10 kΩ` into `SN74AHCT1G125` for 100% reliable boot & UART auto-flashing.
-- [x] Verified `IO0` auto-flash uses `1 kΩ` series isolation near Pin 6 so `33.8688 MHz` `MCLK` is not loaded by transistor capacitance, and `EN` has external `1 µF` POR/auto-boot capacitor.
+- [x] Verified Blackstomp (`codec.cpp` L626, L720–729) enables **ONLY `LOUT1`/`ROUT1`** (`SPOLN` Pin 26 / `SPORN` Pin 24), internally AC-coupled via `1 µF` (`C24`/`C23`).
+- [x] Verified `LINEINL`/`LINEINR` (Pins 22/21) require external high-Z buffer + series coupling caps (`U5A` `OPA1678IDR` + `C27`).
+- [x] Verified ES8388 7-bit I2C address is **`0x10`**, leaving **`0x20`** conflict-free for `TCA9555PWR` (`C465732`, 15 active encoder bits `P0.0..P1.6`, `P1.7` pulled to `GND` via `10 kΩ`).
+- [x] Verified `ER-TFT024-3` 4-wire 8-bit SPI Mode II 50-pin FPC pinout (`IM0=GND, IM1..3=+3V3, RD=+3V3, SDI=MOSI, WR/DC=DC, SCL=SCK, CSX=CS, RESET=RST, LEDA=+5V_LED, LED1K..4K=4x100R->AO3400A`) on `Hirose FH12-50S-0.5SH(55)` (`C202116`).
+- [x] Verified `GPIO12` (`MTDI`) and `GPIO5` (`I2S_BCK`) strictly NC; `GPIO15` (`LCD_CS`) `10 kΩ` PU; `GPIO2` (`RGB_DATA`) `10 kΩ` PD into `SN74AHCT1G125`; `IO0` `1 kΩ` MCLK series isolator.

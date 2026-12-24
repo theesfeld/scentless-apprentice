@@ -1,28 +1,28 @@
 # Scentless Apprentice — Schematic & Netlist Engineering Specification
 
-**Status:** Locked & ERC-Verified (**0 Errors, 0 Warnings**, 10/10 Domain Invariant Checks Pass)  
+**Status:** Locked & ERC-Verified (**0 Errors, 0 Warnings**, 11/11 Domain Invariant Checks Pass)  
 **Target Toolchain:** KiCad `7.0.11` (`kicad-cli` native netlist, SVG, and PDF verified)  
 **Synchronized Against:**
 - `docs/BLACKSTOMP_PIN_CONTRACT.md` (38-pin ESP32-A1S V2.3 ES8388 hardware contract)
 - `docs/ANALOG_POWER_ARCHITECTURE.md` (power rails, protection, studio OPA1678 analog front-end & fixed VREF-biased output stage)
-- `docs/PARTS_RESEARCH.md` & `docs/RGB_OPTICS_SPEC.md` (verified LCSC C-numbers & 17-LED optical chain)
-- `CAD/pcb_mechanical_interface.json` (locked 1590BB board outlines, connector positions, `LED_ACT` Main-board placement, height caps)
-- `firmware/include/board_config.h` (verified PlatformIO firmware pinout, `TCA9555 @ 0x20`, 17-LED GRB order, HSPI LCD + 20 kHz active-HIGH `GPIO4` BL PWM)
+- `docs/PARTS_RESEARCH.md` & `docs/RGB_OPTICS_SPEC.md` (verified LCSC C-numbers & 21-LED optical chain)
+- `CAD/pcb_mechanical_interface.json` (v3.0 locked 1590BB board outlines, 5-encoder / 20-LED / `ER-TFT024-3` `J_FPC` positions, `LED_ACT` Main-board placement, height caps)
+- `firmware/include/board_config.h` (v2.0 PlatformIO firmware pinout, `TCA9555 @ 0x20` 15 active bits, 21-LED GRB order, HSPI `ER-TFT024-3` LCD + 20 kHz active-HIGH `GPIO4` BL PWM)
 
 ---
 
 ## 1. Two-Board System Electrical Architecture
 
-The pedal electronics partition cleanly into two compact PCBs designed for single-sided `F.Cu` JLCPCB Economic PCBA and 5-second unobstructed 9 V battery access:
+The pedal electronics partition cleanly into two compact PCBs designed for **100% single-sided `F.Cu` JLCPCB Economic PCBA** on BOTH boards and 5-second unobstructed 9 V battery access:
 
 | Board | KiCad Files | Stackup & BBox | Components | Nets | ERC Result |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Board 1 — Main Audio / DSP / Power / USB-C** | `FAB/PCB/main/scentless-apprentice-main.{kicad_sch,kicad_pro,net,svg,pdf}` | 4-Layer `JLC04161H-7628`, `1.60 mm`, `81.0 × 82.5 mm` (w/ `60 × 32.5 mm` battery cutout) | **106** (105 PCBA + 1 DNP `U6`) | **91** (68 active + 23 intentional NC) | **0 Errors, 0 Warnings** (`FAB/PCB/main/erc.rpt`) |
-| **Board 2 — Top UI / Encoders / 16-LED Collar** | `FAB/PCB/ui/scentless-apprentice-ui.{kicad_sch,kicad_pro,net,svg,pdf}` | 2-Layer FR-4, `1.60 mm`, `82.0 × 24.0 mm` (matte black mask + white silkscreen LED rings) | **61** (56 SMT PCBA + 5 DNP TH) | **39** (38 active + 1 intentional NC) | **0 Errors, 0 Warnings** (`FAB/PCB/ui/erc.rpt`) |
+| **Board 1 — Main Audio / DSP / Power / USB-C** | `FAB/PCB/main/scentless-apprentice-main.{kicad_sch,kicad_pro,net,svg,pdf}` | 4-Layer `JLC04161H-7628`, `1.60 mm`, `81.0 × 82.5 mm` (w/ `60 × 32.5 mm` battery cutout) | **106** (105 Top PCBA + 1 DNP `U6`) | **91** (68 active + 23 intentional NC) | **0 Errors, 0 Warnings** (`FAB/PCB/main/erc.rpt`) |
+| **Board 2 — Unified Front-Panel UI / 5-Enc / 20-LED / LCD FPC** | `FAB/PCB/ui/scentless-apprentice-ui.{kicad_sch,kicad_pro,net,svg,pdf}` | 2-Layer FR-4, `1.60 mm`, `82.0 × 69.5 mm` (matte black mask + white silkscreen LED rings, 100% single-sided `F.Cu` SMT!) | **82** (75 Top SMT PCBA + 7 DNP TH) | **60** (53 active + 7 intentional NC) | **0 Errors, 0 Warnings** (`FAB/PCB/ui/erc.rpt`) |
 
 ### Visual Schematic Exports
 - Main PCB high-res PNG: `FAB/RENDERS/schematic-main.png` (A2 sheet, 6 functional blocks)
-- Top UI PCB high-res PNG: `FAB/RENDERS/schematic-ui.png` (A3 sheet, 3 functional blocks)
+- Unified UI PCB high-res PNG: `FAB/RENDERS/schematic-ui.png` (A2 sheet, 4 functional blocks)
 - Reproducible generator & verifier: `scripts/build_schematics.py` & `scripts/verify_schematics_erc.py`
 
 ---
@@ -69,20 +69,25 @@ The pedal electronics partition cleanly into two compact PCBs designed for singl
   - **CRITICAL FIX vs. legacy Blackstomp:** `SPOLN` (`U6.26`) & `SPORN` (`U6.24`) sum cleanly via `R23/R24` (`2.2 kΩ 1%`) with `R25` (`100 kΩ`) to `GND` (anchoring `MIX_NODE` @ `0 V` after ESP32-A1S internal `1 µF` output caps) -> `C30` (`4.7 µF 25 V`, `-` on `MIX_NODE`, `+` on `OUT_AC`) -> **`R26` (`100 kΩ`) biased to `VREF` (`+4.28 V`), NEVER `GND`!**
   - `U5B` unity buffer (`OUTBUF` @ `+4.28 V DC` with full `±4.2 V` symmetric swing!) -> **`C31` (`22 µF 25 V`, `+` on `OUTBUF`, `-` on `OUT_BLK`) DC-blocking cap** -> `R27` (`100 kΩ` anti-pop to `GND`, `OUT_TIP = 0.000 V DC`) -> `R28` (`470 Ω` cable-capacitance stability + short-circuit protection) + `C32` (`100 pF` C0G RFI) -> `J7.1 (OUT_TIP)`.
 
-### 2.5 ESP32-A1S Contract, RGB Chain, Backlight Switch & Top UI Board (Main Blocks 5–6 + UI Blocks 1–3)
+### 2.5 ESP32-A1S Contract, 21-LED RGB Chain, `ER-TFT024-3` FPC & Unified UI Board (Main Blocks 5–6 + UI Blocks 1–4)
 - **Strict Boot/Codec Safety:** `U6.8 (GPIO12/MTDI)` = **NC**; `U6.29 (GPIO5/I2S_BCK)` = **NC**; `U6.10 (GPIO15/LCD_CS)` has `R38 = 10 kΩ` pull-up to `+3V3_DIG`; `U6.11 (GPIO2/RGB)` has `R29 = 10 kΩ` pull-down to `GND`.
-- **Non-Inverting High-Side LCD Backlight Switch (`Q4` + `Q5`):** `GPIO4 (LCD_BL_CTRL)` has `R31 = 10 kΩ` pull-down (dark at power-on, zero white flash!), drives `Q4` (`MMBT3904`) -> pulls gate of `Q5` (`AO3401A` high-side P-MOSFET) LOW -> switches `+3V3_DIG` onto `J4.8 (LCD_BL_OUT)` (`R34 = 10 kΩ` pulldown). Active-HIGH non-inverted 20 kHz LEDC PWM matches Waveshare `18366` AND firmware `hw_display.cpp` 100%.
-- **Cross-Board Unified 17-LED 5 V RGB Chain (`LED[0..16]`):**
-  - `GPIO2` -> `U7` (`SN74AHCT1G125DBVR`, `5 V` CMOS level shifter, `C7484`) -> `R30` (`330 Ω`) -> **Main PCB `D6` (`LED_ACT`, `WS2812B-B-V6`, Index `[0]`, `C52941391`)** positioned dead-coaxial under the `Bivar PLP5-2-750` light pipe at `KiCad (40.50, 79.00)` -> `D6.DOUT` (`RGB_DATA_5V_CHAIN`) -> `J5.8 (J_UI)` -> `UI J1.8 (J_MAIN)` -> **Top UI PCB `D1..D16` (`16× SK6812-EC20`, `C2909058`, Indices `[1..16]`)** -> `D16.DOUT` (NC).
+- **Two-Stage LCD Backlight Control (`Main Q4/Q5` -> `UI Q1` `AO3400A`):**
+  - On Main PCB: `GPIO4 (LCD_BL_CTRL)` has `R31 = 10 kΩ` pull-down (dark at boot, zero white flash!), driving `Q4` (`MMBT3904`) + `Q5` (`AO3401A`) to output clean non-inverted `0–3.3 V` 20 kHz PWM on `J4.8 (LCD_BL_OUT)` -> `UI J2.8`.
+  - On Unified UI PCB: `LCD_BL_OUT` (with `R21 = 100 kΩ` pulldown) drives `Q1` (`AO3400A`, `C20917` low-side N-MOSFET) sinking all four `ER-TFT024-3` backlight cathode strings (`J3` Pins 2–5) through individual `100 Ω` 0603 ballast resistors (`R17..R20`, `C22775`) from `J3` Pin 1 (`LEDA = +5V_LED`): `(5.0 - 3.2) / 100 = 18 mA/ch` (`72 mA` total, `32.4 mW` per resistor).
+- **Direct 50-Pin `ER-TFT024-3` 4-Wire SPI Mode II ZIF (`UI J3` / `J_FPC`, `Hirose FH12-50S-0.5SH(55)`, `C202116`):**
+  - `IM0 (Pin 6) = GND`; `IM1..IM3 (Pins 7–9) = +3V3_DIG`; `RD (Pin 35) = +3V3_DIG`; `VSYNC..DE (Pins 11–14)` & `DB17..DB0 (Pins 15–32) = GND`; `SDO (Pin 33)`, `TE (Pin 39)`, `XR/YD/XL/YU (Pins 44–47)` = `NC`; `SDI (34) = LCD_MOSI`, `WR/DC (36) = LCD_DC`, `SCL (37) = LCD_SCK`, `CSX (38) = LCD_CS`, `RESET (10) = LCD_RST`; `VDDI/VCI (40–42) = +3V3_DIG` with local `C29 (10 µF 0805)` + `C30, C31 (2× 100 nF 0603)`.
+  - Mounted on `F.Cu` at `rot = +90°` (cable mouth facing `+X_kb` / `+Z_cad` RIGHT toward the `+41.28 mm` glass edge) with `ER-TFT024-3` Pin 1 (`LEDA`) at `Y_kb = 35.75 mm` (Heel-Top) and Pin 50 (`GND`) at `Y_kb = 60.25 mm` (Toe-Bottom) for the 180°-folded FPC.
+- **Cross-Board Unified 21-LED 5 V RGB Chain (`LED[0..20]`):**
+  - `GPIO2` -> `U7` (`SN74AHCT1G125DBVR`, `5 V` CMOS level shifter, `C7484`) -> `R30` (`330 Ω`) -> **Main PCB `D6` (`LED_ACT`, `WS2812B-B-V6`, Index `[0]`, `C52941391`)** dead-coaxial under the `Bivar PLP5-2-750` light pipe at `KiCad (40.50, 79.00)` -> `D6.DOUT` (`RGB_DATA_5V_CHAIN`) -> `J5.8 (J_UI)` -> `UI J1.8 (J_MAIN)` -> **Unified UI PCB `D1..D4` (`SW5` MAIN `[1..4]`) -> `D5..D8` (`SW1` P1 `[5..8]`) -> `D9..D12` (`SW2` P2 `[9..12]`) -> `D13..D16` (`SW3` P3 `[13..16]`) -> `D17..D20` (`SW4` P4 `[17..20]`, `D20.DOUT = NC`)**.
   - Verified official `SK6812-EC20` & `WS2812B-B-V6` pinout: `1=VDD`, `2=DOUT`, `3=GND/VSS`, `4=DIN`.
-- **Top UI Expander & Encoders:**
+- **Unified UI Expander & 5 Push-Encoders:**
   - `U1` (`TCA9555PWR`, `C465732`, `A0=A1=A2=GND` -> 7-bit I2C address `0x20`; zero conflict with ES8388 @ `0x10`).
-  - `P00..P05` = `ENC0/ENC1 (A, B, SW)`, `P10..P15` = `ENC2/ENC3 (A, B, SW)`. Spare pins `P06, P07, P16, P17` tied to `GND` via `R1..R4 (10 kΩ)` to eliminate floating CMOS inputs and spurious `/INT` triggers.
-  - All 12 encoder signals have hardware RC debounce (`10 kΩ` pull-up `R5..R16` to `+3V3_DIG` + `10 nF` cap `C4..C15` to `GND`).
+  - Exact 15 active encoder bits locked to `fw-dev` (`#33`): `P0.0..P0.2` = `ENC0` (`SW5` MAIN), `P0.3..P0.5` = `ENC1` (`SW1` P1), `P0.6..P0.7, P1.0` = `ENC2` (`SW2` P2), `P1.1..P1.3` = `ENC3` (`SW3` P3), `P1.4..P1.6` = `ENC4` (`SW4` P4); spare `P1.7` (Pin 20) tied to `GND` via `R1 (10 kΩ)`.
+  - All 15 active encoder signals have hardware RC debounce (`10 kΩ` pull-up `R2..R16` to `+3V3_DIG` + `10 nF` cap `C4..C18` to `GND`).
 
 ---
 
-## 3. Verified Production BOM — Board 1 (Main PCB: 106 Parts, 105 PCBA + 1 DNP)
+## 3. Verified Production BOM — Board 1 (Main PCB: 106 Parts, 105 Top PCBA + 1 DNP)
 
 | References (Function) | Qty | Value | MPN | LCSC # | KiCad Footprint | Pop |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: |
@@ -107,7 +112,7 @@ The pedal electronics partition cleanly into two compact PCBs designed for singl
 | J1 (J_PWR) | 1 | `9V_DC_BAT_HDR` | `B5B-XH-A(LF)(SN)` | `C157991` | `Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical` | TH/PCBA |
 | J2 (J_USB) | 1 | `TYPE-C-31-M-12` | `TYPE-C-31-M-12` | `C165948` | `Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12` | SMT |
 | J3 (J_IN) | 1 | `IN_TRS_XH3` | `B3B-XH-A(LF)(SN)` | `C144394` | `Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical` | TH/PCBA |
-| J4 (J_LCD), J5 (J_UI) | 2 | `JST-PH 8p SMD` | `S8B-PH-SM4-TB(LF)(SN)` | `C265121` | `Connector_JST:JST_PH_S8B-PH-SM4-TB_1x08-1MP_P2.00mm_Horizontal` | SMT |
+| J4 (J_LCD -> UI J2), J5 (J_UI -> UI J1) | 2 | `JST-PH 8p SMD` | `S8B-PH-SM4-TB(LF)(SN)` | `C265121` | `Connector_JST:JST_PH_S8B-PH-SM4-TB_1x08-1MP_P2.00mm_Horizontal` | SMT |
 | J6 (J_SW) | 1 | `FOOTSWITCH_PH2` | `S2B-PH-SM4-TB(LF)(SN)` | `C295747` | `Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal` | SMT |
 | J7 (J_OUT) | 1 | `OUT_TS_XH2` | `B2B-XH-A(LF)(SN)` | `C158012` | `Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical` | TH/PCBA |
 | C1 (C_ANA1) | 1 | `220uF 25V` | `RVT1E221M0607` | `C2918361` | `Capacitor_SMD:CP_Elec_6.3x7.7` | SMT |
@@ -142,37 +147,38 @@ The pedal electronics partition cleanly into two compact PCBs designed for singl
 
 ---
 
-## 4. Verified Production BOM — Board 2 (Top UI PCB: 61 Parts, 56 SMT PCBA + 5 DNP TH)
+## 4. Verified Production BOM — Board 2 (Unified UI PCB: 82 Parts, 75 Top SMT PCBA + 7 DNP TH)
 
 | References (Function) | Qty | Value | MPN | LCSC # | KiCad Footprint | Pop |
 | :--- | :---: | :--- | :--- | :--- | :--- | :---: |
-| U1 (U_EXP) | 1 | `TCA9555PWR` | `TCA9555PWR` | `C465732` | `Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm` | SMT |
-| D1–D16 (LED_M1..P3_4 `[1..16]`) | 16 | `SK6812-EC20` | `SK6812-EC20` | `C2909058` | `LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm` | SMT |
-| C1 (C_UI_5V_BLK) | 1 | `47uF 16V` | `RVT1C470M0505` | `C72515` | `Capacitor_SMD:CP_Elec_5x5.4` | SMT |
-| C2, C3, C16–C23 | 10 | `100nF` | `CC0603KRX7R9BB104` | `C14663` | `Capacitor_SMD:C_0603_1608Metric` | SMT |
-| C4–C15 (RC Debounce) | 12 | `10nF` | `CL10B103KB8NNNC` | `C1589` | `Capacitor_SMD:C_0603_1608Metric` | SMT |
-| R1–R16 (4× Spare PD + 12× Enc PU) | 16 | `10k` | `0603WAF1002T5E` | `C25804` | `Resistor_SMD:R_0603_1608Metric` | SMT |
-| J1 (J_MAIN, B.Cu TH) | 1 | `B8B-PH-K-S` | `B8B-PH-K-S(LF)(SN)` | `DNP (JST B8B-PH-K-S B.Cu)` | `Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical` | **DNP** |
-| SW1 (ENC0 MAIN, Clicky) | 1 | `PEC11R-4220F-S0024` | `PEC11R-4220F-S0024` | `DNP (DigiKey Bourns)` | `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm`* | **DNP** |
-| SW2–SW4 (ENC1–3, Smooth) | 3 | `PEC11R-4020F-S0024` | `PEC11R-4020F-S0024` | `DNP (DigiKey Bourns)` | `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm`* | **DNP** |
+| U1 (U_EXP) | 1 | `TCA9555PWR` | `TCA9555PWR` | `C465732` | `Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm` | Top SMT |
+| Q1 (Q_LCD_BL) | 1 | `AO3400A` | `AO3400A` | `C20917` | `Package_TO_SOT_SMD:SOT-23` | Top SMT |
+| J3 (J_FPC, ER-TFT024-3 ZIF) | 1 | `FH12-50S-0.5SH(55)` | `FH12-50S-0.5SH(55)` | `C202116` | `Connector_FFC-FPC:Hirose_FH12-50S-0.5SH_1x50-1MP_P0.50mm_Horizontal` | Top SMT |
+| D1–D20 (LED_M1..P4_4 `[1..20]`) | 20 | `SK6812-EC20` | `SK6812-EC20` | `C2909058` | `LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm` | Top SMT |
+| C1 (C_UI_5V_BLK) | 1 | `47uF 16V` | `RVT1C470M0505` | `C72515` | `Capacitor_SMD:CP_Elec_5x5.4` | Top SMT |
+| C29 (C_LCD_BLK) | 1 | `10uF 25V` | `CL21A106KAYNNNE` | `C15850` | `Capacitor_SMD:C_0805_2012Metric` | Top SMT |
+| C2, C3, C19–C28, C30, C31 | 14 | `100nF` | `CC0603KRX7R9BB104` | `C14663` | `Capacitor_SMD:C_0603_1608Metric` | Top SMT |
+| C4–C18 (15× Enc RC Debounce) | 15 | `10nF` | `CL10B103KB8NNNC` | `C1589` | `Capacitor_SMD:C_0603_1608Metric` | Top SMT |
+| R1–R16 (1× Spare PD + 15× Enc PU) | 16 | `10k` | `0603WAF1002T5E` | `C25804` | `Resistor_SMD:R_0603_1608Metric` | Top SMT |
+| R17–R20 (4× LCD BL Cathode Ballast) | 4 | `100R` | `0603WAF1000T5E` | `C22775` | `Resistor_SMD:R_0603_1608Metric` | Top SMT |
+| R21 (LCD BL Gate PD) | 1 | `100k` | `0603WAF1003T5E` | `C25803` | `Resistor_SMD:R_0603_1608Metric` | Top SMT |
+| J1 (J_MAIN), J2 (J_LCD) [B.Cu TH] | 2 | `B8B-PH-K-S` | `B8B-PH-K-S(LF)(SN)` | `DNP (JST B8B-PH-K-S B.Cu)` | `Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical` | **DNP** |
+| SW1–SW4 (ENC1–4, Smooth) | 4 | `PEC11R-4020F-S0024` | `PEC11R-4020F-S0024` | `DNP (DigiKey Bourns)` | `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm`* | **DNP** |
+| SW5 (ENC0 MAIN, Clicky) | 1 | `PEC11R-4220F-S0024` | `PEC11R-4220F-S0024` | `DNP (DigiKey Bourns)` | `Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm`* | **DNP** |
 
-*\*PCB Layout Note: Adjust Bourns `PEC11R` mounting-tab holes to exact `ΔX = ±7.00 mm` (`CAD/pcb_mechanical_interface.json` §ui_board.encoders) while preserving identical pad names `A, C, B, S1, S2, MP`.*
+*\*PCB Layout Note: Bourns `PEC11R` mounting-tab holes use exact `ΔX = ±7.00 mm` (`CAD/pcb_mechanical_interface.json` §ui_board.encoders) while preserving identical pad names `A, C, B, S1, S2, MP`.*
 
 ---
 
-## 5. PCB Layout & Manufacturing Directives (For `pcb-layout-engineer`)
+## 5. PCB Layout & Manufacturing Directives
 
-1. **Main PCB 4-Layer Stackup (`JLC04161H-7628`, `1.60 mm`):**
-   - `L1 (F.Cu)`: All SMD parts (single-sided JLCPCB PCBA), signal routing, guarded high-Z analog traces.
-   - `L2 (In1.Cu)`: **Solid unbroken GND plane** — ZERO slots/splits! Partition analog (`U5`, `J3`, `J7`, `C26–C34`) in the toe/left-right quiet zone and digital/buck (`U1`, `L1`, `U4`, `J2`) in the heel zone so return currents naturally separate.
-   - `L3 (In2.Cu)`: Power pours (`+9V_IN`, `+9V_ANALOG`, `+5V_BUCK`, `+5V_BUS`, `+5V_LED`, `+3V3_DIG`, `+3V3_CODEC`).
-   - `L4 (B.Cu)`: `0.00 mm` component height cap (NO parts on `B.Cu`!), minimal short jumper traces + GND pour + via stitching (`1.5–2.0 mm` pitch around perimeter and `U6` GND pads).
-2. **Height Caps (`CAD/pcb_mechanical_interface.json`):**
-   - Under `ui-board` (`Y_kb ≤ 28.50 mm`): **`≤ 6.20 mm`**! Place `C1` (`7.7 mm`) and `C13` (`7.7 mm`) strictly in mid-corridors or toe (`Y_kb > 28.50 mm`, cap `8.50 mm`). Keep `L1` (`4.5 mm`) and `C3` (`5.4 mm`) anywhere.
-   - Keep `±4.20 mm` around `D6 (LED_ACT)` at `(40.50, 79.00)` clear of tall parts for the opaque PA12 light hood.
-3. **Critical Trace Placement:**
-   - `U3 (USBLC6-2SC6)` directly behind `J2 (TYPE-C-31-M-12)`; `USB_DP`/`USB_DM` routed as tight `90 Ω` differential pair (`0.22 mm` width / `0.15 mm` gap on `JLC04161H-7628`).
-   - `R16 (1.0 kΩ)` placed **within 3 mm** of `U6` Pin 6 (`ESP_IO0`) to keep `33.87 MHz` MCLK stub tiny.
-   - `U1 (LMR51430XF)` hot loop (`C5/C6/C7` -> `U1.VIN/GND`, `U1.SW` -> `L1` -> `C10/C11`) minimized with wide polygons; `U1.FB` routed away from `L1` magnetic field.
-   - `D6 (LED_ACT)` & `D1..D16 (SK6812-EC20)`: verify pin-1 chamfer orientation in JLCPCB CPL preview (`SK6812-EC20` Top View: `1=VDD, 2=DOUT, 3=GND, 4=DIN`, rotated 180° relative to KiCad `LED_WS2812B-2020` pad 1!).
-   - **UI PCB Cosmetics:** Matte Black solder mask with **white silkscreen fill/rings inside each encoder LED chamber** (boosts diffused halo brightness by +35% per `docs/RGB_OPTICS_SPEC.md`).
+1. **Main PCB 4-Layer Stackup (`JLC04161H-7628`, `1.60 mm`, Single-Sided Top PCBA):**
+   - `L1 (F.Cu)`: All 105 populated parts on Top (zero `B.Cu` components), signal routing, guarded high-Z analog traces.
+   - `L2 (In1.Cu)`: **Solid unbroken GND plane** — ZERO slots/splits!
+   - `L3 (In2.Cu)`: Partitioned power pours (`+9V_ANALOG`, `+5V_BUS`, `+5V_LED`, `+3V3_DIG`, `+3V3_CODEC`).
+   - `L4 (B.Cu)`: `0.00 mm` component height cap (NO parts on `B.Cu`!), minimal short jumper traces + GND pour.
+2. **Unified UI PCB 2-Layer Stackup (`1.60 mm` Matte Black + White Silkscreen, 100% Single-Sided Top PCBA):**
+   - **75 Top SMT placements, 0 Bottom SMT placements** (`U1` and `C1` sit inside the `8.0 mm` open left ceiling bay between `SW1` and `SW5`; `J3`, `Q1`, `R17..R21`, and `C29..C31` sit inside the `4.85 mm` central open bay of `lcd-clamp.stl`).
+   - White reflective silkscreen rings (`r = 8.4, 8.8, 9.2 mm`) inside all **5** encoder optical chambers (`SW1..SW5`) boost diffused halo brightness by +35%.
+   - `J3` (`Hirose FH12-50S-0.5SH(55)`, `C202116`) placed at `rot = +90°` (`0.0°` EasyEDA CPL offset), body centered at `(63.50, 48.00)` with cable mouth facing `+X_kb` / `+Z_cad` RIGHT and `ER-TFT024-3` Pin 1 (`LEDA`) at `Y_kb = 35.75 mm` (Heel-Top) < Pin 50 (`GND`) at `Y_kb = 60.25 mm` (Toe-Bottom).
+   - `D1..D20` (`SK6812-EC20`) CPL rotation offset = `180.0°` relative to KiCad `LED_WS2812B-2020`.

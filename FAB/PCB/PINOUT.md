@@ -1,6 +1,6 @@
-# Scentless Apprentice — Connector Pinouts, Wire Harnesses & IC Maps
+# Scentless Apprentice — Connector Pinouts, Wire Harnesses & IC Maps (V2)
 
-Quick-reference bench guide for PCB layout, cable crimping, enclosure wiring, and firmware debugging. Every pin matches `FAB/PCB/main/scentless-apprentice-main.net`, `FAB/PCB/ui/scentless-apprentice-ui.net`, `CAD/pcb_mechanical_interface.json`, and `firmware/include/board_config.h` **100%**.
+Quick-reference bench guide for PCB layout, cable crimping, enclosure wiring, and firmware debugging. Every pin matches `FAB/PCB/main/scentless-apprentice-main.net`, `FAB/PCB/ui/scentless-apprentice-ui.net`, `CAD/pcb_mechanical_interface.json` (v3.0), and `firmware/include/board_config.h` (v2.0) **100%**.
 
 ---
 
@@ -18,7 +18,7 @@ Quick-reference bench guide for PCB layout, cable crimping, enclosure wiring, an
 | **5** | `BAT_NEG` | 9 V Battery Snap **Black (`-`)** | **ISOLATED FROM PCB GND!** Routed on PCB solely to `J3` Pin 2 (`IN_RING`) |
 
 ### `J3` (`J_IN`) — 1/4" TRS Input Jack (`JST B3B-XH-A`, 2.50 mm, `C144394`)
-*Main PCB locked location: `KiCad (76.00, 73.50) mm` (Toe-Right beside Input TRS jack).*
+*Main PCB locked location: `KiCad (75.75, 66.80) mm` (Right corridor beside Input TRS jack).*
 
 | Pin | Net Name | Jack Lug | Notes |
 | :-: | :--- | :--- | :--- |
@@ -27,7 +27,7 @@ Quick-reference bench guide for PCB layout, cable crimping, enclosure wiring, an
 | **3** | `GND` | Input TRS **Sleeve** | Chassis & analog ground reference |
 
 ### `J7` (`J_OUT`) — 1/4" TS Output Jack (`JST B2B-XH-A`, 2.50 mm, `C158012`)
-*Main PCB locked location: `KiCad (5.00, 73.50) mm` (Toe-Left beside Output TS jack).*
+*Main PCB locked location: `KiCad (5.25, 67.40) mm` (Left corridor beside Output TS jack).*
 
 | Pin | Net Name | Jack Lug | Notes |
 | :-: | :--- | :--- | :--- |
@@ -35,34 +35,34 @@ Quick-reference bench guide for PCB layout, cable crimping, enclosure wiring, an
 | **2** | `GND` | Output TS **Sleeve** | Output ground return |
 
 ### `J6` (`J_SW`) — Momentary Footswitch (`JST S2B-PH-SM4-TB`, 2.00 mm, `C295747`)
-*Main PCB locked location: `KiCad (27.50, 79.00) mm` (Toe-Left, 18 mm from Lehle/LMS switch).*
+*Main PCB locked location: `KiCad (27.50, 76.50) mm` (Toe-Left, 18 mm from Lehle/LMS switch).*
 
 | Pin | Net Name | Destination | Notes |
 | :-: | :--- | :--- | :--- |
 | **1** | `Net-(J6-Pin_1)` | Footswitch Lug 1 | `1 kΩ` series (`R40`) -> `FS_SW` (`GPIO19` w/ `10 kΩ` PU + `100 nF` debounce) |
 | **2** | `GND` | Footswitch Lug 2 | Active-LOW momentary press (`MP` tabs also tied to `GND`) |
 
-### `J4` (`J_LCD`) — Waveshare 2.4" ILI9341 LCD (`JST S8B-PH-SM4-TB`, 2.00 mm, `C265121`)
-*Main PCB locked location: `KiCad (5.25, 51.50) mm` (directly beneath Waveshare `18366` PH2.0 cable exit — **exact 1:1 pinout**, plug Waveshare's included 8-pin PH2.0 cable straight in!).*
+### `J4` (`J_LCD`, Main) ↔ `J2` (`J_LCD`, Unified UI) — Inter-Board 8-Pin LCD SPI & Backlight Cable
+*Straight 1:1 8-pin PH2.0 jumper: Main `S8B-PH-SM4-TB` (`KiCad (5.25, 52.50)` on `F.Cu`, `C265121`) ↔ UI `B8B-PH-K-S` / `S8B-PH-K-S` (`KiCad (40.00, 24.00)` hand-soldered on `B.Cu` facing down). Feeds the `BuyDisplay ER-TFT024-3` via UI `J3` (`J_FPC`) and `Q1` (`AO3400A`).*
 
-| Pin | Waveshare `18366` Pin | Main Net | ESP32-A1S GPIO / Pin | Notes |
+| Pin | Main `J4` Net | UI `J2` Net | ESP32-A1S GPIO / Pin | Notes |
 | :-: | :--- | :--- | :--- | :--- |
-| **1** | `VCC` | `+3V3_DIG` | — | 3.3 V logic & LCD power |
-| **2** | `GND` | `GND` | — | Ground (`MP` tabs also `GND`) |
-| **3** | `DIN` (MOSI) | `LCD_MOSI` | `GPIO13` (Pin 9) | HSPI MOSI (`40 MHz`) |
-| **4** | `CLK` (SCK) | `LCD_SCK` | `GPIO14` (Pin 7) | HSPI SCK |
-| **5** | `CS` | `LCD_CS` | `GPIO15` (Pin 10) | `10 kΩ` PU (`R38`) keeps `MTDO` HIGH at boot |
-| **6** | `DC` | `LCD_DC` | `GPIO21` (Pin 34) | Data/Command select |
-| **7** | `RST` | `LCD_RST` | `GPIO22` (Pin 33) | Hardware LCD reset |
-| **8** | `BL` | `LCD_BL_OUT` | `GPIO4` (Pin 12) via `Q4/Q5` | Active-HIGH 20 kHz PWM; `10 kΩ` PD (`R31`) = dark at boot |
+| **1** | `+3V3_DIG` | `+3V3_DIG` | — | 3.3 V logic & LCD `VDDI/VCI` (`J3` Pins 7–9, 35, 40–42) |
+| **2** | `GND` | `GND` | — | Ground (`MP` tabs on `J4` also `GND`) |
+| **3** | `LCD_MOSI` | `LCD_MOSI` | `GPIO13` (Pin 9) | HSPI MOSI (`40 MHz`) -> `J3` Pin 34 (`SDI`) |
+| **4** | `LCD_SCK` | `LCD_SCK` | `GPIO14` (Pin 7) | HSPI SCK -> `J3` Pin 37 (`D/C(SCL)`) |
+| **5** | `LCD_CS` | `LCD_CS` | `GPIO15` (Pin 10) | `10 kΩ` PU (`R38`) keeps `MTDO` HIGH at boot -> `J3` Pin 38 (`CSX`) |
+| **6** | `LCD_DC` | `LCD_DC` | `GPIO21` (Pin 34) | Data/Command select -> `J3` Pin 36 (`WR(D/C)`) |
+| **7** | `LCD_RST` | `LCD_RST` | `GPIO22` (Pin 33) | Hardware LCD reset -> `J3` Pin 10 (`RESET`) |
+| **8** | `LCD_BL_OUT` | `LCD_BL_OUT` | `GPIO4` (Pin 12) via `Q4/Q5` | Active-HIGH 20 kHz PWM (`0–3.3 V`) -> UI `Q1` (`AO3400A`) gate (`R21 = 100 kΩ` PD) |
 
-### `J5` (`J_UI`, Main) ↔ `J1` (`J_MAIN`, Top UI) — Inter-Board 8-Pin JST-PH Cable
-*Straight 1:1 8-pin PH2.0 jumper (~15–25 mm): Main `S8B-PH-SM4-TB` (`KiCad (6.50, 21.00)` on `F.Cu`) ↔ UI `B8B-PH-K-S` (`KiCad (7.00, 21.50)` hand-soldered on `B.Cu` facing down).*
+### `J5` (`J_UI`, Main) ↔ `J1` (`J_MAIN`, Unified UI) — Inter-Board 8-Pin UI Bus Cable
+*Straight 1:1 8-pin PH2.0 jumper: Main `S8B-PH-SM4-TB` (`KiCad (6.50, 22.80)` on `F.Cu`, `C265121`) ↔ UI `B8B-PH-K-S` / `S8B-PH-K-S` (`KiCad (19.00, 24.00)` hand-soldered on `B.Cu` facing down).*
 
 | Pin | Main `J5` Net | UI `J1` Net | Direction | Function |
 | :-: | :--- | :--- | :---: | :--- |
-| **1** | `+5V_LED` | `+5V_LED` | Main → UI | Filtered 5 V RGB power (behind `FB1` + `470 µF`; `47 µF` local on UI) |
-| **2** | `+3V3_DIG` | `+3V3_DIG` | Main → UI | 3.3 V digital power for `TCA9555PWR` & encoder pull-ups |
+| **1** | `+5V_LED` | `+5V_LED` | Main → UI | Filtered 5 V RGB + LCD Backlight Anode power (`47 µF` `C1` local on UI `F.Cu`) |
+| **2** | `+3V3_DIG` | `+3V3_DIG` | Main → UI | 3.3 V digital power for `TCA9555PWR` & 15× encoder pull-ups |
 | **3** | `GND` | `GND` | Shared | Power/LED ground return (1 of 2) |
 | **4** | `GND` | `GND` | Shared | Signal/I2C ground return (2 of 2) |
 | **5** | `I2C_SDA` | `I2C_SDA` | Bidir | Shared I2C Data (`GPIO18`, `4.7 kΩ` PU `R35` on Main) |
@@ -71,14 +71,42 @@ Quick-reference bench guide for PCB layout, cable crimping, enclosure wiring, an
 | **8** | `RGB_DATA_5V_CHAIN` | `RGB_DATA_5V_CHAIN` | Main → UI | **5 V `DOUT` from Main `D6 (LED_ACT [0])`** → UI `D1 (LED_M1 [1]) DIN` |
 
 ### `J2` (`J_USB`) — USB-C Port (`HRO TYPE-C-31-M-12`, `C165948`)
-*Main PCB locked location: `KiCad (22.50, 1.88) mm` (`1.80 mm` mouth overhang at Heel back wall).*
+*Main PCB locked location: `KiCad (22.50, 2.20) mm` (Heel back wall).*
 - `A4/B4/A9/B9` = `VBUS_5V` (OR'd via `D4` `SS34` into `+5V_BUS`)
 - `A5 (CC1)` -> `R9 (5.1 kΩ 1%)` -> `GND`; `B5 (CC2)` -> `R10 (5.1 kΩ 1%)` -> `GND` (independent!)
 - `A6+B6 (D+)` & `A7+B7 (D-)` -> `U3 (USBLC6-2SC6)` -> `U4 (CH340C)` (`3.3 V` mode, `V3+VCC = +3V3_DIG`) -> `220 Ω` (`R11/R12`) -> `ESP_RXD0`/`ESP_TXD0` + auto-flash `Q2/Q3` (`R16 = 1 kΩ` MCLK isolator on `IO0`).
 
 ---
 
-## 2. ESP32-A1S (V2.3 ES8388) 38-Pin Summary (`U6`, DNP)
+## 2. Unified UI PCB — `J3` (`J_FPC`) 50-Pin `ER-TFT024-3` FPC ZIF Contract
+
+**Part:** `Hirose FH12-50S-0.5SH(55)` (LCSC `C202116`, `0.50 mm` pitch bottom-contact ZIF, `F.Cu` SMT).  
+**Location & Orientation:** Body centered at `UI KiCad (63.50, 48.00) mm` (`rot = +90.0°`, JLCPCB CPL offset `0.0°`), cable mouth facing **`+X_kb` / `+Z_cad` RIGHT** (`MP.x = 63.30 > Pad1.x = 60.05`) to accept the 180°-folded `ER-TFT024-3` FPC coming under the `+41.28 mm` glass edge (gold conductors facing down onto `F.Cu` bottom contacts).  
+**Verified Pin-1 Mapping (`ER-TFT024-3` Page 6):** Pin 1 (`LEDA`) lands at **`Y_kb = 35.75 mm`** (Heel-Top, `+X_cad = +15.75 mm`) and Pin 50 (`GND`) lands at **`Y_kb = 60.25 mm`** (Toe-Bottom, `-X_cad = -8.75 mm`).
+
+| `J3` Pin(s) | `ER-TFT024-3` Name | UI PCB Net | Function / Notes (4-Wire 8-Bit SPI Mode II) |
+| :---: | :--- | :--- | :--- |
+| **1** | `LEDA` | `+5V_LED` | Backlight common anode (`+5 V`, 4 parallel LEDs, `V_f = 3.2 V`) |
+| **2, 3, 4, 5** | `LED1K..LED4K` | `LCD_LED1K..4K` | Each via `100 Ω` 0603 (`R17..R20`, `C22775`, `18 mA/ch = 72 mA` total) -> `LCD_BL_K` (`Q1` `AO3400A` `C20917` Drain; Source=`GND`; Gate=`LCD_BL_OUT` w/ `R21 = 100 kΩ` PD) |
+| **6** | `IM0` | `GND` | Interface Mode bit 0 = LOW |
+| **7, 8, 9** | `IM1, IM2, IM3` | `+3V3_DIG` | Interface Mode bits 1–3 = HIGH (`IM[3:0] = 1110` -> 4-Wire 8-Bit SPI II) |
+| **10** | `RESET` | `LCD_RST` | Active-LOW hardware reset from `J2.Pin7` (`GPIO22`) |
+| **11–14** | `VSYNC, HSYNC, DOTCLK, DE` | `GND` | Unused RGB interface pins tied to `GND` |
+| **15–32** | `DB17..DB0` | `GND` | Unused 18-bit parallel bus tied to `GND` |
+| **33** | `SDO` | **NC** | Write-only SPI; no-connect flag |
+| **34** | `SDI` | `LCD_MOSI` | HSPI MOSI from `J2.Pin3` (`GPIO13`) |
+| **35** | `RD` | `+3V3_DIG` | **MUST be tied HIGH** in 4-wire SPI mode |
+| **36** | `WR(D/C)` | `LCD_DC` | Data/Command select from `J2.Pin6` (`GPIO21`) |
+| **37** | `D/C(SCL)` | `LCD_SCK` | HSPI Clock from `J2.Pin4` (`GPIO14`) |
+| **38** | `CSX` | `LCD_CS` | Active-LOW Chip Select from `J2.Pin5` (`GPIO15`) |
+| **39** | `TE` | **NC** | Tearing effect unused |
+| **40, 41, 42** | `VDDI, VDDI, VCI` | `+3V3_DIG` | Logic/analog 3.3 V supply + local `C29 (10 µF 0805)` + `C30, C31 (2× 100 nF 0603)` |
+| **43, 48–50, MP** | `GND`, `MP` | `GND` | Ground & mechanical retention tabs |
+| **44–47** | `XR, YD, XL, YU` | **NC** | Resistive touch unused (no-touch panel) |
+
+---
+
+## 3. ESP32-A1S (V2.3 ES8388) 38-Pin Summary (`U6`, Main PCB DNP)
 
 | Pin | Name | Net | Pin | Name | Net |
 | :-: | :--- | :--- | :-: | :--- | :--- |
@@ -104,27 +132,30 @@ Quick-reference bench guide for PCB layout, cable crimping, enclosure wiring, an
 
 ---
 
-## 3. Top UI `TCA9555PWR` (`U1`, 7-Bit I2C `0x20`) Bit Map
+## 4. Unified UI `TCA9555PWR` (`U1`, `C465732`, 7-Bit I2C `0x20`) 16-Bit Map
+
+*Locked bit-for-bit to `firmware/include/board_config.h` (v2.0, `NUM_ENCODERS = 5`). All 15 active lines have `10 kΩ` PU (`R2..R16`, `C25804`) to `+3V3_DIG` + `10 nF` debounce (`C4..C18`, `C1589`) to `GND`.*
 
 | Port / Bit | Pin | Signal | Hardware Control | Port / Bit | Pin | Signal | Hardware Control |
 | :--- | :-: | :--- | :--- | :--- | :-: | :--- | :--- |
-| `P0.0` | 4 | `ENC0_A` | `SW1` (Main Clicky) Quad A | `P1.0` | 13 | `ENC2_A` | `SW3` (Param 2 Smooth) Quad A |
-| `P0.1` | 5 | `ENC0_B` | `SW1` (Main Clicky) Quad B | `P1.1` | 14 | `ENC2_B` | `SW3` (Param 2 Smooth) Quad B |
-| `P0.2` | 6 | `ENC0_SW` | `SW1` (Main Clicky) Push SW | `P1.2` | 15 | `ENC2_SW` | `SW3` (Param 2 Smooth) Push SW |
-| `P0.3` | 7 | `ENC1_A` | `SW2` (Param 1 Smooth) Quad A | `P1.3` | 16 | `ENC3_A` | `SW4` (Param 3 Smooth) Quad A |
-| `P0.4` | 8 | `ENC1_B` | `SW2` (Param 1 Smooth) Quad B | `P1.4` | 17 | `ENC3_B` | `SW4` (Param 3 Smooth) Quad B |
-| `P0.5` | 9 | `ENC1_SW` | `SW2` (Param 1 Smooth) Push SW | `P1.5` | 18 | `ENC3_SW` | `SW4` (Param 3 Smooth) Push SW |
-| `P0.6` | 10 | `R1 (10k)` | Tied to `GND` (spare) | `P1.6` | 19 | `R3 (10k)` | Tied to `GND` (spare) |
-| `P0.7` | 11 | `R2 (10k)` | Tied to `GND` (spare) | `P1.7` | 20 | `R4 (10k)` | Tied to `GND` (spare) |
+| `P0.0` (Bit 0) | 4 | `ENC0_A` | `SW5` (MAIN Clicky, left of LCD) Quad A | `P1.0` (Bit 8) | 13 | `ENC2_SW` | `SW2` (Param 2 Smooth) Push SW |
+| `P0.1` (Bit 1) | 5 | `ENC0_B` | `SW5` (MAIN Clicky, left of LCD) Quad B | `P1.1` (Bit 9) | 14 | `ENC3_A` | `SW3` (Param 3 Smooth) Quad A |
+| `P0.2` (Bit 2) | 6 | `ENC0_SW` | `SW5` (MAIN Clicky, left of LCD) Push SW | `P1.2` (Bit 10) | 15 | `ENC3_B` | `SW3` (Param 3 Smooth) Quad B |
+| `P0.3` (Bit 3) | 7 | `ENC1_A` | `SW1` (Param 1 Smooth) Quad A | `P1.3` (Bit 11) | 16 | `ENC3_SW` | `SW3` (Param 3 Smooth) Push SW |
+| `P0.4` (Bit 4) | 8 | `ENC1_B` | `SW1` (Param 1 Smooth) Quad B | `P1.4` (Bit 12) | 17 | `ENC4_A` | `SW4` (Param 4 Smooth) Quad A |
+| `P0.5` (Bit 5) | 9 | `ENC1_SW` | `SW1` (Param 1 Smooth) Push SW | `P1.5` (Bit 13) | 18 | `ENC4_B` | `SW4` (Param 4 Smooth) Quad B |
+| `P0.6` (Bit 6) | 10 | `ENC2_A` | `SW2` (Param 2 Smooth) Quad A | `P1.6` (Bit 14) | 19 | `ENC4_SW` | `SW4` (Param 4 Smooth) Push SW |
+| `P0.7` (Bit 7) | 11 | `ENC2_B` | `SW2` (Param 2 Smooth) Quad B | `P1.7` (Bit 15) | 20 | `R1 (10k)` | Spare tied to `GND` via `R1` |
 
 ---
 
-## 4. Unified 17-LED Addressable RGB Index Map (`GPIO2`, 800 kbps GRB)
+## 5. Unified 21-LED Addressable RGB Index Map (`GPIO2`, 800 kbps GRB)
 
 | Firmware Index | PCB & Ref | Functional Name | Part (LCSC) | Optical Role |
 | :---: | :--- | :--- | :--- | :--- |
 | **`0`** | Main `D6` | `LED_ACT` | `WS2812B-B-V6` (`C52941391`) | Super-bright Activated Status under `Bivar PLP5-2-750` pipe (toe center) |
-| **`1..4`** | UI `D1..D4` | `LED_M1..M4` | `SK6812-EC20` (`C2909058`) | `SW1` (`ENC0` Main Selector) Halo Ring — tracks **Effect Category Color** |
-| **`5..8`** | UI `D5..D8` | `LED_P1_1..4` | `SK6812-EC20` (`C2909058`) | `SW2` (`ENC1` Param 1) Halo Ring — tracks **Active Knob Bank Color** |
-| **`9..12`** | UI `D9..D12` | `LED_P2_1..4` | `SK6812-EC20` (`C2909058`) | `SW3` (`ENC2` Param 2) Halo Ring — tracks **Active Knob Bank Color** |
-| **`13..16`** | UI `D13..D16` | `LED_P3_1..4` | `SK6812-EC20` (`C2909058`) | `SW4` (`ENC3` Param 3) Halo Ring — tracks **Active Knob Bank Color** (`D16.DOUT = NC`) |
+| **`1..4`** | UI `D1..D4` | `LED_M1..M4` | `SK6812-EC20` (`C2909058`) | `SW5` (`ENC0` MAIN, left of LCD) Halo Ring — tracks **Effect Category Color** |
+| **`5..8`** | UI `D5..D8` | `LED_P1_1..4` | `SK6812-EC20` (`C2909058`) | `SW1` (`ENC1` Param 1) Halo Ring — tracks **Active Knob Bank Color** |
+| **`9..12`** | UI `D9..D12` | `LED_P2_1..4` | `SK6812-EC20` (`C2909058`) | `SW2` (`ENC2` Param 2) Halo Ring — tracks **Active Knob Bank Color** |
+| **`13..16`** | UI `D13..D16` | `LED_P3_1..4` | `SK6812-EC20` (`C2909058`) | `SW3` (`ENC3` Param 3) Halo Ring — tracks **Active Knob Bank Color** |
+| **`17..20`** | UI `D17..D20` | `LED_P4_1..4` | `SK6812-EC20` (`C2909058`) | `SW4` (`ENC4` Param 4) Halo Ring — tracks **Active Knob Bank Color** (`D20.DOUT = NC`) |

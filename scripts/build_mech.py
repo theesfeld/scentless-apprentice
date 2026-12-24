@@ -2,13 +2,15 @@
 """Scentless Apprentice — Master Mechanical, Tayda 1590BB CNC/UV & 3D-Chassis CAD Builder.
 
 Single source of truth for:
-  - Right-side-up Standard Tayda 1590BB (A-5164, matte black sand texture)
-  - 2-Board SMT Stack (Main Audio/DSP/Power/USB-C PCB + Top UI/RGB/Encoder PCB)
-  - Drop-in Anti-Rattle 3D-Printed PA12-HP/PETG Chassis + Rear LCD Clamp
-  - 8001 Clear SLA 4-Leg Optical Collectors + 360° V-Prism Frosted Halo Rings
+  - Right-side-up Standard Tayda 1590BB (A-5880, matte black sand texture)
+  - 2-Board SMT Stack (Main Audio/DSP/Power/USB-C PCB + Unified Front-Panel UI/LCD/RGB PCB)
+  - 5 Identical-Size Push-Encoders (4x Smooth Param top row + 1x Clicky Master left of LCD)
+  - Compact Bare-Glass 2.4" ILI9341 TFT (BuyDisplay ER-TFT024-3) + 180° Folded 50-pin FPC -> Hirose ZIF
+  - Drop-in Anti-Rattle 3D-Printed PA12-HP/PETG Chassis + Rear LCD Cradle/Clamp
+  - 8001 Clear SLA 4-Leg Optical Collectors + 360° V-Prism Frosted Halo Rings (1 unified size x5!)
   - Full 3D AABB + Manifold Mesh Collision Verification (HITS == 0)
   - Tayda CNC Drill Package (holes.csv, 1590BB-top.dxf, 1590BB-walls.dxf, 1590BB-drill.pdf)
-  - Tayda UV Printing V2 Vector Artwork PDF (1590BB-uv-artwork.pdf: CMYK + RDG_WHITE OCG layers)
+  - Tayda UV Printing V2 Vector Artwork PDF (1590BB-uv-artwork.pdf + per-side PDFs: CMYK + RDG_WHITE OCG)
   - Machine-readable CAD/layout.json & CAD/pcb_mechanical_interface.json
 
 Canonical Coordinate Frame (Millimeters, Right-Handed Y-Up):
@@ -58,7 +60,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CAD_DIR = ROOT / "CAD"
 FAB3_DIR = ROOT / "FAB" / "3D"
 
-# --- Standard Tayda 1590BB (A-5164, right-side up) ---
+# --- Standard Tayda 1590BB (A-5880 Matte Black Sand Texture, right-side up) ---
 OUT_X_RIM = 59.75      # 119.50 mm outer length at open rim (Y = -30.00)
 OUT_Z_RIM = 47.00      #  94.00 mm outer width  at open rim (Y = -30.00)
 OUT_X_TOP = 58.45      # 116.90 mm outer length at top face (Y =   0.00)
@@ -91,107 +93,102 @@ BOSS_CENTERS = (
 BOSS_R = 5.50          # Ø11.0 mm conservative boss keep-out radius
 SCREW_R = 2.00         # 6-32 shank radius (3.5 mm OD)
 
-# Powder-coat drill oversize rule (Tayda A-5164 mandatory +0.40 mm)
+# Powder-coat drill oversize rule (Tayda A-5880 mandatory +0.40 mm)
 COAT_ALLOW = 0.40
 
-# --- Top Face (Side A) Encoders & RGB Optical Collars ---
-ENC_X = 40.00
+# --- Top Face (Side A) 5 Identical-Size Encoders & Unified RGB Optical Collars ---
+# 4x Smooth Live Parameter Knobs across TOP row (X_cad = +40.00 mm, 20.00 mm pitch)
+# 1x Identical-Size Clicky Master Knob (ENC0 / MAIN) cleanly to the LEFT of the 2.4" LCD (X = +3.50, Z = -31.00)
+ENC_TOP_X = 40.00
+ENC_MASTER_X = 3.50
+ENC_MASTER_Z = -31.00
+
+_ENC_COMMON = {
+    "knob": "LMS The Pantherkill (14.9mm Matte Black)",
+    "bushing_drill_precoat": 7.60,
+    "bushing_finished": 7.20,
+    "opt_radius": 7.90,
+    "opt_xy_offset": 5.59,        # 7.90 / sqrt(2) = 5.586 -> 5.59
+    "opt_drill_precoat": 3.20,    # >= 3.00 Tayda min; ~2.80 post-coat
+    "opt_post_d": 2.60,
+    "led_dx": 7.80,
+    "led_dz": 6.50,
+    "halo_od": 18.20,
+    "halo_id": 12.80,
+    "knob_od": 14.90,
+    "knob_h": 12.70,
+    "baffle_r": 9.70,
+}
+
 ENC_SPECS = [
     {
-        "id": "ENC0",
-        "name": "MAIN",
-        "role": "Main Menu / Category & Pedal Selector (24-Detent Clicky + Push)",
-        "mpn": "PEC11R-4220F-S0024",
-        "knob": "LMS The Void (20.0mm Matte Black, No Indicator)",
-        "x": ENC_X,
-        "z": -29.50,
-        "bushing_drill_precoat": 7.60,
-        "bushing_finished": 7.20,
-        "opt_radius": 10.40,
-        "opt_xy_offset": 7.35,        # 10.40 / sqrt(2) = 7.354 -> 7.35
-        "opt_drill_precoat": 3.40,    # >= 3.00 Tayda min; ~3.00 post-coat
-        "opt_post_d": 2.80,
-        "led_dx": 7.80,
-        "led_dz": 7.35,
-        "halo_od": 23.20,
-        "halo_id": 14.00,
-        "knob_od": 20.00,
-        "knob_h": 12.50,
-        "baffle_r": 12.20,
-        "led_indices": [1, 2, 3, 4],
-    },
-    {
         "id": "ENC1",
+        "pcb_ref": "SW1",
+        "drill_ref": "H3",
         "name": "PARAM 1",
-        "role": "Parameter 1 Smooth Push-Encoder (Banks 1-3)",
+        "uv_label": "P1",
+        "role": "Parameter 1 Smooth Push-Encoder (Live Parameter Row)",
         "mpn": "PEC11R-4020F-S0024",
-        "knob": "LMS The Pantherkill (14.9mm Matte Black)",
-        "x": ENC_X,
-        "z": -7.00,
-        "bushing_drill_precoat": 7.60,
-        "bushing_finished": 7.20,
-        "opt_radius": 7.90,
-        "opt_xy_offset": 5.59,        # 7.90 / sqrt(2) = 5.586 -> 5.59
-        "opt_drill_precoat": 3.20,    # >= 3.00 Tayda min; ~2.80 post-coat
-        "opt_post_d": 2.60,
-        "led_dx": 7.80,
-        "led_dz": 6.50,
-        "halo_od": 18.20,
-        "halo_id": 12.80,
-        "knob_od": 14.90,
-        "knob_h": 12.70,
-        "baffle_r": 9.70,
+        "x": ENC_TOP_X,
+        "z": -30.00,
         "led_indices": [5, 6, 7, 8],
+        **_ENC_COMMON,
     },
     {
         "id": "ENC2",
+        "pcb_ref": "SW2",
+        "drill_ref": "H4",
         "name": "PARAM 2",
-        "role": "Parameter 2 Smooth Push-Encoder (Banks 1-3)",
+        "uv_label": "P2",
+        "role": "Parameter 2 Smooth Push-Encoder (Live Parameter Row)",
         "mpn": "PEC11R-4020F-S0024",
-        "knob": "LMS The Pantherkill (14.9mm Matte Black)",
-        "x": ENC_X,
-        "z": +12.50,
-        "bushing_drill_precoat": 7.60,
-        "bushing_finished": 7.20,
-        "opt_radius": 7.90,
-        "opt_xy_offset": 5.59,
-        "opt_drill_precoat": 3.20,
-        "opt_post_d": 2.60,
-        "led_dx": 7.80,
-        "led_dz": 6.50,
-        "halo_od": 18.20,
-        "halo_id": 12.80,
-        "knob_od": 14.90,
-        "knob_h": 12.70,
-        "baffle_r": 9.70,
+        "x": ENC_TOP_X,
+        "z": -10.00,
         "led_indices": [9, 10, 11, 12],
+        **_ENC_COMMON,
     },
     {
         "id": "ENC3",
+        "pcb_ref": "SW3",
+        "drill_ref": "H5",
         "name": "PARAM 3",
-        "role": "Parameter 3 Smooth Push-Encoder (Banks 1-3)",
+        "uv_label": "P3",
+        "role": "Parameter 3 Smooth Push-Encoder (Live Parameter Row)",
         "mpn": "PEC11R-4020F-S0024",
-        "knob": "LMS The Pantherkill (14.9mm Matte Black)",
-        "x": ENC_X,
-        "z": +32.00,
-        "bushing_drill_precoat": 7.60,
-        "bushing_finished": 7.20,
-        "opt_radius": 7.90,
-        "opt_xy_offset": 5.59,
-        "opt_drill_precoat": 3.20,
-        "opt_post_d": 2.60,
-        "led_dx": 7.80,
-        "led_dz": 6.50,
-        "halo_od": 18.20,
-        "halo_id": 12.80,
-        "knob_od": 14.90,
-        "knob_h": 12.70,
-        "baffle_r": 9.70,
+        "x": ENC_TOP_X,
+        "z": +10.00,
         "led_indices": [13, 14, 15, 16],
+        **_ENC_COMMON,
+    },
+    {
+        "id": "ENC4",
+        "pcb_ref": "SW4",
+        "drill_ref": "H6",
+        "name": "PARAM 4",
+        "uv_label": "P4",
+        "role": "Parameter 4 Smooth Push-Encoder (Live Parameter Row)",
+        "mpn": "PEC11R-4020F-S0024",
+        "x": ENC_TOP_X,
+        "z": +30.00,
+        "led_indices": [17, 18, 19, 20],
+        **_ENC_COMMON,
+    },
+    {
+        "id": "ENC0",
+        "pcb_ref": "SW5",
+        "drill_ref": "H7",
+        "name": "MAIN",
+        "uv_label": "MAIN",
+        "role": "Main Menu / Category & Pedal Selector (24-Detent Clicky + Push)",
+        "mpn": "PEC11R-4220F-S0024",
+        "x": ENC_MASTER_X,
+        "z": ENC_MASTER_Z,
+        "led_indices": [1, 2, 3, 4],
+        **_ENC_COMMON,
     },
 ]
 
-# Vertical stack for Top UI PCB (PEC11R-4x20F-S0024, LB=7.0 mm, 1.50 mm PA12 spacer)
+# Vertical stack for Unified Front-Panel UI PCB (PEC11R-4x20F-S0024, LB=7.0 mm, 1.50 mm PA12 spacer)
 ENC_SPACER_T = 1.50               # Y = -3.90..-2.40 (protruding M7 thread = +3.10 mm above Y=0!)
 ENC_BODY_H = 6.50                 # Bourns PEC11R body below bushing shoulder
 Y_UI_TOP = Y_CEIL - ENC_SPACER_T - ENC_BODY_H   # -10.40 mm
@@ -201,41 +198,53 @@ UI_PIN_TIP_Y = Y_UI_BOT - 1.20                  # -13.20 mm (IPC trimmed TH lead
 HALO_H = 2.20                     # External frosted V-prism halo ring height above Y=0
 KNOB_SKIRT_REST_Y = 3.40          # +3.40 mm rest (+2.60 mm max 0.8 mm push, clears halo +2.20 & nut +2.50!)
 
-# --- 2.4" LCD (Waveshare 18366, ILI9341 SPI, PH2.0) ---
-# Verified directly from official Waveshare 2.4inch-LCD-Module-details-size.jpg:
-#   PCB = 70.50 (Z) x 43.30 (X) mm; Active Area = 48.96 (Z) x 36.72 (X) mm
-#   4x Ø3.00 mm corner holes inset 2.50 mm from edges -> 65.50 (Z) x 38.30 (X) mm pitch
-#   Active area center is shifted +2.35 mm toward the PH2.0 connector ("2.4inch LCD Module") end.
-#   Placing PH2.0 end on -Z (Output/Left, away from 1MΩ guitar input) shifts PCB center to Z = +2.35 mm
-#   so Window W1 & Active Area sit DEAD-CENTER on Z = 0.00 mm!
-LCD_WIN_CX = 3.50
-LCD_WIN_CZ = 0.00
+# --- 2.4" Bare-Glass TFT LCD (BuyDisplay ER-TFT024-3, ILI9341 4-Wire SPI, 50-pin FPC) ---
+# Verified directly from official BuyDisplay ER-TFT024-3 Datasheet Page 6:
+#   Outline (BL): 59.26 (Z) x 42.72 (X) x 2.60 (Y) mm
+#   Active Area:  48.96 (Z) x 36.72 (X) mm
+#   AA offset from non-FPC (-Z left) edge = 2.50 mm; from FPC (+Z right) edge = 7.80 mm
+#   Symmetric in X: 3.00 mm top/bottom (3.00 + 36.72 + 3.00 = 42.72 mm)
+#   50-pin 0.5mm FPC: 26.90 mm tail, 25.50 mm wide at stiffener, exits +Z (+41.28 mm),
+#   180° U-bend (R=2.0 mm, apex +43.28 < +43.30 right wall) into Hirose FH12-50S-0.5SH(55) on UI PCB F.Cu!
+LCD_WIN_CX = 3.50                 # Dead-aligned vertically with Master encoder ENC0 (X = +3.50 mm)!
+LCD_WIN_CZ = 9.00                 # Shifted right to leave clean room for ENC0 at Z = -31.00 mm
 LCD_WIN_SX_PRECOAT = 35.40        # Along X_cad (Tayda Side A height); ~35.00 post-coat inside 36.72 AA
 LCD_WIN_SZ_PRECOAT = 47.40        # Along Z_cad (Tayda Side A width);  ~47.00 post-coat inside 48.96 AA
 LCD_WIN_R = 2.00                  # >= 1.5 mm for Tayda Ø3.0 mm end mill
 
-LCD_PCB_SX = 43.30
-LCD_PCB_SZ = 70.50
-LCD_AA_OFFSET_Z = 2.35            # PCB center shifted +2.35 so active area lands on Z=0.00
-LCD_PCB_CX = LCD_WIN_CX           # +3.50 mm -> X = [-18.15, +25.15]
-LCD_PCB_CZ = LCD_WIN_CZ + LCD_AA_OFFSET_Z  # +2.35 mm -> Z = [-32.90, +37.60]
-LCD_HOLE_DX = 38.30 / 2.0         # 19.15 mm
-LCD_HOLE_DZ = 65.50 / 2.0         # 32.75 mm
-LCD_MOUNT_HOLES = [
-    (round(LCD_PCB_CX - LCD_HOLE_DX, 2), round(LCD_PCB_CZ - LCD_HOLE_DZ, 2)),  # (-15.65, -30.40)
-    (round(LCD_PCB_CX - LCD_HOLE_DX, 2), round(LCD_PCB_CZ + LCD_HOLE_DZ, 2)),  # (-15.65, +35.10)
-    (round(LCD_PCB_CX + LCD_HOLE_DX, 2), round(LCD_PCB_CZ - LCD_HOLE_DZ, 2)),  # (+22.65, -30.40)
-    (round(LCD_PCB_CX + LCD_HOLE_DX, 2), round(LCD_PCB_CZ + LCD_HOLE_DZ, 2)),  # (+22.65, +35.10)
-]
-LCD_GASKET_T = 0.50
-LCD_GLASS_T = 2.50
-LCD_PCB_T = 1.60
-Y_LCD_GLASS_TOP = Y_CEIL - LCD_GASKET_T                # -2.90 mm
-Y_LCD_GLASS_BOT = Y_LCD_GLASS_TOP - LCD_GLASS_T        # -5.40 mm
-Y_LCD_PCB_BOT = Y_LCD_GLASS_BOT - LCD_PCB_T            # -7.00 mm
-Y_LCD_CLAMP_BOT = Y_LCD_PCB_BOT - 2.20                 # -9.20 mm
-# PH2.0 right-angle socket on back of Waveshare 18366 (-Z edge, 4.8 mm tall):
-LCD_PH2_Y0 = Y_LCD_PCB_BOT - 4.80                      # -11.80 mm
+LCD_AA_SX = 36.72
+LCD_AA_SZ = 48.96
+LCD_AA_X0 = round(LCD_WIN_CX - LCD_AA_SX / 2.0, 2)  # -14.86 mm
+LCD_AA_X1 = round(LCD_WIN_CX + LCD_AA_SX / 2.0, 2)  # +21.86 mm
+LCD_AA_Z0 = round(LCD_WIN_CZ - LCD_AA_SZ / 2.0, 2)  # -15.48 mm
+LCD_AA_Z1 = round(LCD_WIN_CZ + LCD_AA_SZ / 2.0, 2)  # +33.48 mm
+
+LCD_GLASS_SX = 42.72
+LCD_GLASS_SZ = 59.26
+LCD_GLASS_T = 2.60
+LCD_GLASS_X0 = round(LCD_AA_X0 - 3.00, 2)           # -17.86 mm
+LCD_GLASS_X1 = round(LCD_AA_X1 + 3.00, 2)           # +24.86 mm
+LCD_GLASS_Z0 = round(LCD_AA_Z0 - 2.50, 2)           # -17.98 mm (3.32 mm clear of ENC0 baffle -21.30!)
+LCD_GLASS_Z1 = round(LCD_AA_Z1 + 7.80, 2)           # +41.28 mm (2.02 mm inside +43.30 right wall!)
+LCD_GLASS_CX = round(0.5 * (LCD_GLASS_X0 + LCD_GLASS_X1), 2)  # +3.50 mm
+LCD_GLASS_CZ = round(0.5 * (LCD_GLASS_Z0 + LCD_GLASS_Z1), 2)  # +11.65 mm
+
+LCD_GASKET_T = 0.50               # Foam light-seal gasket against inner ceiling (Y = -2.40 .. -2.90)
+Y_LCD_GLASS_TOP = round(Y_CEIL - LCD_GASKET_T, 2)             # -2.90 mm
+Y_LCD_GLASS_BOT = round(Y_LCD_GLASS_TOP - LCD_GLASS_T, 2)     # -5.50 mm
+# 4.90 mm optical/FPC cavity (Y = -5.50 .. -10.40) occupied by precision lcd-clamp.stl spacer frame
+Y_LCD_CLAMP_TOP = -5.55           # 0.05 mm nominal clearance to glass back for 0.000 mm^3 manifold check
+Y_LCD_CLAMP_BOT = -10.35          # 0.05 mm nominal clearance to UI PCB F.Cu (-10.40)
+
+# Hirose FH12-50S-0.5SH(55) 50-pin 0.5mm ZIF Connector (LCSC C202116) on UI PCB F.Cu
+FPC_ZIF_CX = +3.50
+FPC_ZIF_CZ = +22.50               # Mouth faces +Z (Right, Z = +25.00)
+FPC_ZIF_SX = 29.50                # Along X_cad (X = [-11.25, +18.25])
+FPC_ZIF_SZ = 5.00                 # Along Z_cad (Z = [+20.00, +25.00])
+FPC_ZIF_H = 2.00                  # Y = [-10.40, -8.40]
+FPC_W = 25.50                     # 50-pin FPC stiffener width along X_cad (X = [-9.25, +16.25])
+FPC_LEN = 26.90                   # Total FPC tail length from glass edge Z = +41.28
+FPC_BEND_R = 2.00                 # Smooth 180° U-bend from Y = -5.50 down to Y = -9.50 (apex Z = +43.28 < +43.30!)
 
 # --- Super-Bright Activated LED (WS2812B-B-V6 on Main PCB + Bivar PLP5-2-750 Light Pipe) ---
 ACT_LED_X = -24.00
@@ -259,33 +268,34 @@ JACK_BODY_R = 9.60                # Conservative (Lumberg ~8.5 mm, Switchcraft 9
 JACK_INWARD_L = 22.50             # Conservative (Lumberg 22.0 mm, Switchcraft 18.8 mm)
 
 # --- Back Wall (+X, Side B) 9 V DC Jack (Lumberg NEB/J 21 C / Cliff FC681473) ---
-DC_Z = +22.50                     # Centered in the 14.5 mm pin-free gap between ENC2 (+12.5) & ENC3 (+32.0)!
+DC_Z = +22.50                     # Preserved UNCHANGED so Main PCB stays 100% untouched! (Y_DC_TOP=-13.50 vs UI_PIN_TIP=-13.20 -> +0.30 mm!)
 DC_Y = -19.60                     # Tayda Side B Y = +4.60 mm; 3.85 mm wall below hole; clears Top UI PCB + pins!
 DC_DRILL_PRECOAT = 13.10          # ~12.70 mm finished (M12.7 isolated body)
 DC_BODY_R = 6.10                  # Lumberg NEB/J 21 C isolated Ø12.0 mm nylon body (+0.1 mm margin)
 DC_INWARD_L = 14.30               # Inward from inner wall (+56.80 -> +42.50 mm incl. lugs)
 
-# --- Main PCB & Top UI PCB Elevations & Outlines ---
-Y_MAIN_TOP = -21.50               # Top (F.Cu) surface of 4-layer Main PCB
+# --- Main PCB & Unified UI PCB Elevations & Outlines ---
+Y_MAIN_TOP = -21.50               # Top (F.Cu) surface of 4-layer Main PCB (UNCHANGED!)
 MAIN_PCB_T = 1.60
 Y_MAIN_BOT = Y_MAIN_TOP - MAIN_PCB_T  # -23.10 mm (8.90 mm above bottom lid -32.00!)
 
-# USB-C Receptacle (TYPE-C-31-M-12, C165948, 8.94 x 3.26 x 7.35 mm) on Main PCB +X edge
-USB_Z = -18.00                    # Centered in 22.5 mm gap between ENC0 (-29.5) & ENC1 (-7.0)!
+# USB-C Receptacle (TYPE-C-31-M-12, C165948, 8.94 x 3.26 x 7.35 mm) on Main PCB +X edge (UNCHANGED!)
+USB_Z = -18.00                    # Centered nicely in gap between ENC1 (-30.0) & ENC2 (-10.0)!
 USB_Y = round(Y_MAIN_TOP + 1.63, 2)  # -19.87 mm (centerline of 3.26 mm tall TYPE-C-31-M-12!)
 USB_SLOT_W = 10.60                # Pre-coat oval width along Z (Tayda ±1.0 mm tolerance + 0.4 coat)
 USB_SLOT_H = 4.80                 # Pre-coat oval height along Y
 USB_SLOT_R = 2.40                 # Full stadium radius (4.80 / 2)
 USB_FRONT_X = 56.80               # Receptacle mouth 0.15 mm inside inner wall (+56.95 at Y=-19.9)
 
-# --- 9 V IEC 6F22 Battery + Keystone 233 Snap (Transverse along Z, flush against bottom lid!) ---
+# --- 9 V IEC 6F22 Battery + Keystone 233 Snap (Transverse along Z, shifted +2.0 mm right!) ---
 # Battery: 48.5 x 26.5 x 17.5 mm + 6.5 mm snap clip = 55.0 x 26.5 x 17.5 mm total envelope.
-# Sits on 1.00 mm EPDM foam pad on bottom lid (Y = -32.00) -> Y = [-31.00, -13.50 mm] (+4.30 mm below LCD clamp!).
+# Shifted +2.0 mm right (Z = [-25.50, +29.50]): still 100% inside Main PCB cutout [-30.00, +30.00],
+# AND gives Master encoder ENC0 electrical pins (Z=[-33.5,-28.5]) BOTH 3.0+ mm horizontal & 0.30 mm vertical clearance!
 BAT_X0, BAT_X1 = -12.50, +14.00   # 26.50 mm width
-BAT_Z0, BAT_Z1 = -27.50, +27.50   # 55.00 mm length (48.5 battery + 6.5 Keystone 233 snap on -Z end)
+BAT_Z0, BAT_Z1 = -25.50, +29.50   # 55.00 mm length (48.5 battery + 6.5 Keystone 233 snap on -Z end)
 BAT_Y0, BAT_Y1 = -31.00, -13.50   # 17.50 mm height (5-second swap when bottom lid is removed!)
 
-# --- Main PCB Exact Polygon & Battery Window Cutout ---
+# --- Main PCB Exact Polygon & Battery Window Cutout (100% PRESERVED UNCHANGED!) ---
 # Outer bounding box: X = [-27.50, +55.00] (82.50 mm), Z = [-40.50, +40.50] (81.00 mm) (<100x100 JLCPCB promo!)
 MAIN_OUTER_PTS = [
     (-27.50, -18.00),
@@ -316,19 +326,32 @@ MAIN_MOUNT_HOLES = [
 ESP32_CX, ESP32_CZ = +29.50, -4.00
 ESP32_SX, ESP32_SZ, ESP32_H = 19.00, 31.50, 3.10  # 31.5 along Z, 19.0 along X
 
-# --- Top UI PCB Exact Polygon (24.00 x 82.00 mm) ---
+# --- Unified Front-Panel UI PCB Exact Polygon (69.50 x 82.00 mm, <100x100 mm!) ---
+# Holds ALL 5 encoders (SW1..SW4 top row + SW5 Master left of LCD), ALL 20 SK6812-EC20 LEDs,
+# U1 TCA9555PWR (F.Cu), J_FPC Hirose 50-pin ZIF (F.Cu), backlight Q1 + 4x100R (F.Cu) -> 100% single-sided top PCBA!
+# DNP TH B.Cu headers: J1 (8-pin UI bus) & J2 (8-pin LCD SPI/BL bus) in open left-mid corridor above Main PCB J5/J4!
 UI_OUTER_PTS = [
-    (+27.50, -41.00),
-    (+27.50, +41.00),
+    (-18.00, -41.00),
+    (-18.00, +41.00),
     (+46.00, +41.00),
     (+51.50, +35.50),   # Heel-Right corner boss chamfer
     (+51.50, -35.50),
     (+46.00, -41.00),   # Heel-Left corner boss chamfer
 ]
 UI_ALIGN_HOLES = [
-    {"id": "UH1", "x": +30.00, "z": -18.25, "drill_mm": 2.70, "role": "Baffle Alignment Pin Left"},
-    {"id": "UH2", "x": +30.00, "z": +22.25, "drill_mm": 2.70, "role": "Baffle Alignment Pin Right"},
+    {"id": "UH1", "x": +28.00, "z": -37.50, "drill_mm": 2.70, "courtyard_d_mm": 5.60, "role": "Heel-Left M2.5 UI Mount"},
+    {"id": "UH2", "x": +28.00, "z": +37.50, "drill_mm": 2.70, "courtyard_d_mm": 5.60, "role": "Heel-Right M2.5 UI Mount"},
+    {"id": "UH3", "x": -14.50, "z": -36.50, "drill_mm": 2.70, "courtyard_d_mm": 5.60, "role": "Toe-Left M2.5 UI Mount"},
+    {"id": "UH4", "x": +28.00, "z": +13.50, "drill_mm": 2.70, "courtyard_d_mm": 5.60, "role": "Heel-Mid-Right M2.5 UI Mount"},
 ]
+# UI PCB B.Cu inter-board 8-pin JST-PH TH headers (single clean row at X=+27.50, pins along Z: 17.90 x 4.50 mm;
+# clears ER-TFT024-3 glass & lcd-clamp 100%, clears ENC1..3 pins (+2.85mm), clears battery (+11.7mm), clears C1 & J5!
+# Conservative 6.00mm H covers B8B-PH-K-S vertical; right-angle S8B-PH-K-S (4.5mm H, mouth -X) gives 1.90mm mated clearance over ESP32!)
+UI_J1_CX, UI_J1_CZ = +27.50, -22.00   # J1: 8-pin UI bus (I2C/INT/RGB/5V/3V3/GND) -> Main PCB J5
+UI_J2_CX, UI_J2_CZ = +27.50, -1.00    # J2: 8-pin LCD SPI/BL bus -> Main PCB J4
+UI_J_SX, UI_J_SZ, UI_J_H = 4.50, 17.90, 6.00
+UI_U1_CX, UI_U1_CZ = +22.00, -34.00   # U1: TCA9555PWR (TSSOP-24, F.Cu, open ceiling 8.0 mm!)
+UI_Q1_CX, UI_Q1_CZ = +3.50, +14.00    # Q1 + 4x 100R LCD backlight driver (F.Cu, inside open lcd-clamp cavity!)
 
 # Bottom compression rail Y (sits 1.00 mm above bottom lid -32.00 for 1.0 mm EPDM anti-rattle foam!)
 Y_CHASSIS_BOT = -31.00
@@ -419,21 +442,22 @@ def build_holes_and_cutouts() -> list[dict]:
         ACT_LED_X, 0.0, ACT_LED_Z, ACT_LED_DRILL_PRECOAT, 4.00, None, None, None,
         "Bivar PLP5-2-750 (19.05mm polycarbonate light pipe over WS2812B-B-V6 on Main PCB)",
     )
-    # 3) 4x Encoder M7 bushings
-    for idx, enc in enumerate(ENC_SPECS):
+    # 3) 5x Encoder M7 bushings (H3..H6 = 4 top Param encoders, H7 = Master left of LCD)
+    for enc in ENC_SPECS:
         add(
-            f"H{3 + idx}", "Side A", "Top Face", f"{enc['id']} ({enc['name']}) Bushing", "circle",
+            enc["drill_ref"], "Side A", "Top Face", f"{enc['id']} ({enc['name']}) Bushing", "circle",
             enc["x"], 0.0, enc["z"], enc["bushing_drill_precoat"], enc["bushing_finished"],
             None, None, None,
             f"Bourns {enc['mpn']} (M7x0.75 metal-to-metal) + {enc['knob']}",
         )
-    # 4) 16x RGB Optical Collector Holes (4 per encoder at 45° diagonals)
+    # 4) 20x RGB Optical Collector Holes (4 per encoder at 45° diagonals, all Ø3.20 pre-coat)
     diags = [("NW", +1, -1), ("NE", +1, +1), ("SE", -1, +1), ("SW", -1, -1)]
-    for e_idx, enc in enumerate(ENC_SPECS):
+    for enc in ENC_SPECS:
         off = enc["opt_xy_offset"]
+        e_num = enc["id"].replace("ENC", "")
         for d_name, sx, sz in diags:
             add(
-                f"O{e_idx}_{d_name}", "Side A", "Top Face",
+                f"O{e_num}_{d_name}", "Side A", "Top Face",
                 f"{enc['id']} RGB Collector Leg ({d_name})", "circle",
                 enc["x"] + sx * off, 0.0, enc["z"] + sz * off,
                 enc["opt_drill_precoat"], round(enc["opt_drill_precoat"] - COAT_ALLOW, 2),
@@ -445,7 +469,7 @@ def build_holes_and_cutouts() -> list[dict]:
         "W1", "Side A", "Top Face", "2.4in SPI TFT LCD Window", "rect",
         LCD_WIN_CX, 0.0, LCD_WIN_CZ, None, None,
         LCD_WIN_SZ_PRECOAT, LCD_WIN_SX_PRECOAT, LCD_WIN_R,
-        "Waveshare 18366 ILI9341 (36.72x48.96 AA; ~35.0x47.0 post-coat bezel mask; R2.0 corners)",
+        "BuyDisplay ER-TFT024-3 bare glass ILI9341 (36.72x48.96 AA; ~35.0x47.0 post-coat bezel mask; R2.0)",
     )
     # 6) Output 1/4" TS Jack (Left -Z Wall = Side C)
     add(
@@ -787,8 +811,8 @@ def build_rgb_optics(enc: dict) -> tuple[trimesh.Trimesh, trimesh.Trimesh, trime
     # Cut center bore (clears M7 nut & washer!), 4x underside coupling sockets, and 4x top 45° V-prism dimples!
     halo_cuts = [make_cyl_y(0.0, -0.5, HALO_H + 0.5, 0.0, r_in, sections=64)]
     sock_r = post_r + 0.10            # +0.20 mm diametral SLA slip fit
-    vprism_r = 1.30 if enc["id"] == "ENC0" else 1.10
-    vprism_d = 0.85 if enc["id"] == "ENC0" else 0.75
+    vprism_r = 1.10
+    vprism_d = 0.75
     for sx, sz in diags:
         px, pz = sx * opt_off, sz * opt_off
         # Underside blind coupling socket (Y = -0.2..+1.10)
@@ -803,22 +827,18 @@ def build_rgb_optics(enc: dict) -> tuple[trimesh.Trimesh, trimesh.Trimesh, trime
         )
     halo = bool_diff(halo_solid, halo_cuts)
 
-    # 3) Combined assembly (both watertight shells in true CAD pose; translate halo slightly or union cleanly)
-    # Note: collector posts (y_post_top=+1.00) sit cleanly inside halo sockets (depth 1.10, +0.10 radial gap),
-    # so concatenating the two disjoint watertight shells preserves is_watertight == True for multi-body render/export!
+    # 3) Combined assembly (both watertight shells in true CAD pose)
     combined = trimesh.util.concatenate([collector, halo])
     assert collector.is_watertight and halo.is_watertight and combined.is_watertight
     return collector, halo, combined
 
 
 def build_optics_print_plate(
-    coll_main: trimesh.Trimesh,
-    halo_main: trimesh.Trimesh,
-    coll_param: trimesh.Trimesh,
-    halo_param: trimesh.Trimesh,
+    collector: trimesh.Trimesh,
+    halo: trimesh.Trimesh,
 ) -> trimesh.Trimesh:
-    """Arrange all 4 collectors + 4 frosted halo rings flat on Z=0 print bed for JLCPCB 8001 SLA upload."""
-    # Rotate CAD Y-up -> standard slicer Z-up: (X, Y, Z) -> (X, Z, Y) via -90° about X
+    """Arrange all 5 identical collectors + 5 identical frosted halo rings flat on Z=0 print bed for 8001 SLA."""
+    # Rotate CAD Y-up -> standard slicer Z-up: (X, Y, Z) -> (X, Z, Y) via +90° about X
     R_zup = trimesh.transformations.rotation_matrix(math.pi / 2.0, [1, 0, 0])
 
     def place_on_bed(m: trimesh.Trimesh, px: float, py: float) -> trimesh.Trimesh:
@@ -830,19 +850,10 @@ def build_optics_print_plate(
         c.apply_translation([px - cx, py - cy, -b[0][2]])
         return c
 
-    # Row 0 (y=0): 1 Main Collector + 3 Param Collectors
-    # Row 1 (y=30): 1 Main Halo + 3 Param Halos
-    xs = [0.0, 28.0, 52.0, 76.0]
-    parts = [
-        place_on_bed(coll_main, xs[0], 0.0),
-        place_on_bed(coll_param, xs[1], 0.0),
-        place_on_bed(coll_param, xs[2], 0.0),
-        place_on_bed(coll_param, xs[3], 0.0),
-        place_on_bed(halo_main, xs[0], 29.0),
-        place_on_bed(halo_param, xs[1], 29.0),
-        place_on_bed(halo_param, xs[2], 29.0),
-        place_on_bed(halo_param, xs[3], 29.0),
-    ]
+    # Row 0 (y=0): 5x Identical Clear Optical Collectors (24.0 mm pitch -> ~119 mm wide)
+    # Row 1 (y=26): 5x Identical Frosted 18.2 mm V-Prism Halos
+    xs = [0.0, 24.0, 48.0, 72.0, 96.0]
+    parts = [place_on_bed(collector, x, 0.0) for x in xs] + [place_on_bed(halo, x, 26.0) for x in xs]
     plate = trimesh.util.concatenate(parts)
     assert plate.is_watertight, "Optics plate must be watertight!"
     return plate
@@ -853,42 +864,51 @@ def build_optics_print_plate(
 # =============================================================================
 
 def build_chassis_and_clamp() -> tuple[trimesh.Trimesh, trimesh.Trimesh]:
-    """Build watertight PA12-HP/PETG anti-rattle drop-in carrier + rear LCD retention clamp.
+    """Build watertight PA12-HP/PETG anti-rattle drop-in carrier + rear ER-TFT024-3 LCD clamp.
 
     Assembly philosophy (Top-Down Cage, Zero Lid Wires, 5-Second Battery Swap):
-      - Seats dead-solid against 1590BB inner ceiling (Y = -2.40 mm) & inner walls (0.3 mm margin).
+      - Seats dead-solid against 1590BB inner ceiling (Y = -2.40 mm) & inner walls (0.4 mm margin).
       - Integrates:
-        1. 4-Encoder Opaque Light-Baffle Manifold + 1.50 mm M7 bushing spacer bosses
-        2. Waveshare 18366 LCD Cradle + 4x M2.5 heat-set insert bosses (Ø4.0 mm pilot)
-        3. Activated LED Light-Tight Chimney (Ø4.30 ID / Ø7.60 OD) + WS2812B-B-V6 bottom hood
-        4. Open-Bottom Transverse 9V Battery Pocket (X=-12.5..+14.0, Z=-27.5..+27.5, Y=-31.0..-13.5)
-        5. Left & Right Perimeter Structural Side-Rails (|Z|=40.8..42.8) + 5x Main PCB M2.5 Standoffs
-        6. Bottom Anti-Rattle Compression Pads at Y = -31.00 mm (for 1.0 mm EPDM foam to lid at -32.00)
+        1. Top 4-Encoder Opaque Light-Baffle Manifold (ENC1..ENC4) + 1.50 mm M7 bushing spacer bosses
+        2. Left Master Encoder (ENC0) Opaque Light-Baffle Chamber + 1.50 mm M7 bushing spacer boss
+        3. BuyDisplay ER-TFT024-3 Bare-Glass Ceiling Cradle (Y=-5.50..-2.40) with wide +Z FPC exit slot
+        4. 4x Unified UI PCB M2.5 Heat-Set Insert Bosses (UH1..UH4, Y=-10.40..-2.40)
+        5. Activated LED Light-Tight Chimney (Ø4.30 ID / Ø7.60 OD) + WS2812B-B-V6 bottom hood
+        6. Open-Bottom Transverse 9V Battery Pocket (X=-12.5..+14.0, Z=-25.5..+29.5, Y=-31.0..-13.5)
+        7. Left & Right Perimeter Structural Side-Rails (|Z|=41.3..42.9, open +Z FPC bay!) + 5x Main PCB M2.5 Standoffs
+        8. Bottom Anti-Rattle Compression Rails at Y = -31.00 mm (for 1.0 mm EPDM foam to lid at -32.00)
+      - Separate precision `lcd-clamp.stl` C-frame (Y = -10.35..-5.55 mm) registers ER-TFT024-3 gently against the
+        0.50 mm ceiling gasket while leaving a full open bay for the 50-pin FPC, Hirose ZIF, Q1, and J2 pads!
     """
     solids: list[trimesh.Trimesh] = []
     cuts: list[trimesh.Trimesh] = []
 
     # -------------------------------------------------------------------------
-    # A) 4-Encoder Light-Baffle Manifold (Y = -10.40 .. -2.40 mm)
+    # A) Top 4-Encoder Light-Baffle Manifold (ENC1..ENC4, Y = -10.40 .. -2.40 mm)
     # -------------------------------------------------------------------------
-    # Outer baffle block covering all 4 encoders, trimmed cleanly from corner bosses
-    baffle_outer = rounded_rect_poly(40.00, 0.00, 23.60, 84.40, 2.50, segs=8)
+    baffle_outer = rounded_rect_poly(40.00, 0.00, 24.00, 84.40, 2.50, segs=8)
     for bx, bz in BOSS_CENTERS:
         baffle_outer = baffle_outer.difference(Point(bx, bz).buffer(BOSS_R + 1.0, quad_segs=20))
-    # Clear the DC jack zone on +X/+Z only below Y=-12.50 (baffle ends at Y=-10.40 -> already +2.5 mm above DC!)
     solids.append(extrude_xz(baffle_outer, Y_UI_TOP, Y_CEIL - Y_UI_TOP))
 
-    # Cut 4 isolated encoder + 4-LED optical chambers inside the baffle manifold!
-    # Inside each chamber: leave the 1.50 mm tall M7 bushing spacer boss around shaft (Y = -3.90..-2.40),
-    # and hollow out Y = -10.60..-3.90 for the encoder body + 4-leg clear collector, plus 4 vertical
-    # collector leg passages from Y = -4.20..-2.20 so the 4 clear posts emerge cleanly into the top wall!
+    # -------------------------------------------------------------------------
+    # B) Master Encoder (ENC0) Opaque Light-Baffle Chamber (X=+3.50, Z=-31.00)
+    # -------------------------------------------------------------------------
+    # Outer block spans X=[-8.00, +15.00], Z=[-42.80, -19.80] at full height Y=-10.40..-2.40,
+    # plus a ceiling tie down to UH3 (-14.50, -36.50) and the left toe column!
+    enc0_outer = rounded_rect_poly(ENC_MASTER_X, ENC_MASTER_Z, 23.00, 22.80, 2.00, segs=8)
+    enc0_outer = enc0_outer.intersection(box(-16.00, -42.85, +16.00, -19.80))
+    solids.append(extrude_xz(enc0_outer, Y_UI_TOP, Y_CEIL - Y_UI_TOP))
+    # Rigid bridge connecting ENC0 baffle to left toe column & UH3 (-14.50, -36.50)
+    solids.append(make_box(-18.50, -5.00, Y_UI_TOP, Y_CEIL, -42.85, -33.50))
+
+    # Cut ALL 5 isolated encoder + 4-LED optical chambers (ENC1..ENC4 + ENC0)
     for enc in ENC_SPECS:
         ex, ez = enc["x"], enc["z"]
         off = enc["opt_xy_offset"]
         ldx, ldz = enc["led_dx"], enc["led_dz"]
-        # Main lower chamber (houses PEC11R body + 4 LEDs + 4-leg clear collector base)
         ch_sx = 2 * ldx + 3.40        # 19.00 mm along X
-        ch_sz = 2 * ldz + 3.40        # 18.10 (Main) / 16.40 (Param) along Z (leaves >= 2.0 mm opaque wall between ENC1/2/3!)
+        ch_sz = 2 * ldz + 3.40        # 16.40 mm along Z (leaves 3.60 mm opaque wall between ENC1/2/3/4!)
         ch_poly = rounded_rect_poly(ex, ez, ch_sx, ch_sz, 2.00, segs=10)
         cuts.append(extrude_xz(ch_poly, Y_UI_TOP - 0.2, ENC_BODY_H + 0.2))  # Y = -10.60 .. -3.90
         # Center M7 bushing bore through the 1.50 mm spacer boss (Ø7.40 mm)
@@ -903,133 +923,99 @@ def build_chassis_and_clamp() -> tuple[trimesh.Trimesh, trimesh.Trimesh]:
                     sections=24,
                 )
             )
-    # Relief pockets in baffle bottom (1.6 mm tall) for TCA9555PWR & 0603 debounce passives on Top UI F.Cu
-    for z_gap in (-18.25, +2.75, +22.25):
-        cuts.append(make_box(29.50, 49.50, Y_UI_TOP - 0.2, Y_UI_TOP + 1.80, z_gap - 2.60, z_gap + 2.60))
 
-    # 2x Top UI PCB alignment pins projecting downward from baffle bottom (-10.40 down to -12.40)
+    # Relief pockets in top baffle inter-chamber walls (1.6 mm tall) for 0603 debounce passives on UI F.Cu
+    for z_gap in (-20.00, 0.00, +20.00):
+        cuts.append(make_box(31.50, 48.50, Y_UI_TOP - 0.2, Y_UI_TOP + 1.60, z_gap - 1.20, z_gap + 1.20))
+
+    # 4x Unified UI PCB M2.5 Heat-Set Insert Bosses (UH1..UH4, Y = -10.40 .. -2.40)
     for uh in UI_ALIGN_HOLES:
-        solids.append(make_cyl_y(uh["x"], Y_UI_BOT - 0.30, Y_UI_TOP + 1.0, uh["z"], 1.20, sections=20))
+        ux, uz = uh["x"], uh["z"]
+        solids.append(make_cyl_y(ux, Y_UI_TOP, Y_CEIL, uz, 2.50, sections=24))
+        # M2.5x4 heat-set insert pilot (Ø3.60 mm, 4.4 mm deep from Y=-10.40 up to -6.00)
+        cuts.append(make_cyl_y(ux, Y_UI_TOP - 0.30, Y_UI_TOP + 4.40, uz, 1.80, sections=20))
 
     # -------------------------------------------------------------------------
-    # B) Waveshare 18366 LCD Cradle & 4x M2.5 Heat-Set Insert Bosses
+    # C) BuyDisplay ER-TFT024-3 Bare-Glass Ceiling Cradle (Y = -5.50 .. -2.40 mm)
     # -------------------------------------------------------------------------
-    # Outer cradle plate sits flush against inner ceiling (Y = -7.00..-2.40 mm)
-    cradle_outer = rounded_rect_poly(LCD_PCB_CX, LCD_PCB_CZ, LCD_PCB_SX + 6.40, LCD_PCB_SZ + 6.40, 2.50, segs=8)
-    # Clip cradle right edge so it stays >= 0.4 mm inside inner ceiling wall (±43.30)
-    cradle_outer = cradle_outer.intersection(box(-54.0, -42.80, +28.50, +42.80))
-    # Bridge smoothly to the baffle manifold at X = +28.20 mm!
-    bridge_baffle = box(+25.00, -41.50, +29.50, +41.50)
-    cradle_plate = unary_union([cradle_outer, bridge_baffle])
-    solids.append(extrude_xz(cradle_plate, Y_LCD_PCB_BOT, Y_CEIL - Y_LCD_PCB_BOT))  # Y = -7.00 .. -2.40
+    # Outer plate spans X=[-19.80, +28.60] (merges into top baffle), Z=[-21.20, +42.85] (merges into ENC0 baffle!)
+    cradle_outer = box(-19.80, -21.20, +28.60, +42.85)
+    solids.append(extrude_xz(cradle_outer, Y_LCD_GLASS_BOT, Y_CEIL - Y_LCD_GLASS_BOT))  # Y = -5.50 .. -2.40
 
-    # Cut exact LCD PCB drop-in pocket (70.90 x 43.70 mm, +0.2 mm/side clearance) from Y = -7.20..-2.90,
-    # leaving a 0.50 mm top bezel lip around Window W1 (+2.0 mm wider than W1)!
-    lcd_pocket = rounded_rect_poly(LCD_PCB_CX, LCD_PCB_CZ, LCD_PCB_SX + 0.40, LCD_PCB_SZ + 0.40, 1.00, segs=8)
-    cuts.append(extrude_xz(lcd_pocket, Y_LCD_PCB_BOT - 0.30, Y_LCD_GLASS_TOP - Y_LCD_PCB_BOT + 0.30))
-    # Cut central LCD viewing aperture (matches W1 + 1.0 mm) through the 0.50 mm top lip
+    # Cut exact ER-TFT024-3 bare-glass drop-in pocket (+0.20 mm/side -> 43.12 x 59.66 mm) from Y = -5.80..-2.90,
+    # leaving the 0.50 mm top bezel/gasket seat (Y = -2.90..-2.40)!
+    glass_pocket = rounded_rect_poly(LCD_GLASS_CX, LCD_GLASS_CZ, LCD_GLASS_SX + 0.40, LCD_GLASS_SZ + 0.40, 0.80, segs=8)
+    cuts.append(extrude_xz(glass_pocket, Y_LCD_GLASS_BOT - 0.30, Y_LCD_GLASS_TOP - Y_LCD_GLASS_BOT + 0.30))
+    # Cut central LCD viewing aperture (W1 + 1.20 mm) through the 0.50 mm top bezel rim
     win_ap = rounded_rect_poly(LCD_WIN_CX, LCD_WIN_CZ, LCD_WIN_SX_PRECOAT + 1.20, LCD_WIN_SZ_PRECOAT + 1.20, 2.00, segs=8)
     cuts.append(extrude_xz(win_ap, Y_LCD_GLASS_TOP - 0.50, 2.00))
-    # Cut PH2.0 cable exit notch on -Z edge of LCD cradle (Z = -38.5..-32.5, X = -7.5..+14.5)
-    cuts.append(make_box(-7.50, +14.50, Y_LCD_PCB_BOT - 0.50, Y_LCD_GLASS_TOP, -39.50, -32.20))
-
-    # 4x M2.5 Heat-Set Insert Bosses at Waveshare 18366 corners (screws pass through lcd-clamp UP into these!)
-    # Wait: the 4 holes (-15.65/+22.65, -30.40/+35.10) are inside the LCD PCB outline!
-    # So we place 4x M2.5 alignment pins/bosses right at the LCD holes (Ø2.8 mm locating pins from Y=-2.4..-7.0)
-    # AND 4x sturdy M2.5 heat-set insert bosses just OUTSIDE the LCD short edges at Z = -36.80 & +40.40
-    # (Wait: at +Z, LCD edge is +37.60, inner wall is +43.30 -> +40.40 has 2.9 mm to wall, R=2.6 boss fits!).
-    # Even cleaner: place 4x M2.5 insert bosses at X = -20.80 & +26.20? Check X = -20.80 vs LED chimney (-20.20):
-    # LED chimney is ONLY at Z = 0 (±3.8)! At Z = ±25.00, X = -20.80 is 100% WIDE OPEN!
-    # Let's check 4x LCD clamp M2.5 insert bosses at:
-    #   (-20.40, -24.00), (-20.40, +24.00), (+27.20, -24.00), (+27.20, +24.00) -> wait: +27.20 is right at UI PCB edge (+27.50)!
-    # Better: use the 4x Waveshare corner holes directly with M2.5 screws threading UP into brass heat-set inserts
-    # seated in the 0.5 mm+2.5 mm = 3.0 mm ceiling bosses ABOVE the Waveshare PCB corners?
-    # Look at /tmp/ws18366_size.jpg: the LCD glass stops well inside the 4 corner ears! Above the 4 blue PCB corner ears
-    # (2.50 mm from corner), there is NO glass — full 3.00 mm height from Y = -5.40 up to Y = -2.40 mm!
-    # Plus adding 2x outer clamp ears at (-20.50, -20.00) and (-20.50, +20.00) AND 2x at (+26.50, -36.50) and (+26.50, +37.50)?
-    # Even cleaner & rock-solid: put 4x M2.5 heat-set inserts in sturdy Ø6.2 mm bosses at:
-    #   LC1 = (-20.80, -24.00), LC2 = (-20.80, +24.00), LC3 = (+24.00, -37.20), LC4 = (+24.00, +39.80 -> no, +40.0 hits rail)
-    # WAIT: Look at (-15.65, -36.60), (-15.65, +40.20? tight), vs putting 4x clamp bosses at:
-    #   (-20.60, -26.00), (-20.60, +26.00) [on -X side of LCD, 2.45 mm clear of LCD edge -18.15, miles clear of LED chimney Z=0!]
-    #   and using 2x locating tabs on +X that slide cleanly into slots in the baffle wall at X = +28.20!
-    # PLUS 4x integral Ø2.75 mm corner locating pins in the cradle pocket at exact LCD_MOUNT_HOLES (Y = -7.00..-2.40) so LCD cannot shift 0.1 mm in X or Z!
-    for hx, hz in LCD_MOUNT_HOLES:
-        # Solid boss behind PCB corner ear (Y = -5.40..-2.40, clears glass) + locating pin (Y = -7.00..-5.40)
-        solids.append(make_cyl_y(hx, Y_LCD_GLASS_BOT, Y_CEIL, hz, 2.40, sections=20))
-        solids.append(make_cyl_y(hx, Y_LCD_PCB_BOT + 0.1, Y_LCD_GLASS_BOT + 0.2, hz, 1.35, sections=20))
-
-    LCD_CLAMP_BOSSES = [
-        (-20.80, -26.00),
-        (-20.80, +26.00),
-        (+15.00, -36.80),
-        (+15.00, +40.20),
-    ]
-    # Wait: check (+15.00, +40.20) — R=2.8 reaches +43.00 (inside inner ceiling +43.30, merges right into right side rail!).
-    # Check (-20.80, ±26.00) — R=3.0 reaches X=-23.80 (clear of jacks X=-28.40 and LED chimney Z=±3.8!).
-    # Check (+15.00, -36.80) — R=2.8 reaches X=+12.2..+17.8 (clear of PH2.0 plug X=-6.5..+13.5? Move to X=+19.50, Z=-36.80!).
-    LCD_CLAMP_BOSSES = [
-        (-20.80, -24.00),
-        (-20.80, +24.00),
-        (+20.50, -36.80),
-        (+20.50, +37.80),
-    ]
-    for cx, cz in LCD_CLAMP_BOSSES:
-        solids.append(make_cyl_y(cx, Y_LCD_PCB_BOT, Y_CEIL, cz, 2.80, sections=24))
-        # M2.5 heat-set insert pilot hole (Ø3.6 mm for short M2.5x4 insert, 4.2 mm deep from Y=-7.00 up to -2.80)
-        cuts.append(make_cyl_y(cx, Y_LCD_PCB_BOT - 0.3, Y_CEIL - 0.4, cz, 1.80, sections=20))
+    # Cut wide-open +Z FPC exit slot (X = [-11.50, +18.50], Z = [+40.50, +43.50]) so 25.5 mm FPC exits cleanly!
+    cuts.append(make_box(-11.50, +18.50, Y_LCD_GLASS_BOT - 0.50, Y_CEIL + 0.50, +40.50, +43.50))
 
     # -------------------------------------------------------------------------
-    # C) Activated LED Light-Tight Chimney (X = -24.00, Z = 0.00, Y = -20.80..-2.40)
+    # D) Activated LED Light-Tight Chimney (X = -24.00, Z = 0.00, Y = -21.00..-2.40)
     # -------------------------------------------------------------------------
-    # Connects via a rigid 5.0 mm wide rib back to the LCD cradle (-18.15) at Y = -7.00..-2.40!
-    solids.append(make_box(ACT_LED_X, LCD_PCB_CX - LCD_PCB_SX / 2.0 + 1.0, Y_LCD_PCB_BOT, Y_CEIL, -2.50, +2.50))
+    # Rigid 5.0 mm wide rib connecting chimney to LCD cradle (-18.50) at Y = -5.50..-2.40 (well above UI PCB -10.40!)
+    solids.append(make_box(ACT_LED_X, -18.50, Y_LCD_GLASS_BOT, Y_CEIL, -2.50, +2.50))
     # Cylindrical opaque chimney around Bivar PLP5-2-750 stem (Y = -19.50..-2.40)
     solids.append(make_cyl_y(ACT_LED_X, -19.50, Y_CEIL, ACT_LED_Z, ACT_LED_CHIMNEY_R_OUT, sections=32))
-    # Bottom hood enveloping WS2812B-B-V6 (5x5x1.57 mm) cleanly down to Y = -21.00 (0.5 mm above Main PCB -21.50)
+    # Bottom hood enveloping WS2812B-B-V6 (5x5x1.57 mm) down to Y = -21.00 (0.50 mm above Main PCB -21.50)
     solids.append(make_box(ACT_LED_X - 4.00, ACT_LED_X + 4.00, -21.00, -18.50, ACT_LED_Z - 4.00, ACT_LED_Z + 4.00))
     # Inner optical bore (Ø4.30 mm) + bottom LED hood pocket (5.80 x 5.80 mm)
     cuts.append(make_cyl_y(ACT_LED_X, -19.60, Y_CEIL + 0.5, ACT_LED_Z, 2.15, sections=28))
     cuts.append(make_box(ACT_LED_X - 2.90, ACT_LED_X + 2.90, -21.30, -19.20, ACT_LED_Z - 2.90, ACT_LED_Z + 2.90))
 
     # -------------------------------------------------------------------------
-    # D) Transverse 9 V Battery Cradle (Open Bottom toward Lid! Y = -31.00 .. -11.50)
+    # E) Transverse 9 V Battery Cradle (Shifted +2.0 mm Right: Z = [-25.50, +29.50])
     # -------------------------------------------------------------------------
-    # Outer cradle box fits INSIDE the Main PCB 32.50 x 60.00 mm cutout (X=-15.50..+17.00, Z=-30.00..+30.00)
-    # with >= 0.70 mm radial clearance to the Main PCB edges!
+    # Main PCB cutout is X=[-15.50, +17.00], Z=[-30.00, +30.00] (Y=[-23.10, -21.50]).
+    # Below Main PCB (Y=-31.00..-23.60): full 4-wall cradle with +Z stop wall at Z=[+29.80, +31.30] (clears PCB by 0.50 mm!).
+    # Through & above Main PCB (Y=-23.60..-13.50): -X, +X, -Z walls end at Z=+28.50 (>= 1.50 mm clear of +30.00 PCB cutout!).
+    # Ceiling roof plate (Y=-13.50..-12.30, 0.30 mm below Y_UI_BOT=-12.00) starts at Z=-22.80 (0.80 mm clear of ENC0 pins!).
     bat_wall = 1.50
     cradle_x0, cradle_x1 = BAT_X0 - bat_wall - 0.30, BAT_X1 + bat_wall + 0.30   # -14.30 .. +15.80 (+1.20 mm clear of PCB!)
-    cradle_z0, cradle_z1 = BAT_Z0 - bat_wall - 0.30, BAT_Z1 + bat_wall + 0.30   # -29.30 .. +29.30 (+0.70 mm clear of PCB!)
-    # Ceiling plate of battery cradle sits at Y = -13.50 .. -11.50 (+2.30 mm clear below LCD clamp -9.20!)
-    solids.append(make_box(cradle_x0, cradle_x1, Y_CHASSIS_BOT, -11.50, cradle_z0, cradle_z1))
+    cradle_z0 = BAT_Z0 - bat_wall - 0.30                                         # -27.30 (+2.70 mm clear of PCB!)
+    cradle_z1_lo = BAT_Z1 + bat_wall + 0.30                                      # +31.30 (below Main PCB only!)
+    cradle_z1_hi = +28.50                                                        # +1.50 mm clear of +30.00 PCB cutout!
+
+    # Lower 4-wall pocket below Main PCB (Y = -31.00 .. -23.60)
+    solids.append(make_box(cradle_x0, cradle_x1, Y_CHASSIS_BOT, Y_MAIN_BOT - 0.50, cradle_z0, cradle_z1_lo))
+    # Upper 3-wall sleeve rising through Main PCB cutout up to battery top (Y = -24.00 .. -13.50)
+    solids.append(make_box(cradle_x0, cradle_x1, Y_MAIN_BOT - 0.90, BAT_Y1, cradle_z0, cradle_z1_hi))
+    # Battery ceiling roof plate (Y = -13.50 .. -12.30, starts at Z = -22.80 so ENC0 pins at Z<=-23.60 are 100% open!)
+    solids.append(make_box(cradle_x0, cradle_x1, BAT_Y1 - 0.10, -12.30, -22.80, cradle_z1_hi))
+
     # Hollow interior for 9V battery + Keystone 233 snap (open bottom Y = -31.50 .. -13.50!)
     cuts.append(make_box(BAT_X0 - 0.30, BAT_X1 + 0.30, Y_CHASSIS_BOT - 0.50, BAT_Y1, BAT_Z0 - 0.30, BAT_Z1 + 0.30))
-    # Wire exit slot on -Z snap end of battery cradle (Y = -20.0..-14.0) for Keystone 233 red/black leads
+    # Wire exit slot on -Z snap end of battery cradle (Y = -20.5..-14.5) for Keystone 233 red/black leads
     cuts.append(make_box(-4.00, +4.00, -20.50, -14.50, cradle_z0 - 1.0, BAT_Z0 + 0.5))
     # Finger-grip side cutouts at bottom rim so user can grab and pull out the 9V battery in 2 seconds!
-    cuts.append(make_box(cradle_x0 - 1.0, cradle_x1 + 1.0, Y_CHASSIS_BOT - 0.5, Y_CHASSIS_BOT + 9.0, -7.0, +7.0))
+    cuts.append(make_box(cradle_x0 - 1.0, cradle_x1 + 1.0, Y_CHASSIS_BOT - 0.5, Y_CHASSIS_BOT + 9.0, -5.0, +9.0))
 
-    # 2x Horizontal Tie-Beams connecting Battery Cradle ceiling (Y=-13.5..-11.5) to the Left/Right Perimeter Side Rails
-    # (Above Main PCB Y=-21.50, Below LCD Clamp Y=-9.20, clear of PH2.0 plug X=-6.5..+13.5 on -Z!)
-    for tx0, tx1 in ((+13.60, +16.00), (-14.30, -11.50)):
-        solids.append(make_box(tx0, tx1, -13.80, -11.50, -42.80, cradle_z0 + 0.5))
-        solids.append(make_box(tx0, tx1, -13.80, -11.50, cradle_z1 - 0.5, +42.80))
+    # Tie battery cradle rigidly to Left/Right Side Rails & Toe Cross-Bar BELOW Main PCB (Y = -31.00 .. -27.50)!
+    # (Zero B.Cu components on Main PCB -> huge 4.40 mm vertical air gap under Main PCB!)
+    for tx0, tx1 in ((-14.30, -11.50), (+13.00, +15.80)):
+        solids.append(make_box(tx0, tx1, Y_CHASSIS_BOT, -27.50, -42.85, cradle_z0 + 0.5))
+        solids.append(make_box(tx0, tx1, Y_CHASSIS_BOT, -27.50, cradle_z1_lo - 0.5, +42.85))
+    # Two longitudinal bottom struts linking battery cradle -X wall to toe cross-bar (-18.50)
+    for tz0, tz1 in ((-27.30, -21.00), (+24.00, +31.30)):
+        solids.append(make_box(-19.50, cradle_x0 + 0.5, Y_CHASSIS_BOT, -27.50, tz0, tz1))
 
     # -------------------------------------------------------------------------
-    # E) Left & Right Perimeter Structural Side-Rails + 5x Main PCB M2.5 Standoffs
+    # F) Left & Right Perimeter Structural Side-Rails + 5x Main PCB M2.5 Standoffs
     # -------------------------------------------------------------------------
-    # Side-rails sit cleanly OUTSIDE Main PCB (Z = ±40.50) and INSIDE inner walls (Z = ±43.30 ceiling -> ±44.60 rim):
-    # Z = [-42.80, -40.90] and [+40.90, +42.80] (1.90 mm thick structural rails spanning X = -24.50..+46.50)
+    # Side-rails sit cleanly OUTSIDE Unified UI PCB (|Z|=41.00) & Main PCB (|Z|=40.50) and INSIDE walls (|Z|=43.30):
+    # |Z| = [41.30, 42.85] (1.55 mm thick structural rails; heel columns start at X=+19.00 so +Z FPC bay is WIDE OPEN!)
     for sgn in (-1, +1):
-        z_in = sgn * 40.90
-        z_out = sgn * 42.80
-        solids.append(make_box(-24.50, +46.50, Y_CHASSIS_BOT, -21.50, min(z_in, z_out), max(z_in, z_out)))
-        solids.append(make_box(-24.50, -16.50, -22.00, Y_CEIL, min(z_in, z_out), max(z_in, z_out)))
-        solids.append(make_box(+14.00, +46.50, -22.00, Y_CEIL, min(z_in, z_out), max(z_in, z_out)))
+        z_lo, z_hi = sorted((sgn * 41.30, sgn * 42.85))
+        solids.append(make_box(-24.50, +46.50, Y_CHASSIS_BOT, -21.50, z_lo, z_hi))
+        solids.append(make_box(-24.50, -16.50, -22.00, Y_CEIL, z_lo, z_hi))
+        solids.append(make_box(+19.00, +46.50, -22.00, Y_CEIL, z_lo, z_hi))
 
     # Lower Horizontal Cross-Frame under Main PCB (Y = -31.00 .. -27.50 mm, well below Main PCB bottom -23.10!)
     solids.append(make_box(+43.50, +52.00, Y_CHASSIS_BOT, -27.50, -42.00, +12.50))
-    solids.append(make_box(+32.50, +39.50, Y_CHASSIS_BOT, -27.50, -42.80, +42.80))
-    solids.append(make_box(-24.50, -18.50, Y_CHASSIS_BOT, -27.50, -42.80, +42.80))
+    solids.append(make_box(+32.50, +39.50, Y_CHASSIS_BOT, -27.50, -42.85, +42.85))
+    solids.append(make_box(-24.50, -18.50, Y_CHASSIS_BOT, -27.50, -42.85, +42.85))
     solids.append(make_box(+38.00, +51.50, Y_CHASSIS_BOT, -27.50, +5.00, +11.00))
     solids.append(make_box(+38.00, +48.50, Y_CHASSIS_BOT, -27.50, -38.50, -32.50))
 
@@ -1045,32 +1031,21 @@ def build_chassis_and_clamp() -> tuple[trimesh.Trimesh, trimesh.Trimesh]:
     chassis = bool_diff(chassis_raw, cuts)
 
     # -------------------------------------------------------------------------
-    # F) Rear LCD Retention Clamp Plate (lcd-clamp.stl, Y = -9.20 .. -7.00 mm)
+    # G) Precision Rear LCD Cradle / Spacer Frame (lcd-clamp.stl, Y = -10.35 .. -5.55 mm)
     # -------------------------------------------------------------------------
-    clamp_outer = rounded_rect_poly(LCD_PCB_CX, LCD_PCB_CZ, LCD_PCB_SX + 3.00, LCD_PCB_SZ + 2.00, 2.00, segs=8)
-    ears = [Point(cx, cz).buffer(2.80, quad_segs=16) for cx, cz in LCD_CLAMP_BOSSES]
-    ear_bridges = [
-        box(-21.50, -26.50, -16.50, -21.50),
-        box(-21.50, +21.50, -16.50, +26.50),
-        box(+18.00, -37.20, +23.00, -31.50),
-        box(+18.00, +35.00, +23.00, +39.00),
-    ]
-    clamp_2d = unary_union([clamp_outer, *ears, *ear_bridges])
-    # Cut large central window over rear SMDs + open cutout on -Z side for the Waveshare PH2.0 right-angle socket!
-    smd_win = rounded_rect_poly(LCD_PCB_CX, LCD_PCB_CZ + 3.0, LCD_PCB_SX - 10.0, LCD_PCB_SZ - 18.0, 2.0, segs=8)
-    ph2_cut = box(-8.00, -36.00, +15.00, -23.50)
-    # Also keep >= 0.40 mm clear of Activated LED chimney (R = 3.80 at -24, 0) & side rails (|Z| = 40.90) & baffle (+28.20)!
-    led_clr = Point(ACT_LED_X, ACT_LED_Z).buffer(ACT_LED_CHIMNEY_R_OUT + 0.40, quad_segs=20)
-    clamp_2d = clamp_2d.difference(unary_union([smd_win, ph2_cut, led_clr]))
-    clamp_2d = clamp_2d.intersection(box(-54.0, -40.60, +26.80, +40.60))
-    clamp_body = extrude_xz(clamp_2d, Y_LCD_CLAMP_BOT, Y_LCD_PCB_BOT - Y_LCD_CLAMP_BOT)
-    clamp_holes = [
-        make_cyl_y(cx, Y_LCD_CLAMP_BOT - 0.5, Y_LCD_PCB_BOT + 0.5, cz, 1.40, sections=20)
-        for cx, cz in LCD_CLAMP_BOSSES
-    ]
-    lcd_clamp = bool_diff(clamp_body, clamp_holes)
+    # Sits cleanly inside the 4.90 mm cavity between ER-TFT024-3 glass back (Y=-5.50) and Unified UI PCB F.Cu (Y=-10.40).
+    # C-frame footprint presses gently around the outer perimeter of the ER-TFT024-3 backlight frame while leaving
+    # a full-height open central & +Z bay for the 50-pin FPC, Hirose FH12-50S-0.5SH(55) ZIF, and Q1 backlight SMDs!
+    clamp_outer = rounded_rect_poly(LCD_GLASS_CX, LCD_GLASS_CZ, LCD_GLASS_SX - 0.72, LCD_GLASS_SZ - 0.96, 1.20, segs=8)
+    # Clamp outer spans X=[-17.50, +24.50], Z=[-17.50, +40.80] (>= 0.56 mm clear of chassis LCD cradle!)
+    center_fpc_bay = rounded_rect_poly(LCD_WIN_CX, +16.00, 32.00, 58.00, 1.50, segs=8)
+    # Center/right open bay spans X=[-12.50, +19.50], Z=[-13.00, +45.00] -> opens completely out +Z for FPC & ZIF!
+    clamp_2d = clamp_outer.difference(center_fpc_bay)
+    lcd_clamp = extrude_xz(clamp_2d, Y_LCD_CLAMP_BOT, Y_LCD_CLAMP_TOP - Y_LCD_CLAMP_BOT)
 
     assert chassis.is_watertight and lcd_clamp.is_watertight
+    assert len(chassis.split(only_watertight=False)) == 1, f"chassis.stl has {len(chassis.split())} disconnected shells!"
+    assert len(lcd_clamp.split(only_watertight=False)) == 1, f"lcd-clamp.stl has {len(lcd_clamp.split())} disconnected shells!"
     return chassis, lcd_clamp
 
 
@@ -1109,7 +1084,7 @@ def run_clearance_audit(
     for idx, (bx, bz) in enumerate(BOSS_CENTERS, 1):
         env.append((f"corner-boss-{idx}", cyl_y_aabb(bx, Y_LID_IN, Y_CEIL, bz, BOSS_R)))
 
-    # 2) 4x Encoders (body, clipped pins, top M7 nut, frosted halo, aluminum knob)
+    # 2) 5x Identical-Size Encoders (ENC1..ENC4 top row + ENC0 Master left of LCD)
     for enc in ENC_SPECS:
         ex, ez = enc["x"], enc["z"]
         eid = enc["id"].lower()
@@ -1122,17 +1097,22 @@ def run_clearance_audit(
         # External aluminum knob (at max push travel = KNOB_SKIRT_REST_Y - 0.80 = +2.60 mm!)
         env.append((f"{eid}-knob", cyl_y_aabb(ex, KNOB_SKIRT_REST_Y - 0.80, KNOB_SKIRT_REST_Y + enc["knob_h"], ez, enc["knob_od"] / 2.0)))
 
-    # 3) Top UI PCB (24.0 x 82.0 mm, Y = -12.00..-10.40; modeled as 3 non-overlapping blocks excluding corner chamfers)
-    env.append(("ui-pcb-core", box_aabb(+27.50, +46.00, Y_UI_BOT, Y_UI_TOP, -41.00, +41.00)))
+    # 3) Unified Front-Panel UI PCB (69.50 x 82.00 mm, Y = -12.00..-10.40; decomposed cleanly excluding heel chamfers)
+    env.append(("ui-pcb-core", box_aabb(-18.00, +46.00, Y_UI_BOT, Y_UI_TOP, -41.00, +41.00)))
     env.append(("ui-pcb-heel", box_aabb(+46.00, +51.50, Y_UI_BOT, Y_UI_TOP, -35.50, +35.50)))
+    # UI PCB B.Cu 8-pin JST-PH inter-board headers (J1 UI bus, J2 LCD SPI/BL bus)
+    env.append(("ui-j1-hdr", box_aabb(UI_J1_CX - UI_J_SX / 2, UI_J1_CX + UI_J_SX / 2, Y_UI_BOT - UI_J_H, Y_UI_BOT, UI_J1_CZ - UI_J_SZ / 2, UI_J1_CZ + UI_J_SZ / 2)))
+    env.append(("ui-j2-hdr", box_aabb(UI_J2_CX - UI_J_SX / 2, UI_J2_CX + UI_J_SX / 2, Y_UI_BOT - UI_J_H, Y_UI_BOT, UI_J2_CZ - UI_J_SZ / 2, UI_J2_CZ + UI_J_SZ / 2)))
+    # UI PCB F.Cu Hirose FH12-50S-0.5SH(55) 50-pin ZIF connector
+    env.append(("lcd-fpc-zif", box_aabb(FPC_ZIF_CX - FPC_ZIF_SX / 2, FPC_ZIF_CX + FPC_ZIF_SX / 2, Y_UI_TOP, Y_UI_TOP + FPC_ZIF_H, FPC_ZIF_CZ - FPC_ZIF_SZ / 2, FPC_ZIF_CZ + FPC_ZIF_SZ / 2)))
 
-    # 4) Waveshare 18366 LCD Module (Glass + PCB + PH2.0 Socket + Cable Bend + Clamp)
-    gx0, gx1 = LCD_PCB_CX - LCD_PCB_SX / 2.0, LCD_PCB_CX + LCD_PCB_SX / 2.0
-    gz0, gz1 = LCD_PCB_CZ - LCD_PCB_SZ / 2.0, LCD_PCB_CZ + LCD_PCB_SZ / 2.0
-    env.append(("lcd-module", box_aabb(gx0, gx1, Y_LCD_PCB_BOT, Y_LCD_GLASS_TOP, gz0, gz1)))
-    env.append(("lcd-ph2-socket", box_aabb(-6.50, +13.50, LCD_PH2_Y0, Y_LCD_PCB_BOT, -32.90, -24.50)))
-    env.append(("lcd-ph2-cable", box_aabb(-6.50, +13.50, -13.00, -7.20, -39.50, -32.90)))
-    env.append(("lcd-clamp-env", box_aabb(gx0 - 1.50, gx1 + 1.50, Y_LCD_CLAMP_BOT, Y_LCD_PCB_BOT, gz0 - 1.00, gz1 + 1.00)))
+    # 4) BuyDisplay ER-TFT024-3 Bare-Glass Module + 180° Folded 50-pin FPC + Rear Cradle/Clamp
+    env.append(("lcd-glass", box_aabb(LCD_GLASS_X0, LCD_GLASS_X1, Y_LCD_GLASS_BOT, Y_LCD_GLASS_TOP, LCD_GLASS_Z0, LCD_GLASS_Z1)))
+    # Folded 50-pin FPC: exits +Z (+41.28) at Y=-5.50, U-bends R=2.0 inside +43.28 wall down to Y=-9.50, returns to ZIF mouth (+25.00)
+    fpc_x0, fpc_x1 = LCD_WIN_CX - FPC_W / 2.0, LCD_WIN_CX + FPC_W / 2.0
+    env.append(("lcd-fpc-bend", box_aabb(fpc_x0, fpc_x1, -9.80, Y_LCD_GLASS_BOT, LCD_GLASS_Z1, LCD_GLASS_Z1 + FPC_BEND_R)))
+    env.append(("lcd-fpc-return", box_aabb(fpc_x0, fpc_x1, -9.80, -9.20, FPC_ZIF_CZ + FPC_ZIF_SZ / 2.0, LCD_GLASS_Z1)))
+    env.append(("lcd-clamp-env", box_aabb(LCD_GLASS_X0 + 0.36, LCD_GLASS_X1 - 0.36, Y_LCD_CLAMP_BOT, Y_LCD_CLAMP_TOP, LCD_GLASS_Z0 + 0.48, LCD_GLASS_Z1 - 0.48)))
 
     # 5) Super-Bright Activated LED (Bivar PLP5-2-750 + Chimney + WS2812B-B-V6 on Main PCB)
     env.append(("act-led-pipe", cyl_y_aabb(ACT_LED_X, -ACT_LED_PIPE_LEN, Y_TOP_OUT + 1.30, ACT_LED_Z, 2.50)))
@@ -1143,48 +1123,53 @@ def run_clearance_audit(
     env.append(("footswitch", cyl_y_aabb(STOMP_X, Y_CEIL - STOMP_DEPTH, Y_CEIL, STOMP_Z, STOMP_BODY_R)))
 
     # 7) 1/4" Audio Jacks (Output -Z, Input +Z — conservative covering both Lumberg & Switchcraft!)
-    iz_jack = inner_z_at(JACK_Y + JACK_BODY_R)  # narrowest drafted wall plane touched by jack body
+    iz_jack = inner_z_at(JACK_Y + JACK_BODY_R)
     env.append(("jack-out", box_aabb(JACK_X - JACK_BODY_R, JACK_X + JACK_BODY_R, JACK_Y - JACK_BODY_R, JACK_Y + JACK_BODY_R, -iz_jack, -iz_jack + JACK_INWARD_L)))
     env.append(("jack-in", box_aabb(JACK_X - JACK_BODY_R, JACK_X + JACK_BODY_R, JACK_Y - JACK_BODY_R, JACK_Y + JACK_BODY_R, iz_jack - JACK_INWARD_L, iz_jack)))
 
-    # 8) Isolated Switched 9 V DC Jack (Back +X Wall, Z = +22.50, Y = -19.60)
-    ix_dc = inner_x_at(DC_Y + DC_BODY_R)  # narrowest drafted wall plane touched by DC body
+    # 8) Isolated Switched 9 V DC Jack (Back +X Wall, Z = +22.50, Y = -19.60 — UNCHANGED!)
+    ix_dc = inner_x_at(DC_Y + DC_BODY_R)
     env.append(("dc-jack", box_aabb(ix_dc - DC_INWARD_L, ix_dc, DC_Y - DC_BODY_R, DC_Y + DC_BODY_R, DC_Z - DC_BODY_R, DC_Z + DC_BODY_R)))
 
-    # 9) USB-C Receptacle (TYPE-C-31-M-12) + External Plug Approach Keep-Out
+    # 9) USB-C Receptacle (TYPE-C-31-M-12) on Main PCB +X edge (UNCHANGED!)
     env.append(("usb-c-receptacle", box_aabb(USB_FRONT_X - 7.35, USB_FRONT_X, Y_MAIN_TOP, Y_MAIN_TOP + 3.26, USB_Z - 4.47, USB_Z + 4.47)))
 
-    # 10) 9 V Battery + Keystone 233 Snap (Transverse under LCD, flush with bottom lid!)
+    # 10) 9 V Battery + Keystone 233 Snap (Shifted +2.0 mm right -> Z = [-25.50, +29.50]!)
     env.append(("battery-9v", box_aabb(BAT_X0, BAT_X1, BAT_Y0, BAT_Y1, BAT_Z0, BAT_Z1)))
 
-    # 11) Main PCB (decomposed cleanly into its exact non-overlapping rectangular zones!)
-    #     Zone heights include PCB (1.60 mm) + actual component height cap!
-    #     Heel Zone (X >= +27.5): cap 6.20 mm (ESP32 3.1, L_BUCK 4.5, S8B-PH 4.8, C_LED_BLK 6.2) -> top = -15.30
-    #     Mid/Corridor/Toe Analog Zones: cap 7.70 mm (C_ANA1 7.7 mm) -> top = -13.80
-    #     LED_ACT Chimney Keep-Out (Z = [-4.2, +4.2] on toe bridge): cap 1.60 mm (WS2812B-B-V6 = 1.57 mm!) -> top = -19.90
-    env.append(("main-pcb-heel-left", box_aabb(+17.00, +47.50, Y_MAIN_BOT, Y_MAIN_TOP + 6.20, -40.50, +14.50)))
-    env.append(("main-pcb-heel-usb",  box_aabb(+47.50, +55.00, Y_MAIN_BOT, Y_MAIN_TOP + 4.50, -33.00, +14.50)))
-    env.append(("main-pcb-heel-pwr",  box_aabb(+17.00, +40.50, Y_MAIN_BOT, Y_MAIN_TOP + 6.20, +14.50, +40.50)))
-    env.append(("main-pcb-wing-out",  box_aabb(-26.00, +17.00, Y_MAIN_BOT, Y_MAIN_TOP + 7.70, -40.50, -30.00)))
-    env.append(("main-pcb-wing-in",   box_aabb(-26.00, +17.00, Y_MAIN_BOT, Y_MAIN_TOP + 7.70, +30.00, +40.50)))
-    env.append(("main-pcb-toe-led",   box_aabb(-27.50, -15.50, Y_MAIN_BOT, Y_MAIN_TOP + 1.60, -4.20, +4.20)))
-    env.append(("main-pcb-toe-left",  box_aabb(-27.50, -15.50, Y_MAIN_BOT, Y_MAIN_TOP + 7.70, -18.00, -4.20)))
-    env.append(("main-pcb-toe-right", box_aabb(-27.50, -15.50, Y_MAIN_BOT, Y_MAIN_TOP + 7.70, +4.20, +18.00)))
-    env.append(("main-pcb-toe-wings", box_aabb(-26.00, -15.50, Y_MAIN_BOT, Y_MAIN_TOP + 7.70, -30.00, -18.00)))
+    # 11) Main PCB (100% preserved outline & actual verified component height zones!)
+    #     - Heel-left connector strip (Z=[-40.5,-31.5], X=[+21.0,+47.5]): J5 S8B-PH = 4.80 mm -> top = -16.70
+    #     - Heel-left C1 analog bulk cap (Z=[-40.5,-31.5], X=[+17.0,+21.0]): C1 = 7.70 mm -> top = -13.80
+    #     - Heel MCU/logic zone (Z=[-31.5,+14.5], X=[+17.0,+47.5]): ESP32-A1S = 3.10 mm -> top = -18.40
+    #     - Heel USB zone (X=[+47.5,+55.0]): TYPE-C/CH340C <= 3.30 mm (cap 4.50) -> top = -17.00
+    #     - Heel power zone (Z=[+14.5,+40.5], X=[+17.0,+40.5]): L1/J1 <= 6.20 mm -> top = -15.30
+    #     - Side wings & toe analog zones: cap 7.70 mm -> top = -13.80
+    #     - LED_ACT chimney keep-out (Z=[-4.2,+4.2]): WS2812B-B-V6 = 1.57 mm (cap 1.60) -> top = -19.90
+    env.append(("main-pcb-heel-j5",    box_aabb(+21.00, +47.50, Y_MAIN_BOT, Y_MAIN_TOP + 4.80, -40.50, -31.50)))
+    env.append(("main-pcb-heel-c1",    box_aabb(+17.00, +21.00, Y_MAIN_BOT, Y_MAIN_TOP + 7.70, -40.50, -31.50)))
+    env.append(("main-pcb-heel-mcu",   box_aabb(+17.00, +47.50, Y_MAIN_BOT, Y_MAIN_TOP + 3.10, -31.50, +14.50)))
+    env.append(("main-pcb-heel-usb",   box_aabb(+47.50, +55.00, Y_MAIN_BOT, Y_MAIN_TOP + 4.50, -33.00, +14.50)))
+    env.append(("main-pcb-heel-pwr",   box_aabb(+17.00, +40.50, Y_MAIN_BOT, Y_MAIN_TOP + 6.20, +14.50, +40.50)))
+    env.append(("main-pcb-wing-out",   box_aabb(-26.00, +17.00, Y_MAIN_BOT, Y_MAIN_TOP + 7.70, -40.50, -30.00)))
+    env.append(("main-pcb-wing-in",    box_aabb(-26.00, +17.00, Y_MAIN_BOT, Y_MAIN_TOP + 7.70, +30.00, +40.50)))
+    env.append(("main-pcb-toe-led",    box_aabb(-27.50, -15.50, Y_MAIN_BOT, Y_MAIN_TOP + 1.60, -4.20, +4.20)))
+    env.append(("main-pcb-toe-left",   box_aabb(-27.50, -15.50, Y_MAIN_BOT, Y_MAIN_TOP + 7.70, -18.00, -4.20)))
+    env.append(("main-pcb-toe-right",  box_aabb(-27.50, -15.50, Y_MAIN_BOT, Y_MAIN_TOP + 7.70, +4.20, +18.00)))
+    env.append(("main-pcb-toe-wings",  box_aabb(-26.00, -15.50, Y_MAIN_BOT, Y_MAIN_TOP + 7.70, -30.00, -18.00)))
     env.append(("main-pcb-toe-wings-r", box_aabb(-26.00, -15.50, Y_MAIN_BOT, Y_MAIN_TOP + 7.70, +18.00, +30.00)))
 
     # 12) ESP32-A1S Explicit Module Footprint Check (on Main PCB)
     env.append(("esp32-a1s", box_aabb(ESP32_CX - ESP32_SX / 2, ESP32_CX + ESP32_SX / 2, Y_MAIN_TOP, Y_MAIN_TOP + ESP32_H, ESP32_CZ - ESP32_SZ / 2, ESP32_CZ + ESP32_SZ / 2)))
 
-    # Pairs that intentionally mate/co-exist (same parent board or nested subassembly, verified via 3D manifold mesh below)
+    # Pairs that intentionally mate/co-exist (nested subassemblies verified via 3D manifold boolean below!)
     INTENTIONAL_MATES = {
         frozenset(("ui-pcb-core", "ui-pcb-heel")),
-        frozenset(("lcd-module", "lcd-ph2-socket")),
-        frozenset(("lcd-ph2-socket", "lcd-ph2-cable")),
-        frozenset(("lcd-module", "lcd-clamp-env")),
-        frozenset(("lcd-ph2-socket", "lcd-clamp-env")),  # Verified 0.000 mm^3 overlap via 3D manifold check!
-        frozenset(("lcd-ph2-cable", "lcd-clamp-env")),   # Verified 0.000 mm^3 overlap via 3D manifold check!
-        frozenset(("act-led-pipe", "act-led-chimney")),  # Light pipe rides coaxially inside chimney!
+        frozenset(("lcd-glass", "lcd-fpc-bend")),        # FPC exits +Z edge of glass
+        frozenset(("lcd-fpc-bend", "lcd-fpc-return")),   # Continuous folded FPC ribbon
+        frozenset(("lcd-fpc-return", "lcd-fpc-zif")),    # FPC seats into Hirose ZIF mouth
+        frozenset(("lcd-fpc-zif", "lcd-clamp-env")),     # ZIF sits inside open central bay of C-frame (verified 0.000 mm^3 manifold!)
+        frozenset(("lcd-fpc-return", "lcd-clamp-env")),  # FPC passes cleanly through open +Z slot of C-frame (verified 0.000 mm^3 manifold!)
+        frozenset(("act-led-pipe", "act-led-chimney")),  # Light pipe rides coaxially inside chimney
     }
 
     def is_same_group(n1: str, n2: str) -> bool:
@@ -1196,10 +1181,11 @@ def run_clearance_audit(
         main_mounted = {"esp32-a1s", "usb-c-receptacle", "act-led-5050"}
         if (n1 in main_mounted and n2.startswith("main-pcb-")) or (n2 in main_mounted and n1.startswith("main-pcb-")):
             return True
-        # Encoders mounted ON Top UI PCB naturally touch Top UI PCB
-        if (n1.endswith("-body") or n1.endswith("-pins")) and n2.startswith("ui-pcb-"):
+        # Components mounted ON Unified UI PCB naturally touch UI PCB
+        ui_mounted = {"ui-j1-hdr", "ui-j2-hdr", "lcd-fpc-zif"}
+        if (n1 in ui_mounted or n1.endswith("-body") or n1.endswith("-pins")) and n2.startswith("ui-pcb-"):
             return True
-        if (n2.endswith("-body") or n2.endswith("-pins")) and n1.startswith("ui-pcb-"):
+        if (n2 in ui_mounted or n2.endswith("-body") or n2.endswith("-pins")) and n1.startswith("ui-pcb-"):
             return True
         return False
 
@@ -1225,7 +1211,6 @@ def run_clearance_audit(
     for name, a in env:
         if any(tok in name for tok in INTERNAL_EXCLUDE_OUTSIDE):
             continue
-        # Evaluate inner cavity at top of component
         y_hi = min(a[1][1], Y_CEIL)
         ix_min = inner_x_at(y_hi)
         iz_min = inner_z_at(y_hi)
@@ -1242,7 +1227,7 @@ def run_clearance_audit(
             hits += 1
             lines.append(f"HIT  Z-WALL    {name} Z=[{a[0][2]:.2f},{a[1][2]:.2f}] > ±{iz_min:.2f}")
 
-    # Check ALL Side A holes & W1 against corner bosses, top face perimeter, and each other
+    # Check ALL Side A holes & W1 against corner bosses, top face perimeter, and minimum drill
     side_a = [it for it in items if it["tayda_face"] == "Side A"]
     for it in side_a:
         x, z = it["x_cad_mm"], it["z_cad_mm"]
@@ -1260,7 +1245,7 @@ def run_clearance_audit(
                     hits += 1
                     lines.append(f"HIT  BOSS      {it['ref']} vs corner-boss-{idx} gap={dist:.2f} mm")
 
-    # Exact 3D Main PCB solid (outer polygon minus battery cutout) for true manifold intersection check vs chassis!
+    # Exact 3D Solid Meshes for True Manifold Boolean Intersection Audit
     main_pcb_poly = Polygon(MAIN_OUTER_PTS).difference(
         rounded_rect_poly(
             0.5 * (MAIN_BAT_CUT_X0 + MAIN_BAT_CUT_X1),
@@ -1271,27 +1256,59 @@ def run_clearance_audit(
         )
     )
     main_pcb_mesh = extrude_xz(main_pcb_poly, Y_MAIN_BOT, MAIN_PCB_T)
-    ph2_socket_mesh = make_box(-6.50, +13.50, LCD_PH2_Y0, Y_LCD_PCB_BOT, -32.90, -24.50)
-    ph2_cable_mesh = make_box(-6.50, +13.50, -13.00, -7.20, -39.50, -32.90)
+    ui_pcb_mesh = extrude_xz(Polygon(UI_OUTER_PTS), Y_UI_BOT, UI_PCB_T)
+    lcd_glass_mesh = make_box(LCD_GLASS_X0, LCD_GLASS_X1, Y_LCD_GLASS_BOT, Y_LCD_GLASS_TOP, LCD_GLASS_Z0, LCD_GLASS_Z1)
+    fpc_zif_mesh = make_box(FPC_ZIF_CX - FPC_ZIF_SX / 2, FPC_ZIF_CX + FPC_ZIF_SX / 2, Y_UI_TOP, Y_UI_TOP + FPC_ZIF_H, FPC_ZIF_CZ - FPC_ZIF_SZ / 2, FPC_ZIF_CZ + FPC_ZIF_SZ / 2)
+    fpc_bend_mesh = make_box(fpc_x0, fpc_x1, -9.80, Y_LCD_GLASS_BOT, LCD_GLASS_Z1, LCD_GLASS_Z1 + FPC_BEND_R)
+    fpc_ret_mesh = make_box(fpc_x0, fpc_x1, -9.80, -9.20, FPC_ZIF_CZ + FPC_ZIF_SZ / 2.0, LCD_GLASS_Z1)
+    j1_mesh = make_box(UI_J1_CX - UI_J_SX / 2, UI_J1_CX + UI_J_SX / 2, Y_UI_BOT - UI_J_H, Y_UI_BOT, UI_J1_CZ - UI_J_SZ / 2, UI_J1_CZ + UI_J_SZ / 2)
+    j2_mesh = make_box(UI_J2_CX - UI_J_SX / 2, UI_J2_CX + UI_J_SX / 2, Y_UI_BOT - UI_J_H, Y_UI_BOT, UI_J2_CZ - UI_J_SZ / 2, UI_J2_CZ + UI_J_SZ / 2)
+    enc_bodies = bool_union([
+        make_box(e["x"] - 6.60, e["x"] + 6.60, Y_UI_TOP, Y_UI_TOP + ENC_BODY_H, e["z"] - 6.25, e["z"] + 6.25)
+        for e in ENC_SPECS
+    ])
+    enc_pins = bool_union([
+        make_box(e["x"] - 7.40, e["x"] + 7.90, UI_PIN_TIP_Y, Y_UI_BOT, e["z"] - 7.40, e["z"] + 7.40)
+        for e in ENC_SPECS
+    ])
+    bat_mesh = make_box(BAT_X0, BAT_X1, BAT_Y0, BAT_Y1, BAT_Z0, BAT_Z1)
+    dc_mesh = make_box(ix_dc - DC_INWARD_L, ix_dc, DC_Y - DC_BODY_R, DC_Y + DC_BODY_R, DC_Z - DC_BODY_R, DC_Z + DC_BODY_R)
+    esp_mesh = make_box(ESP32_CX - ESP32_SX / 2, ESP32_CX + ESP32_SX / 2, Y_MAIN_TOP, Y_MAIN_TOP + ESP32_H, ESP32_CZ - ESP32_SZ / 2, ESP32_CZ + ESP32_SZ / 2)
 
-    # Check 3D Manifold Mesh Intersection across EVERY critical pair:
     mesh_checks = [
         ("chassis vs box-shell", chassis_mesh, box_mesh),
         ("chassis vs lid-shell", chassis_mesh, lid_mesh),
-        ("lcd-clamp vs box-shell", clamp_mesh, box_mesh),
-        ("lcd-clamp vs chassis", clamp_mesh, chassis_mesh),
-        ("lcd-clamp vs lcd-ph2-socket", clamp_mesh, ph2_socket_mesh),
-        ("lcd-clamp vs lcd-ph2-cable", clamp_mesh, ph2_cable_mesh),
+        ("chassis vs ui-pcb-solid", chassis_mesh, ui_pcb_mesh),
         ("chassis vs main-pcb-solid", chassis_mesh, main_pcb_mesh),
-        ("chassis vs battery-9v", chassis_mesh, make_box(BAT_X0, BAT_X1, BAT_Y0, BAT_Y1, BAT_Z0, BAT_Z1)),
+        ("chassis vs lcd-glass", chassis_mesh, lcd_glass_mesh),
+        ("chassis vs lcd-fpc-bend", chassis_mesh, fpc_bend_mesh),
+        ("chassis vs lcd-fpc-return", chassis_mesh, fpc_ret_mesh),
+        ("chassis vs lcd-fpc-zif", chassis_mesh, fpc_zif_mesh),
+        ("chassis vs enc-bodies-all5", chassis_mesh, enc_bodies),
+        ("chassis vs enc-pins-all5", chassis_mesh, enc_pins),
+        ("chassis vs ui-j1-hdr", chassis_mesh, j1_mesh),
+        ("chassis vs ui-j2-hdr", chassis_mesh, j2_mesh),
+        ("chassis vs battery-9v", chassis_mesh, bat_mesh),
         ("chassis vs footswitch", chassis_mesh, make_cyl_y(STOMP_X, Y_CEIL - STOMP_DEPTH, Y_CEIL, STOMP_Z, STOMP_BODY_R)),
         ("chassis vs jack-out", chassis_mesh, make_box(JACK_X - JACK_BODY_R, JACK_X + JACK_BODY_R, JACK_Y - JACK_BODY_R, JACK_Y + JACK_BODY_R, -iz_jack, -iz_jack + JACK_INWARD_L)),
         ("chassis vs jack-in", chassis_mesh, make_box(JACK_X - JACK_BODY_R, JACK_X + JACK_BODY_R, JACK_Y - JACK_BODY_R, JACK_Y + JACK_BODY_R, iz_jack - JACK_INWARD_L, iz_jack)),
-        ("chassis vs dc-jack", chassis_mesh, make_box(ix_dc - DC_INWARD_L, ix_dc, DC_Y - DC_BODY_R, DC_Y + DC_BODY_R, DC_Z - DC_BODY_R, DC_Z + DC_BODY_R)),
+        ("chassis vs dc-jack", chassis_mesh, dc_mesh),
         ("chassis vs usb-c", chassis_mesh, make_box(USB_FRONT_X - 7.35, USB_FRONT_X, Y_MAIN_TOP, Y_MAIN_TOP + 3.26, USB_Z - 4.47, USB_Z + 4.47)),
-        ("chassis vs esp32-a1s", chassis_mesh, make_box(ESP32_CX - ESP32_SX / 2, ESP32_CX + ESP32_SX / 2, Y_MAIN_TOP, Y_MAIN_TOP + ESP32_H, ESP32_CZ - ESP32_SZ / 2, ESP32_CZ + ESP32_SZ / 2)),
-        ("chassis vs lcd-ph2-cable", chassis_mesh, ph2_cable_mesh),
+        ("chassis vs esp32-a1s", chassis_mesh, esp_mesh),
         ("chassis vs act-led-5050", chassis_mesh, make_box(ACT_LED_X - 2.50, ACT_LED_X + 2.50, Y_MAIN_TOP, Y_MAIN_TOP + 1.57, ACT_LED_Z - 2.50, ACT_LED_Z + 2.50)),
+        ("lcd-clamp vs box-shell", clamp_mesh, box_mesh),
+        ("lcd-clamp vs chassis", clamp_mesh, chassis_mesh),
+        ("lcd-clamp vs ui-pcb-solid", clamp_mesh, ui_pcb_mesh),
+        ("lcd-clamp vs lcd-glass", clamp_mesh, lcd_glass_mesh),
+        ("lcd-clamp vs lcd-fpc-bend", clamp_mesh, fpc_bend_mesh),
+        ("lcd-clamp vs lcd-fpc-return", clamp_mesh, fpc_ret_mesh),
+        ("lcd-clamp vs lcd-fpc-zif", clamp_mesh, fpc_zif_mesh),
+        ("ui-pcb-solid vs box-shell", ui_pcb_mesh, box_mesh),
+        ("lcd-fpc-bend vs box-shell", fpc_bend_mesh, box_mesh),
+        ("enc-pins-all5 vs battery-9v", enc_pins, bat_mesh),
+        ("enc-pins-all5 vs dc-jack", enc_pins, dc_mesh),
+        ("ui-j1-hdr vs esp32-a1s", j1_mesh, esp_mesh),
+        ("ui-j2-hdr vs esp32-a1s", j2_mesh, esp_mesh),
     ]
     lines.append("")
     lines.append("--- 3D MANIFOLD MESH INTERSECTION AUDIT (exact boolean volume) ---")
@@ -1344,13 +1361,37 @@ def write_json_contracts(items: list[dict]) -> tuple[Path, Path]:
             "Side E": "Tayda_X = -Y_cad - 15.00, Tayda_Y = +X_cad",
         },
         "encoders": ENC_SPECS,
+        "rgb_optics_stls": {
+            "unified_size": True,
+            "count": 5,
+            "collector": "FAB/3D/rgb-collector.stl",
+            "halo": "FAB/3D/rgb-halo.stl",
+            "collar_combined": "FAB/3D/rgb-collar.stl",
+            "print_plate_5x": "FAB/3D/rgb-optics-plate.stl",
+        },
         "lcd": {
-            "module": "Waveshare 18366 (2.4in SPI ILI9341, 8-pin PH2.0)",
+            "module": "BuyDisplay ER-TFT024-3 (2.4in bare-glass ILI9341 4-wire SPI, 50-pin 0.5mm FPC)",
             "window_precoat_mm": {"cx": LCD_WIN_CX, "cz": LCD_WIN_CZ, "sx": LCD_WIN_SX_PRECOAT, "sz": LCD_WIN_SZ_PRECOAT, "r": LCD_WIN_R},
-            "pcb_mm": {"cx": LCD_PCB_CX, "cz": LCD_PCB_CZ, "sx": LCD_PCB_SX, "sz": LCD_PCB_SZ, "ph2_side": "-Z (Output/Left)"},
-            "mount_holes_xz": [list(p) for p in LCD_MOUNT_HOLES],
+            "active_area_mm": {"cx": LCD_WIN_CX, "cz": LCD_WIN_CZ, "sx": LCD_AA_SX, "sz": LCD_AA_SZ},
+            "glass_mm": {
+                "cx": LCD_GLASS_CX, "cz": LCD_GLASS_CZ,
+                "sx": LCD_GLASS_SX, "sz": LCD_GLASS_SZ, "t": LCD_GLASS_T,
+                "x_span": [LCD_GLASS_X0, LCD_GLASS_X1],
+                "z_span": [LCD_GLASS_Z0, LCD_GLASS_Z1],
+                "fpc_side": "+Z (Right / Input wall, 180 deg U-bend R=2.0 mm)",
+            },
+            "fpc_zif": {
+                "ref": "J_FPC",
+                "mpn": "Hirose FH12-50S-0.5SH(55)",
+                "lcsc": "C202116",
+                "cx": FPC_ZIF_CX, "cz": FPC_ZIF_CZ,
+                "sx": FPC_ZIF_SX, "sz": FPC_ZIF_SZ, "h": FPC_ZIF_H,
+                "mouth_facing": "+Z (Right)",
+            },
+            "y_gasket_top": Y_CEIL,
             "y_glass_top": Y_LCD_GLASS_TOP,
-            "y_pcb_bot": Y_LCD_PCB_BOT,
+            "y_glass_bot": Y_LCD_GLASS_BOT,
+            "y_clamp_top": Y_LCD_CLAMP_TOP,
             "y_clamp_bot": Y_LCD_CLAMP_BOT,
         },
         "activated_led": {
@@ -1375,7 +1416,7 @@ def write_json_contracts(items: list[dict]) -> tuple[Path, Path]:
             "front_face_x_cad": USB_FRONT_X,
         },
         "battery_9v": {
-            "orientation": "Transverse along Z, directly against removable bottom lid for 5-second swap",
+            "orientation": "Transverse along Z (shifted +2.0 mm right), directly against removable bottom lid for 5-second swap",
             "x_span": [BAT_X0, BAT_X1], "y_span": [BAT_Y0, BAT_Y1], "z_span": [BAT_Z0, BAT_Z1],
             "snap_clip": "Keystone 233 (on -Z end)",
         },
@@ -1404,7 +1445,6 @@ def write_json_contracts(items: list[dict]) -> tuple[Path, Path]:
     # KiCad Board Coordinate Convention (looking down at F.Cu top face from +Y, player/toe at bottom +Y_kb, heel at top -Y_kb):
     #   X_kb = Z_cad + 40.50 (Main) / Z_cad + 41.00 (UI)  -> +X_kb = Right (+Z_cad, Input)
     #   Y_kb = 55.00 - X_cad (Main) / 51.50 - X_cad (UI)  -> +Y_kb = Down  (-X_cad, Toe)
-    # This places KiCad board top-left bounding corner cleanly at (0.00, 0.00) mm!
     def cad_to_kb_main(x_cad: float, z_cad: float) -> list[float]:
         return [round(z_cad + 40.50, 2), round(55.00 - x_cad, 2)]
 
@@ -1413,7 +1453,7 @@ def write_json_contracts(items: list[dict]) -> tuple[Path, Path]:
 
     ui_leds = []
     diags = [("NW", +1, -1), ("NE", +1, +1), ("SE", -1, +1), ("SW", -1, -1)]
-    for enc in ENC_SPECS:
+    for enc in sorted(ENC_SPECS, key=lambda e: e["led_indices"][0]):
         for idx, (d_name, sx, sz) in zip(enc["led_indices"], diags):
             lx = round(enc["x"] + sx * enc["led_dx"], 2)
             lz = round(enc["z"] + sz * enc["led_dz"], 2)
@@ -1421,6 +1461,7 @@ def write_json_contracts(items: list[dict]) -> tuple[Path, Path]:
                 "led_index": idx,
                 "ref_hint": f"D_RGB{idx}",
                 "encoder": enc["id"],
+                "pcb_ref": enc["pcb_ref"],
                 "quadrant": d_name,
                 "mpn": "SK6812-EC20",
                 "lcsc": "C2909058",
@@ -1429,7 +1470,7 @@ def write_json_contracts(items: list[dict]) -> tuple[Path, Path]:
             })
 
     pcb_iface = {
-        "schema_version": "2.0",
+        "schema_version": "3.0",
         "project": "Scentless Apprentice",
         "verified_clearance": "HITS 0 (AABB + 3D Manifold Mesh Verified)",
         "activated_led_location_decision": {
@@ -1437,12 +1478,11 @@ def write_json_contracts(items: list[dict]) -> tuple[Path, Path]:
             "rationale": (
                 "Placing LED_ACT (WS2812B-B-V6, LED[0]) dead-center on the Main PCB toe bridge at "
                 "(X_cad=-24.00, Z_cad=0.00) directly under a Bivar PLP5-2-750 (19.05 mm) polycarbonate "
-                "light pipe (0.88 mm optical air gap, enclosed in opaque PA12 chimney) eliminates any "
-                "fragile L-arm on the UI PCB, keeps the UI PCB a clean 82.0 x 24.0 mm rectangle ($2 JLCPCB), "
-                "leaves 5-second unobstructed bottom-lid 9V battery swaps, and puts LED[0] right next to "
-                "U_LVL (SN74AHCT1G125DBVR) on the Main PCB so LED_ACT DOUT feeds J_UI Pin 8 -> UI PCB LED[1..16]!"
+                "light pipe (0.88 mm optical air gap, enclosed in opaque PA12 chimney) keeps the Main PCB "
+                "100% unchanged, leaves 5-second unobstructed bottom-lid 9V battery swaps, and puts LED[0] "
+                "right next to U_LVL (SN74AHCT1G125DBVR) so LED_ACT DOUT feeds J5 Pin 8 -> UI PCB J1 -> LED[1..20]!"
             ),
-            "j_ui_rgb_signal_note": "J_UI Pin 8 carries RGB_DATA_5V_CHAIN (DOUT of LED_ACT LED[0]) directly to LED[1] DIN on ui-board!",
+            "j_ui_rgb_signal_note": "Main J5 Pin 8 carries RGB_DATA_5V_CHAIN (DOUT of LED_ACT LED[0]) to UI PCB J1 -> LED[1..4] (ENC0/SW5) -> LED[5..20] (ENC1..ENC4/SW1..SW4)!",
         },
         "main_board": {
             "board_name": "scentless-apprentice-main",
@@ -1504,13 +1544,13 @@ def write_json_contracts(items: list[dict]) -> tuple[Path, Path]:
                     "mpn": "S8B-PH-SM4-TB", "lcsc": "C265121",
                     "cad_xz_mm": [+34.00, -34.00],
                     "kicad_xy_mm": cad_to_kb_main(+34.00, -34.00),
-                    "note": "8-pin JST-PH 2.0 to ui-board J_MAIN; Pin 8 = RGB_DATA_5V_CHAIN (from LED_ACT DOUT)",
+                    "note": "8-pin JST-PH 2.0 (Main J5) to unified ui-board J1; Pin 8 = RGB_DATA_5V_CHAIN (from LED_ACT DOUT)",
                 },
                 "J_LCD": {
                     "mpn": "S8B-PH-SM4-TB", "lcsc": "C265121",
                     "cad_xz_mm": [+3.50, -35.25],
                     "kicad_xy_mm": cad_to_kb_main(+3.50, -35.25),
-                    "note": "8-pin JST-PH 2.0 directly below Waveshare 18366 -Z PH2.0 exit",
+                    "note": "8-pin JST-PH 2.0 (Main J4) to unified ui-board J2 (LCD SPI + BL_CTRL)",
                 },
                 "J_PWR": {
                     "mpn": "B4B-XH-A / JST-XH 2.5mm",
@@ -1547,8 +1587,8 @@ def write_json_contracts(items: list[dict]) -> tuple[Path, Path]:
             "board_name": "scentless-apprentice-ui",
             "layers": 2,
             "stackup": "Standard 1.60 mm FR-4 (Matte Black Solder Mask + White Silkscreen Rings around LEDs!)",
-            "assembly_side": "F.Cu single-sided JLCPCB Economic PCBA (4x PEC11R + B.Cu J_MAIN TH hand-soldered)",
-            "bounding_box_mm": {"width_x_kb": 82.00, "height_y_kb": 24.00},
+            "assembly_side": "100% F.Cu single-sided JLCPCB Economic PCBA (5x PEC11R + B.Cu J1/J2 TH hand-soldered DNP)",
+            "bounding_box_mm": {"width_x_kb": 82.00, "height_y_kb": 69.50},
             "cad_elevation_mm": {"f_cu_top_y": Y_UI_TOP, "b_cu_bot_y": Y_UI_BOT, "max_pin_tip_y": UI_PIN_TIP_Y},
             "coordinate_transform": {
                 "cad_to_kicad": "X_kb = Z_cad + 41.00; Y_kb = 51.50 - X_cad",
@@ -1567,6 +1607,8 @@ def write_json_contracts(items: list[dict]) -> tuple[Path, Path]:
             "encoders": [
                 {
                     "id": enc["id"],
+                    "pcb_ref": enc["pcb_ref"],
+                    "drill_ref": enc["drill_ref"],
                     "name": enc["name"],
                     "mpn": enc["mpn"],
                     "dnp_jlcpcb": True,
@@ -1578,26 +1620,62 @@ def write_json_contracts(items: list[dict]) -> tuple[Path, Path]:
                 for enc in ENC_SPECS
             ],
             "collar_rgb_leds": ui_leds,
+            "locked_components": {
+                "J_FPC": {
+                    "mpn": "Hirose FH12-50S-0.5SH(55)", "lcsc": "C202116",
+                    "side": "F.Cu", "dnp_jlcpcb": False,
+                    "cad_xz_mm": [FPC_ZIF_CX, FPC_ZIF_CZ],
+                    "kicad_xy_mm": cad_to_kb_ui(FPC_ZIF_CX, FPC_ZIF_CZ),
+                    "size_mm": {"x_kb": FPC_ZIF_SZ, "y_kb": FPC_ZIF_SX, "h": FPC_ZIF_H},
+                    "orientation_note": "50-pin 0.5mm bottom-contact ZIF; 29.5 mm along Y_kb (X_cad), 5.0 mm along X_kb (Z_cad); cable mouth facing +X_kb (+Z_cad Right) to receive 180 deg folded ER-TFT024-3 FPC!",
+                },
+                "J1": {
+                    "role": "8-pin UI Bus (I2C/INT/RGB/5V/3V3/GND) -> Main PCB J5",
+                    "mpn": "S8B-PH-K-S (right-angle TH, 4.5 mm H, mouth -X) or B8B-PH-K-S (vertical TH, 6.0 mm H)", "side": "B.Cu", "dnp_jlcpcb": True,
+                    "cad_xz_mm": [UI_J1_CX, UI_J1_CZ],
+                    "kicad_xy_mm": cad_to_kb_ui(UI_J1_CX, UI_J1_CZ),
+                    "size_mm": {"x_kb": UI_J_SZ, "y_kb": UI_J_SX, "h": UI_J_H},
+                    "orientation_note": "Pin row along X_kb (Z_cad, 17.9 mm wide); B.Cu facing down; clears ENC1/ENC2 pins (+2.85mm), LCD glass/clamp (+0.39mm/+0.75mm), 9V battery (+11.7mm), Main C1/J5 & ESP32-A1S (1.90mm mated clearance with S8B-PH-K-S)!",
+                },
+                "J2": {
+                    "role": "8-pin LCD SPI/BL Bus (SCK/MOSI/CS/DC/RST/BL/3V3/GND) -> Main PCB J4",
+                    "mpn": "S8B-PH-K-S (right-angle TH, 4.5 mm H, mouth -X) or B8B-PH-K-S (vertical TH, 6.0 mm H)", "side": "B.Cu", "dnp_jlcpcb": True,
+                    "cad_xz_mm": [UI_J2_CX, UI_J2_CZ],
+                    "kicad_xy_mm": cad_to_kb_ui(UI_J2_CX, UI_J2_CZ),
+                    "size_mm": {"x_kb": UI_J_SZ, "y_kb": UI_J_SX, "h": UI_J_H},
+                    "orientation_note": "Aligned in single X=+27.50 row beside J1 (+3.10mm gap); pin row along X_kb (Z_cad, 17.9 mm wide); clears LCD glass/clamp 100%, clears ENC2/ENC3 pins (+2.85mm), clears battery (+11.7mm) & ESP32-A1S (1.90mm mated clearance with S8B-PH-K-S)!",
+                },
+            },
             "inter_board_connector": {
-                "ref": "J_MAIN",
-                "mpn": "B8B-PH-K-S (TH on B.Cu facing downward toward Main PCB J_UI)",
-                "cad_xz_mm": [+30.00, -34.00],
-                "kicad_xy_mm": cad_to_kb_ui(+30.00, -34.00),
-                "note": "Sits on B.Cu facing down toward Main PCB J_UI (+34.00, -34.00); clears baffle manifold 100%!",
+                "ref": "J1",
+                "mpn": "S8B-PH-K-S / B8B-PH-K-S (TH on B.Cu facing downward toward Main PCB J5)",
+                "cad_xz_mm": [UI_J1_CX, UI_J1_CZ],
+                "kicad_xy_mm": cad_to_kb_ui(UI_J1_CX, UI_J1_CZ),
+                "note": "Primary UI bus header (paired in single X=+27.50 row with J2 at CAD [+27.50, -1.00] for LCD SPI/BL bus).",
             },
             "ic_placement_guidance": {
-                "U_EXP_TCA9555PWR": {
-                    "recommended_cad_xz": [+40.00, +2.75],
-                    "recommended_kicad_xy": cad_to_kb_ui(+40.00, +2.75),
-                    "max_height_f_cu_mm": 1.50,
-                    "note": "Fits inside 1.80 mm milled relief channel in PA12 baffle bridge between ENC1 & ENC2 (or anywhere on B.Cu <= 2.0 mm tall).",
+                "U1_TCA9555PWR": {
+                    "recommended_cad_xz": [UI_U1_CX, UI_U1_CZ],
+                    "recommended_kicad_xy": cad_to_kb_ui(UI_U1_CX, UI_U1_CZ),
+                    "side": "F.Cu",
+                    "max_height_f_cu_mm": 6.00,
+                    "note": "Open ceiling bay (8.0 mm vertical clearance!) between ENC0 & ENC1 baffles, right beside J1 for ultra-short I2C/INT routing.",
+                },
+                "Q1_BL_DRIVER": {
+                    "recommended_cad_xz": [UI_Q1_CX, UI_Q1_CZ],
+                    "recommended_kicad_xy": cad_to_kb_ui(UI_Q1_CX, UI_Q1_CZ),
+                    "side": "F.Cu",
+                    "max_height_f_cu_mm": 3.50,
+                    "note": "Backlight MOSFET Q1 + 4x 100R cathode resistors right beside J_FPC inside the open 4.8 mm central cavity of lcd-clamp.stl.",
                 },
             },
             "component_height_caps_mm": {
-                "f_cu_inside_baffle_relief_channels": 1.50,
+                "f_cu_inside_baffle_relief_channels": 1.40,
                 "f_cu_collar_leds": 0.85,
+                "f_cu_open_lcd_bay_and_zif": 3.50,
+                "f_cu_open_left_bay_U1": 6.00,
                 "b_cu_passives_and_pins": 1.20,
-                "b_cu_J_MAIN_only": 5.00,
+                "b_cu_J1_J2_headers": 6.00,
             },
         },
     }
@@ -1658,7 +1736,7 @@ def write_dxfs(items: list[dict]) -> tuple[Path, Path]:
     doc.layers.add("OUTLINE_TOP", color=8)
     doc.layers.add("DRILL_PRECOAT", color=1)
     doc.layers.add("CUTOUT_PRECOAT", color=5)
-    doc.layers.add("LCD_PCB_REF", color=3)
+    doc.layers.add("LCD_GLASS_REF", color=3)
     doc.layers.add("HALO_REF", color=6)
     doc.layers.add("NOTE", color=2)
 
@@ -1673,15 +1751,24 @@ def write_dxfs(items: list[dict]) -> tuple[Path, Path]:
             r = float(it["drill_precoat_mm"]) / 2.0
             msp.add_circle((tx, ty), r, dxfattribs={"layer": "DRILL_PRECOAT"})
             if not it["ref"].startswith("O"):
-                msp.add_text(f"{it['ref']} Ø{it['drill_precoat_mm']}", height=1.8, dxfattribs={"layer": "NOTE"}).set_placement(
-                    (tx + r + 1.0, ty + 0.5), align=TextEntityAlignment.LEFT,
-                )
+                if it["ref"] in ("H3", "H4", "H5", "H6"):
+                    msp.add_text(f"{it['ref']} Ø{it['drill_precoat_mm']}", height=1.8, dxfattribs={"layer": "NOTE"}).set_placement(
+                        (tx, ty + 8.6), align=TextEntityAlignment.MIDDLE_CENTER,
+                    )
+                elif it["ref"] == "H7":
+                    msp.add_text(f"{it['ref']} Ø{it['drill_precoat_mm']}", height=1.8, dxfattribs={"layer": "NOTE"}).set_placement(
+                        (tx, ty - 9.2), align=TextEntityAlignment.MIDDLE_CENTER,
+                    )
+                else:
+                    msp.add_text(f"{it['ref']} Ø{it['drill_precoat_mm']}", height=1.8, dxfattribs={"layer": "NOTE"}).set_placement(
+                        (tx + r + 1.2, ty), align=TextEntityAlignment.MIDDLE_LEFT,
+                    )
         elif it["shape"] == "rect":
             _add_rounded_rect_dxf(msp, tx, ty, float(it["cutout_w_tayda_mm"]), float(it["cutout_h_tayda_mm"]), float(it["corner_r_mm"]), "CUTOUT_PRECOAT")
             msp.add_text("W1 47.4x35.4 R2.0", height=2.0, dxfattribs={"layer": "NOTE"}).set_placement((tx, ty), align=TextEntityAlignment.MIDDLE_CENTER)
 
-    # Reference outlines for Waveshare 18366 PCB & 4x Halo rings
-    _add_rounded_rect_dxf(msp, LCD_PCB_CZ, LCD_PCB_CX, LCD_PCB_SZ, LCD_PCB_SX, 1.0, "LCD_PCB_REF")
+    # Reference outlines for ER-TFT024-3 bare glass & 5x 18.2 mm Halo rings
+    _add_rounded_rect_dxf(msp, LCD_GLASS_CZ, LCD_GLASS_CX, LCD_GLASS_SZ, LCD_GLASS_SX, 0.5, "LCD_GLASS_REF")
     for enc in ENC_SPECS:
         msp.add_circle((enc["z"], enc["x"]), enc["halo_od"] / 2.0, dxfattribs={"layer": "HALO_REF"})
     # 100 mm verification bar
@@ -1739,7 +1826,6 @@ def write_drill_pdf(items: list[dict]) -> Path:
     c.setFont("Helvetica", 8.5)
     c.drawString(18 * mm, 276 * mm, "RIGHT-SIDE UP solid cast box (lid removed). Print at 100% scale and measure the 100.00 mm calibration bar before drilling.")
 
-    # Side A center at (120 mm, 130 mm)
     ax, ay = 115 * mm, 130 * mm
 
     def draw_face(cx, cy, w_mm, h_mm, r_mm, title, face_key):
@@ -1770,10 +1856,17 @@ def write_drill_pdf(items: list[dict]) -> Path:
                 if not it["ref"].startswith("O"):
                     c.setFillColorRGB(0.75, 0.05, 0.05)
                     c.setFont("Helvetica-Bold", 5.8)
+                    lbl = f"{it['ref']} Ø{it['drill_precoat_mm']}"
                     if face_key in ("Side C", "Side E"):
-                        c.drawCentredString(px, py + r + 2.0 * mm, f"{it['ref']} Ø{it['drill_precoat_mm']}")
+                        c.drawCentredString(px, py + r + 2.0 * mm, lbl)
+                    elif it["ref"] in ("H3", "H4", "H5", "H6"):
+                        c.drawCentredString(px, py + 8.6 * mm, lbl)
+                    elif it["ref"] == "H7":
+                        c.drawCentredString(px, py - 9.8 * mm, lbl)
+                    elif it["ref"] == "J_DC":
+                        c.drawCentredString(px, py - r - 3.2 * mm, lbl)
                     else:
-                        c.drawString(px + r + 1.0 * mm, py - 1.5, f"{it['ref']} Ø{it['drill_precoat_mm']}")
+                        c.drawString(px + r + 1.2 * mm, py - 1.5, lbl)
             else:
                 cw = float(it["cutout_w_tayda_mm"]) * mm
                 ch = float(it["cutout_h_tayda_mm"]) * mm
@@ -1809,18 +1902,18 @@ def write_drill_pdf(items: list[dict]) -> Path:
     tx0 = 222 * mm
     ty = 262 * mm
     c.setFont("Helvetica-Bold", 9)
-    c.drawString(tx0, ty, "TAYDA BOX TOOL COORDINATES (A-5880, Pre-Coat +0.40 mm)")
+    c.drawString(tx0, ty, f"TAYDA BOX TOOL COORDINATES ({len(items)} Features, A-5880, Pre-Coat +0.40 mm)")
     ty -= 5.5 * mm
     c.setFont("Courier-Bold", 7)
-    c.drawString(tx0, ty, f"{'REF':<7} {'FACE':<7} {'T_X':>7} {'T_Y':>7} {'SPEC':<18} {'FUNCTION'}")
+    c.drawString(tx0, ty, f"{'REF':<7} {'FACE':<7} {'T_X':>7} {'T_Y':>7}  {'SPEC':<18} {'FUNCTION'}")
     ty -= 4.2 * mm
-    c.setFont("Courier", 6.6)
+    c.setFont("Courier", 6.5)
     for it in items:
         if it["shape"] == "circle":
             spec = f"Ø{it['drill_precoat_mm']:.2f} (fin {it['target_postcoat_mm']:.2f})"
         else:
             spec = f"{it['cutout_w_tayda_mm']}x{it['cutout_h_tayda_mm']} R{it['corner_r_mm']}"
-        c.drawString(tx0, ty, f"{it['ref']:<7} {it['tayda_face']:<7} {it['tayda_x_mm']:+7.2f} {it['tayda_y_mm']:+7.2f} {spec:<18} {it['function'][:36]}")
+        c.drawString(tx0, ty, f"{it['ref']:<7} {it['tayda_face']:<7} {it['tayda_x_mm']:+7.2f} {it['tayda_y_mm']:+7.2f}  {spec:<18} {it['function'][:36]}")
         ty -= 3.8 * mm
 
     c.showPage()
@@ -2004,6 +2097,25 @@ def _write_uv_pdf_file(path: Path, sides: tuple[str, ...]) -> Path:
         )
         _draw_shapely_filled(c, ring, color)
 
+    def draw_knob_ticks(cx_mm, cy_mm, r_in_mm, r_out_mm, angles_deg, lw_mm, color, top_boost_mm=0.25):
+        """Expanded filled radial index ticks around upper knob arc (zero strokes!)."""
+        polys = []
+        hw = lw_mm / 2.0
+        for deg in angles_deg:
+            rad = math.radians(deg)
+            ca, sa = math.cos(rad), math.sin(rad)
+            nx, ny = -sa * hw, ca * hw
+            ro = r_out_mm + (top_boost_mm if abs(deg - 90.0) < 1e-3 else 0.0)
+            x0, y0 = cx_mm + r_in_mm * ca, cy_mm + r_in_mm * sa
+            x1, y1 = cx_mm + ro * ca, cy_mm + ro * sa
+            polys.append(Polygon([
+                (x0 - nx, y0 - ny),
+                (x1 - nx, y1 - ny),
+                (x1 + nx, y1 + ny),
+                (x0 + nx, y0 + ny),
+            ]))
+        _draw_shapely_filled(c, unary_union(polys), color)
+
     def draw_bar(x0_mm, y0_mm, w_mm, h_mm, color):
         c.setFillColor(color)
         c.rect(x0_mm * mm, y0_mm * mm, w_mm * mm, h_mm * mm, stroke=0, fill=1)
@@ -2037,33 +2149,40 @@ def _write_uv_pdf_file(path: Path, sides: tuple[str, ...]) -> Path:
                     col_accent = RDG_WHITE if is_white else CMYK_CYAN
                     col_gold = RDG_WHITE if is_white else CMYK_AMBER
 
-                    # 1) Perimeter minimalist pinstripe border (inset 3.2 mm from artboard edge -> safe >2.0 mm!)
-                    draw_rounded_frame_filled(CX_A, CY_A, W_A - 6.4, H_A - 6.4, 3.0, 0.40, col_main)
+                    # 1) Perimeter minimalist pinstripe border (inset 2.3 mm from artboard edge -> safe >2.0 mm!)
+                    draw_rounded_frame_filled(CX_A, CY_A, W_A - 4.6, H_A - 4.6, 3.0, 0.40, col_main)
 
-                    # 2) Encoder Labels BELOW each knob halo (clear of both halos & LCD window W1!)
+                    # 2) Subtle radial index ticks around ALL 5 identical-size knob halos (upper 120 deg arc!)
+                    tick_angles = (30.0, 50.0, 70.0, 90.0, 110.0, 130.0, 150.0)
+                    for enc in ENC_SPECS:
+                        tcol = col_gold if enc["id"] == "ENC0" else col_main
+                        draw_knob_ticks(CX_A + enc["z"], CY_A + enc["x"], 9.55, 10.30, tick_angles, 0.34, tcol, top_boost_mm=0.25)
+
+                    # 3) Clean Encoder Labels BELOW each knob halo (zero overlap with halos, LCD bezel, or OUT!)
                     enc_labels = [
-                        ("MAIN", -29.50, +25.30, col_gold),
-                        ("P1",    -7.00, +27.30, col_accent),
-                        ("P2",   +12.50, +27.30, col_accent),
-                        ("P3",   +32.00, +27.30, col_accent),
+                        ("P1",   -30.00, +27.30, col_accent),
+                        ("P2",   -10.00, +27.30, col_accent),
+                        ("P3",   +10.00, +27.30, col_accent),
+                        ("P4",   +30.00, +27.30, col_accent),
+                        ("MAIN", -31.00,  -9.50, col_gold),
                     ]
                     for lbl, tx, ty, col in enc_labels:
-                        font_bold.draw_centered(c, lbl, (CX_A + tx) * mm, (CY_A + ty) * mm, 6.5, tracking_pt=0.6, fill_color=col)
+                        font_bold.draw_centered(c, lbl, (CX_A + tx) * mm, (CY_A + ty) * mm, 6.4, tracking_pt=0.6, fill_color=col)
 
-                    # 3) Technical bezel frame around 2.4" LCD Window W1 (2.3 mm clear of cutout!)
-                    draw_rounded_frame_filled(CX_A + LCD_WIN_CZ, CY_A + LCD_WIN_CX, LCD_WIN_SZ_PRECOAT + 4.6, LCD_WIN_SX_PRECOAT + 4.6, 3.2, 0.48, col_accent)
+                    # 4) Thin Electric Cyan technical bezel frame around shifted 2.4" LCD Window W1 (+9.00, +3.50)
+                    draw_rounded_frame_filled(CX_A + LCD_WIN_CZ, CY_A + LCD_WIN_CX, LCD_WIN_SZ_PRECOAT + 4.0, LCD_WIN_SX_PRECOAT + 4.0, 3.0, 0.48, col_accent)
 
-                    # 4) Activated LED Ring Marker (H2 at Y_t=-24.0, X_t=0.0; clean ring, zero perspective overlap!)
+                    # 5) Activated LED Ring Marker (H2 at Y_t=-24.0, X_t=0.0)
                     draw_circle_ring_filled(CX_A + ACT_LED_Z, CY_A + ACT_LED_X, 4.3, 0.45, col_gold)
 
-                    # 5) OUT (Left -Z) & IN (Right +Z) labels + directional arrows DIRECTLY OVER J_OUT & J_IN (JACK_X = -38.0 mm!)
+                    # 6) OUT (Left -Z) & IN (Right +Z) labels + directional arrows DIRECTLY OVER J_OUT & J_IN (JACK_X = -38.0 mm!)
                     font_bold.draw_centered(c, "OUT", (CX_A - 29.5) * mm, (CY_A + JACK_X + 3.4) * mm, 6.4, tracking_pt=0.6, fill_color=col_main)
                     font_bold.draw_centered(c, "IN",  (CX_A + 29.5) * mm, (CY_A + JACK_X + 3.4) * mm, 6.4, tracking_pt=0.6, fill_color=col_main)
                     draw_arrow_h(CX_A - 39.2, CX_A - 20.0, CY_A + JACK_X, 0.48, 2.2, 1.25, col_accent)
                     draw_arrow_h(CX_A + 39.2, CX_A + 20.0, CY_A + JACK_X, 0.48, 2.2, 1.25, col_accent)
 
-                    # 6) Primary Pedal Nameplate at Toe (balanced cleanly between footswitch & bottom border!)
-                    font_bold.draw_centered(c, "SCENTLESS APPRENTICE", CX_A * mm, (CY_A - 50.8) * mm, 9.0, tracking_pt=1.2, fill_color=col_main)
+                    # 7) Crisp Boutique Pedal Wordmark along Top Header (above top knob ticks, never obscured by footswitch!)
+                    font_bold.draw_centered(c, "SCENTLESS APPRENTICE", CX_A * mm, (CY_A + 53.00) * mm, 7.2, tracking_pt=1.2, fill_color=col_main)
 
                 begin_layer("WHITE")
                 draw_side_a_graphics("WHITE")
@@ -2191,11 +2310,11 @@ def write_tayda_guide(items: list[dict]) -> Path:
         "",
         "| STL File | Qty | Material & Finish (JLC3DP) | Purpose |",
         "| :--- | :---: | :--- | :--- |",
-        "| `FAB/3D/chassis.stl` | 1 | **`PA12-HP Nylon` (MJF, Dyed Black)** *(or Black PETG)* | Anti-rattle drop-in carrier: 4-encoder light-baffle manifold, LCD cradle, Activated LED chimney, 9 V battery pocket, 5× M2.5 Main PCB standoffs, bottom EPDM foam compression rails |",
-        "| `FAB/3D/lcd-clamp.stl` | 1 | **`PA12-HP Nylon` (MJF, Dyed Black)** *(or Black PETG)* | Rear retention clamp securing Waveshare `18366` LCD with 4× M2.5×6 mm screws into CNC Kitchen `M2.5×4` heat-set inserts |",
-        "| `FAB/3D/rgb-collector-main.stl` (×1) & `rgb-collector-param.stl` (×3) | 4 | **`8001 Transparent Resin` (SLA) — Sanded + Clear Oil Spray** | High-TIR glossy internal 4-leg optical collectors |",
-        "| `FAB/3D/rgb-halo-main.stl` (×1) & `rgb-halo-param.stl` (×3) | 4 | **`8001 Transparent Resin` (SLA) — Matte / Sanded ONLY (NO Clear Oil!)** | Velvety frosted 360° V-prism diffuser halo rings |",
-        "| `FAB/3D/rgb-optics-plate.stl` | 1 | **`8001 Transparent Resin` (SLA)** *(all-in-one single-plate proto option)* | All 4 collectors + 4 frosted halo rings arranged flat on one build plate (sand halos matte, oil collectors glossy after receipt!) |",
+        "| `FAB/3D/chassis.stl` | 1 | **`PA12-HP Nylon` (MJF, Dyed Black)** *(or Black PETG)* | Anti-rattle drop-in carrier: 5-encoder light-baffle manifold (4 top Param + 1 left Master), `ER-TFT024-3` bare-glass ceiling cradle, Activated LED chimney, shifted 9 V battery pocket, 4× M2.5 UI PCB bosses, 5× M2.5 Main PCB standoffs, bottom EPDM foam compression rails |",
+        "| `FAB/3D/lcd-clamp.stl` | 1 | **`PA12-HP Nylon` (MJF, Dyed Black)** *(or Black PETG)* | Precision rear C-frame spacer seating `BuyDisplay ER-TFT024-3` gently against the 0.50 mm ceiling gasket against Unified UI PCB `F.Cu` with wide-open 50-pin FPC / Hirose ZIF bay |",
+        "| `FAB/3D/rgb-collector.stl` | 5 | **`8001 Transparent Resin` (SLA) — Sanded + Clear Oil Spray** | High-TIR glossy internal 4-leg optical collector (1 unified size shared across all 5 identical knobs!) |",
+        "| `FAB/3D/rgb-halo.stl` | 5 | **`8001 Transparent Resin` (SLA) — Matte / Sanded ONLY (NO Clear Oil!)** | Velvety frosted 18.2 mm 360° V-prism diffuser halo ring (1 unified size shared across all 5 identical knobs!) |",
+        "| `FAB/3D/rgb-optics-plate.stl` | 1 | **`8001 Transparent Resin` (SLA)** *(all-in-one single-plate proto option)* | All 5 collectors + 5 frosted halo rings arranged flat on one build plate (sand halos matte, oil collectors glossy after receipt!) |",
         "",
     ])
     path.write_text("\n".join(lines))
@@ -2209,6 +2328,19 @@ def write_tayda_guide(items: list[dict]) -> Path:
 def main():
     CAD_DIR.mkdir(parents=True, exist_ok=True)
     FAB3_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Remove obsolete split main/param RGB STLs now that all 5 knobs share 1 unified size
+    for legacy_name in (
+        "rgb-collar-main.stl",
+        "rgb-collar-param.stl",
+        "rgb-collector-main.stl",
+        "rgb-collector-param.stl",
+        "rgb-halo-main.stl",
+        "rgb-halo-param.stl",
+    ):
+        legacy_p = FAB3_DIR / legacy_name
+        if legacy_p.exists():
+            legacy_p.unlink()
 
     print("[1/6] Building Tayda 1590BB hole & cutout schedule...")
     items = build_holes_and_cutouts()
@@ -2227,22 +2359,18 @@ def main():
     chassis_mesh.export(chassis_path)
     clamp_mesh.export(clamp_path)
 
-    print("[4/6] Generating watertight 8001 SLA RGB optical collectors, V-prism halos & print plate...")
-    coll_main, halo_main, collar_main = build_rgb_optics(ENC_SPECS[0])
-    coll_param, halo_param, collar_param = build_rgb_optics(ENC_SPECS[1])
-    optics_plate = build_optics_print_plate(coll_main, halo_main, coll_param, halo_param)
+    print("[4/6] Generating watertight unified 8001 SLA RGB collector, V-prism halo, collar & 5x print plate...")
+    coll_mesh, halo_mesh, collar_mesh = build_rgb_optics(ENC_SPECS[0])
+    optics_plate = build_optics_print_plate(coll_mesh, halo_mesh)
 
     stl_outputs = [
         (box_path, box_mesh),
         (lid_path, lid_mesh),
         (chassis_path, chassis_mesh),
         (clamp_path, clamp_mesh),
-        (FAB3_DIR / "rgb-collar-main.stl", collar_main),
-        (FAB3_DIR / "rgb-collar-param.stl", collar_param),
-        (FAB3_DIR / "rgb-collector-main.stl", coll_main),
-        (FAB3_DIR / "rgb-halo-main.stl", halo_main),
-        (FAB3_DIR / "rgb-collector-param.stl", coll_param),
-        (FAB3_DIR / "rgb-halo-param.stl", halo_param),
+        (FAB3_DIR / "rgb-collector.stl", coll_mesh),
+        (FAB3_DIR / "rgb-halo.stl", halo_mesh),
+        (FAB3_DIR / "rgb-collar.stl", collar_mesh),
         (FAB3_DIR / "rgb-optics-plate.stl", optics_plate),
     ]
     for p, m in stl_outputs[4:]:

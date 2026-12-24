@@ -939,7 +939,7 @@
     {
       "ref": "J4",
       "func": "J_LCD",
-      "value": "WAVESHARE_18366_LCD",
+      "value": "LCD_SPI_UI_J2",
       "mpn": "S8B-PH-SM4-TB(LF)(SN)",
       "lcsc": "C265121",
       "footprint": "Connector_JST:JST_PH_S8B-PH-SM4-TB_1x08-1MP_P2.00mm_Horizontal",
@@ -959,7 +959,16 @@
     {
       "ref": "J1",
       "func": "J_MAIN",
-      "value": "B8B-PH-K-S (B.Cu TH)",
+      "value": "B8B-PH-K-S (UI Bus B.Cu)",
+      "mpn": "B8B-PH-K-S(LF)(SN)",
+      "lcsc": "DNP (JST B8B-PH-K-S B.Cu)",
+      "footprint": "Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical",
+      "dnp": true
+    },
+    {
+      "ref": "J2",
+      "func": "J_LCD",
+      "value": "B8B-PH-K-S (LCD SPI B.Cu)",
       "mpn": "B8B-PH-K-S(LF)(SN)",
       "lcsc": "DNP (JST B8B-PH-K-S B.Cu)",
       "footprint": "Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical",
@@ -1003,33 +1012,6 @@
     },
     {
       "ref": "R1",
-      "func": "R_SP06",
-      "value": "10k",
-      "mpn": "0603WAF1002T5E",
-      "lcsc": "C25804",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "dnp": false
-    },
-    {
-      "ref": "R2",
-      "func": "R_SP07",
-      "value": "10k",
-      "mpn": "0603WAF1002T5E",
-      "lcsc": "C25804",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "dnp": false
-    },
-    {
-      "ref": "R3",
-      "func": "R_SP16",
-      "value": "10k",
-      "mpn": "0603WAF1002T5E",
-      "lcsc": "C25804",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "dnp": false
-    },
-    {
-      "ref": "R4",
       "func": "R_SP17",
       "value": "10k",
       "mpn": "0603WAF1002T5E",
@@ -1038,7 +1020,7 @@
       "dnp": false
     },
     {
-      "ref": "SW1",
+      "ref": "SW5",
       "func": "ENC_MAIN",
       "value": "PEC11R-4220F-S0024 (Clicky)",
       "mpn": "PEC11R-4220F-S0024",
@@ -1047,7 +1029,7 @@
       "dnp": true
     },
     {
-      "ref": "R5",
+      "ref": "R2",
       "func": "R_E0_A",
       "value": "10k",
       "mpn": "0603WAF1002T5E",
@@ -1065,7 +1047,7 @@
       "dnp": false
     },
     {
-      "ref": "R6",
+      "ref": "R3",
       "func": "R_E0_B",
       "value": "10k",
       "mpn": "0603WAF1002T5E",
@@ -1083,7 +1065,7 @@
       "dnp": false
     },
     {
-      "ref": "R7",
+      "ref": "R4",
       "func": "R_E0_SW",
       "value": "10k",
       "mpn": "0603WAF1002T5E",
@@ -1101,7 +1083,7 @@
       "dnp": false
     },
     {
-      "ref": "SW2",
+      "ref": "SW1",
       "func": "ENC_P1",
       "value": "PEC11R-4020F-S0024 (Smooth)",
       "mpn": "PEC11R-4020F-S0024",
@@ -1110,7 +1092,7 @@
       "dnp": true
     },
     {
-      "ref": "R8",
+      "ref": "R5",
       "func": "R_E1_A",
       "value": "10k",
       "mpn": "0603WAF1002T5E",
@@ -1128,7 +1110,7 @@
       "dnp": false
     },
     {
-      "ref": "R9",
+      "ref": "R6",
       "func": "R_E1_B",
       "value": "10k",
       "mpn": "0603WAF1002T5E",
@@ -1146,7 +1128,7 @@
       "dnp": false
     },
     {
-      "ref": "R10",
+      "ref": "R7",
       "func": "R_E1_SW",
       "value": "10k",
       "mpn": "0603WAF1002T5E",
@@ -1164,7 +1146,7 @@
       "dnp": false
     },
     {
-      "ref": "SW3",
+      "ref": "SW2",
       "func": "ENC_P2",
       "value": "PEC11R-4020F-S0024 (Smooth)",
       "mpn": "PEC11R-4020F-S0024",
@@ -1173,7 +1155,7 @@
       "dnp": true
     },
     {
-      "ref": "R11",
+      "ref": "R8",
       "func": "R_E2_A",
       "value": "10k",
       "mpn": "0603WAF1002T5E",
@@ -1191,7 +1173,7 @@
       "dnp": false
     },
     {
-      "ref": "R12",
+      "ref": "R9",
       "func": "R_E2_B",
       "value": "10k",
       "mpn": "0603WAF1002T5E",
@@ -1209,7 +1191,7 @@
       "dnp": false
     },
     {
-      "ref": "R13",
+      "ref": "R10",
       "func": "R_E2_SW",
       "value": "10k",
       "mpn": "0603WAF1002T5E",
@@ -1227,7 +1209,7 @@
       "dnp": false
     },
     {
-      "ref": "SW4",
+      "ref": "SW3",
       "func": "ENC_P3",
       "value": "PEC11R-4020F-S0024 (Smooth)",
       "mpn": "PEC11R-4020F-S0024",
@@ -1236,7 +1218,7 @@
       "dnp": true
     },
     {
-      "ref": "R14",
+      "ref": "R11",
       "func": "R_E3_A",
       "value": "10k",
       "mpn": "0603WAF1002T5E",
@@ -1254,7 +1236,7 @@
       "dnp": false
     },
     {
-      "ref": "R15",
+      "ref": "R12",
       "func": "R_E3_B",
       "value": "10k",
       "mpn": "0603WAF1002T5E",
@@ -1272,7 +1254,7 @@
       "dnp": false
     },
     {
-      "ref": "R16",
+      "ref": "R13",
       "func": "R_E3_SW",
       "value": "10k",
       "mpn": "0603WAF1002T5E",
@@ -1283,6 +1265,69 @@
     {
       "ref": "C15",
       "func": "C_E3_SW",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "SW4",
+      "func": "ENC_P4",
+      "value": "PEC11R-4020F-S0024 (Smooth)",
+      "mpn": "PEC11R-4020F-S0024",
+      "lcsc": "DNP (DigiKey Bourns)",
+      "footprint": "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
+      "dnp": true
+    },
+    {
+      "ref": "R14",
+      "func": "R_E4_A",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C16",
+      "func": "C_E4_A",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R15",
+      "func": "R_E4_B",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C17",
+      "func": "C_E4_B",
+      "value": "10nF",
+      "mpn": "CL10B103KB8NNNC",
+      "lcsc": "C1589",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R16",
+      "func": "R_E4_SW",
+      "value": "10k",
+      "mpn": "0603WAF1002T5E",
+      "lcsc": "C25804",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C18",
+      "func": "C_E4_SW",
       "value": "10nF",
       "mpn": "CL10B103KB8NNNC",
       "lcsc": "C1589",
@@ -1326,7 +1371,7 @@
       "dnp": false
     },
     {
-      "ref": "C16",
+      "ref": "C19",
       "func": "C_LED_M1",
       "value": "100nF",
       "mpn": "CC0603KRX7R9BB104",
@@ -1335,7 +1380,7 @@
       "dnp": false
     },
     {
-      "ref": "C17",
+      "ref": "C20",
       "func": "C_LED_M2",
       "value": "100nF",
       "mpn": "CC0603KRX7R9BB104",
@@ -1380,7 +1425,7 @@
       "dnp": false
     },
     {
-      "ref": "C18",
+      "ref": "C21",
       "func": "C_LED_P1A",
       "value": "100nF",
       "mpn": "CC0603KRX7R9BB104",
@@ -1389,7 +1434,7 @@
       "dnp": false
     },
     {
-      "ref": "C19",
+      "ref": "C22",
       "func": "C_LED_P1B",
       "value": "100nF",
       "mpn": "CC0603KRX7R9BB104",
@@ -1434,7 +1479,7 @@
       "dnp": false
     },
     {
-      "ref": "C20",
+      "ref": "C23",
       "func": "C_LED_P2A",
       "value": "100nF",
       "mpn": "CC0603KRX7R9BB104",
@@ -1443,7 +1488,7 @@
       "dnp": false
     },
     {
-      "ref": "C21",
+      "ref": "C24",
       "func": "C_LED_P2B",
       "value": "100nF",
       "mpn": "CC0603KRX7R9BB104",
@@ -1488,7 +1533,7 @@
       "dnp": false
     },
     {
-      "ref": "C22",
+      "ref": "C25",
       "func": "C_LED_P3A",
       "value": "100nF",
       "mpn": "CC0603KRX7R9BB104",
@@ -1497,8 +1542,152 @@
       "dnp": false
     },
     {
-      "ref": "C23",
+      "ref": "C26",
       "func": "C_LED_P3B",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "D17",
+      "func": "LED_P4_1",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D18",
+      "func": "LED_P4_2",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D19",
+      "func": "LED_P4_3",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "D20",
+      "func": "LED_P4_4",
+      "value": "SK6812-EC20",
+      "mpn": "SK6812-EC20",
+      "lcsc": "C2909058",
+      "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+      "dnp": false
+    },
+    {
+      "ref": "C27",
+      "func": "C_LED_P4A",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C28",
+      "func": "C_LED_P4B",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "J3",
+      "func": "J_FPC",
+      "value": "FH12-50S-0.5SH(55)",
+      "mpn": "FH12-50S-0.5SH(55)",
+      "lcsc": "C202116",
+      "footprint": "Connector_FFC-FPC:Hirose_FH12-50S-0.5SH_1x50-1MP_P0.50mm_Horizontal",
+      "dnp": false
+    },
+    {
+      "ref": "R17",
+      "func": "R_BL_K1",
+      "value": "100R",
+      "mpn": "0603WAF1000T5E",
+      "lcsc": "C22775",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R18",
+      "func": "R_BL_K2",
+      "value": "100R",
+      "mpn": "0603WAF1000T5E",
+      "lcsc": "C22775",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R19",
+      "func": "R_BL_K3",
+      "value": "100R",
+      "mpn": "0603WAF1000T5E",
+      "lcsc": "C22775",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "R20",
+      "func": "R_BL_K4",
+      "value": "100R",
+      "mpn": "0603WAF1000T5E",
+      "lcsc": "C22775",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "Q1",
+      "func": "Q_LCD_BL",
+      "value": "AO3400A",
+      "mpn": "AO3400A",
+      "lcsc": "C20917",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "dnp": false
+    },
+    {
+      "ref": "R21",
+      "func": "R_BL_GPD",
+      "value": "100k",
+      "mpn": "0603WAF1003T5E",
+      "lcsc": "C25803",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C29",
+      "func": "C_LCD_BLK",
+      "value": "10uF 25V",
+      "mpn": "CL21A106KAYNNNE",
+      "lcsc": "C15850",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C30",
+      "func": "C_LCD_HF1",
+      "value": "100nF",
+      "mpn": "CC0603KRX7R9BB104",
+      "lcsc": "C14663",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "C31",
+      "func": "C_LCD_HF2",
       "value": "100nF",
       "mpn": "CC0603KRX7R9BB104",
       "lcsc": "C14663",

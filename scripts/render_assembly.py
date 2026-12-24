@@ -107,102 +107,116 @@ def _draw_centered_text(draw: ImageDraw.ImageDraw, cx: float, cy: float, text: s
 
 
 def generate_lcd_texture(path: Path) -> Path:
-    """Generate crisp 960x720 2.4" ILI9341 Scentless Apprentice Stage UI PNG."""
+    """Generate crisp 960x720 2.4" ER-TFT024-3 (ILI9341) V2 4-Column Stage UI PNG."""
     W, H = 960, 720
     img = Image.new("RGBA", (W, H), (7, 10, 18, 255))
     draw = ImageDraw.Draw(img)
 
-    # Subtle dark stage gradient & micro-grid
+    # Subtle dark stage micro-grid
     for y in range(0, H, 24):
         draw.line([(0, y), (W, y)], fill=(14, 20, 34, 255), width=1)
     for x in range(0, W, 24):
         draw.line([(x, 0), (x, H)], fill=(14, 20, 34, 255), width=1)
 
     # Top header bar
-    draw.rectangle([(0, 0), (W, 118)], fill=(15, 22, 38, 255))
-    draw.line([(0, 118), (W, 118)], fill=(45, 72, 118, 255), width=3)
+    draw.rectangle([(0, 0), (W, 114)], fill=(14, 20, 34, 255))
+    draw.line([(0, 114), (W, 114)], fill=(45, 72, 118, 255), width=3)
 
-    # Category accent bar on left (Electric Violet matching Main Knob)
-    draw.rectangle([(0, 0), (14, 118)], fill=(155, 92, 255, 255))
+    # Category accent bar on left (Warm Distortion Amber matching MAIN knob!)
+    draw.rectangle([(0, 0), (14, 114)], fill=(255, 146, 18, 255))
 
     f_cat = _load_font(bold=True, mono=True, size=24)
-    f_title = _load_font(bold=True, mono=False, size=46)
+    f_title = _load_font(bold=True, mono=False, size=44)
     f_pill = _load_font(bold=True, mono=True, size=26)
-    f_val = _load_font(bold=True, mono=False, size=56)
-    f_lbl = _load_font(bold=True, mono=False, size=30)
+    f_val = _load_font(bold=True, mono=False, size=48)
+    f_lbl = _load_font(bold=True, mono=False, size=28)
     f_sub = _load_font(bold=True, mono=True, size=20)
-    f_foot = _load_font(bold=False, mono=True, size=22)
+    f_foot = _load_font(bold=True, mono=True, size=21)
 
-    draw.text((34, 14), "DISTORTION  //  BANK 1", font=f_cat, fill=(182, 140, 255, 255))
-    draw.text((34, 48), "SCENTLESS RAT", font=f_title, fill=(246, 250, 255, 255))
+    draw.text((34, 14), "DISTORTION  //  P1-P4 LIVE", font=f_cat, fill=(255, 178, 66, 255))
+    draw.text((34, 48), "RAT DISTORTION", font=f_title, fill=(246, 250, 255, 255))
 
-    # ACTIVE glowing green pill
-    pill_box = (W - 210, 28, W - 30, 88)
+    # ACTIVE glowing emerald pill
+    pill_box = (W - 208, 26, W - 26, 86)
     draw.rounded_rectangle(pill_box, radius=28, fill=(16, 240, 152, 255), outline=(140, 255, 212, 255), width=3)
     _draw_centered_text(draw, (pill_box[0] + pill_box[2]) / 2, (pill_box[1] + pill_box[3]) / 2, "ACTIVE", f_pill, (6, 24, 16, 255), tracking=2.0)
 
-    # 3 color-coded circular dial gauges matching P1 (Cyan), P2 (Amber), P3 (Magenta)
+    # 4 vertical live parameter gauge cards matching top-row P1, P2, P3, P4 knobs directly above!
+    # P1/P2/P3 = Bank 1 Cyan; P4 = Bank 2 Amber (demonstrating independent per-knob virtual banks!)
     gauges = [
-        ("GAIN",   74, (0, 232, 255),   (0, 72, 92),   "P1 • B1", 175),
-        ("FILTER", 58, (255, 164, 18),  (95, 52, 8),   "P2 • B1", 480),
-        ("LEVEL",  82, (255, 42, 158),  (95, 14, 58),  "P3 • B1", 785),
+        ("DRIVE", 76, (0, 232, 255),  (0, 68, 90),  "P1 • B1", 132),
+        ("TONE",  58, (0, 232, 255),  (0, 68, 90),  "P2 • B1", 364),
+        ("LEVEL", 84, (0, 232, 255),  (0, 68, 90),  "P3 • B1", 596),
+        ("MIX",   62, (255, 164, 22), (96, 52, 8),  "P4 • B2", 828),
     ]
-    cy = 375
-    radius = 118
-    stroke = 22
+    card_hw = 104
+    cy = 344
+    radius = 74
+    stroke = 17
 
     for label, pct, col, dim_col, tag, cx in gauges:
-        # Subtle card backdrop
+        # Card backdrop
         draw.rounded_rectangle(
-            [(cx - 138, 158), (cx + 138, 598)],
-            radius=22,
-            fill=(13, 19, 32, 255),
-            outline=(30, 44, 68, 255),
+            [(cx - card_hw, 144), (cx + card_hw, 616)],
+            radius=20,
+            fill=(12, 18, 31, 255),
+            outline=(32, 48, 76, 255),
             width=2,
         )
-        # Top bank pill tag
+        # Top knob/bank tag pill
         draw.rounded_rectangle(
-            [(cx - 62, 174), (cx + 62, 210)],
+            [(cx - 64, 160), (cx + 64, 198)],
             radius=12,
             fill=(*dim_col, 255),
             outline=(*col, 255),
             width=2,
         )
-        _draw_centered_text(draw, cx, 192, tag, f_sub, (*col, 255), tracking=1.0)
+        _draw_centered_text(draw, cx, 179, tag, f_sub, (*col, 255), tracking=1.0)
 
-        # Arc track (135 deg to 405 deg in PIL angles: 0=right, 90=down, 135=bottom-left, 45=bottom-right)
+        # Circular arc gauge
         arc_bb = [cx - radius, cy - radius, cx + radius, cy + radius]
-        draw.arc(arc_bb, start=135, end=405, fill=(32, 44, 64, 255), width=stroke)
-        # Outer faint glow halo
+        draw.arc(arc_bb, start=135, end=405, fill=(30, 42, 62, 255), width=stroke)
         span = 270.0 * (pct / 100.0)
         glow_bb = [cx - radius - 3, cy - radius - 3, cx + radius + 3, cy + radius + 3]
-        draw.arc(glow_bb, start=135, end=135 + span, fill=(*dim_col, 255), width=stroke + 6)
-        # Primary bright arc
+        draw.arc(glow_bb, start=135, end=135 + span, fill=(*dim_col, 255), width=stroke + 5)
         draw.arc(arc_bb, start=135, end=135 + span, fill=(*col, 255), width=stroke)
 
-        # Endpoint bright dot
+        # Bright endpoint pip
         end_rad = math.radians(135 + span)
         ex = cx + (radius - stroke / 2.0) * math.cos(end_rad)
         ey = cy + (radius - stroke / 2.0) * math.sin(end_rad)
-        draw.ellipse([ex - 11, ey - 11, ex + 11, ey + 11], fill=(255, 255, 255, 255), outline=(*col, 255), width=3)
+        draw.ellipse([ex - 9, ey - 9, ex + 9, ey + 9], fill=(255, 255, 255, 255), outline=(*col, 255), width=2)
 
-        # Value & label
+        # Numeric readout
         _draw_centered_text(draw, cx, cy - 6, f"{pct}", f_val, (248, 252, 255, 255))
-        _draw_centered_text(draw, cx, cy + 44, "%", f_sub, (*col, 255))
-        _draw_centered_text(draw, cx, 550, label, f_lbl, (238, 245, 255, 255), tracking=2.0)
+        _draw_centered_text(draw, cx, cy + 34, "%", f_sub, (*col, 255))
 
-    # Bottom footer strip with page dots & signal info
-    draw.rectangle([(0, H - 82), (W, H)], fill=(12, 18, 30, 255))
-    draw.line([(0, H - 82), (W, H - 82)], fill=(36, 56, 92, 255), width=2)
-    draw.text((34, H - 56), "DSP 48kHz 24-BIT", font=f_foot, fill=(135, 165, 205, 255))
-    draw.text((W - 220, H - 56), "MAIN: FX MENU", font=f_foot, fill=(182, 140, 255, 255))
+        # Horizontal meter strip inside card bottom
+        bar_x0, bar_x1 = cx - 78, cx + 78
+        bar_y0, bar_y1 = 468, 488
+        draw.rounded_rectangle([(bar_x0, bar_y0), (bar_x1, bar_y1)], radius=8, fill=(24, 34, 52, 255))
+        fill_x1 = bar_x0 + int((bar_x1 - bar_x0) * (pct / 100.0))
+        draw.rounded_rectangle([(bar_x0, bar_y0), (max(bar_x0 + 16, fill_x1), bar_y1)], radius=8, fill=(*col, 255))
+
+        # Parameter name
+        _draw_centered_text(draw, cx, 558, label, f_lbl, (240, 246, 255, 255), tracking=1.5)
+
+    # Bottom footer strip with left-pointing MAIN knob indicator & audio specs
+    draw.rectangle([(0, H - 76), (W, H)], fill=(12, 18, 30, 255))
+    draw.line([(0, H - 76), (W, H - 76)], fill=(36, 56, 92, 255), width=2)
+
+    # Left amber badge pointing toward MAIN knob immediately left of screen!
+    draw.rounded_rectangle([(24, H - 62), (274, H - 14)], radius=12, fill=(58, 32, 8, 255), outline=(255, 164, 22, 255), width=2)
+    _draw_centered_text(draw, 149, H - 38, "< MAIN: FX MENU", f_foot, (255, 194, 82, 255), tracking=0.8)
 
     # 3 page dots
-    dot_y = H - 41
-    for i, dx in enumerate((-32, 0, 32)):
-        r = 10 if i == 0 else 7
-        col = (0, 232, 255, 255) if i == 0 else (58, 76, 106, 255)
-        draw.ellipse([W / 2 + dx - r, dot_y - r, W / 2 + dx + r, dot_y + r], fill=col)
+    dot_y = H - 38
+    for i, dx in enumerate((-28, 0, 28)):
+        r = 9 if i == 0 else 6
+        dcol = (0, 232, 255, 255) if i == 0 else (58, 76, 106, 255)
+        draw.ellipse([W / 2 + dx - r, dot_y - r, W / 2 + dx + r, dot_y + r], fill=dcol)
+
+    draw.text((W - 246, H - 50), "48kHz  24-BIT", font=f_foot, fill=(140, 170, 212, 255))
 
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path)
@@ -210,7 +224,7 @@ def generate_lcd_texture(path: Path) -> Path:
 
 
 def generate_top_uv_texture(path: Path, layout: dict) -> Path:
-    """Generate high-res 1880x2390 RGBA Tayda Side A UV-printed top artwork."""
+    """Generate high-res 1880x2390 RGBA Tayda Side A UV artwork matching CAD/1590BB-uv-SideA.pdf 100%."""
     S = 20.0  # pixels per mm
     W = int(round(94.0 * S))
     H = int(round(119.5 * S))
@@ -221,58 +235,71 @@ def generate_top_uv_texture(path: Path, layout: dict) -> Path:
         # Tayda Side A: tx = Z_cad (-47..+47), ty = X_cad (-59.75..+59.75)
         return ((47.0 + tx) * S, (59.75 - ty) * S)
 
-    white = (242, 245, 250, 255)
-    silver = (210, 222, 238, 255)
-    cyan = (96, 228, 255, 255)
-    gold = (255, 212, 118, 255)
+    silver = (224, 232, 242, 255)
+    cyan = (38, 216, 255, 255)
+    amber = (255, 166, 28, 255)
 
-    # Outer crisp hairline border (86 x 111 mm)
-    x0, y0 = pt(-43.0, +55.5)
-    x1, y1 = pt(+43.0, -55.5)
-    draw.rounded_rectangle([x0, y0, x1, y1], radius=int(4.5 * S), outline=(170, 185, 205, 190), width=int(0.45 * S))
+    # 1) Perimeter minimalist pinstripe border (85.4 x 110.9 mm, r=3.0, lw=0.40 mm — exact SideA PDF!)
+    bw, bh = 90.0 - 4.6, 115.5 - 4.6
+    x0, y0 = pt(-bw / 2.0, +bh / 2.0)
+    x1, y1 = pt(+bw / 2.0, -bh / 2.0)
+    draw.rounded_rectangle([x0, y0, x1, y1], radius=int(round(3.0 * S)), outline=silver, width=max(1, int(round(0.45 * S))))
 
-    f_badge = _load_font(bold=True, mono=True, size=int(2.15 * S))
-    f_enc = _load_font(bold=True, mono=False, size=int(3.0 * S))
-    f_io = _load_font(bold=True, mono=True, size=int(2.6 * S))
-    f_eng = _load_font(bold=True, mono=True, size=int(2.3 * S))
-    f_title = _load_font(bold=True, mono=False, size=int(4.1 * S))
+    f_header = _load_font(bold=True, mono=False, size=int(round(2.9 * S)))
+    f_enc = _load_font(bold=True, mono=False, size=int(round(2.7 * S)))
+    f_io = _load_font(bold=True, mono=False, size=int(round(2.6 * S)))
 
-    # Encoder labels
+    # 2) Crisp Boutique Pedal Wordmark along Top Header (ty = +53.00 mm — exact SideA PDF!)
+    _draw_centered_text(draw, *pt(0.0, +53.00), "SCENTLESS APPRENTICE", f_header, silver, tracking=0.52 * S)
+
+    # 3) Subtle radial index ticks around ALL 5 identical-size knob halos (upper 120 deg arc!)
+    tick_angles = (30.0, 50.0, 70.0, 90.0, 110.0, 130.0, 150.0)
+    for enc in layout["encoders"]:
+        tcol = amber if enc["id"] == "ENC0" else silver
+        cx_mm, cy_mm = float(enc["z"]), float(enc["x"])
+        for deg in tick_angles:
+            rad = math.radians(deg)
+            ca, sa = math.cos(rad), math.sin(rad)
+            r_in = 9.55
+            r_out = 10.30 + (0.25 if abs(deg - 90.0) < 1e-3 else 0.0)
+            p0 = pt(cx_mm + r_in * ca, cy_mm + r_in * sa)
+            p1 = pt(cx_mm + r_out * ca, cy_mm + r_out * sa)
+            draw.line([p0, p1], fill=tcol, width=max(1, int(round(0.36 * S))))
+
+    # 4) Clean Encoder Labels BELOW each knob halo (exact SideA PDF coordinates!)
     for lbl, tx, ty, col in (
-        ("MAIN", -29.50, +25.20, gold),
-        ("P1",    -7.00, +27.20, cyan),
-        ("P2",   +12.50, +27.20, cyan),
-        ("P3",   +32.00, +27.20, cyan),
+        ("P1",   -30.00, +27.30, cyan),
+        ("P2",   -10.00, +27.30, cyan),
+        ("P3",   +10.00, +27.30, cyan),
+        ("P4",   +30.00, +27.30, cyan),
+        ("MAIN", -31.00,  -9.50, amber),
     ):
-        _draw_centered_text(draw, *pt(tx, ty), lbl, f_enc, col, tracking=0.25 * S)
+        _draw_centered_text(draw, *pt(tx, ty), lbl, f_enc, col, tracking=0.22 * S)
 
-    # LCD technical bezel frame around W1
+    # 5) Thin Electric Cyan technical bezel frame around shifted 2.4" LCD Window W1 (+9.00, +3.50)
     lcd_w = layout["lcd"]["window_precoat_mm"]
-    wx0, wy0 = pt(lcd_w["cz"] - (lcd_w["sz"] + 4.8) / 2, lcd_w["cx"] + (lcd_w["sx"] + 4.8) / 2)
-    wx1, wy1 = pt(lcd_w["cz"] + (lcd_w["sz"] + 4.8) / 2, lcd_w["cx"] - (lcd_w["sx"] + 4.8) / 2)
-    draw.rounded_rectangle([wx0, wy0, wx1, wy1], radius=int(3.2 * S), outline=cyan, width=int(0.55 * S))
+    wx0, wy0 = pt(lcd_w["cz"] - (lcd_w["sz"] + 4.0) / 2.0, lcd_w["cx"] + (lcd_w["sx"] + 4.0) / 2.0)
+    wx1, wy1 = pt(lcd_w["cz"] + (lcd_w["sz"] + 4.0) / 2.0, lcd_w["cx"] - (lcd_w["sx"] + 4.0) / 2.0)
+    draw.rounded_rectangle([wx0, wy0, wx1, wy1], radius=int(round(3.0 * S)), outline=cyan, width=max(1, int(round(0.50 * S))))
 
-    # Activated LED bezel ring (clean amber ring, zero perspective overlap)
+    # 6) Activated LED Ring Marker (H2 at X=-24.0, Z=0.0)
     act = layout["activated_led"]
     ax, ay = pt(act["z"], act["x"])
     ar = 4.3 * S
-    draw.ellipse([ax - ar, ay - ar, ax + ar, ay + ar], outline=gold, width=int(0.55 * S))
+    draw.ellipse([ax - ar, ay - ar, ax + ar, ay + ar], outline=amber, width=max(1, int(round(0.48 * S))))
 
-    # OUT (Left -Z) & IN (Right +Z) labels + outward arrows DIRECTLY OVER J_OUT & J_IN (JACK_X = -38.0 mm!)
-    jy = float(layout["jacks"]["input"]["x"])  # -38.0 mm
-    _draw_centered_text(draw, *pt(-29.5, jy + 3.4), "OUT", f_io, white, tracking=0.30 * S)
-    _draw_centered_text(draw, *pt(+29.5, jy + 3.4), "IN",  f_io, white, tracking=0.30 * S)
-    # Left-pointing OUT arrow along exact jack centerline (jy = -38.0 mm)
-    ls0, ls1 = pt(-37.0, jy + 0.28), pt(-20.0, jy - 0.28)
+    # 7) OUT (Left -Z) & IN (Right +Z) labels + outward arrows DIRECTLY OVER J_OUT & J_IN (JACK_X = -38.00 mm!)
+    jy = float(layout["jacks"]["input"]["x"])  # -38.00 mm
+    _draw_centered_text(draw, *pt(-29.5, jy + 3.4), "OUT", f_io, silver, tracking=0.24 * S)
+    _draw_centered_text(draw, *pt(+29.5, jy + 3.4), "IN",  f_io, silver, tracking=0.24 * S)
+    # Left-pointing OUT arrow along exact jack centerline (jy = -38.00 mm)
+    ls0, ls1 = pt(-37.0, jy + 0.24), pt(-20.0, jy - 0.24)
     draw.rectangle([ls0[0], ls0[1], ls1[0], ls1[1]], fill=cyan)
-    draw.polygon([pt(-39.2, jy), pt(-37.0, jy + 1.35), pt(-37.0, jy - 1.35)], fill=cyan)
-    # Right-pointing IN arrow along exact jack centerline (jy = -38.0 mm)
-    rs0, rs1 = pt(+20.0, jy + 0.28), pt(+37.0, jy - 0.28)
+    draw.polygon([pt(-39.2, jy), pt(-37.0, jy + 1.25), pt(-37.0, jy - 1.25)], fill=cyan)
+    # Right-pointing IN arrow along exact jack centerline (jy = -38.00 mm)
+    rs0, rs1 = pt(+20.0, jy + 0.24), pt(+37.0, jy - 0.24)
     draw.rectangle([rs0[0], rs0[1], rs1[0], rs1[1]], fill=cyan)
-    draw.polygon([pt(+39.2, jy), pt(+37.0, jy + 1.35), pt(+37.0, jy - 1.35)], fill=cyan)
-
-    # Primary nameplate at toe
-    _draw_centered_text(draw, *pt(0.0, -50.8), "SCENTLESS APPRENTICE", f_title, white, tracking=0.55 * S)
+    draw.polygon([pt(+39.2, jy), pt(+37.0, jy + 1.25), pt(+37.0, jy - 1.25)], fill=cyan)
 
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path)
@@ -588,64 +615,35 @@ def make_enclosure_material(top_uv_path: Path, back_uv_path: Path) -> bpy.types.
     return mat
 
 
-def make_rgb_collar_material(name: str, rgb: tuple[float, float, float], halo_strength: float = 16.0) -> bpy.types.Material:
-    """Two-zone optical SLA shader: glossy clear TIR collector below Z=0, vivid frosted glowing halo above Z=0."""
-    mat = bpy.data.materials.new(name)
-    mat.use_nodes = True
-    nt = mat.node_tree
-    bsdf = nt.nodes.get("Principled BSDF")
+def make_rgb_collector_material(name: str, rgb: tuple[float, float, float], emit_strength: float = 2.0) -> bpy.types.Material:
+    """Glossy clear SLA 8001 TIR optical collector (sanded + clear oil spray) with internal light-pipe glow."""
+    clear_tint = (min(1.0, rgb[0] * 0.35 + 0.65), min(1.0, rgb[1] * 0.35 + 0.65), min(1.0, rgb[2] * 0.35 + 0.65))
+    return make_pbr_mat(
+        name,
+        clear_tint,
+        metallic=0.0,
+        roughness=0.07,
+        emit_color=rgb,
+        emit_strength=emit_strength,
+        transmission=0.72,
+        ior=1.52,
+        coat=0.4,
+    )
 
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
 
-    # Smooth ramp across Z = -0.2 .. +0.3 mm (0 = clear internal collector, 1 = frosted external halo)
-    z_ramp = nt.nodes.new("ShaderNodeMapRange")
-    z_ramp.clamp = True
-    z_ramp.inputs["From Min"].default_value = -0.2
-    z_ramp.inputs["From Max"].default_value = 0.35
-    z_ramp.inputs["To Min"].default_value = 0.0
-    z_ramp.inputs["To Max"].default_value = 1.0
-    nt.links.new(sep.outputs["Z"], z_ramp.inputs["Value"])
-
-    # Slightly pale tinted base so translucent edges look like real frosted polycarbonate/SLA
-    pale = (min(1.0, rgb[0] * 0.65 + 0.35), min(1.0, rgb[1] * 0.65 + 0.35), min(1.0, rgb[2] * 0.65 + 0.35), 1.0)
-    clear_tint = (min(1.0, rgb[0] * 0.4 + 0.6), min(1.0, rgb[1] * 0.4 + 0.6), min(1.0, rgb[2] * 0.4 + 0.6), 1.0)
-
-    col_mix = nt.nodes.new("ShaderNodeMix")
-    col_mix.data_type = "RGBA"
-    col_mix.inputs["A"].default_value = clear_tint
-    col_mix.inputs["B"].default_value = pale
-    nt.links.new(z_ramp.outputs["Result"], col_mix.inputs["Factor"])
-    nt.links.new(col_mix.outputs["Result"], bsdf.inputs["Base Color"])
-
-    # Roughness: glossy 0.08 on internal collector legs, velvety frosted 0.42 on external halo
-    r_mix = nt.nodes.new("ShaderNodeMix")
-    r_mix.data_type = "FLOAT"
-    r_mix.inputs["A"].default_value = 0.08
-    r_mix.inputs["B"].default_value = 0.42
-    nt.links.new(z_ramp.outputs["Result"], r_mix.inputs["Factor"])
-    nt.links.new(r_mix.outputs["Result"], bsdf.inputs["Roughness"])
-
-    # Transmission: clear on internal legs, opaque frosted emissive diffuser on external halo
-    t_mix = nt.nodes.new("ShaderNodeMix")
-    t_mix.data_type = "FLOAT"
-    t_mix.inputs["A"].default_value = 0.65
-    t_mix.inputs["B"].default_value = 0.0
-    nt.links.new(z_ramp.outputs["Result"], t_mix.inputs["Factor"])
-    nt.links.new(t_mix.outputs["Result"], bsdf.inputs["Transmission Weight"])
-
-    # Emission: soft internal light-pipe glow below Z=0, vivid saturated neon halo above Z=0
-    set_bsdf(bsdf, "Emission Color", (*rgb, 1.0))
-    e_mix = nt.nodes.new("ShaderNodeMix")
-    e_mix.data_type = "FLOAT"
-    e_mix.inputs["A"].default_value = halo_strength * 0.25
-    e_mix.inputs["B"].default_value = halo_strength
-    nt.links.new(z_ramp.outputs["Result"], e_mix.inputs["Factor"])
-    nt.links.new(e_mix.outputs["Result"], bsdf.inputs["Emission Strength"])
-
-    set_bsdf(bsdf, "IOR", 1.52)
-    return mat
+def make_rgb_halo_material(name: str, rgb: tuple[float, float, float], halo_strength: float = 8.2) -> bpy.types.Material:
+    """Velvety frosted SLA 8001 V-prism 18.2 mm diffuser halo ring with rich uniform 360-degree glow."""
+    pale = (min(1.0, rgb[0] * 0.65 + 0.35), min(1.0, rgb[1] * 0.65 + 0.35), min(1.0, rgb[2] * 0.65 + 0.35))
+    return make_pbr_mat(
+        name,
+        pale,
+        metallic=0.0,
+        roughness=0.42,
+        emit_color=rgb,
+        emit_strength=halo_strength,
+        transmission=0.0,
+        ior=1.52,
+    )
 
 
 def make_image_emissive_mat(name: str, img_path: Path, emit_strength: float = 3.2, roughness: float = 0.08) -> bpy.types.Material:
@@ -955,19 +953,111 @@ def make_lehle_footswitch(cx: float, cy: float, mats: dict) -> tuple[list, list]
     return [cap, washer, nut], [bushing, body, *lugs]
 
 
+def make_er_tft_fpc(layout: dict, mats: dict) -> list[bpy.types.Object]:
+    """Build smooth 180-deg U-bend 50-pin orange polyimide FPC + Hirose FH12-50S-0.5SH(55) ZIF."""
+    lcd = layout["lcd"]
+    glass = lcd["glass_mm"]
+    zif = lcd["fpc_zif"]
+    x_center = float(zif["cx"])   # +3.50 mm
+    fpc_w = 25.5                  # 50-pin 0.5 mm FPC width along X
+    fpc_t = 0.28                  # orange Kapton polyimide thickness
+
+    # Path in CAD (Z_cad, Y_cad) -> Blender (Y_bl = -Z_cad, Z_bl = Y_cad)
+    # Exits glass +Z edge (Z_cad = 41.28) at Y_cad = -5.45, U-bends R=1.95 around +Z apex (43.23),
+    # returns along Y_cad = -9.35 cleanly into Hirose ZIF mouth (Z_cad = 25.00 -> 23.00).
+    z_glass_edge = float(glass["z_span"][1])  # +41.28
+    y_top_run = float(lcd["y_glass_bot"]) + 0.08  # -5.42
+    y_bot_run = float(layout["pcbs"]["ui_board"]["y_top_mm"]) + 1.05  # -9.35
+    bend_cy = 0.5 * (y_top_run + y_bot_run)
+    bend_r = 0.5 * (y_top_run - y_bot_run)    # ~1.965 mm (< 2.02 mm wall clearance!)
+    z_zif_in = float(zif["cz"]) + 0.6         # +23.10 (seated cleanly inside ZIF!)
+
+    # Build centerline points in (y_bl, z_bl) plane
+    pts_yz: list[tuple[float, float]] = [
+        (-(z_glass_edge - 2.0), y_top_run),
+        (-z_glass_edge, y_top_run),
+    ]
+    n_arc = 16
+    for i in range(1, n_arc):
+        ang = math.pi * 0.5 - math.pi * (i / n_arc)  # +90 deg -> -90 deg
+        zc = z_glass_edge + bend_r * math.cos(ang)
+        yc = bend_cy + bend_r * math.sin(ang)
+        pts_yz.append((-zc, yc))
+    pts_yz.append((-z_glass_edge, y_bot_run))
+    pts_yz.append((-z_zif_in, y_bot_run))
+
+    # Offset centerline by +-fpc_t/2 along segment normals to create watertight ribbon cross-section
+    outer_yz: list[tuple[float, float]] = []
+    inner_yz: list[tuple[float, float]] = []
+    half_t = fpc_t / 2.0
+    for idx, (py, pz) in enumerate(pts_yz):
+        if idx == 0:
+            dy, dz = pts_yz[1][0] - py, pts_yz[1][1] - pz
+        elif idx == len(pts_yz) - 1:
+            dy, dz = py - pts_yz[-2][0], pz - pts_yz[-2][1]
+        else:
+            dy, dz = pts_yz[idx + 1][0] - pts_yz[idx - 1][0], pts_yz[idx + 1][1] - pts_yz[idx - 1][1]
+        length = math.hypot(dy, dz) or 1.0
+        ny, nz = -dz / length, dy / length
+        outer_yz.append((py + ny * half_t, pz + nz * half_t))
+        inner_yz.append((py - ny * half_t, pz - nz * half_t))
+
+    bm = bmesh.new()
+    x_lo = x_center - fpc_w / 2.0
+    x_hi = x_center + fpc_w / 2.0
+    n_pts = len(pts_yz)
+    v_lo_out = [bm.verts.new((x_lo, y, z)) for y, z in outer_yz]
+    v_lo_in = [bm.verts.new((x_lo, y, z)) for y, z in inner_yz]
+    v_hi_out = [bm.verts.new((x_hi, y, z)) for y, z in outer_yz]
+    v_hi_in = [bm.verts.new((x_hi, y, z)) for y, z in inner_yz]
+
+    for i in range(n_pts - 1):
+        bm.faces.new((v_lo_out[i], v_lo_out[i + 1], v_hi_out[i + 1], v_hi_out[i]))
+        bm.faces.new((v_lo_in[i + 1], v_lo_in[i], v_hi_in[i], v_hi_in[i + 1]))
+        bm.faces.new((v_lo_out[i + 1], v_lo_out[i], v_lo_in[i], v_lo_in[i + 1]))
+        bm.faces.new((v_hi_out[i], v_hi_out[i + 1], v_hi_in[i + 1], v_hi_in[i]))
+    bm.faces.new((v_lo_out[0], v_hi_out[0], v_hi_in[0], v_lo_in[0]))
+    bm.faces.new((v_lo_out[-1], v_lo_in[-1], v_hi_in[-1], v_hi_out[-1]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+
+    mesh = bpy.data.meshes.new("ER_TFT024_FPC_50Pin")
+    bm.to_mesh(mesh)
+    bm.free()
+    fpc_obj = link_obj(bpy.data.objects.new("ER_TFT024_FPC_50Pin", mesh))
+    set_smooth_weighted(fpc_obj, 42.0)
+    assign_mat(fpc_obj, mats["fpc_kapton"])
+
+    # Subtle gold contact/stiffener band on FPC near ZIF entry
+    stiff = make_box("ER_TFT024_FPC_Stiffener", x_center, -(float(zif["cz"]) + 3.2), y_bot_run + 0.16, fpc_w - 0.4, 2.2, 0.12)
+    assign_mat(stiff, mats["gold"])
+
+    # Hirose FH12-50S-0.5SH(55) 50-pin ZIF Connector on Unified UI PCB F.Cu
+    zx, zy, _ = cad_to_bl(zif["cx"], 0.0, zif["cz"])
+    ui_top = float(layout["pcbs"]["ui_board"]["y_top_mm"])
+    zif_body = make_box("UI_J_FPC_Hirose_Body", zx, zy, ui_top + zif["h"] / 2.0, zif["sx"], zif["sz"], zif["h"], bevel=0.18)
+    zif_latch = make_box("UI_J_FPC_Hirose_Latch", zx, zy + 1.1, ui_top + zif["h"] - 0.25, zif["sx"] - 2.6, 2.1, 0.75, bevel=0.12)
+    zif_pins = make_box("UI_J_FPC_Hirose_Pins", zx, zy + zif["sz"] / 2.0 + 0.35, ui_top + 0.18, 25.0, 0.8, 0.35)
+    assign_mat(zif_body, mats["jst_white"])
+    assign_mat(zif_latch, mats["zif_latch"])
+    assign_mat(zif_pins, mats["gold"])
+
+    return [fpc_obj, stiff, zif_body, zif_latch, zif_pins]
+
+
 def make_battery_9v(layout: dict, bat_tex: Path, mats: dict) -> list[bpy.types.Object]:
-    """Realistic 9V Alkaline Battery + Keystone 233 snap clip seated in open-bottom cradle."""
+    """Realistic 9V Alkaline Battery + Keystone 233 snap clip seated in shifted open-bottom cradle."""
     b = layout["battery_9v"]
     x0, x1 = b["x_span"]
-    z0, z1 = b["y_span"]  # CAD Y -> Blender Z (-31.0 .. -13.5)
-    # CAD Z span (-27.5 .. +27.5) -> Blender Y (-27.5 .. +27.5). Snap clip on -Z_cad = +Y_b end!
+    z0_bl, z1_bl = b["y_span"]  # CAD Y -> Blender Z (-31.0 .. -13.5)
+    zc0, zc1 = b["z_span"]      # CAD Z (-25.5 .. +29.5); snap clip on -Z_cad (+Y_bl) end!
     cx = (x0 + x1) / 2.0
-    cz = (z0 + z1) / 2.0
-    sx = x1 - x0 - 0.6  # 25.9 mm
-    sz = z1 - z0 - 0.4  # 17.1 mm
-    # Battery body sits y_b = -26.5 .. +21.0 (47.5 mm); snap clip on y_b = +21.0 .. +26.8
-    cy_body = -2.75
+    cz = (z0_bl + z1_bl) / 2.0
+    sx = x1 - x0 - 0.6          # 25.9 mm
+    sz = z1_bl - z0_bl - 0.4    # 17.1 mm
     sy_body = 47.5
+    # Seat battery body 0.8 mm inside +Z_cad end of pocket -> zc_body_hi = zc1 - 0.8 = +28.70
+    zc_body_center = (zc1 - 0.8) - sy_body / 2.0  # +4.95 mm in CAD Z
+    cy_body = -zc_body_center                      # -4.95 mm in Blender Y
 
     body = make_box("Battery_9V_Body", cx, cy_body, cz, sx, sy_body, sz, bevel=1.4)
     # UV map top and bottom (+Z / -Z) faces cleanly so battery label is un-mirrored from both above & open bottom!
@@ -985,13 +1075,13 @@ def make_battery_9v(layout: dict, bat_tex: Path, mats: dict) -> list[bpy.types.O
             uv_layer.data[loop_idx].uv = (u, v_coord)
     assign_mat(body, make_image_pbr_mat("Battery_9V_Wrap", bat_tex, metallic=0.25, roughness=0.32))
 
-    # Snap terminals on +Y end of battery body
+    # Snap terminals on +Y end (-Z_cad end) of battery body
     term_pos = make_cyl("Bat_Term_Pos", cx - 6.3, cy_body + sy_body / 2.0 + 1.0, cz, 2.8, 2.2, axis="Y")
     term_neg = make_cyl("Bat_Term_Neg", cx + 6.3, cy_body + sy_body / 2.0 + 1.0, cz, 3.6, 2.2, axis="Y", segs=8)
     assign_mat(term_pos, mats["nickel"])
     assign_mat(term_neg, mats["nickel"])
 
-    # Keystone 233 matte black snap clip cap on +Y end
+    # Keystone 233 matte black snap clip cap on +Y end (-Z_cad end)
     clip = make_box("Battery_Snap_Clip", cx, cy_body + sy_body / 2.0 + 3.2, cz, 24.5, 4.2, 13.5, bevel=0.8)
     assign_mat(clip, mats["rubber"])
 
@@ -1162,8 +1252,10 @@ def main():
         "clamp_showcase": make_pbr_mat("Clamp_Showcase_BlueGrey", (0.14, 0.19, 0.26), metallic=0.0, roughness=0.45, bump_scale=4.5, bump_strength=0.12),
         "sla_plate": make_pbr_mat("SLA_8001_ClearFrosted", (0.78, 0.90, 0.98), metallic=0.0, roughness=0.18, transmission=0.72, ior=1.52, coat=0.5),
         "pcb_main": make_pbr_mat("PCB_Main_DarkEmerald", (0.012, 0.085, 0.042), metallic=0.08, roughness=0.38, coat=0.25),
-        "pcb_ui": make_pbr_mat("PCB_UI_MatteBlack", (0.018, 0.020, 0.024), metallic=0.05, roughness=0.46),
-        "pcb_lcd": make_pbr_mat("PCB_Waveshare_Blue", (0.016, 0.095, 0.26), metallic=0.08, roughness=0.36, coat=0.2),
+        "pcb_ui": make_pbr_mat("PCB_UI_MatteBlack", (0.018, 0.020, 0.024), metallic=0.06, roughness=0.44),
+        "fpc_kapton": make_pbr_mat("FPC_Polyimide_Kapton", (0.86, 0.32, 0.03), metallic=0.18, roughness=0.26, coat=0.45),
+        "zif_latch": make_pbr_mat("Hirose_ZIF_Latch", (0.06, 0.036, 0.025), metallic=0.05, roughness=0.36),
+        "lcd_metal": make_pbr_mat("LCD_Rear_Metal", (0.68, 0.71, 0.75), metallic=0.92, roughness=0.30),
         "ic_black": make_pbr_mat("IC_Epoxy_Black", (0.022, 0.022, 0.025), metallic=0.02, roughness=0.42),
         "ferrite": make_pbr_mat("Inductor_Ferrite", (0.045, 0.045, 0.048), metallic=0.15, roughness=0.52),
         "jst_white": make_pbr_mat("JST_Nylon_White", (0.82, 0.81, 0.77), metallic=0.0, roughness=0.42),
@@ -1181,27 +1273,33 @@ def main():
             transmission=0.25,
             ior=1.586,
             emit_color=(0.02, 1.0, 0.56),
-            emit_strength=16.0,
+            emit_strength=16.5,
         ),
         "act_smd": make_pbr_mat("WS2812B_Act", (0.15, 1.0, 0.64), emit_color=(0.02, 1.0, 0.56), emit_strength=12.0),
         "floor_dark": make_pbr_mat("Studio_Floor_Dark", (0.018, 0.020, 0.026), metallic=0.05, roughness=0.42),
         "floor_light": make_pbr_mat("Studio_Floor_Light", (0.58, 0.60, 0.64), metallic=0.0, roughness=0.62),
     }
 
-    # Distinct vivid RGB collar materials (Main = Electric Violet/White, P1 = Cyan, P2 = Amber, P3 = Magenta)
+    # Vivid per-knob RGB Bank/Category materials (5x identical 18.2 mm frosted halos + clear TIR collectors)
+    # MAIN (ENC0) = Warm Distortion Amber/Orange; P1-P3 = Bank 1 Electric Cyan; P4 = Bank 2 Amber Accent!
     knob_rgb_specs = [
-        ("ENC0", (0.52, 0.22, 1.00), 8.2),   # Electric Violet / Ice White
-        ("ENC1", (0.00, 0.88, 1.00), 7.8),   # Vivid Cyan
-        ("ENC2", (1.00, 0.44, 0.00), 7.8),   # Warm Amber
-        ("ENC3", (1.00, 0.04, 0.56), 7.8),   # Hot Magenta
+        ("ENC0", (1.00, 0.36, 0.01), 8.2, 2.0),   # MAIN: Warm Amber/Orange (Category color)
+        ("ENC1", (0.00, 0.88, 1.00), 7.8, 1.8),   # P1: Bank 1 Cyan (DRIVE)
+        ("ENC2", (0.00, 0.88, 1.00), 7.8, 1.8),   # P2: Bank 1 Cyan (TONE)
+        ("ENC3", (0.00, 0.88, 1.00), 7.8, 1.8),   # P3: Bank 1 Cyan (LEVEL)
+        ("ENC4", (1.00, 0.56, 0.04), 8.0, 1.9),   # P4: Bank 2 Warm Amber (MIX)
     ]
-    collar_mats = {
-        enc_id: make_rgb_collar_material(f"RGB_Collar_{enc_id}", rgb, strength)
-        for enc_id, rgb, strength in knob_rgb_specs
+    halo_mats = {
+        enc_id: make_rgb_halo_material(f"RGB_Halo_{enc_id}", rgb, h_str)
+        for enc_id, rgb, h_str, _ in knob_rgb_specs
+    }
+    collector_mats = {
+        enc_id: make_rgb_collector_material(f"RGB_Collector_{enc_id}", rgb, c_str)
+        for enc_id, rgb, _, c_str in knob_rgb_specs
     }
     smd_led_mats = {
         enc_id: make_pbr_mat(f"SMD_LED_{enc_id}", rgb, emit_color=rgb, emit_strength=14.0)
-        for enc_id, rgb, _ in knob_rgb_specs
+        for enc_id, rgb, _, _ in knob_rgb_specs
     }
 
     # 3) Import ALL verified real STLs at 1:1 mm scale & verify bounding boxes
@@ -1238,21 +1336,25 @@ def main():
     grp_battery = []
     grp_lid_bottom = [lid_o]
 
-    # --- 4a. Encoders, Knobs, M7 Nuts & Real RGB Collar STLs ---
+    # --- 4a. 5x Identical Encoders, Knobs (14.9 mm Pantherkill), M7 Nuts & Real Split RGB Optics STLs ---
+    collector_stl = FAB3_DIR / "rgb-collector.stl"
+    halo_stl = FAB3_DIR / "rgb-halo.stl"
     for enc in layout["encoders"]:
         enc_id = enc["id"]
         cx, cy, _ = cad_to_bl(enc["x"], 0.0, enc["z"])
-        is_main = (enc_id == "ENC0")
 
-        # Real STL RGB collar placed at encoder center (X, Y, Z=0)
-        stl_path = FAB3_DIR / ("rgb-collar-main.stl" if is_main else "rgb-collar-param.stl")
-        collar = import_stl(stl_path, f"RGB_Collar_{enc_id}", y_up_to_z_up=True)
-        collar.location = (cx, cy, 0.0)
-        assign_mat(collar, collar_mats[enc_id])
-        grp_rgb_collars.append(collar)
+        # Real unified SLA optical collector (glossy clear TIR) + frosted halo (18.2 mm glowing diffuser)
+        collector = import_stl(collector_stl, f"RGB_Collector_{enc_id}", y_up_to_z_up=True)
+        collector.location = (cx, cy, 0.0)
+        assign_mat(collector, collector_mats[enc_id])
 
-        # Machined Matte-Black Aluminum Knob ("The Void" Ø20 mm or "The Pantherkill" Ø14.9 mm)
-        knob = make_machined_knob(f"Knob_{enc_id}", cx, cy, 3.4, enc["knob_od"], enc["knob_h"], is_main)
+        halo = import_stl(halo_stl, f"RGB_Halo_{enc_id}", y_up_to_z_up=True)
+        halo.location = (cx, cy, 0.0)
+        assign_mat(halo, halo_mats[enc_id])
+        grp_rgb_collars += [collector, halo]
+
+        # 5x Identical Machined Matte-Black Aluminum Knob ("The Pantherkill" 14.9 x 12.7 mm)
+        knob = make_machined_knob(f"Knob_{enc_id}", cx, cy, 3.4, enc["knob_od"], enc["knob_h"], is_main=False)
         assign_mat(knob, mats["knob_black"])
         # M7 washer + hex nut seated metal-to-metal inside halo bore
         m7_wash = make_cyl(f"M7_Washer_{enc_id}", cx, cy, 0.25, 6.0, 0.5)
@@ -1263,7 +1365,7 @@ def main():
         assign_mat(shaft, mats["nickel"])
         grp_knobs_top += [knob, m7_wash, m7_nut, shaft]
 
-        # PEC11R Encoder body on Top UI PCB (Z = -10.4 .. -3.9)
+        # PEC11R Encoder body on Unified Front-Panel UI PCB (Z = -10.4 .. -3.9)
         ebody = make_box(f"PEC11R_Body_{enc_id}", cx, cy, -7.15, 13.2, 12.5, 6.5, bevel=0.35)
         etop = make_box(f"PEC11R_Shield_{enc_id}", cx, cy, -3.7, 12.6, 12.0, 0.6)
         ebush = make_cyl(f"PEC11R_Bushing_{enc_id}", cx, cy, -1.0, 3.45, 6.5)
@@ -1287,64 +1389,84 @@ def main():
     grp_chassis.append(act_pipe)
     # Subtle localized emerald-cyan point glow right above the Bivar dome for real surface bounce
     act_light_data = bpy.data.lights.new("Activated_LED_Glow", "POINT")
-    act_light_data.energy = 120.0
+    act_light_data.energy = 135.0
     act_light_data.color = (0.04, 1.0, 0.64)
     act_light_data.shadow_soft_size = 2.8
     act_light = link_obj(bpy.data.objects.new("Activated_LED_Glow", act_light_data))
     act_light.location = (ax, ay, 3.2)
     grp_chassis.append(act_light)
 
-    # --- 4d. 2.4" ILI9341 Waveshare 18366 Color LCD ---
+    # --- 4d. Compact Bare-Glass 2.4" ER-TFT024-3 LCD + 180° Folded 50-pin Orange Polyimide FPC ---
     lcd = layout["lcd"]
     lw = lcd["window_precoat_mm"]
-    lp = lcd["pcb_mm"]
+    lg = lcd["glass_mm"]
     lwx, lwy, _ = cad_to_bl(lw["cx"], 0.0, lw["cz"])
-    lpx, lpy, _ = cad_to_bl(lp["cx"], 0.0, lp["cz"])
+    lgx, lgy, _ = cad_to_bl(lg["cx"], 0.0, lg["cz"])
+    y_g_top = float(lcd["y_glass_top"])  # -2.90
+    y_g_bot = float(lcd["y_glass_bot"])  # -5.50
 
-    # Dark glass bezel + LCD metallic frame behind W1 (Z = -5.4 .. -2.9)
-    lcd_glass = make_box("LCD_Glass_Bezel", lwx, lwy, -4.15, 42.6, 59.8, 2.5, bevel=0.3)
+    # Compact ER-TFT024-3 glass module (42.72 x 59.26 x 2.60 mm, Z = -5.50 .. -2.90)
+    lcd_glass = make_box("ER_TFT024_Glass", lgx, lgy, 0.5 * (y_g_top + y_g_bot), lg["sx"], lg["sz"], lg["t"], bevel=0.22)
     assign_mat(lcd_glass, mats["lcd_glass"])
-    # Active glowing Stage UI surface just under outer bezel glass (Z = -2.84)
-    # Active display size inset cleanly inside the 35.4 x 47.4 mm cutout (0.6 mm dark bezel reveal)
-    ui_sx = lw["sx"] - 1.2
-    ui_sy = lw["sz"] - 1.2
-    lcd_screen = make_textured_quad("LCD_Stage_Screen", lwx - ui_sx / 2, lwx + ui_sx / 2, lwy - ui_sy / 2, lwy + ui_sy / 2, -2.82)
+    # Thin metallic backlight housing plate on rear of bare-glass module
+    lcd_back = make_box("ER_TFT024_BacklightMetal", lgx, lgy, y_g_bot + 0.14, lg["sx"] - 1.2, lg["sz"] - 1.2, 0.28, bevel=0.08)
+    assign_mat(lcd_back, mats["lcd_metal"])
+    # Active glowing 4-column Stage UI surface inset cleanly inside W1 (35.4 x 47.4 mm precoat cutout)
+    # Slight +X UI viewport padding (still well within 36.72 mm AA) keeps < MAIN: FX MENU footer 100% visible at 3/4 angles
+    ui_sx = lw["sx"] - 2.6
+    ui_sy = lw["sz"] - 1.4
+    lcd_screen = make_textured_quad("LCD_Stage_Screen", lwx + 0.7 - ui_sx / 2.0, lwx + 0.7 + ui_sx / 2.0, lwy - ui_sy / 2.0, lwy + ui_sy / 2.0, y_g_top + 0.06)
     assign_mat(lcd_screen, mats["lcd_ui"])
-    # Waveshare 18366 blue carrier PCB (Z = -7.0 .. -5.4)
-    lcd_pcb = make_box("LCD_Waveshare_PCB", lpx, lpy, -6.2, lp["sx"], lp["sz"], 1.6, bevel=0.2)
-    assign_mat(lcd_pcb, mats["pcb_lcd"])
-    # 8-pin PH2.0 header on -Z_cad (+Y_b) edge of Waveshare PCB
-    lcd_hdr = make_box("LCD_PH2_Header", lpx, lpy + lp["sz"] / 2.0 - 4.5, -8.3, 18.0, 5.5, 3.2, bevel=0.2)
-    assign_mat(lcd_hdr, mats["jst_white"])
-    grp_ui_and_lcd += [lcd_glass, lcd_screen, lcd_pcb, lcd_hdr]
+    grp_ui_and_lcd += [lcd_glass, lcd_back, lcd_screen]
+    # 50-pin orange polyimide FPC looping 180 deg around +Z into Hirose FH12-50S-0.5SH ZIF on UI PCB
+    grp_ui_and_lcd += make_er_tft_fpc(layout, mats)
 
-    # 4x M2.5 stainless screws on lcd-clamp
-    for i, (mx_c, mz_c) in enumerate(lcd["mount_holes_xz"]):
-        mx, my, _ = cad_to_bl(mx_c, 0.0, mz_c)
-        scr = make_cyl(f"LCD_Clamp_Screw_{i}", mx, my, -9.8, 2.2, 1.4, bevel=0.2)
-        assign_mat(scr, mats["brushed_steel"])
-        grp_chassis.append(scr)
-
-    # --- 4e. Top UI PCB (82 x 24 mm) + 16x SK6812-EC20 SMD LEDs + J_MAIN ---
+    # --- 4e. Unified Front-Panel UI PCB (82.0 x 69.5 mm, Matte Black) + 20x SK6812-EC20 + U1/Q1/J1/J2 ---
     ui_spec = layout["pcbs"]["ui_board"]
     ui_pts = [(x_c, -z_c) for x_c, z_c in ui_spec["outer_polygon_xz"]]
-    ui_pcb = make_extruded_polygon("Top_UI_PCB", ui_pts, ui_spec["y_bot_mm"], ui_spec["y_top_mm"])
+    ui_pcb = make_extruded_polygon("Unified_UI_PCB", ui_pts, ui_spec["y_bot_mm"], ui_spec["y_top_mm"])
     assign_mat(ui_pcb, mats["pcb_ui"])
     grp_ui_and_lcd.append(ui_pcb)
 
-    # 16 glowing 2020 SMD LEDs on Top UI PCB
+    ui_top = float(ui_spec["y_top_mm"])  # -10.40
+    ui_bot = float(ui_spec["y_bot_mm"])  # -12.00
+
+    # 4x ENIG gold mounting pads + M2.5 screws on Unified UI PCB (UH1..UH4)
+    for uh in ui_spec["align_holes"]:
+        ux, uy, _ = cad_to_bl(uh["x"], 0.0, uh["z"])
+        upad = make_cyl(f"UI_Pad_{uh['id']}", ux, uy, ui_top + 0.05, 2.5, 0.12)
+        uscr = make_cyl(f"UI_Screw_{uh['id']}", ux, uy, ui_bot - 0.65, 2.1, 1.3, bevel=0.18)
+        assign_mat(upad, mats["gold"])
+        assign_mat(uscr, mats["brushed_steel"])
+        grp_ui_and_lcd += [upad, uscr]
+
+    # 20 glowing SK6812-EC20 2020 SMD LEDs on Unified UI PCB (4 per knob x 5 knobs!)
     for led in iface["ui_board"]["collar_rgb_leds"]:
         lx, ly, _ = cad_to_bl(led["cad_xz_mm"][0], 0.0, led["cad_xz_mm"][1])
-        led_obj = make_box(f"LED_{led['ref_hint']}", lx, ly, ui_spec["y_top_mm"] + 0.35, 2.0, 2.0, 0.7)
+        led_obj = make_box(f"LED_{led['ref_hint']}", lx, ly, ui_top + 0.38, 2.0, 2.0, 0.75)
         assign_mat(led_obj, smd_led_mats[led["encoder"]])
         grp_ui_and_lcd.append(led_obj)
 
-    # J_MAIN downward header on B.Cu of UI PCB
-    jmain = iface["ui_board"]["inter_board_connector"]["cad_xz_mm"]
-    jmx, jmy, _ = cad_to_bl(jmain[0], 0.0, jmain[1])
-    jmain_obj = make_box("UI_J_MAIN", jmx, jmy, ui_spec["y_bot_mm"] - 2.4, 5.0, 18.0, 4.8, bevel=0.2)
-    assign_mat(jmain_obj, mats["jst_white"])
-    grp_ui_and_lcd.append(jmain_obj)
+    # U1 TCA9555PWR I2C GPIO expander + Q1 backlight MOSFET on F.Cu of Unified UI PCB
+    ic_u1_xz = iface["ui_board"]["ic_placement_guidance"]["U1_TCA9555PWR"]["recommended_cad_xz"]
+    u1x, u1y, _ = cad_to_bl(ic_u1_xz[0], 0.0, ic_u1_xz[1])
+    ic_u1 = make_box("UI_U1_TCA9555", u1x, u1y, ui_top + 0.6, 7.8, 6.4, 1.15, bevel=0.12)
+    assign_mat(ic_u1, mats["ic_black"])
+    q1_xz = iface["ui_board"]["ic_placement_guidance"]["Q1_BL_DRIVER"]["recommended_cad_xz"]
+    q1x, q1y, _ = cad_to_bl(q1_xz[0], 0.0, q1_xz[1])
+    ic_q1 = make_box("UI_Q1_BL_MOSFET", q1x, q1y, ui_top + 0.55, 3.0, 2.5, 1.1, bevel=0.1)
+    assign_mat(ic_q1, mats["ic_black"])
+    grp_ui_and_lcd += [ic_u1, ic_q1]
+
+    # J1 (UI Bus) & J2 (LCD SPI/BL Bus) 8-pin JST-PH downward headers on B.Cu of Unified UI PCB
+    for jref in ("J1", "J2"):
+        jc = iface["ui_board"]["locked_components"][jref]
+        jx, jy, _ = cad_to_bl(jc["cad_xz_mm"][0], 0.0, jc["cad_xz_mm"][1])
+        jsz = jc["size_mm"]  # x_kb=17.9 (along Z_cad -> Y_bl), y_kb=4.5 (along X_cad -> X_bl)
+        jh = 4.5
+        jobj = make_box(f"UI_{jref}_JST", jx, jy, ui_bot - jh / 2.0, jsz["y_kb"], jsz["x_kb"], jh, bevel=0.2)
+        assign_mat(jobj, mats["jst_white"])
+        grp_ui_and_lcd.append(jobj)
 
     # --- 4f. 4-Layer Main PCB (81 x 82.5 mm w/ Battery Cutout) + Components ---
     mb = layout["pcbs"]["main_board"]
@@ -1549,32 +1671,33 @@ def main():
         reset_assembly()
 
         if shot_name == "01-hero-closed":
-            # Classic 3/4 hero angle from player's toe-right showing full matte-black shell,
-            # glowing Violet/Cyan/Amber/Magenta RGB collars, Emerald Activated LED, 2.4" LCD, & Lehle stomp!
-            return ((-205, -118, 150), (0, 2, -10), 50.0)
+            # Classic 3/4 hero angle showing all 5 identical knobs (P1-P4 top row + MAIN left of screen),
+            # shifted 2.4" 4-column screen, super-bright Emerald Activated LED, OUT/IN arrows & Lehle stomp!
+            return ((-205, -118, 154), (2, 1, -9), 50.0)
 
         if shot_name == "02-exploded-assembly":
-            # Full vertical exploded stack: every layer cleanly separated & 100% in frame
-            rig_knobs.location.z   = +92.0
-            rig_collars.location.z = +64.0
-            rig_box.location.z     = +34.0
-            rig_ui.location.z      = -12.0
-            rig_chassis.location.z = -42.0
-            rig_main.location.z    = -74.0
-            rig_battery.location.z = -100.0
-            rig_lid.location.z     = -128.0
+            # Full vertical exploded stack: 5 knobs -> 5 split RGB halos/collectors -> 1590BB box ->
+            # Unified Matte-Black UI PCB + bare-glass ER-TFT024-3 + 50-pin orange FPC + Hirose ZIF ->
+            # PA12 chassis + lcd-clamp -> 4L Main PCB -> 9V Battery -> Bottom Lid!
+            rig_knobs.location.z   = +108.0
+            rig_collars.location.z = +80.0
+            rig_box.location.z     = +48.0
+            rig_ui.location.z      = -10.0
+            rig_chassis.location.z = -46.0
+            rig_main.location.z    = -80.0
+            rig_battery.location.z = -106.0
+            rig_lid.location.z     = -134.0
             floor_dark.hide_render = True
             bg.inputs["Color"].default_value = (0.025, 0.030, 0.042, 1.0)
             bg.inputs["Strength"].default_value = 0.50
-            lights["Under_Fill"].data.energy = 105000
-            return ((-425, -295, 130), (6, 0, -24), 36.0)
+            lights["Under_Fill"].data.energy = 112000
+            return ((-445, -310, 140), (6, 0, -20), 35.0)
 
         if shot_name == "03-bottom-open-battery":
             # Flip entire pedal upside-down (180 deg around X) & rest blank 4-screw bottom lid beside it
             for r in all_rigs:
                 r.rotation_euler = (math.pi, 0.0, 0.0)
                 r.location.z = -18.0
-            # Blank 4-screw bottom lid lifted & angled beside pedal showing zero lid wires
             rig_lid.location = (-8.0, -104.0, -18.0)
             rig_lid.rotation_euler = (math.radians(158.0), math.radians(-6.0), math.radians(12.0))
             floor_dark.hide_render = True
@@ -1585,13 +1708,15 @@ def main():
             return ((-215, -172, 222), (-2, -34, -8), 44.0)
 
         if shot_name == "04-knobs-rgb-closeup":
-            # Dramatic macro close-up capturing ALL FOUR knobs (MAIN Ø20 + P1/P2/P3 Ø14.9) & glowing 360° halos
+            # Dramatic macro close-up capturing ALL FIVE identical 14.9 mm knobs (P1-P4 top row + MAIN left),
+            # 18.2 mm frosted Cyan/Amber halos, UV index ticks, SCENTLESS APPRENTICE top wordmark & 4-col LCD!
             scene.view_settings.exposure = 0.08
-            return ((-66, -70, 74), (38, -2, 5), 54.0)
+            return ((-92, -74, 88), (24, 2, 3), 46.0)
 
         if shot_name == "05-stomp-led-screen":
-            # Close-up of machined Lehle footswitch, blinding Emerald/Cyan Activated LED & 2.4" LCD UI
-            return ((-118, -52, 76), (-14, 0, 1), 60.0)
+            # Close-up of machined Lehle footswitch, super-bright Emerald Activated LED, OUT/IN arrows over jacks,
+            # MAIN amber knob on left & crisp shifted 2.4" 4-column RAT DISTORTION screen!
+            return ((-132, -56, 86), (-12, -1, 1), 54.0)
 
         if shot_name == "06-back-usbc-dc":
             # Rear heel wall (+X) 3/4 view showing silver USB-C shell in CNC oval + isolated 9V DC jack
@@ -1601,7 +1726,8 @@ def main():
 
         if shot_name == "07-bracket-3d-parts":
             # Dedicated high-contrast showcase of 3D-printed brackets ALONE:
-            # PA12-HP chassis.stl + lifted lcd-clamp.stl + full clear/frosted SLA rgb-optics-plate.stl
+            # PA12-HP chassis.stl (5 encoder baffles!) + lifted open-bay lcd-clamp.stl +
+            # full 10-part clear/frosted SLA rgb-optics-plate.stl (5 collectors + 5 halos)
             for g in all_groups:
                 set_group_visible(g, False)
             chassis_o.hide_render = False
@@ -1614,9 +1740,9 @@ def main():
             assign_mat(chassis_o, mats["pa12_showcase"])
             assign_mat(clamp_o, mats["clamp_showcase"])
 
-            chassis_o.location = (-16.0, 32.0, 0.0)
-            clamp_o.location = (-16.0, 32.0, 18.0)
-            optics_plate_o.location = (-34.0, -64.0, -31.0)
+            chassis_o.location = (-20.0, 40.0, 0.0)
+            clamp_o.location = (-20.0, 40.0, 18.0)
+            optics_plate_o.location = (-48.0, -52.0, -31.0)
 
             floor_dark.hide_render = True
             floor_light.hide_render = False
@@ -1627,17 +1753,18 @@ def main():
             lights["Key_Warm"].data.energy = 165000
             lights["Fill_Cool"].data.energy = 90000
             lights["Overhead"].data.energy = 75000
-            return ((-205, -182, 178), (2, -12, -16), 44.0)
+            return ((-220, -186, 186), (0, -4, -15), 42.0)
 
         if shot_name == "08-inside-cutaway":
-            # Top-down / isometric interior view with Tayda 1590BB shell hidden so full internal stack shines!
+            # High-angle isometric interior view (Tayda 1590BB shell & external knobs hidden) showing
+            # 5 encoders + 20 glowing SMD LEDs + Unified Matte-Black UI PCB + bare-glass ER-TFT024-3 +
+            # curved orange 50-pin FPC looping into Hirose ZIF + PA12 chassis + 4L Main PCB + 9V battery!
             box_o.hide_render = True
             box_o.hide_viewport = True
-            # Also hide external knobs so interior encoders + 16 glowing LEDs + LCD + PA12 chassis + Main PCB + ESP32 + battery are 100% clear!
             set_group_visible(grp_knobs_top, False)
-            lights["Overhead"].data.energy = 95000
-            lights["Key_Warm"].data.energy = 145000
-            return ((-132, -108, 152), (8, 0, -14), 50.0)
+            lights["Overhead"].data.energy = 98000
+            lights["Key_Warm"].data.energy = 148000
+            return ((-128, -118, 148), (6, -4, -12), 48.0)
 
         raise ValueError(f"Unknown shot: {shot_name}")
 
@@ -1663,9 +1790,11 @@ def main():
         size_kb = out_path.stat().st_size / 1024.0
         print(f"Rendered {out_path.name:28s} ({size_kb:7.1f} KB)")
 
-    # Clean up temporary unpacked texture directory (textures are already packed into .blend!)
+    # Clean up temporary unpacked texture directory & any Blender backup .blend1 files
     if TEX_DIR.exists():
         shutil.rmtree(TEX_DIR, ignore_errors=True)
+    for b1 in RENDERS_DIR.glob("*.blend1"):
+        b1.unlink(missing_ok=True)
     print("All requested Blender Cycles renders complete!")
 
 

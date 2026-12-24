@@ -39,7 +39,7 @@ FAB_PCB = REPO / "FAB" / "PCB"
 RENDERS_DIR = REPO / "FAB" / "RENDERS"
 KICAD_FP_DIR = Path("/usr/share/kicad/footprints")
 KICAD_CLI = "/usr/bin/kicad-cli"
-FREEROUTING_JAR = "/tmp/freerouting/freerouting-2.1.0.jar"
+FREEROUTING_JAR = "/tmp/freerouting/freerouting.jar"
 
 
 def MM(x: float, y: float | None = None):
@@ -354,6 +354,29 @@ def make_mounting_hole_footprint(board, ref: str, drill_mm: float, courtyard_d_m
     return fp
 
 
+def load_hirose_fh12_50_ertft024_footprint(board) -> pcbnew.FOOTPRINT:
+    """Load stock Hirose FH12-50S-0.5SH_1x50-1MP_P0.50mm_Horizontal (LCSC C202116)
+    with symmetric bottom-contact pads renumbered k -> (51 - k) so that when placed
+    on F.Cu at rot=+90 deg (cable mouth facing +X_kb / +Z_cad RIGHT toward the glass edge),
+    Pin 1 (ER-TFT024-3 LEDA) lands at SMALLER Y_kb (Heel-Top) and Pin 50 (GND) lands at
+    LARGER Y_kb (Toe-Bottom) — matching EastRising ER-TFT024-3 Page 6 180-deg folded FPC!
+    Physical land pattern, body, MP tabs, origin, and EasyEDA C202116 CPL rotation are 100% preserved.
+    """
+    fp = pcbnew.FootprintLoad(
+        str(KICAD_FP_DIR / "Connector_FFC-FPC.pretty"),
+        "Hirose_FH12-50S-0.5SH_1x50-1MP_P0.50mm_Horizontal",
+    )
+    if fp is None:
+        raise RuntimeError("Could not load Hirose_FH12-50S-0.5SH_1x50-1MP_P0.50mm_Horizontal")
+    for pad in fp.Pads():
+        num = pad.GetNumber()
+        if num.isdigit():
+            pad.SetNumber(str(51 - int(num)))
+    # Add clear Pin-1 indicator dot on F.SilkS beside ER-TFT024-3 Pin 1 (+12.25, -1.85 -> Y_kb=35.75 at rot=+90)
+    _add_fp_circle(fp, +13.10, -2.10, 0.25, pcbnew.F_SilkS, 0.20)
+    return fp
+
+
 def load_footprint(board, fp_spec: str, board_type: str) -> pcbnew.FOOTPRINT:
     if fp_spec == "Scentless:ESP32-A1S_SMD38":
         return make_esp32_a1s_footprint(board)
@@ -361,6 +384,8 @@ def load_footprint(board, fp_spec: str, board_type: str) -> pcbnew.FOOTPRINT:
         return make_pec11r_footprint(board)
     if board_type == "ui" and fp_spec == "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm":
         return make_sk6812_ec20_footprint(board)
+    if board_type == "ui" and fp_spec == "Connector_FFC-FPC:Hirose_FH12-50S-0.5SH_1x50-1MP_P0.50mm_Horizontal":
+        return load_hirose_fh12_50_ertft024_footprint(board)
 
     lib, name = fp_spec.split(":")
     fp = pcbnew.FootprintLoad(str(KICAD_FP_DIR / f"{lib}.pretty"), name)
@@ -475,10 +500,10 @@ def add_zone(
     zone.SetAssignedPriority(priority)
     zone.SetLocalClearance(MM(clearance_mm))
     zone.SetMinThickness(MM(min_thick_mm))
-    zone.SetThermalReliefGap(MM(0.25))
-    zone.SetThermalReliefSpokeWidth(MM(0.30))
+    zone.SetThermalReliefGap(MM(0.16))
+    zone.SetThermalReliefSpokeWidth(MM(0.22))
     zone.SetPadConnection(
-        pcbnew.ZONE_CONNECTION_FULL if solid_pads else pcbnew.ZONE_CONNECTION_THERMAL
+        pcbnew.ZONE_CONNECTION_FULL if solid_pads else pcbnew.ZONE_CONNECTION_THT_THERMAL
     )
     zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     zone.SetIsFilled(False)
@@ -1057,10 +1082,11 @@ def build_main_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path]:
 
 
 # =============================================================================
-# 6. BOARD 2: TOP UI / RGB COLLAR / ENCODER PCB (2-LAYER 1.6 MM, MATTE BLACK)
+# 6. BOARD 2: UNIFIED FRONT-PANEL UI / RGB / 5-ENC / LCD FPC PCB (82.0 x 69.5 mm)
+#    100% SINGLE-SIDED F.Cu JLCPCB ECONOMIC PCBA (0 Bottom SMT placements!)
 # =============================================================================
 
-def build_ui_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path, list, None]:
+def build_ui_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path, list, None, list]:
     net_path = FAB_PCB / "ui" / "scentless-apprentice-ui.net"
     pcb_path = FAB_PCB / "ui" / "scentless-apprentice-ui.kicad_pcb"
     comps, nets = parse_netlist(net_path)
@@ -1069,91 +1095,125 @@ def build_ui_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path, lis
     board = pcbnew.NewBoard(str(pcb_path))
     configure_design_rules(board, layers=2)
 
-    power_nets = {"GND", "+5V_LED", "+3V3_DIG"}
+    power_nets = {"GND", "+5V_LED", "+3V3_DIG", "/LCD_BL_K"}
     net_map = setup_nets(board, list(nets.keys()), power_nets, set(), set())
     sync_kicad_pro(pcb_path, 2, power_nets, set(), set())
 
     ub = mech["ui_board"]
-    outer_pts = [
-        (0.0, 24.0),
-        (82.0, 24.0),
-        (82.0, 4.0),
-        (78.0, 0.0),
-        (5.5, 0.0),
-        (0.0, 5.5),
-    ]
+    outer_pts = [tuple(p) for p in ub["edge_cuts_outer_kicad_xy"]]
     add_edge_polygon(board, outer_pts)
     board_poly = Polygon(outer_pts)
 
     holes_meta = []
     for uh in ub["alignment_holes"]:
         hx, hy = uh["kicad_xy_mm"]
-        hfp = make_mounting_hole_footprint(board, uh["id"], uh["drill_mm"], 4.0)
+        hfp = make_mounting_hole_footprint(board, uh["id"], uh["drill_mm"], uh.get("courtyard_d_mm", 5.6))
         hfp.SetPosition(MM(hx, hy))
         board.Add(hfp)
         holes_meta.append((uh["id"], hx, hy, uh["drill_mm"]))
 
+    # (ref: (x, y, rot, center_by, side))
+    # ALL 75 JLCPCB SMT parts are strictly on side="F" (100% single-sided F.Cu PCBA)!
+    # ONLY hand-soldered DNP TH headers J1 & J2 are on side="B" facing downward.
     P: dict[str, tuple[float, float, float, str, str]] = {}
-    enc_map = {"ENC0": "SW1", "ENC1": "SW2", "ENC2": "SW3", "ENC3": "SW4"}
+
+    # 5x Bourns PEC11R Encoders (DNP TH on F.Cu) — exact CAD/pcb_mechanical_interface.json coords
     for enc in ub["encoders"]:
-        ref = enc_map[enc["id"]]
+        ref = enc["pcb_ref"]  # SW1..SW4 (top row), SW5 (MAIN left of LCD)
         ex, ey = enc["kicad_xy_mm"]
         P[ref] = (ex, ey, 0, "origin", "F")
 
+    # 20x SK6812-EC20 RGB Halo LEDs (F.Cu SMT) — exact CAD/pcb_mechanical_interface.json coords
     for led in ub["collar_rgb_leds"]:
         idx = led["led_index"]
         ref = f"D{idx}"
         lx, ly = led["kicad_xy_mm"]
-        rot = 45 if idx == 14 else 0
-        P[ref] = (lx, ly, rot, "origin", "F")
+        P[ref] = (lx, ly, 0, "origin", "F")
 
-    P["J1"] = (12.00, 21.80, 0, "pads", "B")
-    P["U1"] = (34.00, 11.50, 90, "origin", "B")
-    P["C1"] = (53.50, 11.50,  0, "origin", "B")
+    # 2x 8-Pin JST-PH Inter-Board Headers (DNP TH on B.Cu facing downward toward Main J5 / J4)
+    j1_xy = ub["locked_components"]["J1"]["kicad_xy_mm"]
+    j2_xy = ub["locked_components"]["J2"]["kicad_xy_mm"]
+    P["J1"] = (j1_xy[0], j1_xy[1], 0, "pads", "B")  # (19.00, 24.00) -> Main J5
+    P["J2"] = (j2_xy[0], j2_xy[1], 0, "pads", "B")  # (40.00, 24.00) -> Main J4
 
-    P["C2"]  = (22.75, 17.60,  0, "origin", "F")
-    P["C3"]  = (22.75, 15.60,  0, "origin", "F")
-    P["R1"]  = (22.75,  7.00,  0, "origin", "F")
-    P["R2"]  = (22.75,  9.00,  0, "origin", "F")
-    P["R3"]  = (22.75, 11.00,  0, "origin", "F")
-    P["R4"]  = (22.75, 13.00,  0, "origin", "F")
+    # J3 (J_FPC): Hirose FH12-50S-0.5SH(55) (LCSC C202116, F.Cu SMT)
+    # Physical body centered at (63.50, 48.00) -> footprint origin at (61.90, 48.00), rot=+90 deg!
+    # Cable mouth faces +X_kb (+Z_cad RIGHT); ER-TFT024-3 Pin 1 (LEDA) at Y_kb=35.75 < Pin 50 (GND) at Y_kb=60.25!
+    jfpc_xy = ub["locked_components"]["J_FPC"]["kicad_xy_mm"]
+    P["J3"] = (jfpc_xy[0] - 1.60, jfpc_xy[1], 90, "origin", "F")
 
-    P["C16"] = ( 6.80,  1.60,  0, "origin", "F")
-    P["C17"] = (16.40,  1.60,  0, "origin", "F")
-    P["C18"] = (24.40,  4.50, 90, "origin", "F")
-    P["C19"] = (43.75,  3.70, 90, "origin", "F")
-    P["C20"] = (43.75,  7.20, 90, "origin", "F")
-    P["C21"] = (63.25,  3.70, 90, "origin", "F")
-    P["C22"] = (63.25,  7.20, 90, "origin", "F")
-    P["C23"] = (80.10, 15.60, 90, "origin", "F")
+    # Open 8.0mm ceiling bay (X=1..22.5, Y=26.8..37.8): U1 (TCA9555PWR), C1 (47uF 5.4mm H!), C2, C3, R1
+    P["U1"]  = ( 7.80, 31.60,  90, "origin", "F")  # TSSOP-24 horizontal right beside J1 & SW5!
+    P["C1"]  = (18.00, 31.60,   0, "origin", "F")  # 47uF 16V 5x5.4mm (5.4mm < 8.0mm ceiling bay!)
+    P["C2"]  = (13.20, 29.50,  90, "origin", "F")  # 100nF +5V_LED HF
+    P["C3"]  = (13.20, 33.80,  90, "origin", "F")  # 100nF +3V3_DIG U1 bypass
+    P["R1"]  = ( 2.20, 31.60,  90, "origin", "F")  # 10k P1.7 spare PD
 
-    P["R5"]  = (11.50,  1.60,  0, "origin", "F")
-    P["C4"]  = (21.10,  4.50, 90, "origin", "F")
-    P["R6"]  = (22.75,  1.50,  0, "origin", "F")
-    P["C5"]  = ( 2.20, 15.60, 90, "origin", "F")
-    P["R7"]  = ( 2.20,  7.40, 90, "origin", "F")
-    P["C6"]  = ( 2.20, 11.50, 90, "origin", "F")
+    # Open 4.85mm central lcd-clamp bay (X=29.5..58.5, Y=33..63) right beside J3 signal pads (X=60.05):
+    # Backlight driver (Q1 AO3400A + R17..R20 4x100R + R21 100k) near J3 Pins 1..5 (Y=35.75..37.75):
+    P["R17"] = (55.50, 35.50,   0, "origin", "F")  # 100R LED1K
+    P["R18"] = (55.50, 37.30,   0, "origin", "F")  # 100R LED2K
+    P["R19"] = (55.50, 39.10,   0, "origin", "F")  # 100R LED3K
+    P["R20"] = (55.50, 40.90,   0, "origin", "F")  # 100R LED4K
+    P["Q1"]  = (50.50, 38.20,   0, "origin", "F")  # AO3400A SOT-23 BL low-side switch
+    P["R21"] = (46.00, 38.20,  90, "origin", "F")  # 100k BL gate PD
+    # LCD VDDI/VCI local decoupling near J3 Pins 40..42 (Y=55.25..56.25):
+    P["C30"] = (55.50, 55.00,   0, "origin", "F")  # 100nF LCD HF1
+    P["C31"] = (55.50, 57.00,   0, "origin", "F")  # 100nF LCD HF2
+    P["C29"] = (55.20, 59.60,   0, "origin", "F")  # 10uF 0805 LCD bulk
 
-    P["R8"]  = (30.50,  1.60,  0, "origin", "F")
-    P["C7"]  = (34.00,  1.60,  0, "origin", "F")
-    P["R9"]  = (37.50,  1.60,  0, "origin", "F")
-    P["C8"]  = (30.50, 22.00,  0, "origin", "F")
-    P["R10"] = (34.00, 22.00,  0, "origin", "F")
-    P["C9"]  = (37.50, 22.00,  0, "origin", "F")
+    # 15x Encoder RC Debounce Pairs (R2..R16 10k + C4..C18 10nF, ALL 0603 on F.Cu)
+    # ENC0 (SW5 MAIN @ 10.0, 48.0): R2/C4 (A), R3/C5 (B), R4/C6 (SW)
+    P["R2"]  = ( 5.50, 36.80,   0, "origin", "F")
+    P["C4"]  = ( 9.20, 36.80,   0, "origin", "F")
+    P["R3"]  = (13.00, 36.80,   0, "origin", "F")
+    P["C5"]  = (16.80, 36.80,   0, "origin", "F")
+    P["R4"]  = (10.50, 62.00,   0, "origin", "F")
+    P["C6"]  = (14.50, 62.00,   0, "origin", "F")
 
-    P["R11"] = (50.00,  1.60,  0, "origin", "F")
-    P["C10"] = (53.50,  1.60,  0, "origin", "F")
-    P["R12"] = (57.00,  1.60,  0, "origin", "F")
-    P["C11"] = (50.00, 22.00,  0, "origin", "F")
-    P["R13"] = (53.50, 22.00,  0, "origin", "F")
-    P["C12"] = (57.00, 22.00,  0, "origin", "F")
+    # ENC1 (SW1 P1 @ 11.0, 11.5): R5/C7 (A), R6/C8 (B), R7/C9 (SW)
+    P["R5"]  = ( 8.80,  1.60,   0, "origin", "F")
+    P["C7"]  = (13.20,  1.60,   0, "origin", "F")
+    P["R6"]  = (21.00,  7.20,  90, "origin", "F")
+    P["C8"]  = (21.00, 11.50,  90, "origin", "F")
+    P["R7"]  = (21.00, 15.80,  90, "origin", "F")
+    P["C9"]  = (11.00, 21.10,   0, "origin", "F")
 
-    P["R14"] = (69.50,  1.60,  0, "origin", "F")
-    P["C13"] = (73.00,  1.60,  0, "origin", "F")
-    P["R15"] = (69.50, 22.00,  0, "origin", "F")
-    P["C14"] = (73.00, 22.00,  0, "origin", "F")
-    P["R16"] = (76.50, 22.00,  0, "origin", "F")
-    P["C15"] = (43.75, 16.20, 90, "origin", "F")
+    # ENC2 (SW2 P2 @ 31.0, 11.5): R8/C10 (A), R9/C11 (B), R10/C12 (SW)
+    P["R8"]  = (28.80,  1.60,   0, "origin", "F")
+    P["C10"] = (33.20,  1.60,   0, "origin", "F")
+    P["R9"]  = (41.00,  7.20,  90, "origin", "F")
+    P["C11"] = (41.00, 11.50,  90, "origin", "F")
+    P["R10"] = (41.00, 15.80,  90, "origin", "F")
+    P["C12"] = (31.00, 21.10,   0, "origin", "F")
+
+    # ENC3 (SW3 P3 @ 51.0, 11.5): R11/C13 (A), R12/C14 (B), R13/C15 (SW)
+    P["R11"] = (48.80,  1.60,   0, "origin", "F")
+    P["C13"] = (53.20,  1.60,   0, "origin", "F")
+    P["R12"] = (61.00,  7.20,  90, "origin", "F")
+    P["C14"] = (61.00, 11.50,  90, "origin", "F")
+    P["R13"] = (61.00, 15.80,  90, "origin", "F")
+    P["C15"] = (51.00, 21.10,   0, "origin", "F")
+
+    # ENC4 (SW4 P4 @ 71.0, 11.5): R14/C16 (A), R15/C17 (B), R16/C18 (SW)
+    P["R14"] = (68.80,  1.60,   0, "origin", "F")
+    P["C16"] = (73.20,  1.60,   0, "origin", "F")
+    P["R15"] = (67.00, 22.80,   0, "origin", "F")
+    P["C17"] = (71.20, 22.80,   0, "origin", "F")
+    P["R16"] = (67.00, 25.00,   0, "origin", "F")
+    P["C18"] = (71.20, 25.00,   0, "origin", "F")
+
+    # 10x 100nF LED Cluster Decoupling Caps (C19..C28, ALL 0603 on F.Cu)
+    P["C19"] = (20.60, 42.00,  90, "origin", "F")  # SW5 D1..D4 cluster A
+    P["C20"] = (20.60, 54.00,  90, "origin", "F")  # SW5 D1..D4 cluster B
+    P["C21"] = (21.00,  3.20,  90, "origin", "F")  # SW1 D5..D8 cluster A
+    P["C22"] = ( 8.50, 24.00,  90, "origin", "F")  # SW1 D5..D8 cluster B (clears UH1 & J1)
+    P["C23"] = (21.00, 19.80,  90, "origin", "F")  # SW2 D9..D12 cluster A
+    P["C24"] = (41.00,  3.20,  90, "origin", "F")  # SW2 D9..D12 cluster B
+    P["C25"] = (41.00, 19.80,  90, "origin", "F")  # SW3 D13..D16 cluster A
+    P["C26"] = (61.00,  3.20,  90, "origin", "F")  # SW3 D13..D16 cluster B
+    P["C27"] = (61.00, 19.80,  90, "origin", "F")  # SW4 D17..D20 cluster A
+    P["C28"] = (62.50, 24.00,   0, "origin", "F")  # SW4 D17..D20 cluster B (clears UH4 & R15)
 
     for ref, comp in comps.items():
         if ref not in P:
@@ -1163,9 +1223,36 @@ def build_ui_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path, lis
         ref_off = None
         if ref.startswith("SW"):
             ref_off = (0.0, +2.30)
-        elif ref == "J1":
+        elif ref in ("J1", "J2"):
             ref_off = (0.0, -2.50)
+        elif ref == "J3":
+            ref_off = (-6.50, 0.0)
         place_component(board, comp, pin_nets.get(ref, {}), net_map, x, y, rot, "ui", side=side, center_by=cby, ref_offset=ref_off, hide_ref=hide_ref)
+
+    # -------------------------------------------------------------------------
+    # CRITICAL PHYSICAL ORIENTATION & PINOUT ASSERTION FOR J3 (J_FPC, Hirose FH12-50S-0.5SH)
+    # -------------------------------------------------------------------------
+    j3_fp = board.FindFootprintByReference("J3")
+    assert j3_fp is not None, "J3 (J_FPC) footprint missing!"
+    j3_pads = {p.GetNumber(): (to_mm(p.GetPosition().x), to_mm(p.GetPosition().y), p.GetNetname())
+               for p in j3_fp.Pads() if p.GetNumber() != "MP"}
+    j3_mps = [(to_mm(p.GetPosition().x), to_mm(p.GetPosition().y))
+              for p in j3_fp.Pads() if p.GetNumber() == "MP"]
+    p1_x, p1_y, p1_net = j3_pads["1"]
+    p50_x, p50_y, p50_net = j3_pads["50"]
+    mp_x_avg = sum(mx for mx, _ in j3_mps) / len(j3_mps)
+    assert mp_x_avg > p1_x, f"J3 (J_FPC) mouth orientation FAIL: MP.x={mp_x_avg:.2f} <= pad1.x={p1_x:.2f} (must face +X_kb RIGHT!)"
+    assert p1_y < p50_y, f"J3 (J_FPC) pin-1 vertical orientation FAIL: pad1.y={p1_y:.2f} >= pad50.y={p50_y:.2f} (Pin 1 must be at smaller Y_kb Heel-Top!)"
+    assert p1_net == "+5V_LED" and p50_net == "GND", f"J3 (J_FPC) pin net mismatch: P1={p1_net}, P50={p50_net}"
+    assert j3_pads["6"][2] == "GND", f"J3.6 (IM0) must be GND, got {j3_pads['6'][2]}"
+    assert all(j3_pads[k][2] == "+3V3_DIG" for k in ("7", "8", "9", "35", "40", "41", "42")), "J3 IM1..3/RD/VDDI/VCI must be +3V3_DIG!"
+    assert j3_pads["34"][2] == "/LCD_MOSI" and j3_pads["36"][2] == "/LCD_DC" and j3_pads["37"][2] == "/LCD_SCK" and j3_pads["38"][2] == "/LCD_CS" and j3_pads["10"][2] == "/LCD_RST"
+    print(
+        f"  [ASSERT PASS] J3 (J_FPC Hirose FH12-50S-0.5SH C202116, rot={j3_fp.GetOrientationDegrees():.1f} deg): "
+        f"MP.x={mp_x_avg:.2f} > Pad1.x={p1_x:.2f} (mouth +X_kb RIGHT) | "
+        f"Pad1=({p1_x:.2f},{p1_y:.2f}) [{p1_net}] < Pad50=({p50_x:.2f},{p50_y:.2f}) [{p50_net}] (Heel-Top -> Toe-Bottom!)",
+        flush=True,
+    )
 
     # 2-Layer GND copper pours added & refilled AFTER Freerouting so 100% of GND pads have guaranteed continuity!
     post_zones = [
@@ -1173,7 +1260,7 @@ def build_ui_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path, lis
         ("GND", pcbnew.F_Cu, outer_pts, 0.20, 0.20, 0),
     ]
 
-    # White reflective silkscreen rings inside the 4 encoder optical chambers (+35% halo brightness!)
+    # White reflective silkscreen rings inside ALL 5 encoder optical chambers (+35% halo brightness!)
     # Positioned at r=8.4, 8.8, 9.2 mm: cleanly outside encoder pins (R=7.5) and inside LEDs (R=10.1)!
     for enc in ub["encoders"]:
         ex, ey = enc["kicad_xy_mm"]
@@ -1186,17 +1273,28 @@ def build_ui_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path, lis
             circ.SetWidth(MM(0.28))
             board.Add(circ)
 
-    add_silk_text(board, "MAIN", 11.50, 10.60, h=1.00, thick=0.16, layer=pcbnew.F_SilkS)
-    add_silk_text(board, "P1",   34.00, 10.60, h=1.00, thick=0.16, layer=pcbnew.F_SilkS)
-    add_silk_text(board, "P2",   53.50, 10.60, h=1.00, thick=0.16, layer=pcbnew.F_SilkS)
-    add_silk_text(board, "P3",   73.00, 10.60, h=1.00, thick=0.16, layer=pcbnew.F_SilkS)
+    # Crisp F.SilkS & B.SilkS legends
+    add_silk_text(board, "P1",   11.00, 10.60, h=1.00, thick=0.16, layer=pcbnew.F_SilkS)
+    add_silk_text(board, "P2",   31.00, 10.60, h=1.00, thick=0.16, layer=pcbnew.F_SilkS)
+    add_silk_text(board, "P3",   51.00, 10.60, h=1.00, thick=0.16, layer=pcbnew.F_SilkS)
+    add_silk_text(board, "P4",   71.00, 10.60, h=1.00, thick=0.16, layer=pcbnew.F_SilkS)
+    add_silk_text(board, "MAIN", 10.00, 47.10, h=0.95, thick=0.15, layer=pcbnew.F_SilkS)
 
-    add_silk_text(board, "SCENTLESS APPRENTICE UI", 42.00, 21.80, h=0.90, thick=0.15, layer=pcbnew.B_SilkS)
-    add_copyleft_mark(board, 60.50, 21.80, r=0.95, layer=pcbnew.B_SilkS)
-    add_copyleft_mark(board, 43.75, 19.80, r=0.90, layer=pcbnew.F_SilkS)
+    add_silk_text(board, "J3 FPC 50P (P1 TOP)", 42.00, 48.00, h=0.95, thick=0.15, layer=pcbnew.F_SilkS)
+    add_silk_text(board, "1", 59.20, 34.40, h=0.75, thick=0.13, layer=pcbnew.F_SilkS)
+    add_silk_text(board, "50", 59.00, 61.70, h=0.75, thick=0.13, layer=pcbnew.F_SilkS)
 
-    add_silk_text(board, "J1 P1", 2.80, 21.80, h=0.70, thick=0.12, layer=pcbnew.B_SilkS)
-    add_silk_text(board, "1", 4.00, 21.80, h=0.70, thick=0.12, layer=pcbnew.F_SilkS)
+    add_silk_text(board, "SCENTLESS APPRENTICE UI V2", 41.00, 46.50, h=1.25, thick=0.20, layer=pcbnew.B_SilkS)
+    add_copyleft_mark(board, 41.00, 51.50, r=1.40, layer=pcbnew.B_SilkS)
+    add_copyleft_mark(board, 41.00, 52.00, r=1.20, layer=pcbnew.F_SilkS)
+
+    # Mark exact Pin 1 location for B.Cu headers J1 & J2 on both sides
+    for jref, jlbl in [("J1", "J1 UI"), ("J2", "J2 LCD")]:
+        jfp = board.FindFootprintByReference(jref)
+        p1 = [p for p in jfp.Pads() if p.GetNumber() == "1"][0].GetPosition()
+        p1x, p1y = to_mm(p1.x), to_mm(p1.y)
+        add_silk_text(board, f"{jlbl} P1", p1x, p1y + 2.80, h=0.75, thick=0.13, layer=pcbnew.B_SilkS)
+        add_silk_text(board, "1", p1x, p1y - 2.10, h=0.70, thick=0.12, layer=pcbnew.F_SilkS)
 
     issues = verify_placement(board, board_poly, holes_meta, set(comps.keys()), "UI")
     if issues:
@@ -1206,7 +1304,7 @@ def build_ui_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path, lis
     else:
         print(f"UI placement VERIFIED CLEAN: {len(comps)} components, 0 clashes, 0 edge/hole violations!")
 
-    return board, comps, pcb_path, post_zones, None
+    return board, comps, pcb_path, post_zones, None, outer_pts
 
 
 # =============================================================================
@@ -1381,7 +1479,12 @@ def _strip_in1_layer(dsn_text: str) -> str:
     return res
 
 
-def patch_dsn_for_clean_routing(dsn_path: Path, lock_in1_power: bool, cutout_spec: tuple | None):
+def patch_dsn_for_clean_routing(
+    dsn_path: Path,
+    lock_in1_power: bool,
+    cutout_spec: tuple | None,
+    ui_outer_pts: list[tuple[float, float]] | None = None,
+):
     """Strip In1.Cu from temporary routing DSN (guaranteeing 100% solid unbroken L2 GND plane!),
     replace the multi-vertex battery cutout keepout with a single clean 8-edge 45-degree
     octilinear keepout (+0.38mm margin), and inset UI outer boundary by 0.15mm so all tracks
@@ -1416,10 +1519,10 @@ def patch_dsn_for_clean_routing(dsn_path: Path, lock_in1_power: bool, cutout_spe
             idx = txt.find("    (via ")
             if idx != -1:
                 txt = txt[:idx] + new_ko + "\n" + txt[idx:]
-    else:
+    elif ui_outer_pts is not None:
         # UI PCB: inset outer (boundary (path pcb 0 ...)) by 0.15 mm (mitred) so 0.14 mm clearance
         # + 0.15 mm inset = 0.29 mm > 0.250 mm KiCad copper_edge_clearance on EVERY outer edge & chamfer!
-        ui_outer = Polygon([(0.0, 24.0), (82.0, 24.0), (82.0, 4.0), (78.0, 0.0), (5.5, 0.0), (0.0, 5.5)])
+        ui_outer = Polygon(ui_outer_pts)
         inset = ui_outer.buffer(-0.15, join_style=2)
         bpts = list(inset.exterior.coords)
         bstr = "  ".join(f"{x * 1000.0:.0f} {-y * 1000.0:.0f}" for x, y in bpts)
@@ -1602,8 +1705,10 @@ def route_and_drc(
     pcb_path: Path,
     post_zones: list,
     cutout_spec: tuple | None = None,
+    ui_outer_pts: list[tuple[float, float]] | None = None,
     lock_in1_power: bool = False,
     max_passes: int = 30,
+    reuse_ses: bool = False,
 ) -> tuple[bool, dict]:
     dsn_path = pcb_path.with_suffix(".dsn")
     ses_path = pcb_path.with_suffix(".ses")
@@ -1611,46 +1716,34 @@ def route_and_drc(
 
     # Save unrouted board & export Specctra DSN
     pcbnew.SaveBoard(str(pcb_path), board)
-    ok = pcbnew.ExportSpecctraDSN(board, str(dsn_path))
-    if not ok:
-        raise RuntimeError(f"ExportSpecctraDSN failed for {pcb_path}")
-    patch_dsn_for_clean_routing(dsn_path, lock_in1_power=lock_in1_power, cutout_spec=cutout_spec)
-    print(f"  Exported & patched DSN: {dsn_path.name} ({dsn_path.stat().st_size} bytes)", flush=True)
+    if not (reuse_ses and ses_path.exists()):
+        ok = pcbnew.ExportSpecctraDSN(board, str(dsn_path))
+        if not ok:
+            raise RuntimeError(f"ExportSpecctraDSN failed for {pcb_path}")
+        patch_dsn_for_clean_routing(
+            dsn_path, lock_in1_power=lock_in1_power, cutout_spec=cutout_spec, ui_outer_pts=ui_outer_pts
+        )
+        print(f"  Exported & patched DSN: {dsn_path.name} ({dsn_path.stat().st_size} bytes)", flush=True)
 
-    if ses_path.exists():
-        ses_path.unlink()
+        if ses_path.exists():
+            ses_path.unlink()
 
-    if cutout_spec is not None:
-        # Main PCB (internal battery cutout): use Freerouting 1.9.0 which handles internal cutouts cleanly
-        # without 2.1.0's InsertFoundConnectionAlgo regression!
         env = os.environ.copy()
         env["DISPLAY"] = ":99"
         cmd = [
-            "java", "-Xmx4g", "-jar", "/tmp/freerouting/freerouting-1.9.0.jar",
+            "java", "-Xmx4g", "-jar", FREEROUTING_JAR,
             "-de", str(dsn_path),
             "-do", str(ses_path),
             "-mp", str(max_passes),
             "-mt", "1",
             "-oit", "2.0",
         ]
-        print(f"  Running Freerouting 1.9.0 (mp={max_passes}, mt=1, oit=2.0)...", flush=True)
+        print(f"  Running Freerouting 1.9.0 ({FREEROUTING_JAR}, mp={max_passes}, mt=1, oit=2.0)...", flush=True)
         res = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=300)
-    else:
-        # UI PCB: Freerouting 2.1.0 headless routes 100% in ~25 seconds!
-        cmd = [
-            "java", "-Xmx4g", "-jar", FREEROUTING_JAR,
-            "-de", str(dsn_path),
-            "-do", str(ses_path),
-            "-mp", str(max_passes),
-            "-mt", "4",
-            "--gui.enabled=false",
-        ]
-        print(f"  Running Freerouting 2.1.0 (mp={max_passes}, mt=4)...", flush=True)
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
-    if res.returncode != 0 or not ses_path.exists():
-        print("Freerouting stdout:", res.stdout[-1000:])
-        print("Freerouting stderr:", res.stderr[-1000:])
-        raise RuntimeError(f"Freerouting failed (rc={res.returncode})")
+        if res.returncode != 0 or not ses_path.exists():
+            print("Freerouting stdout:", res.stdout[-1000:])
+            print("Freerouting stderr:", res.stderr[-1000:])
+            raise RuntimeError(f"Freerouting failed (rc={res.returncode})")
     print(f"  Routed SES: {ses_path.name} ({ses_path.stat().st_size} bytes)", flush=True)
 
     # Reload board, clear pre-routed tracks/vias (since Freerouting .ses includes them all!), import SES, add post-route zones, refill!
@@ -1732,6 +1825,8 @@ def jlcpcb_rotation_offset(fp_name: str, lcsc: str) -> float:
         return 180.0
     if "ws2812b" in f or "sk6812" in f:
         return 180.0
+    if "fh12-" in f:
+        return 0.0  # Confirmed 0 deg offset vs EasyEDA C202116!
     if "d_sma" in f or "d_smb" in f or "d_sod-123" in f:
         return 0.0
     if "type-c-31-m-12" in f:
@@ -1749,11 +1844,11 @@ def export_production_package(board_name: str, pcb_path: Path, comps: dict[str, 
     pcba_dir.mkdir(parents=True, exist_ok=True)
     RENDERS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1) Export Gerbers (Protel extensions, soldermask subtracted from silkscreen)
+    # 1) Export Gerbers (Protel extensions, soldermask subtracted from silkscreen, single-sided F.Paste!)
     if layers == 4:
         gerb_layers = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,F.Paste,Edge.Cuts"
     else:
-        gerb_layers = "F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,F.Paste,B.Paste,Edge.Cuts"
+        gerb_layers = "F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,F.Paste,Edge.Cuts"
 
     subprocess.run([
         KICAD_CLI, "pcb", "export", "gerbers",
@@ -1816,6 +1911,7 @@ def export_production_package(board_name: str, pcb_path: Path, comps: dict[str, 
 
     cpl_path = pcba_dir / f"JLCPCB_CPL_{board_name}.csv"
     cpl_rows = 0
+    bottom_smt = []
     with raw_pos.open("r", encoding="utf-8") as fin, cpl_path.open("w", newline="", encoding="utf-8") as fout:
         reader = csv.DictReader(fin)
         w = csv.writer(fout)
@@ -1830,11 +1926,15 @@ def export_production_package(board_name: str, pcb_path: Path, comps: dict[str, 
             rot = float(row["Rot"])
             side = row["Side"].strip().lower()
             layer = "Top" if side == "top" else "Bottom"
+            if layer != "Top":
+                bottom_smt.append(ref)
             offset = jlcpcb_rotation_offset(c["footprint"], c["lcsc"])
             jlc_rot = (rot + offset) % 360.0
             w.writerow([ref, f"{px:.4f}mm", f"{py:.4f}mm", layer, f"{jlc_rot:.1f}"])
             cpl_rows += 1
     raw_pos.unlink(missing_ok=True)
+    assert not bottom_smt, f"SINGLE-SIDED PCBA VIOLATION on {board_name}: Bottom SMT refs = {bottom_smt}"
+    assert cpl_rows == len(pop_refs), f"CPL parity mismatch on {board_name}: cpl={cpl_rows} vs pop={len(pop_refs)}"
 
     # 6) High-Res Front & Back Visual PCB Renders (SVG -> PNG via rsvg-convert)
     front_svg = pcba_dir / f"_render_{board_name}_front.svg"
@@ -1874,6 +1974,7 @@ def export_production_package(board_name: str, pcb_path: Path, comps: dict[str, 
         "bom_lines": bom_rows,
         "cpl_path": str(cpl_path),
         "cpl_lines": cpl_rows,
+        "cpl_top_only": True,
         "front_png": str(front_png),
         "back_png": str(back_png),
     }
@@ -1883,6 +1984,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--board", choices=["main", "ui", "all"], default="all")
     ap.add_argument("--no-route", action="store_true")
+    ap.add_argument("--reuse-ses", action="store_true")
     ap.add_argument("--skip-exports", action="store_true")
     ap.add_argument("--mp", type=int, default=50)
     args = ap.parse_args()
@@ -1895,10 +1997,11 @@ def main():
         print(f"\n================ BUILDING {bname.upper()} PCB ================", flush=True)
         if bname == "main":
             board, comps, pcb_path, post_zones, cutout_spec = build_main_board(mech)
+            ui_outer_pts = None
             layers = 4
             lock_in1 = True
         else:
-            board, comps, pcb_path, post_zones, cutout_spec = build_ui_board(mech)
+            board, comps, pcb_path, post_zones, cutout_spec, ui_outer_pts = build_ui_board(mech)
             layers = 2
             lock_in1 = False
 
@@ -1907,7 +2010,14 @@ def main():
             continue
 
         passed, drc_stats = route_and_drc(
-            board, pcb_path, post_zones, cutout_spec=cutout_spec, lock_in1_power=lock_in1, max_passes=args.mp
+            board,
+            pcb_path,
+            post_zones,
+            cutout_spec=cutout_spec,
+            ui_outer_pts=ui_outer_pts,
+            lock_in1_power=lock_in1,
+            max_passes=args.mp,
+            reuse_ses=args.reuse_ses,
         )
         exp_stats = {}
         if not args.skip_exports:

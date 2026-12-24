@@ -21,9 +21,10 @@ static void printHelp()
     Serial.println(F("{\"ok\":true,\"commands\":["
                      "\"LIST\","
                      "\"LOAD <id|slug>\","
-                     "\"SET <param 0..8> <val 0..100 or 0.0..1.0>\","
+                     "\"SET <param 0..11> <val 0..100 or 0.0..1.0>\","
                      "\"BYPASS [0|1|TOGGLE]\","
                      "\"LED <r> <g> <b> | AUTO\","
+                     "\"TEST-LED [CHASE | OFF | <idx 0..20> <r> <g> <b>]\","
                      "\"GAIN <0..4>\","
                      "\"STATUS\","
                      "\"SAVE\","
@@ -59,25 +60,36 @@ static void cmdStatus()
     if (HwEncoders::getDetectedChip() == HwEncoders::ExpanderChip::TCA9555) expName = "TCA9555";
     else if (HwEncoders::getDetectedChip() == HwEncoders::ExpanderChip::MCP23017) expName = "MCP23017";
 
-    Serial.printf("{\"ok\":true,\"fw\":\"%s\",\"pedal_id\":%d,\"slug\":\"%s\",\"name\":\"%s\","
+    Serial.printf("{\"ok\":true,\"fw\":\"%s\",\"num_encoders\":%d,\"num_param_knobs\":%d,\"num_rgb_leds\":%d,"
+                  "\"pedal_id\":%d,\"slug\":\"%s\",\"name\":\"%s\","
                   "\"category\":\"%s\",\"bypass\":%s,\"trails\":%s,"
-                  "\"led\":[%u,%u,%u],\"led_override\":%s,"
+                  "\"knob_banks\":[%u,%u,%u,%u],"
+                  "\"led\":[%u,%u,%u],\"led_override\":%s,\"led_test\":%s,"
                   "\"conv_range\":%d,\"codec_ready\":%s,\"es8388_batch\":\"%s\","
-                  "\"expander\":\"%s\",\"cpu_pct\":%.1f,\"audio_fps\":%d,"
+                  "\"expander\":\"%s\",\"expander_port\":\"0x%04X\",\"cpu_pct\":%.1f,\"audio_fps\":%d,"
                   "\"heap_free\":%u,\"psram_free\":%u,\"params\":[",
                   BoardConfig::FW_VERSION,
+                  BoardConfig::NUM_ENCODERS,
+                  DspEffects::NUM_PARAM_KNOBS,
+                  BoardConfig::NUM_RGB_LEDS,
                   snap.activePedalId,
                   p ? p->slug() : "",
                   p ? p->displayName() : "",
                   cat.name,
                   snap.bypassed ? "true" : "false",
                   snap.trailsActive ? "true" : "false",
+                  static_cast<unsigned>(snap.knobBank[0] + 1),
+                  static_cast<unsigned>(snap.knobBank[1] + 1),
+                  static_cast<unsigned>(snap.knobBank[2] + 1),
+                  static_cast<unsigned>(snap.knobBank[3] + 1),
                   ledCol.r, ledCol.g, ledCol.b,
                   snap.customLedOverride ? "true" : "false",
+                  HwRgb::isTestModeActive() ? "true" : "false",
                   getOptimizedRange(),
                   isCodecReady() ? "true" : "false",
                   isAltEs8388Batch() ? "3378/B238" : "2974",
                   expName,
+                  static_cast<unsigned>(HwEncoders::getLastPortState()),
                   getCpuUsage() * 100.0f,
                   getAudioFps(),
                   static_cast<unsigned>(ESP.getFreeHeap()),
@@ -91,8 +103,10 @@ static void cmdStatus()
             p->formatParamValue(i, valBuf, sizeof(valBuf));
             if (!first) Serial.print(',');
             first = false;
-            Serial.printf("{\"idx\":%d,\"name\":\"%s\",\"norm\":%.3f,\"display\":\"%s\"}",
-                          i, p->paramDef(i).name, p->getParam(i), valBuf);
+            int knobNum = (i % DspEffects::NUM_PARAM_KNOBS) + 1;
+            int bankNum = (i / DspEffects::NUM_PARAM_KNOBS) + 1;
+            Serial.printf("{\"idx\":%d,\"knob\":%d,\"bank\":%d,\"name\":\"%s\",\"norm\":%.3f,\"display\":\"%s\"}",
+                          i, knobNum, bankNum, p->paramDef(i).name, p->getParam(i), valBuf);
         }
     }
     Serial.println(F("]}"));
@@ -139,7 +153,7 @@ static void handleLine(char* line)
         char* pStr = strtok(nullptr, " \t");
         char* vStr = strtok(nullptr, " \t");
         if (!pStr || !vStr) {
-            Serial.println(F("{\"ok\":false,\"err\":\"usage: SET <p 0..8> <v>\"}"));
+            Serial.println(F("{\"ok\":false,\"err\":\"usage: SET <p 0..11> <v>\"}"));
             return;
         }
         int pIdx = atoi(pStr);
@@ -149,11 +163,13 @@ static void handleLine(char* line)
         if (v < 0.0f) v = 0.0f;
         if (v > 1.0f) v = 1.0f;
         if (pIdx < 0 || pIdx >= DspEffects::MAX_PARAMS_PER_PEDAL) {
-            Serial.println(F("{\"ok\":false,\"err\":\"param index out of range 0..8\"}"));
+            Serial.println(F("{\"ok\":false,\"err\":\"param index out of range 0..11\"}"));
             return;
         }
         PedalState::setParameterValue(pIdx, v, true);
-        Serial.printf("{\"ok\":true,\"param\":%d,\"norm\":%.3f}\n", pIdx, v);
+        Serial.printf("{\"ok\":true,\"param\":%d,\"knob\":%d,\"bank\":%d,\"norm\":%.3f}\n",
+                      pIdx, (pIdx % DspEffects::NUM_PARAM_KNOBS) + 1,
+                      (pIdx / DspEffects::NUM_PARAM_KNOBS) + 1, v);
     } else if (strcasecmp(cmd, "BYPASS") == 0) {
         char* arg = strtok(nullptr, " \t");
         if (!arg || strcasecmp(arg, "TOGGLE") == 0) {
@@ -188,6 +204,31 @@ static void handleLine(char* line)
         int b = constrain(atoi(a3), 0, 255);
         PedalState::setCustomLedColor(static_cast<uint8_t>(r), static_cast<uint8_t>(g), static_cast<uint8_t>(b));
         Serial.printf("{\"ok\":true,\"led\":[%d,%d,%d],\"led_override\":true}\n", r, g, b);
+    } else if (strcasecmp(cmd, "TEST-LED") == 0 || strcasecmp(cmd, "TESTLED") == 0) {
+        char* a1 = strtok(nullptr, " \t");
+        if (!a1 || strcasecmp(a1, "CHASE") == 0) {
+            HwRgb::startTestChase();
+            Serial.printf("{\"ok\":true,\"test_led\":\"chase\",\"count\":%d}\n", BoardConfig::NUM_RGB_LEDS);
+            return;
+        }
+        if (strcasecmp(a1, "OFF") == 0 || strcasecmp(a1, "STOP") == 0) {
+            HwRgb::stopTestMode();
+            Serial.println(F("{\"ok\":true,\"test_led\":\"off\"}"));
+            return;
+        }
+        int idx = atoi(a1);
+        if (idx < 0 || idx >= BoardConfig::NUM_RGB_LEDS) {
+            Serial.println(F("{\"ok\":false,\"err\":\"led index out of range 0..20\"}"));
+            return;
+        }
+        char* a2 = strtok(nullptr, " \t");
+        char* a3 = strtok(nullptr, " \t");
+        char* a4 = strtok(nullptr, " \t");
+        int r = a2 ? constrain(atoi(a2), 0, 255) : 255;
+        int g = a3 ? constrain(atoi(a3), 0, 255) : 255;
+        int b = a4 ? constrain(atoi(a4), 0, 255) : 255;
+        HwRgb::startTestSingleLed(idx, { static_cast<uint8_t>(r), static_cast<uint8_t>(g), static_cast<uint8_t>(b) });
+        Serial.printf("{\"ok\":true,\"test_led\":\"single\",\"idx\":%d,\"rgb\":[%d,%d,%d]}\n", idx, r, g, b);
     } else if (strcasecmp(cmd, "GAIN") == 0) {
         char* arg = strtok(nullptr, " \t");
         if (!arg) {

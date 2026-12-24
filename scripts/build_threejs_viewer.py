@@ -151,14 +151,14 @@ def build_html(meshes_payload: dict, layout: dict, iface: dict) -> str:
   .mode-btn.active {{ border-color: #fff; background: rgba(255,255,255,0.14); box-shadow: 0 0 12px rgba(255,255,255,0.12); }}
   .dot {{ width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }}
 
-  .bank-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }}
+  .bank-grid {{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; }}
   .bank-btn {{
-    padding: 7px 5px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16);
+    padding: 7px 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16);
     background: rgba(255,255,255,0.05); color: #fff; font-size: 10.5px; font-weight: 700;
     cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: 0.15s;
   }}
   .bank-btn:hover {{ transform: translateY(-1px); background: rgba(255,255,255,0.11); }}
-  .bank-btn .p-sub {{ font-size: 9.5px; font-weight: 600; opacity: 0.85; font-family: ui-monospace, monospace; }}
+  .bank-btn .p-sub {{ font-size: 9.5px; font-weight: 600; opacity: 0.9; font-family: ui-monospace, monospace; }}
 
   /* Toggles */
   .toggle-row {{ display: flex; gap: 6px; margin-top: 8px; }}
@@ -198,11 +198,11 @@ def build_html(meshes_payload: dict, layout: dict, iface: dict) -> str:
 
 <div class="brand">
   <h1>SCENTLESS APPRENTICE</h1>
-  <div class="sub">Tayda 1590BB (A-5164) • 119.5 × 94.0 × 34.0 mm</div>
+  <div class="sub">Tayda 1590BB (A-5880) • 5-Knob V2 • 2.4&quot; ER-TFT024-3</div>
   <div class="badges">
     <span class="badge ok">REAL WATERTIGHT STLs</span>
-    <span class="badge">PA12-HP CHASSIS</span>
-    <span class="badge">360° RGB HALOS</span>
+    <span class="badge">UNIFIED UI PCB + FPC</span>
+    <span class="badge">5× 360° RGB HALOS</span>
   </div>
 </div>
 
@@ -231,17 +231,18 @@ def build_html(meshes_payload: dict, layout: dict, iface: dict) -> str:
   <div class="sec">
     <div class="sec-title"><span>Live Pedal Mode &amp; RGB</span><span id="mode-status" style="color:#00f5a0;font-size:10px;">ACTIVE</span></div>
     <div class="mode-grid" id="mode-grid">
-      <button class="mode-btn active" data-mode="rat"><span class="dot" style="background:#9d5cff;box-shadow:0 0 8px #9d5cff"></span>Scentless Rat</button>
+      <button class="mode-btn active" data-mode="rat"><span class="dot" style="background:#ff8c14;box-shadow:0 0 8px #ff8c14"></span>Rat Distortion</button>
       <button class="mode-btn" data-mode="chorus"><span class="dot" style="background:#00e5ff;box-shadow:0 0 8px #00e5ff"></span>Analog Chorus</button>
-      <button class="mode-btn" data-mode="delay"><span class="dot" style="background:#ff9b19;box-shadow:0 0 8px #ff9b19"></span>Tape Echo</button>
+      <button class="mode-btn" data-mode="delay"><span class="dot" style="background:#ffb819;box-shadow:0 0 8px #ffb819"></span>Tape Echo</button>
       <button class="mode-btn" data-mode="reverb"><span class="dot" style="background:#ff2e93;box-shadow:0 0 8px #ff2e93"></span>Hall Reverb</button>
       <button class="mode-btn full" data-mode="bypass"><span class="dot" style="background:#3a4354"></span>BYPASS (Activated LED Off)</button>
     </div>
-    <div class="sec-title" style="margin-top:11px;margin-bottom:4px;"><span>Push-Encoder Virtual Banks</span></div>
+    <div class="sec-title" style="margin-top:11px;margin-bottom:4px;"><span>Push-Encoder Banks (P1–P4)</span></div>
     <div class="bank-grid">
-      <button class="bank-btn" id="btn-p1" data-param="0"><span>Press P1</span><span class="p-sub" id="sub-p1">B1 • GAIN</span></button>
-      <button class="bank-btn" id="btn-p2" data-param="1"><span>Press P2</span><span class="p-sub" id="sub-p2">B1 • FILTER</span></button>
+      <button class="bank-btn" id="btn-p1" data-param="0"><span>Press P1</span><span class="p-sub" id="sub-p1">B1 • DRIVE</span></button>
+      <button class="bank-btn" id="btn-p2" data-param="1"><span>Press P2</span><span class="p-sub" id="sub-p2">B1 • TONE</span></button>
       <button class="bank-btn" id="btn-p3" data-param="2"><span>Press P3</span><span class="p-sub" id="sub-p3">B1 • LEVEL</span></button>
+      <button class="bank-btn" id="btn-p4" data-param="3"><span>Press P4</span><span class="p-sub" id="sub-p4">B2 • MIX</span></button>
     </div>
   </div>
 
@@ -250,14 +251,14 @@ def build_html(meshes_payload: dict, layout: dict, iface: dict) -> str:
     <div class="layers" id="layer-toggles">
       <label class="layer-chk"><input type="checkbox" data-layer="box" checked />1590BB Box</label>
       <label class="layer-chk"><input type="checkbox" data-layer="lid" checked />Bottom Lid</label>
-      <label class="layer-chk"><input type="checkbox" data-layer="knobs" checked />Knobs &amp; Stomp</label>
-      <label class="layer-chk"><input type="checkbox" data-layer="collars" checked />RGB Halos</label>
-      <label class="layer-chk"><input type="checkbox" data-layer="ui" checked />LCD &amp; UI PCB</label>
+      <label class="layer-chk"><input type="checkbox" data-layer="knobs" checked />5× Knobs &amp; Stomp</label>
+      <label class="layer-chk"><input type="checkbox" data-layer="collars" checked />5× RGB Halos</label>
+      <label class="layer-chk"><input type="checkbox" data-layer="ui" checked />LCD, FPC &amp; UI PCB</label>
       <label class="layer-chk"><input type="checkbox" data-layer="chassis" checked />PA12 Chassis</label>
       <label class="layer-chk"><input type="checkbox" data-layer="main" checked />Main PCB</label>
       <label class="layer-chk"><input type="checkbox" data-layer="battery" checked />9V Battery</label>
       <label class="layer-chk"><input type="checkbox" data-layer="jacks" checked />Audio/DC Jacks</label>
-      <label class="layer-chk"><input type="checkbox" data-layer="plate" />SLA Plate</label>
+      <label class="layer-chk"><input type="checkbox" data-layer="plate" />5× SLA Plate</label>
     </div>
   </div>
 
@@ -339,7 +340,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x090d16);
 
 const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.5, 2500);
-camera.position.set(-185, 132, 115);
+camera.position.set(-185, 134, 116);
 
 const renderer = new THREE.WebGLRenderer({{ antialias: true, powerPreference: 'high-performance' }});
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -384,7 +385,7 @@ grid.position.y = -37.8;
 scene.add(grid);
 
 // ---------------------------------------------------------------------------
-// 3. Procedural Canvas Textures (Top UV Print, Back UV Print, Live 2.4" LCD, Battery)
+// 3. Procedural Canvas Textures (Top UV Print 100% SideA Match, Back UV, Live 4-Col LCD, Battery)
 // ---------------------------------------------------------------------------
 function makeTopUvTexture() {{
   const c = document.createElement('canvas');
@@ -393,66 +394,94 @@ function makeTopUvTexture() {{
   const pt = (tx, ty) => [470 + tx * 10, 597.5 - ty * 10];
 
   ctx.clearRect(0, 0, c.width, c.height);
-  // Subtle border
-  ctx.strokeStyle = 'rgba(180,200,225,0.68)';
-  ctx.lineWidth = 4;
+
+  // 1) Perimeter minimalist pinstripe border (85.4 x 110.9 mm, r=3.0 mm)
+  const [b0x, b0y] = pt(-42.7, +55.45);
+  ctx.strokeStyle = 'rgba(218,228,240,0.88)';
+  ctx.lineWidth = 4.2;
   ctx.beginPath();
-  ctx.roundRect(40, 42, 860, 1110, 42);
+  ctx.roundRect(b0x, b0y, 854, 1109, 30);
   ctx.stroke();
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  const encs = [['MAIN', -29.5, 25.3, '#ffd478'], ['P1', -7.0, 27.3, '#5ce6ff'], ['P2', 12.5, 27.3, '#5ce6ff'], ['P3', 32.0, 27.3, '#5ce6ff']];
+  // 2) Top Header Wordmark (SCENTLESS APPRENTICE at ty = +53.00 mm)
+  ctx.fillStyle = '#e0e8f4';
   ctx.font = '800 28px Inter, sans-serif';
+  ctx.fillText('S C E N T L E S S   A P P R E N T I C E', ...pt(0, 53.0));
+
+  // 3) Subtle radial index ticks around ALL 5 identical-size knob halos
+  const tickAngles = [30, 50, 70, 90, 110, 130, 150];
+  for (const e of LAYOUT.encoders) {{
+    ctx.strokeStyle = e.id === 'ENC0' ? '#ffa61c' : '#e4ecf6';
+    ctx.lineWidth = 3.4;
+    for (const deg of tickAngles) {{
+      const rad = deg * Math.PI / 180;
+      const ca = Math.cos(rad), sa = Math.sin(rad);
+      const rIn = 9.55;
+      const rOut = 10.30 + (deg === 90 ? 0.25 : 0.0);
+      const [x0, y0] = pt(e.z + rIn * ca, e.x + rIn * sa);
+      const [x1, y1] = pt(e.z + rOut * ca, e.x + rOut * sa);
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+    }}
+  }}
+
+  // 4) Clean Encoder Labels below each knob halo (P1..P4 Cyan, MAIN Amber)
+  const encs = [
+    ['P1',   -30.0, +27.3, '#26d8ff'],
+    ['P2',   -10.0, +27.3, '#26d8ff'],
+    ['P3',   +10.0, +27.3, '#26d8ff'],
+    ['P4',   +30.0, +27.3, '#26d8ff'],
+    ['MAIN', -31.0,  -9.5, '#ffa61c'],
+  ];
+  ctx.font = '800 26px Inter, sans-serif';
   for (const [lbl, tx, ty, col] of encs) {{
     ctx.fillStyle = col;
     ctx.fillText(lbl, ...pt(tx, ty));
   }}
 
-  // LCD bezel frame
+  // 5) Shifted 2.4" LCD bezel frame around W1 (+9.00, +3.50)
   const lw = LAYOUT.lcd.window_precoat_mm;
-  const [bx, by] = pt(lw.cz - (lw.sz + 4.8) / 2, lw.cx + (lw.sx + 4.8) / 2);
-  ctx.strokeStyle = '#5ce6ff';
-  ctx.lineWidth = 5;
+  const [bx, by] = pt(lw.cz - (lw.sz + 4.0) / 2, lw.cx + (lw.sx + 4.0) / 2);
+  ctx.strokeStyle = '#26d8ff';
+  ctx.lineWidth = 4.8;
   ctx.beginPath();
-  ctx.roundRect(bx, by, (lw.sz + 4.8) * 10, (lw.sx + 4.8) * 10, 28);
+  ctx.roundRect(bx, by, (lw.sz + 4.0) * 10, (lw.sx + 4.0) * 10, 30);
   ctx.stroke();
 
-  // Activated LED ring (clean amber ring)
+  // 6) Activated LED ring (clean amber ring)
   const [ax, ay] = pt(LAYOUT.activated_led.z, LAYOUT.activated_led.x);
-  ctx.strokeStyle = '#ffd478';
-  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#ffa61c';
+  ctx.lineWidth = 4.6;
   ctx.beginPath();
   ctx.arc(ax, ay, 43, 0, Math.PI * 2);
   ctx.stroke();
 
-  // OUT (Left) & IN (Right) labels + outward arrows DIRECTLY OVER J_OUT & J_IN (JACK_X = -38.0 mm)
+  // 7) OUT (Left) & IN (Right) labels + outward arrows DIRECTLY OVER J_OUT & J_IN (JACK_X = -38.0 mm)
   const jy = LAYOUT.jacks.input.x;
-  ctx.fillStyle = '#f2f6ff';
-  ctx.font = '800 27px Inter, sans-serif';
+  ctx.fillStyle = '#e0e8f4';
+  ctx.font = '800 26px Inter, sans-serif';
   ctx.fillText('OUT', ...pt(-29.5, jy + 3.4));
   ctx.fillText('IN', ...pt(29.5, jy + 3.4));
-  ctx.fillStyle = '#5ce6ff';
+  ctx.fillStyle = '#26d8ff';
   // Left-pointing OUT arrow
-  ctx.fillRect(...pt(-37.0, jy + 0.25), 170, 5);
+  ctx.fillRect(...pt(-37.0, jy + 0.24), 170, 4.8);
   ctx.beginPath();
   ctx.moveTo(...pt(-39.2, jy));
-  ctx.lineTo(...pt(-37.0, jy + 1.35));
-  ctx.lineTo(...pt(-37.0, jy - 1.35));
+  ctx.lineTo(...pt(-37.0, jy + 1.25));
+  ctx.lineTo(...pt(-37.0, jy - 1.25));
   ctx.closePath(); ctx.fill();
   // Right-pointing IN arrow
-  ctx.fillRect(...pt(20.0, jy + 0.25), 170, 5);
+  ctx.fillRect(...pt(20.0, jy + 0.24), 170, 4.8);
   ctx.beginPath();
   ctx.moveTo(...pt(39.2, jy));
-  ctx.lineTo(...pt(37.0, jy + 1.35));
-  ctx.lineTo(...pt(37.0, jy - 1.35));
+  ctx.lineTo(...pt(37.0, jy + 1.25));
+  ctx.lineTo(...pt(37.0, jy - 1.25));
   ctx.closePath(); ctx.fill();
-
-  // Main Nameplate
-  ctx.fillStyle = '#f5f8ff';
-  ctx.font = '800 39px Inter, sans-serif';
-  ctx.fillText('SCENTLESS APPRENTICE', ...pt(0, -50.8));
 
   // Clear holes so decal plane never occludes drilled cutouts
   ctx.globalCompositeOperation = 'destination-out';
@@ -537,7 +566,7 @@ function makeBatteryTexture() {{
   return tex;
 }}
 
-// Live 2.4" ILI9341 LCD CanvasTexture
+// Live 2.4" ER-TFT024-3 (ILI9341) 4-Column LCD CanvasTexture
 const lcdCanvas = document.createElement('canvas');
 lcdCanvas.width = 640; lcdCanvas.height = 480;
 const lcdCtx = lcdCanvas.getContext('2d');
@@ -546,43 +575,40 @@ lcdTexture.colorSpace = THREE.SRGBColorSpace;
 lcdTexture.anisotropy = 8;
 
 // ---------------------------------------------------------------------------
-// 4. Pedal Modes & Virtual Bank State Machine
+// 4. Pedal Modes & Independent 4-Knob Virtual Bank State Machine
 // ---------------------------------------------------------------------------
-const BANK_COLORS = [
-  ['#00e5ff', '#38bdf8', '#22d3ee'], // Bank 1/2/3 palettes
-];
-const PARAM_PALETTES = [
-  ['#00e8ff', '#38f8b0', '#7094ff'], // P1 banks 1..3
-  ['#ff9b19', '#ffe033', '#ff5e3a'], // P2 banks 1..3
-  ['#ff2e93', '#d946ef', '#ff4d6d'], // P3 banks 1..3
-];
+// Bank 1 = Electric Cyan, Bank 2 = Warm Amber, Bank 3 = Hot Magenta
+const BANK_HEX = ['#00e8ff', '#ff9b19', '#ff2e93'];
 
 const PEDAL_MODES = {{
   rat: {{
-    category: 'DISTORTION', title: 'SCENTLESS RAT', active: true,
-    mainColor: '#9d5cff', actColor: '#00f5a0',
+    category: 'DISTORTION', title: 'RAT DISTORTION', active: true,
+    mainColor: '#ff7a08', actColor: '#00f5a0',
     banks: [
-      [['GAIN', 74], ['ASYM', 62], ['BITE', 85]],
-      [['FILTER', 58], ['LOW CUT', 44], ['PRESENCE', 71]],
-      [['LEVEL', 82], ['DRY MIX', 15], ['SAG', 38]],
+      [['DRIVE', 76], ['ASYM', 62], ['BITE', 85]],
+      [['TONE', 58], ['LOW CUT', 44], ['PRESENCE', 71]],
+      [['LEVEL', 84], ['BOOST', 66], ['LIMIT', 50]],
+      [['SAG', 38], ['MIX', 62], ['GATE', 28]],
     ],
   }},
   chorus: {{
     category: 'MODULATION', title: 'ANALOG CHORUS', active: true,
-    mainColor: '#00d8ff', actColor: '#00d4ff',
+    mainColor: '#00d8ff', actColor: '#00e5ff',
     banks: [
       [['RATE', 42], ['WAVE', 68], ['PHASE', 50]],
       [['DEPTH', 76], ['WIDTH', 88], ['LAG', 35]],
-      [['MIX', 55], ['TONE', 64], ['LEVEL', 78]],
+      [['LEVEL', 78], ['TONE', 64], ['HPF', 30]],
+      [['VOICE', 50], ['MIX', 55], ['VIBRATO', 22]],
     ],
   }},
   delay: {{
     category: 'DELAY', title: 'TAPE ECHO', active: true,
-    mainColor: '#ff9b19', actColor: '#ffb300',
+    mainColor: '#ffb819', actColor: '#ffb300',
     banks: [
       [['TIME', 63], ['SUBDIV', 75], ['HEADS', 50]],
-      [['FEEDBACK', 54], ['WOW/FLUT', 46], ['AGE', 68]],
-      [['MIX', 48], ['HIGH CUT', 59], ['LEVEL', 80]],
+      [['FDBK', 54], ['WOW', 46], ['AGE', 68]],
+      [['LEVEL', 80], ['HI CUT', 59], ['SAT', 42]],
+      [['DUCK', 34], ['MIX', 48], ['TRAILS', 90]],
     ],
   }},
   reverb: {{
@@ -590,24 +616,26 @@ const PEDAL_MODES = {{
     mainColor: '#ff2e93', actColor: '#ff3da0',
     banks: [
       [['DECAY', 81], ['PRE-DLY', 32], ['SIZE', 74]],
-      [['DAMPING', 49], ['MOD', 38], ['SHIMMER', 25]],
-      [['MIX', 52], ['LOW END', 60], ['LEVEL', 79]],
+      [['DAMP', 49], ['MOD', 38], ['SHIMMER', 25]],
+      [['LEVEL', 79], ['LOW END', 60], ['HI CUT', 54]],
+      [['DIFFUSE', 72], ['MIX', 52], ['FREEZE', 15]],
     ],
   }},
   bypass: {{
-    category: 'TRUE / DSP BYPASS', title: 'SCENTLESS RAT', active: false,
-    mainColor: '#4a3a6a', actColor: '#081018',
+    category: 'TRUE / DSP BYPASS', title: 'RAT DISTORTION', active: false,
+    mainColor: '#6a4018', actColor: '#081018',
     banks: [
-      [['GAIN', 74], ['ASYM', 62], ['BITE', 85]],
-      [['FILTER', 58], ['LOW CUT', 44], ['PRESENCE', 71]],
-      [['LEVEL', 82], ['DRY MIX', 15], ['SAG', 38]],
+      [['DRIVE', 76], ['ASYM', 62], ['BITE', 85]],
+      [['TONE', 58], ['LOW CUT', 44], ['PRESENCE', 71]],
+      [['LEVEL', 84], ['BOOST', 66], ['LIMIT', 50]],
+      [['SAG', 38], ['MIX', 62], ['GATE', 28]],
     ],
   }},
 }};
 
 const state = {{
   mode: 'rat',
-  paramBanks: [0, 0, 0],
+  paramBanks: [0, 0, 0, 1], // P1-P3 Bank 1 Cyan, P4 Bank 2 Amber (matches studio renders!)
   explode: 0.0,
   xray: false,
   spin: false,
@@ -628,8 +656,9 @@ const matPA12 = new THREE.MeshStandardMaterial({{ color: 0x2a2f3a, metalness: 0.
 const matClamp = new THREE.MeshStandardMaterial({{ color: 0x455873, metalness: 0.08, roughness: 0.62 }});
 const matSlaPlate = new THREE.MeshPhysicalMaterial({{ color: 0x9ce2ff, roughness: 0.18, transmission: 0.55, transparent: true, opacity: 0.85, ior: 1.52 }});
 const matMainPcb = new THREE.MeshStandardMaterial({{ color: 0x0e4d29, metalness: 0.12, roughness: 0.44 }});
-const matUiPcb = new THREE.MeshStandardMaterial({{ color: 0x161920, metalness: 0.10, roughness: 0.50 }});
-const matLcdPcb = new THREE.MeshStandardMaterial({{ color: 0x1449a8, metalness: 0.12, roughness: 0.42 }});
+const matUiPcb = new THREE.MeshStandardMaterial({{ color: 0x151820, metalness: 0.10, roughness: 0.48 }});
+const matFpc = new THREE.MeshStandardMaterial({{ color: 0xe26812, metalness: 0.20, roughness: 0.30 }});
+const matZifLatch = new THREE.MeshStandardMaterial({{ color: 0x2b1910, roughness: 0.40 }});
 const matPlastic = new THREE.MeshStandardMaterial({{ color: 0x1e2128, roughness: 0.55 }});
 const matRubber = new THREE.MeshStandardMaterial({{ color: 0x121316, roughness: 0.85 }});
 const matJst = new THREE.MeshStandardMaterial({{ color: 0xe8e5db, roughness: 0.45 }});
@@ -639,9 +668,16 @@ const matLcdScreen = new THREE.MeshStandardMaterial({{ map: lcdTexture, emissive
 const matBatWrap = new THREE.MeshStandardMaterial({{ map: makeBatteryTexture(), metalness: 0.22, roughness: 0.35 }});
 
 const matActLed = new THREE.MeshStandardMaterial({{ color: 0x55ffd0, emissive: 0x00f5a0, emissiveIntensity: 3.4, roughness: 0.12 }});
-const collarMaterials = [0, 1, 2, 3].map(() => new THREE.MeshStandardMaterial({{
-  color: 0xffffff, emissive: 0x9d5cff, emissiveIntensity: 2.3, roughness: 0.34, transparent: true, opacity: 0.94,
-}}));
+const haloMaterials = {{}};
+const collectorMaterials = {{}};
+for (const encId of ['ENC0', 'ENC1', 'ENC2', 'ENC3', 'ENC4']) {{
+  haloMaterials[encId] = new THREE.MeshStandardMaterial({{
+    color: 0xffffff, emissive: 0x00e8ff, emissiveIntensity: 2.3, roughness: 0.36, transparent: true, opacity: 0.96,
+  }});
+  collectorMaterials[encId] = new THREE.MeshPhysicalMaterial({{
+    color: 0xd8f4ff, emissive: 0x00e8ff, emissiveIntensity: 0.75, roughness: 0.10, transmission: 0.55, transparent: true, opacity: 0.86, ior: 1.52,
+  }});
+}}
 
 const rootGroup = new THREE.Group();
 scene.add(rootGroup);
@@ -770,21 +806,24 @@ const clampMesh = new THREE.Mesh(GEOS.clamp, matClamp);
 clampMesh.castShadow = true; clampMesh.receiveShadow = true;
 layers.chassis.add(clampMesh);
 
-// Print plate (Z-up STL -> rotate -90 deg around X to lie flat on Y=-31)
+// Print plate (Z-up STL -> rotate -90 deg around X to lie flat on Y=-31, centered cleanly beside chassis)
 const plateMesh = new THREE.Mesh(GEOS.plate, matSlaPlate);
 plateMesh.rotation.x = -Math.PI / 2;
-plateMesh.position.set(-40, -31.0, 74.0);
+plateMesh.position.set(-48.0, -31.0, 68.0);
 layers.plate.add(plateMesh);
 layers.plate.visible = false;
 
-// --- 5c. 4x Encoders, Real RGB Collar STLs, Solid Aluminum Knobs & Lehle Stomp ---
-LAYOUT.encoders.forEach((enc, idx) => {{
-  const isMain = idx === 0;
-  const collar = new THREE.Mesh(isMain ? GEOS.collarMain : GEOS.collarParam, collarMaterials[idx]);
-  collar.position.set(enc.x, 0.0, enc.z);
-  layers.collars.add(collar);
+// --- 5c. 5x Identical Encoders, Real Split RGB Optics STLs, Matte-Black Knobs & Lehle Stomp ---
+LAYOUT.encoders.forEach((enc) => {{
+  const collector = new THREE.Mesh(GEOS.collector, collectorMaterials[enc.id]);
+  collector.position.set(enc.x, 0.0, enc.z);
+  layers.collars.add(collector);
 
-  // Knob ("The Void" 20mm / "The Pantherkill" 14.9mm)
+  const halo = new THREE.Mesh(GEOS.halo, haloMaterials[enc.id]);
+  halo.position.set(enc.x, 0.0, enc.z);
+  layers.collars.add(halo);
+
+  // 5x Identical Matte-Black Aluminum Knob ("The Pantherkill" 14.9 x 12.7 mm)
   const kH = enc.knob_h;
   const kR = enc.knob_od / 2;
   addCyl(layers.knobs, enc.x, 3.4 + kH / 2, enc.z, kR, kH, matKnob, 'y', 48);
@@ -792,7 +831,7 @@ LAYOUT.encoders.forEach((enc, idx) => {{
   addCyl(layers.knobs, enc.x, 1.5, enc.z, 5.6, 2.0, matNickel, 'y', 6); // M7 hex nut
   addCyl(layers.knobs, enc.x, 2.5, enc.z, 3.0, 11.0, matNickel);
 
-  // PEC11R body on UI PCB
+  // PEC11R body on Unified UI PCB
   addBox(layers.ui, enc.x, -7.15, enc.z, 13.2, 6.5, 12.5, matEncBlue);
   addCyl(layers.ui, enc.x, -1.0, enc.z, 3.45, 6.5, matNickel);
 }});
@@ -811,29 +850,84 @@ const actDome = new THREE.Mesh(new THREE.SphereGeometry(2.55, 24, 16, 0, Math.PI
 actDome.position.set(act.x, 0.1, act.z);
 layers.chassis.add(actDome);
 
-const actLight = new THREE.PointLight(0x00f5a0, 55, 48, 1.6);
+const actLight = new THREE.PointLight(0x00f5a0, 58, 48, 1.6);
 actLight.position.set(act.x, 5.0, act.z);
 layers.chassis.add(actLight);
 
-// --- 5d. 2.4" Waveshare 18366 Color LCD + Top UI PCB + 16x SMD LEDs ---
+// --- 5d. Compact Bare-Glass 2.4" ER-TFT024-3 LCD + 180-deg Orange 50-pin FPC + Hirose ZIF + Unified UI PCB ---
 const lw = LAYOUT.lcd.window_precoat_mm;
-const lp = LAYOUT.lcd.pcb_mm;
-addBox(layers.ui, lw.cx, -4.15, lw.cz, 42.6, 2.5, 59.8, matLcdGlass);
-const lcdPlane = new THREE.Mesh(new THREE.PlaneGeometry(lw.sz + 1.2, lw.sx + 1.2), matLcdScreen);
+const lg = LAYOUT.lcd.glass_mm;
+const zif = LAYOUT.lcd.fpc_zif;
+const yGlassTop = LAYOUT.lcd.y_glass_top;
+const yGlassBot = LAYOUT.lcd.y_glass_bot;
+addBox(layers.ui, lg.cx, 0.5 * (yGlassTop + yGlassBot), lg.cz, lg.sx, lg.t, lg.sz, matLcdGlass);
+addBox(layers.ui, lg.cx, yGlassBot + 0.14, lg.cz, lg.sx - 1.2, 0.28, lg.sz - 1.2, matSteel);
+const lcdPlane = new THREE.Mesh(new THREE.PlaneGeometry(lw.sz - 1.4, lw.sx - 2.2), matLcdScreen);
 lcdPlane.rotation.order = 'YXZ';
 lcdPlane.rotation.x = -Math.PI / 2;
 lcdPlane.rotation.y = -Math.PI / 2;
-lcdPlane.position.set(lw.cx, -2.82, lw.cz);
+lcdPlane.position.set(lw.cx + 0.5, yGlassTop + 0.06, lw.cz);
 layers.ui.add(lcdPlane);
-addBox(layers.ui, lp.cx, -6.2, lp.cz, lp.sx, 1.6, lp.sz, matLcdPcb);
-addBox(layers.ui, lp.cx, -8.3, lp.cz - lp.sz / 2 + 4.5, 18.0, 3.2, 5.5, matJst);
 
+// Smooth 180-degree folded 50-pin orange polyimide FPC ribbon from +Z glass edge into Hirose ZIF
 const uiSpec = LAYOUT.pcbs.ui_board;
+(() => {{
+  const zEdge = lg.z_span[1];
+  const yTop = yGlassBot + 0.08;
+  const yBot = uiSpec.y_top_mm + 1.05;
+  const bendCy = 0.5 * (yTop + yBot);
+  const bendR = 0.5 * (yTop - yBot);
+  const zIn = zif.cz + 0.6;
+  const halfT = 0.14;
+  const pts = [[zEdge - 2.0, yTop], [zEdge, yTop]];
+  for (let i = 1; i < 16; i++) {{
+    const ang = Math.PI * 0.5 - Math.PI * (i / 16);
+    pts.push([zEdge + bendR * Math.cos(ang), bendCy + bendR * Math.sin(ang)]);
+  }}
+  pts.push([zEdge, yBot], [zIn, yBot]);
+  const outer = [], inner = [];
+  for (let i = 0; i < pts.length; i++) {{
+    const prev = pts[Math.max(0, i - 1)];
+    const next = pts[Math.min(pts.length - 1, i + 1)];
+    const dz = next[0] - prev[0], dy = next[1] - prev[1];
+    const len = Math.hypot(dz, dy) || 1;
+    const nz = -dy / len, ny = dz / len;
+    outer.push([-(pts[i][0] + nz * halfT), pts[i][1] + ny * halfT]);
+    inner.push([-(pts[i][0] - nz * halfT), pts[i][1] - ny * halfT]);
+  }}
+  const shape = new THREE.Shape();
+  shape.moveTo(outer[0][0], outer[0][1]);
+  for (let i = 1; i < outer.length; i++) shape.lineTo(outer[i][0], outer[i][1]);
+  for (let i = inner.length - 1; i >= 0; i--) shape.lineTo(inner[i][0], inner[i][1]);
+  shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, {{ depth: 25.5, bevelEnabled: false }});
+  geo.rotateY(Math.PI / 2);
+  const fpcMesh = new THREE.Mesh(geo, matFpc);
+  fpcMesh.position.x = zif.cx - 12.75;
+  fpcMesh.castShadow = true; fpcMesh.receiveShadow = true;
+  layers.ui.add(fpcMesh);
+}})();
+
+// Hirose FH12-50S-0.5SH(55) 50-pin ZIF Connector on Unified UI PCB F.Cu
+addBox(layers.ui, zif.cx, uiSpec.y_top_mm + zif.h / 2, zif.cz, zif.sx, zif.h, zif.sz, matJst);
+addBox(layers.ui, zif.cx, uiSpec.y_top_mm + zif.h - 0.25, zif.cz - 1.1, zif.sx - 2.6, 0.75, 2.1, matZifLatch);
+
+// Unified Matte-Black Front-Panel UI PCB (82.0 x 69.5 mm) + 20x SK6812-EC20 + U1/Q1/J1/J2
 addExtrudedPoly(layers.ui, uiSpec.outer_polygon_xz, uiSpec.y_bot_mm, uiSpec.y_top_mm, matUiPcb);
+for (const uh of uiSpec.align_holes) {{
+  addCyl(layers.ui, uh.x, uiSpec.y_top_mm + 0.06, uh.z, 2.4, 0.12, matGold);
+}}
 IFACE.ui_board.collar_rgb_leds.forEach((led) => {{
-  const encIdx = parseInt(led.encoder.replace('ENC', ''), 10);
-  addBox(layers.ui, led.cad_xz_mm[0], uiSpec.y_top_mm + 0.35, led.cad_xz_mm[1], 2.0, 0.7, 2.0, collarMaterials[encIdx]);
+  addBox(layers.ui, led.cad_xz_mm[0], uiSpec.y_top_mm + 0.38, led.cad_xz_mm[1], 2.0, 0.75, 2.0, haloMaterials[led.encoder]);
 }});
+const u1Pos = IFACE.ui_board.ic_placement_guidance.U1_TCA9555PWR.recommended_cad_xz;
+addBox(layers.ui, u1Pos[0], uiSpec.y_top_mm + 0.6, u1Pos[1], 7.8, 1.15, 6.4, matPlastic);
+const q1Pos = IFACE.ui_board.ic_placement_guidance.Q1_BL_DRIVER.recommended_cad_xz;
+addBox(layers.ui, q1Pos[0], uiSpec.y_top_mm + 0.55, q1Pos[1], 3.0, 1.1, 2.5, matPlastic);
+for (const jref of ['J1', 'J2']) {{
+  const jc = IFACE.ui_board.locked_components[jref];
+  addBox(layers.ui, jc.cad_xz_mm[0], uiSpec.y_bot_mm - 2.25, jc.cad_xz_mm[1], jc.size_mm.y_kb, 4.5, jc.size_mm.x_kb, matJst);
+}}
 
 // --- 5e. 4-Layer Main PCB (with Battery Cutout!) + ESP32-A1S + USB-C + Headers ---
 const mb = LAYOUT.pcbs.main_board;
@@ -867,13 +961,14 @@ for (const mh of mb.mount_holes) {{
   addCyl(layers.main, mh.x, mbTop + 0.08, mh.z, 2.8, 0.16, matGold);
 }}
 
-// --- 5f. 9V Battery + Keystone 233 Snap Clip ---
+// --- 5f. Shifted 9V Battery + Keystone 233 Snap Clip ---
 const bat = LAYOUT.battery_9v;
 const bcx = (bat.x_span[0] + bat.x_span[1]) / 2;
 const bcy = (bat.y_span[0] + bat.y_span[1]) / 2;
-const batBody = addBox(layers.battery, bcx, bcy, 2.75, 47.4, 17.0, 25.8, matBatWrap);
+const bcz = (bat.z_span[1] - 0.8) - 47.4 / 2;
+const batBody = addBox(layers.battery, bcx, bcy, bcz, 47.4, 17.0, 25.8, matBatWrap);
 batBody.rotation.y = -Math.PI / 2;
-addBox(layers.battery, bcx, bcy, -24.2, 24.5, 13.5, 4.2, matRubber);
+addBox(layers.battery, bcx, bcy, bcz - 47.4 / 2 - 3.2, 24.5, 13.5, 4.2, matRubber);
 
 // --- 5g. Audio Jacks & Isolated 9V DC Jack ---
 for (const [key, sign] of [['output', -1], ['input', 1]]) {{
@@ -888,25 +983,28 @@ addCyl(layers.jacks, dc.x + 0.8, dc.y, dc.z, 1.05, 2.8, matGold, 'x');
 addCyl(layers.jacks, dc.x - 8.2, dc.y, dc.z, 6.0, 14.5, matPlastic, 'x');
 
 // ---------------------------------------------------------------------------
-// 6. Live LCD Renderer & RGB Sync
+// 6. Live 4-Column LCD Renderer & 5-Knob RGB Sync
 // ---------------------------------------------------------------------------
+function setKnobRgb(encId, hex, active) {{
+  const col = new THREE.Color(hex);
+  haloMaterials[encId].color.copy(col).lerp(new THREE.Color(0xffffff), 0.30);
+  haloMaterials[encId].emissive.copy(col);
+  haloMaterials[encId].emissiveIntensity = active ? 2.4 : 0.40;
+  collectorMaterials[encId].color.copy(col).lerp(new THREE.Color(0xffffff), 0.55);
+  collectorMaterials[encId].emissive.copy(col);
+  collectorMaterials[encId].emissiveIntensity = active ? 0.85 : 0.15;
+}}
+
 function renderLiveLcdAndRgb() {{
   const m = PEDAL_MODES[state.mode];
   const ctx = lcdCtx;
   const W = 640, H = 480;
 
-  // Update 3D RGB materials + Activated LED
-  const mainHex = new THREE.Color(m.mainColor);
-  collarMaterials[0].color.copy(mainHex).lerp(new THREE.Color(0xffffff), 0.3);
-  collarMaterials[0].emissive.copy(mainHex);
-  collarMaterials[0].emissiveIntensity = m.active ? 2.4 : 0.45;
-
-  const pCols = [0, 1, 2].map((i) => PARAM_PALETTES[i][state.paramBanks[i]]);
+  // Update all 5 RGB halos/collectors + Activated LED
+  setKnobRgb('ENC0', m.mainColor, m.active);
+  const pCols = [0, 1, 2, 3].map((i) => BANK_HEX[state.paramBanks[i]]);
   pCols.forEach((hex, idx) => {{
-    const col = new THREE.Color(hex);
-    collarMaterials[idx + 1].color.copy(col).lerp(new THREE.Color(0xffffff), 0.3);
-    collarMaterials[idx + 1].emissive.copy(col);
-    collarMaterials[idx + 1].emissiveIntensity = m.active ? 2.3 : 0.35;
+    setKnobRgb(`ENC${{idx + 1}}`, hex, m.active);
   }});
 
   const actCol = new THREE.Color(m.actColor);
@@ -916,11 +1014,11 @@ function renderLiveLcdAndRgb() {{
   actLight.color.copy(actCol);
   actLight.intensity = m.active ? 60 : 0;
 
-  // Sync sidebar badges
+  // Sync sidebar badges (P1..P4)
   const stEl = document.getElementById('mode-status');
   stEl.textContent = m.active ? 'ACTIVE' : 'BYPASS';
   stEl.style.color = m.active ? m.actColor : '#7c8ba4';
-  [0, 1, 2].forEach((i) => {{
+  [0, 1, 2, 3].forEach((i) => {{
     const b = state.paramBanks[i];
     const [lbl] = m.banks[i][b];
     const btn = document.getElementById(`btn-p${{i + 1}}`);
@@ -930,7 +1028,7 @@ function renderLiveLcdAndRgb() {{
     document.getElementById(`sub-p${{i + 1}}`).style.color = pCols[i];
   }});
 
-  // Draw crisp 2.4" ILI9341 Stage UI
+  // Draw crisp 2.4" ER-TFT024-3 4-Column Stage UI
   ctx.fillStyle = '#070a12';
   ctx.fillRect(0, 0, W, H);
   ctx.strokeStyle = '#111a2c';
@@ -940,34 +1038,35 @@ function renderLiveLcdAndRgb() {{
 
   // Header
   ctx.fillStyle = '#0f1626';
-  ctx.fillRect(0, 0, W, 82);
+  ctx.fillRect(0, 0, W, 78);
   ctx.fillStyle = m.mainColor;
-  ctx.fillRect(0, 0, 10, 82);
+  ctx.fillRect(0, 0, 10, 78);
   ctx.fillStyle = '#2c4876';
-  ctx.fillRect(0, 81, W, 2);
+  ctx.fillRect(0, 77, W, 2);
 
   ctx.textAlign = 'left'; ctx.textBaseline = 'top';
   ctx.fillStyle = m.mainColor;
-  ctx.font = '700 16px ui-monospace, monospace';
-  ctx.fillText(`${{m.category}}  //  24-BIT DSP`, 24, 12);
+  ctx.font = '700 15px ui-monospace, monospace';
+  ctx.fillText(`${{m.category}}  //  P1-P4 LIVE`, 22, 11);
   ctx.fillStyle = '#f4f8ff';
-  ctx.font = '800 31px Inter, sans-serif';
-  ctx.fillText(m.title, 24, 34);
+  ctx.font = '800 30px Inter, sans-serif';
+  ctx.fillText(m.title, 22, 33);
 
   // Active / Bypass pill
   ctx.beginPath();
-  ctx.roundRect(W - 144, 20, 124, 42, 20);
+  ctx.roundRect(W - 142, 18, 122, 42, 20);
   ctx.fillStyle = m.active ? m.actColor : '#252f42';
   ctx.fill();
   ctx.fillStyle = m.active ? '#061510' : '#9aa7bd';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = '800 18px ui-monospace, monospace';
-  ctx.fillText(m.active ? 'ACTIVE' : 'BYPASS', W - 82, 41);
+  ctx.fillText(m.active ? 'ACTIVE' : 'BYPASS', W - 81, 39);
 
-  // 3 color-matched circular gauges
-  const cxs = [116, 320, 524];
-  const cy = 252, rad = 76;
-  [0, 1, 2].forEach((i) => {{
+  // 4 vertical color-matched parameter gauge cards (P1, P2, P3, P4)
+  const cxs = [88, 243, 397, 552];
+  const cardHw = 69;
+  const cy = 232, rad = 49;
+  [0, 1, 2, 3].forEach((i) => {{
     const cx = cxs[i];
     const bankIdx = state.paramBanks[i];
     const [lbl, val] = m.banks[i][bankIdx];
@@ -975,7 +1074,7 @@ function renderLiveLcdAndRgb() {{
 
     // Card
     ctx.beginPath();
-    ctx.roundRect(cx - 92, 106, 184, 296, 16);
+    ctx.roundRect(cx - cardHw, 96, cardHw * 2, 314, 14);
     ctx.fillStyle = '#0d1322';
     ctx.fill();
     ctx.strokeStyle = '#20304c';
@@ -984,7 +1083,7 @@ function renderLiveLcdAndRgb() {{
 
     // Bank pill
     ctx.beginPath();
-    ctx.roundRect(cx - 44, 118, 88, 24, 10);
+    ctx.roundRect(cx - 44, 108, 88, 24, 9);
     ctx.fillStyle = `${{col}}26`;
     ctx.fill();
     ctx.strokeStyle = col;
@@ -992,7 +1091,7 @@ function renderLiveLcdAndRgb() {{
     ctx.stroke();
     ctx.fillStyle = col;
     ctx.font = '700 13px ui-monospace, monospace';
-    ctx.fillText(`P${{i + 1}} • B${{bankIdx + 1}}`, cx, 130);
+    ctx.fillText(`P${{i + 1}} • B${{bankIdx + 1}}`, cx, 120);
 
     // Track arc
     const startA = Math.PI * 0.75;
@@ -1000,7 +1099,7 @@ function renderLiveLcdAndRgb() {{
     ctx.beginPath();
     ctx.arc(cx, cy, rad, startA, endA);
     ctx.strokeStyle = '#202e46';
-    ctx.lineWidth = 14;
+    ctx.lineWidth = 11;
     ctx.lineCap = 'round';
     ctx.stroke();
 
@@ -1009,38 +1108,61 @@ function renderLiveLcdAndRgb() {{
     ctx.beginPath();
     ctx.arc(cx, cy, rad, startA, valA);
     ctx.strokeStyle = m.active ? col : '#4a576e';
-    ctx.lineWidth = 14;
+    ctx.lineWidth = 11;
     ctx.stroke();
 
-    // Center value & label
+    // Center value
     ctx.fillStyle = m.active ? '#f6faff' : '#7b879c';
-    ctx.font = '800 38px Inter, sans-serif';
-    ctx.fillText(`${{val}}`, cx, cy - 2);
+    ctx.font = '800 31px Inter, sans-serif';
+    ctx.fillText(`${{val}}`, cx, cy - 3);
     ctx.fillStyle = col;
-    ctx.font = '700 14px ui-monospace, monospace';
-    ctx.fillText('%', cx, cy + 28);
+    ctx.font = '700 12px ui-monospace, monospace';
+    ctx.fillText('%', cx, cy + 22);
+
+    // Horizontal meter bar
+    const bx0 = cx - 50, bw = 100;
+    ctx.beginPath();
+    ctx.roundRect(bx0, 314, bw, 13, 6);
+    ctx.fillStyle = '#192438';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(bx0, 314, Math.max(12, bw * (val / 100)), 13, 6);
+    ctx.fillStyle = m.active ? col : '#4a576e';
+    ctx.fill();
+
+    // Parameter name
     ctx.fillStyle = '#e8f0fc';
-    ctx.font = '800 20px Inter, sans-serif';
-    ctx.fillText(lbl, cx, 368);
+    ctx.font = '800 18px Inter, sans-serif';
+    ctx.fillText(lbl, cx, 372);
   }});
 
-  // Footer
+  // Footer with left-pointing MAIN badge
   ctx.fillStyle = '#0c1220';
-  ctx.fillRect(0, H - 56, W, 56);
+  ctx.fillRect(0, H - 52, W, 52);
   ctx.fillStyle = '#23365a';
-  ctx.fillRect(0, H - 56, W, 2);
-  ctx.textAlign = 'left';
+  ctx.fillRect(0, H - 52, W, 2);
+
+  ctx.beginPath();
+  ctx.roundRect(16, H - 42, 178, 32, 8);
+  ctx.fillStyle = `${{m.mainColor}}28`;
+  ctx.fill();
+  ctx.strokeStyle = m.mainColor;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = m.mainColor;
+  ctx.font = '700 13px ui-monospace, monospace';
+  ctx.fillText('< MAIN: FX MENU', 105, H - 26);
+
+  ctx.textAlign = 'right';
   ctx.fillStyle = '#8aa4cc';
   ctx.font = '600 14px ui-monospace, monospace';
-  ctx.fillText('ESP32-A1S • 48kHz', 22, H - 28);
-  ctx.textAlign = 'right';
-  ctx.fillStyle = m.mainColor;
-  ctx.fillText('PUSH P1-P3: BANKS', W - 22, H - 28);
+  ctx.fillText('48kHz • 24-BIT', W - 18, H - 26);
 
   // Page dots
   for (let i = 0; i < 3; i++) {{
     ctx.beginPath();
-    ctx.arc(W / 2 + (i - 1) * 24, H - 28, i === state.paramBanks[0] ? 6 : 4, 0, Math.PI * 2);
+    ctx.arc(W / 2 + (i - 1) * 22, H - 26, i === state.paramBanks[0] ? 6 : 4, 0, Math.PI * 2);
     ctx.fillStyle = i === state.paramBanks[0] ? pCols[0] : '#3a4c6a';
     ctx.fill();
   }}
@@ -1089,13 +1211,13 @@ const VIEWS = {{
     setAllStandardLayers(true); setLayerCheck('plate', false);
     clampMesh.position.y = 0;
     applyExplode(0.0);
-    goView([-175, 132, 108], [4, -6, 0]);
+    goView([-175, 134, 110], [4, -6, 0]);
   }},
   exploded: () => {{
     setAllStandardLayers(true); setLayerCheck('plate', false);
     clampMesh.position.y = 0;
     applyExplode(0.85);
-    goView([-270, 95, 200], [4, -34, 0]);
+    goView([-275, 96, 205], [4, -34, 0]);
   }},
   top: () => {{
     setAllStandardLayers(true); setLayerCheck('plate', false);
@@ -1121,7 +1243,7 @@ const VIEWS = {{
     setLayerCheck('plate', true);
     applyExplode(0.0);
     clampMesh.position.y = 16.0;
-    goView([-165, 128, 135], [0, -14, 18]);
+    goView([-175, 134, 145], [0, -14, 18]);
   }},
   interior: () => {{
     setAllStandardLayers(true);
@@ -1130,7 +1252,7 @@ const VIEWS = {{
     setLayerCheck('plate', false);
     clampMesh.position.y = 0;
     applyExplode(0.0);
-    goView([-135, 148, 112], [8, -14, 0]);
+    goView([-132, 146, 118], [6, -12, 4]);
   }},
 }};
 
@@ -1230,8 +1352,8 @@ def main():
         "lid": CAD_DIR / "tayda-1590bb-lid.stl",
         "chassis": FAB3_DIR / "chassis.stl",
         "clamp": FAB3_DIR / "lcd-clamp.stl",
-        "collarMain": FAB3_DIR / "rgb-collar-main.stl",
-        "collarParam": FAB3_DIR / "rgb-collar-param.stl",
+        "collector": FAB3_DIR / "rgb-collector.stl",
+        "halo": FAB3_DIR / "rgb-halo.stl",
         "plate": FAB3_DIR / "rgb-optics-plate.stl",
     }
 

@@ -5,20 +5,27 @@
 
 namespace HwRgb {
 
-// Initialize ESP32 RMT hardware on GPIO2 (800 kHz GRB, 17 LEDs)
+// Initialize ESP32 RMT hardware on GPIO2 (800 kHz GRB, 21 LEDs)
 // and start Core 0 rgb_led_task (Priority 4).
-// LED[0]      = Super-Bright Activated LED (WS2812B-B-V6)
-// LED[1..4]   = Main Knob Collar (4x SK6812-EC20)
-// LED[5..8]   = Param 1 Collar  (4x SK6812-EC20)
-// LED[9..12]  = Param 2 Collar  (4x SK6812-EC20)
-// LED[13..16] = Param 3 Collar  (4x SK6812-EC20)
+// LED[0]      = Activated Status LED (WS2812B-B-V6 on Main PCB; forces 0,0,0 on bypass)
+// LED[1..4]   = ENC0 (MAIN)    Halo Ring (4x SK6812-EC20) — tracks Category Color
+// LED[5..8]   = ENC1 (PARAM 1) Halo Ring (4x SK6812-EC20)
+// LED[9..12]  = ENC2 (PARAM 2) Halo Ring (4x SK6812-EC20)
+// LED[13..16] = ENC3 (PARAM 3) Halo Ring (4x SK6812-EC20)
+// LED[17..20] = ENC4 (PARAM 4) Halo Ring (4x SK6812-EC20)
 bool begin();
 
-// Force immediate synchronous black frame on LED[0] (or full strip) if needed
+// Force immediate synchronous refresh on Core 0 RMT task
 void forceRefreshNow();
 
 // Adjust global scale cap (e.g. USB bench mode <= 90/255 vs 9V stage mode 255/255)
 void setGlobalBrightnessCap(uint8_t maxScale);
 uint8_t getGlobalBrightnessCap();
+
+// Bench bring-up diagnostics (CLI: TEST-LED)
+void startTestChase();
+void startTestSingleLed(int ledIndex, BoardConfig::RgbColor color, uint32_t durationMs = 4000);
+void stopTestMode();
+bool isTestModeActive();
 
 } // namespace HwRgb

@@ -1,11 +1,11 @@
 ================================================================================
-STOP 3 — TAYDA ELECTRONICS 1590BB ENCLOSURE, CNC DRILLING & UV PRINT
+STOP 3 — TAYDA ELECTRONICS 1590BB ENCLOSURE, 32-FEATURE CNC DRILLING & UV PRINT
 ================================================================================
 Order Portal (ORDER FIRST — ~10-15 business days lead time):
   Tayda Box Tool Dashboard : https://drill.taydakits.com/dashboard
 
 Direct Tayda Product Reference Pages:
-  - Enclosure (Matte Black Sand Texture 1590BB) : SKU A-5880
+  - Enclosure (Matte Black Sand Texture 1590BB) : SKU A-5880 ($8.99)
     https://www.taydaelectronics.com/matte-black-sand-texture-1590bb-style-aluminum-diecast-enclosure.html
     (Note: base unfinished 1590BB is SKU A-5164 at
      https://www.taydaelectronics.com/1590bb-style-aluminum-diecast-enclosure.html;
@@ -24,10 +24,17 @@ SKU SAFETY WARNING:
   Inside the Tayda Box Tool Dashboard (https://drill.taydakits.com/dashboard), select
   1590BB + Matte Black Sand Texture (A-5880) + Custom Drill + UV Print together.
 
-STEP-BY-STEP UPLOAD:
-  1. CNC DRILLING (27 features — Portrait 1590BB, right-side up, blank lid on bottom):
-     - Copy-paste all 27 coordinates verbatim from TAYDA_DRILL_AND_UV_GUIDE.md
-       (also tabulated in holes.csv).
+STEP-BY-STEP UPLOAD (V2 — 32 FEATURES):
+  1. CNC DRILLING (32 features — Portrait 1590BB, right-side up, blank lid on bottom):
+     - Copy-paste all 32 coordinates verbatim from TAYDA_DRILL_AND_UV_GUIDE.md
+       (also tabulated in holes.csv):
+       * Side A (28 features): H1 (footswitch), H2 (activated LED), H3-H6 (Param 1-4),
+         H7 (MAIN clicky at -31.00, +3.50), 20x Ø3.20 mm optical leg holes (O1..O4, O0),
+         and W1 ER-TFT024-3 LCD window at (+9.00, +3.50) [47.4 x 35.4 mm, R2.0].
+       * Side B (2 features): J_DC (+22.50, +4.60, Ø13.10) + W_USB (-18.00, +4.87).
+       * Side C (1 feature) : J_OUT (-1.50, -38.00, Ø10.00).
+       * Side E (1 feature) : J_IN  (+1.50, -38.00, Ø10.00).
+     - 32 features is well under Tayda's 40-point base CNC cap!
      - ALL diameters ALREADY include Tayda's mandatory +0.40 mm pre-coat oversize,
        and every round drill is >= 3.20 mm (> 3.00 mm Tayda min).
        DO NOT ADD ANOTHER +0.40 mm!
@@ -46,4 +53,4 @@ LOCAL CNC / HAND DRILLING FILES (ALSO INCLUDED IN THIS FOLDER):
   - 1590BB-drill.pdf  : 1:1 printable A3 drill template with 100 mm calibration bar
   - 1590BB-top.dxf    : 2D CAD DXF of Top Face (Side A)
   - 1590BB-walls.dxf  : 2D CAD DXF of Side Walls (Sides B, C, E)
-  - holes.csv         : Full coordinate table (pre-coat Tayda + post-coat target sizes)
+  - holes.csv         : Full 32-feature coordinate table (pre-coat Tayda + post-coat targets)

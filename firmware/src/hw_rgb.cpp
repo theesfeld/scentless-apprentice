@@ -29,6 +29,18 @@ static TaskHandle_t      _rgbTaskHandle = nullptr;
 static volatile uint8_t  _globalCap     = 255;
 static bool              _rmtReady      = false;
 
+// Non-blocking bench diagnostic test state (CLI: TEST-LED)
+enum class TestMode : uint8_t {
+    None      = 0,
+    Chase     = 1,
+    SingleLed = 2
+};
+static volatile TestMode _testMode       = TestMode::None;
+static volatile uint32_t _testStartMs    = 0;
+static volatile uint32_t _testEndMs      = 0;
+static volatile int      _testLedIdx     = 0;
+static BoardConfig::RgbColor _testColor  = BoardConfig::COLOR_WHITE;
+
 static inline BoardConfig::RgbColor scaleColor(BoardConfig::RgbColor c, uint8_t scale)
 {
     uint16_t s = static_cast<uint16_t>(scale) + 1;
@@ -73,14 +85,65 @@ static void fillCollar(int startIdx, BoardConfig::RgbColor color)
     }
 }
 
+static void renderTestPattern(uint32_t nowMs)
+{
+    uint8_t gCap = _globalCap;
+    uint8_t actCap    = static_cast<uint8_t>((static_cast<uint16_t>(BoardConfig::RGB_ACTIVATED_MAX_BRIGHTNESS) * gCap) / 255);
+    uint8_t collarCap = static_cast<uint8_t>((static_cast<uint16_t>(BoardConfig::RGB_COLLAR_MAX_BRIGHTNESS) * gCap) / 255);
+
+    for (int i = 0; i < BoardConfig::RGB_LED_COUNT; i++) {
+        _pixels[i] = BoardConfig::COLOR_BLACK;
+    }
+
+    TestMode mode = _testMode;
+    if (mode == TestMode::Chase) {
+        uint32_t elapsed = nowMs - _testStartMs;
+        int step = static_cast<int>(elapsed / 100);
+        if (step >= BoardConfig::RGB_LED_COUNT) {
+            _testMode = TestMode::None;
+            return;
+        }
+        // Color-code chase by physical ring: White=LED[0], Red=MAIN, Cyan=P1, Amber=P2, Magenta=P3, Emerald=P4
+        BoardConfig::RgbColor c = BoardConfig::COLOR_WHITE;
+        uint8_t cap = collarCap;
+        if (step == BoardConfig::RGB_IDX_ACTIVATED) {
+            c = BoardConfig::COLOR_WHITE;
+            cap = actCap;
+        } else if (step < BoardConfig::RGB_IDX_P1_START) {
+            c = { 255, 40, 40 };
+        } else if (step < BoardConfig::RGB_IDX_P2_START) {
+            c = BoardConfig::COLOR_BANK_0;
+        } else if (step < BoardConfig::RGB_IDX_P3_START) {
+            c = BoardConfig::COLOR_BANK_1;
+        } else if (step < BoardConfig::RGB_IDX_P4_START) {
+            c = BoardConfig::COLOR_BANK_2;
+        } else {
+            c = BoardConfig::COLOR_TOGGLE_ON;
+        }
+        _pixels[step] = scaleColor(c, cap);
+    } else if (mode == TestMode::SingleLed) {
+        if (static_cast<int32_t>(nowMs - _testEndMs) >= 0) {
+            _testMode = TestMode::None;
+            return;
+        }
+        int idx = _testLedIdx;
+        if (idx >= 0 && idx < BoardConfig::RGB_LED_COUNT) {
+            uint8_t cap = (idx == BoardConfig::RGB_IDX_ACTIVATED) ? actCap : collarCap;
+            _pixels[idx] = scaleColor(_testColor, cap);
+        }
+    }
+
+    encodeAndTransmit();
+}
+
 static void renderFromState(const PedalState::RuntimeSnapshot& snap, uint32_t nowMs)
 {
     uint8_t gCap = _globalCap;
     uint8_t actCap    = static_cast<uint8_t>((static_cast<uint16_t>(BoardConfig::RGB_ACTIVATED_MAX_BRIGHTNESS) * gCap) / 255);
     uint8_t collarCap = static_cast<uint8_t>((static_cast<uint16_t>(BoardConfig::RGB_COLLAR_MAX_BRIGHTNESS) * gCap) / 255);
 
-    // 1. LED[0]: Super-Bright Activated Status LED
-    //    CRITICAL: Strictly sends (0, 0, 0) black frame immediately on bypass!
+    // 1. LED[0]: Super-Bright Activated Status LED (WS2812B-B-V6 on Main PCB)
+    //    CRITICAL: Strictly forces (0, 0, 0) black frame immediately on bypass!
     BoardConfig::RgbColor actColor = PedalState::getActivatedLedColor(snap);
     if (snap.bypassed) {
         _pixels[BoardConfig::RGB_IDX_ACTIVATED] = BoardConfig::COLOR_BLACK;
@@ -100,7 +163,7 @@ static void renderFromState(const PedalState::RuntimeSnapshot& snap, uint32_t no
         _pixels[BoardConfig::RGB_IDX_ACTIVATED] = scaleColor(actColor, actCap);
     }
 
-    // 2. LED[1..4]: Main Encoder Collar (active Category color; breathes gently in Browse mode)
+    // 2. LED[1..4]: ENC0 (MAIN) Halo Ring (tracks active Category color; breathes gently in Browse mode)
     DspEffects::CategoryId mainCat = (snap.uiMode != PedalState::UiMode::Play)
         ? snap.browseCategory
         : (DspEffects::getPedalById(snap.activePedalId)
@@ -114,12 +177,13 @@ static void renderFromState(const PedalState::RuntimeSnapshot& snap, uint32_t no
     }
     fillCollar(BoardConfig::RGB_IDX_MAIN_START, scaleColor(mainCol, mainScale));
 
-    // 3. LED[5..8], LED[9..12], LED[13..16]: Param 1, 2, 3 Collars
+    // 3. LED[5..8], LED[9..12], LED[13..16], LED[17..20]: ENC1..ENC4 (PARAM 1..4) Halo Rings
     //    Each collar matches that knob's active virtual bank color (Cyan / Amber / Magenta)!
-    static const int kCollarStarts[3] = {
+    static const int kCollarStarts[DspEffects::NUM_PARAM_KNOBS] = {
         BoardConfig::RGB_IDX_P1_START,
         BoardConfig::RGB_IDX_P2_START,
-        BoardConfig::RGB_IDX_P3_START
+        BoardConfig::RGB_IDX_P3_START,
+        BoardConfig::RGB_IDX_P4_START
     };
 
     for (int k = 0; k < DspEffects::NUM_PARAM_KNOBS; k++) {
@@ -144,11 +208,25 @@ static void rgb_led_task(void* arg)
     (void)arg;
     uint32_t lastRev = 0xFFFFFFFF;
     bool     lastHighlightActive = false;
+    bool     wasTesting = false;
 
     while (true) {
         PedalState::RuntimeSnapshot snap;
         PedalState::getSnapshot(snap);
         uint32_t nowMs = millis();
+
+        if (_testMode != TestMode::None) {
+            wasTesting = true;
+            renderTestPattern(nowMs);
+            if (_testMode == TestMode::None) {
+                // Test just finished -> restore live pedal LED state immediately
+                lastRev = 0xFFFFFFFF;
+                renderFromState(snap, nowMs);
+                wasTesting = false;
+            }
+            ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(33));
+            continue;
+        }
 
         bool animating = (snap.uiMode != PedalState::UiMode::Play);
         bool highlightActive = (snap.highlightedKnob >= 0 && nowMs < snap.highlightUntilMs);
@@ -158,7 +236,8 @@ static void rgb_led_task(void* arg)
         DspEffects::TunerData td = {};
         bool tunerLive = (!snap.bypassed && pedal && pedal->getTunerData(td) && td.valid);
 
-        if (snap.rgbRevision != lastRev || animating || tunerLive || (highlightActive != lastHighlightActive)) {
+        if (wasTesting || snap.rgbRevision != lastRev || animating || tunerLive || (highlightActive != lastHighlightActive)) {
+            wasTesting = false;
             lastRev = snap.rgbRevision;
             lastHighlightActive = highlightActive;
             renderFromState(snap, nowMs);
@@ -179,7 +258,7 @@ bool begin()
     if (rmt_driver_install(config.channel, 0, 0) != ESP_OK) return false;
     _rmtReady = true;
 
-    // Immediately transmit all-black reset frame at boot so no stale LED latches!
+    // Immediately transmit all-black reset frame across all 21 LEDs at boot so no stale LED latches!
     for (int i = 0; i < BoardConfig::RGB_LED_COUNT; i++) {
         _pixels[i] = BoardConfig::COLOR_BLACK;
     }
@@ -213,6 +292,35 @@ void setGlobalBrightnessCap(uint8_t maxScale)
 uint8_t getGlobalBrightnessCap()
 {
     return _globalCap;
+}
+
+void startTestChase()
+{
+    _testStartMs = millis();
+    _testMode    = TestMode::Chase;
+    forceRefreshNow();
+}
+
+void startTestSingleLed(int ledIndex, BoardConfig::RgbColor color, uint32_t durationMs)
+{
+    if (ledIndex < 0 || ledIndex >= BoardConfig::RGB_LED_COUNT) return;
+    _testLedIdx  = ledIndex;
+    _testColor   = color;
+    _testStartMs = millis();
+    _testEndMs   = _testStartMs + durationMs;
+    _testMode    = TestMode::SingleLed;
+    forceRefreshNow();
+}
+
+void stopTestMode()
+{
+    _testMode = TestMode::None;
+    forceRefreshNow();
+}
+
+bool isTestModeActive()
+{
+    return _testMode != TestMode::None;
 }
 
 } // namespace HwRgb

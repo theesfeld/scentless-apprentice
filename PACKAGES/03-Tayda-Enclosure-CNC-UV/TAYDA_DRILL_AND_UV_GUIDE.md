@@ -2,7 +2,7 @@
 
 > **Target Enclosure:** Standard Tayda 1590BB Matte Black Sand Texture (**SKU `A-5880`**; CNC service `A-5164-CST-DR1`, Side A UV service `A-5164-CST-UV1`), mounted **RIGHT-SIDE UP** (all hardware on solid cast box `Side A/B/C/E`; blank 4-screw lid on bottom with zero wires attached!).
 > **Order Portal:** Create the combined enclosure + powder coat + CNC drill + UV print order inside the **Tayda Box Tool Dashboard** (`https://drill.taydakits.com/dashboard`).
-> **Feature Count:** **27 total features** (well under Tayda's 40-point base CNC fee; 100% of circular drills `≥ Ø3.20 mm` > `Ø3.00 mm` Tayda minimum; mandatory `+0.40 mm` powder-coat oversize ALREADY applied to every diameter!).
+> **Feature Count:** **32 total features** (well under Tayda's 40-point base CNC fee; 100% of circular drills `≥ Ø3.20 mm` > `Ø3.00 mm` Tayda minimum; mandatory `+0.40 mm` powder-coat oversize ALREADY applied to every diameter!).
 
 ---
 
@@ -16,27 +16,32 @@ Select **1590BB** (Portrait, lid removed). Enter each coordinate **exactly as li
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `H1` | circle | `+0.00` | `-42.00` | **`Ø12.90`** | `Ø12.50` | Momentary Footswitch |
 | `H2` | circle | `+0.00` | `-24.00` | **`Ø4.40`** | `Ø4.00` | Super-Bright Activated RGB LED |
-| `H3` | circle | `-29.50` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC0 (MAIN) Bushing |
-| `H4` | circle | `-7.00` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC1 (PARAM 1) Bushing |
-| `H5` | circle | `+12.50` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC2 (PARAM 2) Bushing |
-| `H6` | circle | `+32.00` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC3 (PARAM 3) Bushing |
-| `O0_NW` | circle | `-36.85` | `+47.35` | **`Ø3.40`** | `Ø3.00` | ENC0 RGB Collector Leg (NW) |
-| `O0_NE` | circle | `-22.15` | `+47.35` | **`Ø3.40`** | `Ø3.00` | ENC0 RGB Collector Leg (NE) |
-| `O0_SE` | circle | `-22.15` | `+32.65` | **`Ø3.40`** | `Ø3.00` | ENC0 RGB Collector Leg (SE) |
-| `O0_SW` | circle | `-36.85` | `+32.65` | **`Ø3.40`** | `Ø3.00` | ENC0 RGB Collector Leg (SW) |
-| `O1_NW` | circle | `-12.59` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC1 RGB Collector Leg (NW) |
-| `O1_NE` | circle | `-1.41` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC1 RGB Collector Leg (NE) |
-| `O1_SE` | circle | `-1.41` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC1 RGB Collector Leg (SE) |
-| `O1_SW` | circle | `-12.59` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC1 RGB Collector Leg (SW) |
-| `O2_NW` | circle | `+6.91` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC2 RGB Collector Leg (NW) |
-| `O2_NE` | circle | `+18.09` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC2 RGB Collector Leg (NE) |
-| `O2_SE` | circle | `+18.09` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC2 RGB Collector Leg (SE) |
-| `O2_SW` | circle | `+6.91` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC2 RGB Collector Leg (SW) |
-| `O3_NW` | circle | `+26.41` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC3 RGB Collector Leg (NW) |
-| `O3_NE` | circle | `+37.59` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC3 RGB Collector Leg (NE) |
-| `O3_SE` | circle | `+37.59` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC3 RGB Collector Leg (SE) |
-| `O3_SW` | circle | `+26.41` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC3 RGB Collector Leg (SW) |
-| `W1` | rect | `+0.00` | `+3.50` | **`47.4 × 35.4`, `R2.0`** | `47.0 × 35.0` | 2.4in SPI TFT LCD Window |
+| `H3` | circle | `-30.00` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC1 (PARAM 1) Bushing |
+| `H4` | circle | `-10.00` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC2 (PARAM 2) Bushing |
+| `H5` | circle | `+10.00` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC3 (PARAM 3) Bushing |
+| `H6` | circle | `+30.00` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC4 (PARAM 4) Bushing |
+| `H7` | circle | `-31.00` | `+3.50` | **`Ø7.60`** | `Ø7.20` | ENC0 (MAIN) Bushing |
+| `O1_NW` | circle | `-35.59` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC1 RGB Collector Leg (NW) |
+| `O1_NE` | circle | `-24.41` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC1 RGB Collector Leg (NE) |
+| `O1_SE` | circle | `-24.41` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC1 RGB Collector Leg (SE) |
+| `O1_SW` | circle | `-35.59` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC1 RGB Collector Leg (SW) |
+| `O2_NW` | circle | `-15.59` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC2 RGB Collector Leg (NW) |
+| `O2_NE` | circle | `-4.41` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC2 RGB Collector Leg (NE) |
+| `O2_SE` | circle | `-4.41` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC2 RGB Collector Leg (SE) |
+| `O2_SW` | circle | `-15.59` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC2 RGB Collector Leg (SW) |
+| `O3_NW` | circle | `+4.41` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC3 RGB Collector Leg (NW) |
+| `O3_NE` | circle | `+15.59` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC3 RGB Collector Leg (NE) |
+| `O3_SE` | circle | `+15.59` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC3 RGB Collector Leg (SE) |
+| `O3_SW` | circle | `+4.41` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC3 RGB Collector Leg (SW) |
+| `O4_NW` | circle | `+24.41` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC4 RGB Collector Leg (NW) |
+| `O4_NE` | circle | `+35.59` | `+45.59` | **`Ø3.20`** | `Ø2.80` | ENC4 RGB Collector Leg (NE) |
+| `O4_SE` | circle | `+35.59` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC4 RGB Collector Leg (SE) |
+| `O4_SW` | circle | `+24.41` | `+34.41` | **`Ø3.20`** | `Ø2.80` | ENC4 RGB Collector Leg (SW) |
+| `O0_NW` | circle | `-36.59` | `+9.09` | **`Ø3.20`** | `Ø2.80` | ENC0 RGB Collector Leg (NW) |
+| `O0_NE` | circle | `-25.41` | `+9.09` | **`Ø3.20`** | `Ø2.80` | ENC0 RGB Collector Leg (NE) |
+| `O0_SE` | circle | `-25.41` | `-2.09` | **`Ø3.20`** | `Ø2.80` | ENC0 RGB Collector Leg (SE) |
+| `O0_SW` | circle | `-36.59` | `-2.09` | **`Ø3.20`** | `Ø2.80` | ENC0 RGB Collector Leg (SW) |
+| `W1` | rect | `+9.00` | `+3.50` | **`47.4 × 35.4`, `R2.0`** | `47.0 × 35.0` | 2.4in SPI TFT LCD Window |
 
 ### Side B — Back / Heel Wall (`94.00 × 30.00 mm` — 9 V DC & USB-C)
 
@@ -82,8 +87,8 @@ Tayda's UV uploader accepts **one single-page PDF per ordered face**. Pre-split 
 
 | STL File | Qty | Material & Finish (JLC3DP) | Purpose |
 | :--- | :---: | :--- | :--- |
-| `FAB/3D/chassis.stl` | 1 | **`PA12-HP Nylon` (MJF, Dyed Black)** *(or Black PETG)* | Anti-rattle drop-in carrier: 4-encoder light-baffle manifold, LCD cradle, Activated LED chimney, 9 V battery pocket, 5× M2.5 Main PCB standoffs, bottom EPDM foam compression rails |
-| `FAB/3D/lcd-clamp.stl` | 1 | **`PA12-HP Nylon` (MJF, Dyed Black)** *(or Black PETG)* | Rear retention clamp securing Waveshare `18366` LCD with 4× M2.5×6 mm screws into CNC Kitchen `M2.5×4` heat-set inserts |
-| `FAB/3D/rgb-collector-main.stl` (×1) & `rgb-collector-param.stl` (×3) | 4 | **`8001 Transparent Resin` (SLA) — Sanded + Clear Oil Spray** | High-TIR glossy internal 4-leg optical collectors |
-| `FAB/3D/rgb-halo-main.stl` (×1) & `rgb-halo-param.stl` (×3) | 4 | **`8001 Transparent Resin` (SLA) — Matte / Sanded ONLY (NO Clear Oil!)** | Velvety frosted 360° V-prism diffuser halo rings |
-| `FAB/3D/rgb-optics-plate.stl` | 1 | **`8001 Transparent Resin` (SLA)** *(all-in-one single-plate proto option)* | All 4 collectors + 4 frosted halo rings arranged flat on one build plate (sand halos matte, oil collectors glossy after receipt!) |
+| `FAB/3D/chassis.stl` | 1 | **`PA12-HP Nylon` (MJF, Dyed Black)** *(or Black PETG)* | Anti-rattle drop-in carrier: 5-encoder light-baffle manifold (4 top Param + 1 left Master), `ER-TFT024-3` bare-glass ceiling cradle, Activated LED chimney, shifted 9 V battery pocket, 4× M2.5 UI PCB bosses, 5× M2.5 Main PCB standoffs, bottom EPDM foam compression rails |
+| `FAB/3D/lcd-clamp.stl` | 1 | **`PA12-HP Nylon` (MJF, Dyed Black)** *(or Black PETG)* | Precision rear C-frame spacer seating `BuyDisplay ER-TFT024-3` gently against the 0.50 mm ceiling gasket against Unified UI PCB `F.Cu` with wide-open 50-pin FPC / Hirose ZIF bay |
+| `FAB/3D/rgb-collector.stl` | 5 | **`8001 Transparent Resin` (SLA) — Sanded + Clear Oil Spray** | High-TIR glossy internal 4-leg optical collector (1 unified size shared across all 5 identical knobs!) |
+| `FAB/3D/rgb-halo.stl` | 5 | **`8001 Transparent Resin` (SLA) — Matte / Sanded ONLY (NO Clear Oil!)** | Velvety frosted 18.2 mm 360° V-prism diffuser halo ring (1 unified size shared across all 5 identical knobs!) |
+| `FAB/3D/rgb-optics-plate.stl` | 1 | **`8001 Transparent Resin` (SLA)** *(all-in-one single-plate proto option)* | All 5 collectors + 5 frosted halo rings arranged flat on one build plate (sand halos matte, oil collectors glossy after receipt!) |

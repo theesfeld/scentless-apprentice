@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "7.0.11+dfsg-1build4"
     },
-    "CreationDate": "2026-12-24T02:59:26+00:00"
+    "CreationDate": "2026-12-24T06:49:05+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -15,7 +15,7 @@
     },
     "Size": {
       "X": 82.05,
-      "Y": 24.05
+      "Y": 69.55
     },
     "LayerNumber": 2,
     "BoardThickness": 1.6,
@@ -46,11 +46,6 @@
     {
       "Path": "scentless-apprentice-ui-F_Paste.gtp",
       "FileFunction": "SolderPaste,Top",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "scentless-apprentice-ui-B_Paste.gbp",
-      "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {

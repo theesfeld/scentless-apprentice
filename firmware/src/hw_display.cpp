@@ -105,63 +105,96 @@ static void drawKnobCard(const PedalState::RuntimeSnapshot& snap, int knobIdx, u
     DspEffects::PedalModel* pedal = DspEffects::getPedalById(snap.activePedalId);
     if (!pedal) return;
 
-    // 3 equal cards across 320 px: x = 6, 111, 216 (width = 98, height = 152)
-    const int cardW = 98;
-    const int cardH = 152;
-    const int cardX = 6 + knobIdx * 105;
-    const int cardY = 50;
+    // 4 crisp 80 px columns across 320 px width, aligned directly beneath ENC1..ENC4 (P1..P4):
+    // Column centers: cx = 40, 120, 200, 280; cardX = 2, 82, 162, 242; cardW = 76, cardH = 152.
+    constexpr int colPitch = BoardConfig::LCD_WIDTH / DspEffects::NUM_PARAM_KNOBS; // 80 px
+    constexpr int cardW    = colPitch - 4;                                         // 76 px
+    constexpr int cardH    = 152;
+    const int cardX        = 2 + knobIdx * colPitch;
+    const int cardY        = 50;
 
     uint8_t bank = snap.knobBank[knobIdx];
     int paramIdx = static_cast<int>(bank) * DspEffects::NUM_PARAM_KNOBS + knobIdx;
     bool used    = pedal->isParamUsed(paramIdx);
+
+    BoardConfig::RgbColor bankRgb = (bank == 0) ? BoardConfig::COLOR_BANK_0
+                                  : (bank == 1) ? BoardConfig::COLOR_BANK_1
+                                                : BoardConfig::COLOR_BANK_2;
+    uint16_t bank565 = BoardConfig::rgbTo565(bankRgb);
 
     BoardConfig::RgbColor collarRgb = PedalState::getKnobCollarColor(snap, knobIdx);
     uint16_t accent565 = BoardConfig::rgbTo565(collarRgb);
     bool isHighlighted = (snap.highlightedKnob == knobIdx && nowMs < snap.highlightUntilMs);
 
     // Card frame
-    _tft.fillRoundRect(cardX, cardY, cardW, cardH, 8, COL_CARD_BG);
+    _tft.fillRoundRect(cardX, cardY, cardW, cardH, 6, COL_CARD_BG);
     if (isHighlighted && used) {
-        _tft.drawRoundRect(cardX, cardY, cardW, cardH, 8, accent565);
-        _tft.drawRoundRect(cardX + 1, cardY + 1, cardW - 2, cardH - 2, 7, accent565);
+        _tft.drawRoundRect(cardX, cardY, cardW, cardH, 6, accent565);
+        _tft.drawRoundRect(cardX + 1, cardY + 1, cardW - 2, cardH - 2, 5, accent565);
     } else {
-        _tft.drawRoundRect(cardX, cardY, cardW, cardH, 8, used ? COL_CARD_BORDER : 0x18E3);
+        _tft.drawRoundRect(cardX, cardY, cardW, cardH, 6, used ? COL_CARD_BORDER : 0x18E3);
     }
 
-    // Knob slot header ("P1" / "P2" / "P3") + Bank Page Dots (● ○ ○)
+    // Top row: Knob slot label ("P1".."P4") on left + colored Bank badge ("B1"/"B2"/"B3") on right
     char pTag[4];
     snprintf(pTag, sizeof(pTag), "P%d", knobIdx + 1);
     _tft.setTextDatum(TL_DATUM);
     _tft.setTextColor(used ? accent565 : COL_TEXT_MUTED, COL_CARD_BG);
-    _tft.drawString(pTag, cardX + 8, cardY + 6, 2);
+    _tft.drawString(pTag, cardX + 5, cardY + 4, 2);
 
-    // Draw 3 page dots in top-right of card (only filled/outlined for valid banks on this knob)
+    // Per-knob Bank color badge (Cyan B1, Amber B2, Magenta B3)
+    const int badgeW = 22;
+    const int badgeH = 13;
+    const int badgeX = cardX + cardW - badgeW - 5;
+    const int badgeY = cardY + 5;
+    if (used) {
+        char bTag[8];
+        unsigned bankNum = (bank < DspEffects::NUM_PARAM_BANKS) ? static_cast<unsigned>(bank + 1) : 1u;
+        snprintf(bTag, sizeof(bTag), "B%u", bankNum);
+        _tft.fillRoundRect(badgeX, badgeY, badgeW, badgeH, 3, bank565);
+        // Dark text on bright Cyan/Amber badges, white on deep Magenta
+        uint16_t bLuma = static_cast<uint16_t>(bankRgb.r) * 3 +
+                         static_cast<uint16_t>(bankRgb.g) * 6 +
+                         static_cast<uint16_t>(bankRgb.b);
+        uint16_t bTxtCol = (bLuma > 1200) ? TFT_BLACK : TFT_WHITE;
+        _tft.setTextDatum(MC_DATUM);
+        _tft.setTextColor(bTxtCol, bank565);
+        _tft.drawString(bTag, badgeX + badgeW / 2, badgeY + badgeH / 2 + 1, 1);
+    } else {
+        _tft.drawRoundRect(badgeX, badgeY, badgeW, badgeH, 3, 0x2945);
+        _tft.setTextDatum(MC_DATUM);
+        _tft.setTextColor(COL_TEXT_MUTED, COL_CARD_BG);
+        _tft.drawString("--", badgeX + badgeW / 2, badgeY + badgeH / 2 + 1, 1);
+    }
+
+    int cx = cardX + cardW / 2;
+
+    // 3 Bank availability page dots centered under top bar (● ○ ·)
     for (int b = 0; b < DspEffects::NUM_PARAM_BANKS; b++) {
         int slotIdx = b * DspEffects::NUM_PARAM_KNOBS + knobIdx;
-        int dotX = cardX + cardW - 34 + b * 11;
-        int dotY = cardY + 13;
+        int dotX = cx - 10 + b * 10;
+        int dotY = cardY + 25;
         if (pedal->isParamUsed(slotIdx)) {
             uint16_t dotCol = (b == 0) ? BoardConfig::rgbTo565(BoardConfig::COLOR_BANK_0)
                             : (b == 1) ? BoardConfig::rgbTo565(BoardConfig::COLOR_BANK_1)
                                        : BoardConfig::rgbTo565(BoardConfig::COLOR_BANK_2);
             if (b == bank) {
-                _tft.fillCircle(dotX, dotY, 4, dotCol);
+                _tft.fillCircle(dotX, dotY, 3, dotCol);
             } else {
-                _tft.drawCircle(dotX, dotY, 3, dotCol);
+                _tft.drawCircle(dotX, dotY, 2, dotCol);
             }
         } else {
             _tft.fillCircle(dotX, dotY, 1, COL_TEXT_MUTED);
         }
     }
 
-    int cx = cardX + cardW / 2;
-    int cy = cardY + 66;
+    int cy = cardY + 67;
 
     if (!used) {
         _tft.setTextDatum(MC_DATUM);
         _tft.setTextColor(COL_TEXT_MUTED, COL_CARD_BG);
         _tft.drawString("---", cx, cy, 4);
-        _tft.drawString("UNUSED", cx, cardY + 122, 2);
+        _tft.drawString("UNUSED", cx, cardY + 116, 1);
         return;
     }
 
@@ -172,61 +205,63 @@ static void drawKnobCard(const PedalState::RuntimeSnapshot& snap, int knobIdx, u
     pedal->formatParamValue(paramIdx, valStr, sizeof(valStr));
 
     if (def.kind == DspEffects::ParamKind::Toggle) {
-        // Bold Toggle Switch Pill inside circular accent ring
+        // Bold Toggle Switch Pill inside circular accent ring (fits 76 px column cleanly)
         bool isOn = (val >= 0.5f);
         uint16_t pillCol = isOn ? accent565 : COL_TRACK_BG;
-        _tft.drawCircle(cx, cy, 32, accent565);
-        _tft.drawCircle(cx, cy, 31, accent565);
-        _tft.fillRoundRect(cx - 26, cy - 13, 52, 26, 6, pillCol);
+        _tft.drawCircle(cx, cy, 28, accent565);
+        _tft.drawCircle(cx, cy, 27, accent565);
+        _tft.fillRoundRect(cx - 30, cy - 11, 60, 22, 5, pillCol);
+        int vFont = (_tft.textWidth(valStr, 2) <= 54) ? 2 : 1;
         _tft.setTextDatum(MC_DATUM);
         _tft.setTextColor(isOn ? TFT_BLACK : COL_TEXT_MAIN, pillCol);
-        _tft.drawString(valStr, cx, cy + 1, 2);
+        _tft.drawString(valStr, cx, cy + 1, vFont);
     } else if (def.kind == DspEffects::ParamKind::Enum3) {
-        // 3-Way Selector Ring + Value Pill
+        // 3-Way Selector Ring + Value Readout
         int sel = (val < 0.25f) ? 0 : ((val < 0.75f) ? 1 : 2);
-        drawThickArc(cx, cy, 34, 27, -135.0f, 135.0f, COL_TRACK_BG);
+        drawThickArc(cx, cy, 29, 23, -135.0f, 135.0f, COL_TRACK_BG);
         float segStart = -135.0f + static_cast<float>(sel) * 90.0f;
-        drawThickArc(cx, cy, 34, 27, segStart, segStart + 82.0f, accent565);
+        drawThickArc(cx, cy, 29, 23, segStart, segStart + 82.0f, accent565);
+        int vFont = (_tft.textWidth(valStr, 2) <= 44) ? 2 : 1;
         _tft.setTextDatum(MC_DATUM);
         _tft.setTextColor(COL_TEXT_MAIN, COL_CARD_BG);
-        _tft.drawString(valStr, cx, cy + 2, 2);
+        _tft.drawString(valStr, cx, cy + 1, vFont);
     } else {
         // Classic 270-degree Rotary Dial Gauge (-135 deg to +135 deg)
-        drawThickArc(cx, cy, 35, 27, -135.0f, 135.0f, COL_TRACK_BG);
+        drawThickArc(cx, cy, 29, 23, -135.0f, 135.0f, COL_TRACK_BG);
         float sweepEnd = -135.0f + val * 270.0f;
         if (val > 0.01f) {
-            drawThickArc(cx, cy, 35, 27, -135.0f, sweepEnd, accent565);
+            drawThickArc(cx, cy, 29, 23, -135.0f, sweepEnd, accent565);
         }
         // Crisp pointer tip
         float rad = (sweepEnd - 90.0f) * 0.0174532925f;
-        int px = cx + static_cast<int>(roundf(cosf(rad) * 21.0f));
-        int py = cy + static_cast<int>(roundf(sinf(rad) * 21.0f));
-        _tft.fillCircle(px, py, 3, COL_TEXT_MAIN);
+        int px = cx + static_cast<int>(roundf(cosf(rad) * 18.0f));
+        int py = cy + static_cast<int>(roundf(sinf(rad) * 18.0f));
+        _tft.fillCircle(px, py, 2, COL_TEXT_MAIN);
 
-        // Numeric value readout centered inside dial
+        // Numeric value readout centered inside dial (auto-selects Font 2 or Font 1 to prevent clipping)
+        int vFont = (_tft.textWidth(valStr, 2) <= 44) ? 2 : 1;
         _tft.setTextDatum(MC_DATUM);
         _tft.setTextColor(COL_TEXT_MAIN, COL_CARD_BG);
-        _tft.drawString(valStr, cx, cy + 2, 2);
+        _tft.drawString(valStr, cx, cy + 1, vFont);
     }
 
-    // Parameter Name (bold high-contrast label at bottom of card)
+    // Parameter Name (high-contrast label below dial; auto-fits 76 px column)
+    int nameFont = (_tft.textWidth(def.name, 2) <= (cardW - 6)) ? 2 : 1;
     _tft.setTextDatum(MC_DATUM);
     _tft.setTextColor(COL_TEXT_MAIN, COL_CARD_BG);
-    _tft.drawString(def.name, cx, cardY + 120, 2);
+    _tft.drawString(def.name, cx, cardY + 115, nameFont);
 
     // Subtle hint of next bank parameter if knob has >1 bank
-    int nextBank = (bank + 1) % DspEffects::NUM_PARAM_BANKS;
     for (int step = 1; step < DspEffects::NUM_PARAM_BANKS; step++) {
         int cand = (bank + step) % DspEffects::NUM_PARAM_BANKS;
         int cIdx = cand * DspEffects::NUM_PARAM_KNOBS + knobIdx;
         if (pedal->isParamUsed(cIdx)) {
-            char nextHint[20];
-            snprintf(nextHint, sizeof(nextHint), "> %s", pedal->paramDef(cIdx).name);
+            char nextHint[16];
+            snprintf(nextHint, sizeof(nextHint), ">%s", pedal->paramDef(cIdx).name);
             _tft.setTextColor(COL_TEXT_MUTED, COL_CARD_BG);
-            _tft.drawString(nextHint, cx, cardY + 139, 1);
+            _tft.drawString(nextHint, cx, cardY + 137, 1);
             break;
         }
-        (void)nextBank;
     }
 }
 
@@ -304,7 +339,7 @@ static void drawBottomStrip(const PedalState::RuntimeSnapshot& snap, uint32_t no
 
     char statBuf[40];
     int cpuPct = static_cast<int>(roundf(getCpuUsage() * 100.0f));
-    snprintf(statBuf, sizeof(statBuf), "DSP %2d%% | PRESS P1-3: BANK", cpuPct);
+    snprintf(statBuf, sizeof(statBuf), "DSP %2d%% | PRESS P1-4: BANK", cpuPct);
     _tft.setTextDatum(TR_DATUM);
     _tft.setTextColor(COL_TEXT_DIM, COL_HEADER_BG);
     _tft.drawString(statBuf, 312, 217, 2);
@@ -530,9 +565,14 @@ bool begin()
     ledcAttachPin(BoardConfig::PIN_LCD_BL, BoardConfig::LCD_BL_LEDC_CH);
     ledcWrite(BoardConfig::LCD_BL_LEDC_CH, 0);
 
-    // Initialize ILI9341 on native HSPI (SCK=14, MOSI=13, CS=15, DC=21, RST=22)
+    // Initialize 2.4" BuyDisplay ER-TFT024-3 (ILI9341, 4-wire SPI II) on native HSPI
+    // Pins: SCK=14, MOSI=13, CS=15, DC=21, RST=22, BL=4
+    // FPC tail exits right (+Z):
+    //   LCD_ROTATION_LANDSCAPE=1 -> MADCTL=0x28 (MV | BGR, standard 320x240 landscape)
+    //   LCD_ROTATION_LANDSCAPE=3 -> MADCTL=0xE8 (MX | MY | MV | BGR, 180-deg flip)
+    // To flip 180 deg, set -DLCD_ROTATION_LANDSCAPE=3 in platformio.ini or board_config.h.
     _tft.init();
-    _tft.setRotation(1); // 320 x 240 Landscape
+    _tft.setRotation(LCD_ROTATION_LANDSCAPE);
     _tft.fillScreen(COL_BG);
 
     drawBootSplash();

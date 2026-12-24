@@ -48,10 +48,10 @@ static void applyHardwareBypass(const RuntimeSnapshot& s)
 
 static void syncUtilityInputPadIfNeeded()
 {
-    // Pedal 10 (Utility) param 6 = Input Headroom Pad (0=0dB, 1=+6dB, 2=+12dB -> optimizeConversion 0..2)
+    // Pedal 10 (Utility) Input Headroom Pad (0=0dB, 1=+6dB, 2=+12dB -> optimizeConversion 0..2)
     DspEffects::PedalModel* p = DspEffects::getPedalById(_snap.activePedalId);
-    if (!p || p->id() != 10) return;
-    float v = p->getParam(6);
+    if (!p || p->id() != DspEffects::UTILITY_PEDAL_ID) return;
+    float v = p->getParam(DspEffects::UTILITY_PARAM_IN_PAD);
     int padIdx = (v < 0.25f) ? 0 : ((v < 0.75f) ? 1 : 2);
     if (padIdx != _lastUtilityPad) {
         _lastUtilityPad = padIdx;
@@ -524,25 +524,27 @@ void setup()
                   codecOk ? "READY" : "NOT_FOUND",
                   isAltEs8388Batch() ? "3378/B238 (Wire1 33/32, BCK=27)" : "2974 (Wire 18/23, BCK=5)");
 
-    // 5. Boot RMT Addressable RGB Bus on GPIO2 (17 GRB LEDs, immediate black reset frame)
+    // 5. Boot RMT Addressable RGB Bus on GPIO2 (21 GRB LEDs, immediate black reset frame)
     bool rgbOk = HwRgb::begin();
     Serial.printf("[RGB]  RMT GPIO%d (%d LEDs) = %s\n",
-                  BoardConfig::PIN_RGB_DATA, BoardConfig::RGB_LED_COUNT, rgbOk ? "OK" : "ERR");
+                  BoardConfig::PIN_RGB_DATA, BoardConfig::NUM_RGB_LEDS, rgbOk ? "OK" : "ERR");
 
-    // 6. Boot 2.4" HSPI ILI9341 Landscape UI + GPIO4 PWM Backlight
+    // 6. Boot 2.4" BuyDisplay ER-TFT024-3 HSPI ILI9341 Landscape UI + GPIO4 PWM Backlight
     HwDisplay::begin();
-    Serial.println(F("[LCD]  HSPI ILI9341 320x240 + GPIO4 PWM Backlight READY"));
+    Serial.printf("[LCD]  ER-TFT024-3 HSPI ILI9341 320x240 (rot=%d) + GPIO4 PWM Backlight READY\n",
+                  LCD_ROTATION_LANDSCAPE);
 
     // 7. Restore last saved preset & per-pedal parameters from NVS, start 2s debounced saver
     StorageNvs::loadAll();
     StorageNvs::begin();
 
-    // 8. Boot Interrupt-Driven TCA9555/MCP23017 Encoder Driver (0x20 + GPIO34) & GPIO19 Footswitch
+    // 8. Boot Interrupt-Driven TCA9555PWR 5-Encoder Driver (0x20 + GPIO34) & GPIO19 Footswitch
     bool expOk = HwEncoders::begin();
-    Serial.printf("[CTRL] Expander 0x%02X=%s | EXP_INT=GPIO%d | FOOTSW=GPIO%d\n",
+    Serial.printf("[CTRL] Expander 0x%02X=%s (%d enc) | EXP_INT=GPIO%d | FOOTSW=GPIO%d\n",
                   BoardConfig::I2C_ADDR_EXPANDER,
-                  expOk ? (HwEncoders::getDetectedChip() == HwEncoders::ExpanderChip::TCA9555 ? "TCA9555" : "MCP23017")
+                  expOk ? (HwEncoders::getDetectedChip() == HwEncoders::ExpanderChip::TCA9555 ? "TCA9555PWR" : "MCP23017")
                         : "NOT_FOUND",
+                  BoardConfig::NUM_ENCODERS,
                   BoardConfig::PIN_EXP_INT,
                   BoardConfig::PIN_FOOTSWITCH);
 

@@ -1,7 +1,7 @@
 ERC report (2026-12-24, KiCad 7.0.11 Native Netlist + Full ERC Matrix + Footprint Pad Audit)
 Schematic: FAB/PCB/ui/scentless-apprentice-ui.kicad_sch
 Netlist:   FAB/PCB/ui/scentless-apprentice-ui.net
-Components: 61 | Nets: 39 | Wires: 205 | NoConnects: 1
+Components: 82 | Nets: 60 | Wires: 350 | NoConnects: 7
 
 ***** Sheet /
 

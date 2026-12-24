@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "/home/antigravity/theesfeld/scentless-apprentice/FAB/PCB/main/scentless-apprentice-main.kicad_sch")
-    (date "Thu 24 Dec 2026 01:47:07 AM UTC")
+    (date "Thu 24 Dec 2026 06:38:15 AM UTC")
     (tool "Eeschema 7.0.11+dfsg-1build4")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
@@ -854,7 +854,7 @@
       (sheetpath (names "/") (tstamps "/"))
       (tstamps "56d7f540-1488-59d5-a469-6cdaa2961268"))
     (comp (ref "J4")
-      (value "WAVESHARE_18366_LCD")
+      (value "LCD_SPI_UI_J2")
       (footprint "Connector_JST:JST_PH_S8B-PH-SM4-TB_1x08-1MP_P2.00mm_Horizontal")
       (fields
         (field (name "Function") "J_LCD")
