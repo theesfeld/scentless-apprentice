@@ -1,0 +1,43 @@
+{
+  "slug": "boss-ds1",
+  "name": "Boss DS-1 Distortion",
+  "brand": "Boss",
+  "year": 1978,
+  "category": 1,
+  "engine": "boss_ds1",
+  "trails": false,
+  "led": [
+    255,
+    115,
+    15
+  ],
+  "circuit_tag": "Hard Si + Tilt Mid Scoop",
+  "defaults": [
+    0.7,
+    0.42,
+    0.65,
+    0.0,
+    0.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "DIST",
+    "TONE",
+    "LEVEL",
+    "MOD",
+    "LOW END",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

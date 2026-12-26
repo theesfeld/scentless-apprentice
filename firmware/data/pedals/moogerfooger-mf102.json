@@ -1,0 +1,1 @@
+{"slug":"moogerfooger-mf102","name":"Moogerfooger MF-102 Ring Mod","brand":"Moog","year":1998,"category":10,"engine":"ring_mod_crush","trails":false,"led":[255,70,210],"circuit_tag":"Carrier Ring Mod + LFO","defaults":[0.48,0.58,1.0,1.0,0.82,0.25,0.36,0.34,0.0,0.0,0.0,0.0],"param_labels":["FREQ","MIX","BITS","SRATE","FILTER","RESO","LFO RATE","LFO AMT","","","",""]}

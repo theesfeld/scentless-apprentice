@@ -19,4 +19,11 @@ ExpanderChip getDetectedChip();
 uint16_t     getLastPortState();
 bool         isFootswitchPressed();
 
+// Reset quadrature/debounce state (used at boot and in SIM_HOST test fixtures)
+void resetState(uint16_t initialPort = 0xFFFF);
+
+// Shared Gray-code quadrature + velocity accel + debounce + double-tap/long-press processor
+// Used identically by ESP32 I2C control task AND SIM_HOST hardware-in-the-loop tests!
+void feedPortState(uint16_t port, bool footswLow, uint32_t nowMs);
+
 } // namespace HwEncoders

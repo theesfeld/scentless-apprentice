@@ -1,0 +1,43 @@
+{
+  "slug": "strymon-timeline",
+  "name": "Strymon TimeLine",
+  "brand": "Strymon",
+  "year": 2011,
+  "category": 8,
+  "engine": "digital_delay",
+  "trails": true,
+  "led": [
+    155,
+    95,
+    255
+  ],
+  "circuit_tag": "Dual Stereo Studio Delay",
+  "defaults": [
+    0.5,
+    0.54,
+    0.46,
+    1.0,
+    0.22,
+    0.36,
+    0.72,
+    0.333,
+    0.22,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "TIME",
+    "REPEATS",
+    "MIX",
+    "DUAL",
+    "DUCK",
+    "MOD",
+    "FILTER",
+    "SUBDIV",
+    "GRIT/LO",
+    "",
+    "",
+    ""
+  ]
+}

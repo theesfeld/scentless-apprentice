@@ -1,0 +1,43 @@
+{
+  "slug": "fender-brownface-trem",
+  "name": "Fender Brownface Harmonic Tremolo",
+  "brand": "Fender",
+  "year": 1961,
+  "category": 7,
+  "engine": "tremolo",
+  "trails": false,
+  "led": [
+    195,
+    130,
+    75
+  ],
+  "circuit_tag": "Dual-Band Split-Phase 6G",
+  "defaults": [
+    0.44,
+    0.72,
+    1.0,
+    0.35,
+    0.5,
+    0.66,
+    0.65,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "SPEED",
+    "INTENS",
+    "HARMONIC",
+    "SHAPE",
+    "SYM",
+    "LEVEL",
+    "STEREO",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

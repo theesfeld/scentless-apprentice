@@ -1,0 +1,1 @@
+{"slug":"boss-dm2","name":"Boss DM-2 Delay","brand":"Boss","year":1981,"category":8,"engine":"bbd_delay","trails":true,"led":[220,50,85],"circuit_tag":"MN3005 330ms Warm BBD","defaults":[0.34,0.48,0.42,0.12,0.3,0.38,0.42,0.0,0.0,0.0,0.0,0.0],"param_labels":["REP RATE","INTENS","ECHO","MOD DPTH","MOD RATE","TONE","BBD GRIT","SUBDIV","","","",""]}

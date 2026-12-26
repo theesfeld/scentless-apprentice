@@ -1,0 +1,43 @@
+{
+  "slug": "tc-ditto-plus",
+  "name": "TC Electronic Ditto+ Looper",
+  "brand": "TC Electronic",
+  "year": 2020,
+  "category": 11,
+  "engine": "stereo_looper",
+  "trails": false,
+  "led": [
+    210,
+    225,
+    240
+  ],
+  "circuit_tag": "24-Bit Stereo + Rev/Half",
+  "defaults": [
+    0.8,
+    1.0,
+    0.0,
+    0.0,
+    0.95,
+    0.85,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "LOOP LVL",
+    "DRY LVL",
+    "REVERSE",
+    "1/2 SPD",
+    "OVERDUB",
+    "TONE",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

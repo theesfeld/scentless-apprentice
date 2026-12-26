@@ -1,0 +1,43 @@
+{
+  "slug": "walrus-julia",
+  "name": "Walrus Audio Julia",
+  "brand": "Walrus Audio",
+  "year": 2016,
+  "category": 7,
+  "engine": "bbd_chorus",
+  "trails": false,
+  "led": [
+    75,
+    145,
+    255
+  ],
+  "circuit_tag": "BBD Lag + Dry-Chorus-Vib",
+  "defaults": [
+    0.42,
+    0.64,
+    0.68,
+    0.62,
+    0.0,
+    0.58,
+    1.0,
+    0.88,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "RATE",
+    "DEPTH",
+    "LAG",
+    "D-C-V",
+    "VOICE",
+    "TONE",
+    "WAVE",
+    "STEREO",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

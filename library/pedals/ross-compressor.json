@@ -1,0 +1,43 @@
+{
+  "slug": "ross-compressor",
+  "name": "Ross Compressor",
+  "brand": "Ross",
+  "year": 1978,
+  "category": 5,
+  "engine": "ota_compressor",
+  "trails": false,
+  "led": [
+    175,
+    185,
+    195
+  ],
+  "circuit_tag": "Low-Noise CA3080 OTA",
+  "defaults": [
+    0.58,
+    0.65,
+    1.0,
+    0.34,
+    0.52,
+    0.0,
+    0.52,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "SUSTAIN",
+    "LEVEL",
+    "BLEND",
+    "ATTACK",
+    "TONE",
+    "CLIP",
+    "RELEASE",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

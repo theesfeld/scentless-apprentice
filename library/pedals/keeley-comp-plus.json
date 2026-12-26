@@ -1,0 +1,43 @@
+{
+  "slug": "keeley-comp-plus",
+  "name": "Keeley Compressor Plus",
+  "brand": "Keeley",
+  "year": 2017,
+  "category": 5,
+  "engine": "ota_compressor",
+  "trails": false,
+  "led": [
+    45,
+    215,
+    255
+  ],
+  "circuit_tag": "Ross OTA + Parallel Blend",
+  "defaults": [
+    0.55,
+    0.64,
+    0.72,
+    0.38,
+    0.56,
+    0.0,
+    0.48,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "SUSTAIN",
+    "LEVEL",
+    "BLEND",
+    "SINGLE/HB",
+    "TONE",
+    "CLIP",
+    "RELEASE",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

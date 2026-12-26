@@ -1,0 +1,43 @@
+{
+  "slug": "boss-rv6-room",
+  "name": "Boss RV-6 Room",
+  "brand": "Boss",
+  "year": 2015,
+  "category": 9,
+  "engine": "hall_reverb",
+  "trails": true,
+  "led": [
+    95,
+    220,
+    230
+  ],
+  "circuit_tag": "Tight Studio Ambient Room",
+  "defaults": [
+    0.36,
+    0.38,
+    0.38,
+    0.52,
+    0.12,
+    0.16,
+    0.48,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "TIME",
+    "E.LEVEL",
+    "SIZE",
+    "TONE",
+    "PRE-DLY",
+    "MOD",
+    "BASS",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "ehx-bass-big-muff",
+  "name": "EHX Bass Big Muff Pi",
+  "brand": "EHX",
+  "year": 2008,
+  "category": 2,
+  "engine": "woolly_bass_fuzz",
+  "trails": false,
+  "led": [
+    45,
+    195,
+    85
+  ],
+  "circuit_tag": "Russian Bass Fuzz + Dry",
+  "defaults": [
+    0.72,
+    0.18,
+    0.5,
+    0.64,
+    0.42,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "SUSTAIN",
+    "PINCH",
+    "TONE",
+    "VOLUME",
+    "DRY BLND",
+    "BASS BST",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

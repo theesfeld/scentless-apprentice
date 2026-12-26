@@ -1,0 +1,1 @@
+{"slug":"boss-ns2","name":"Boss NS-2 Noise Suppressor","brand":"Boss","year":1987,"category":5,"engine":"noise_gate","trails":false,"led":[240,245,255],"circuit_tag":"Smooth Reduction / Mute","defaults":[0.38,0.42,0.25,0.82,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["THRESH","DECAY","HOLD","REDUCT","HYST","RED/MUTE","","","","","",""]}

@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scentless Apprentice V3 — USB-C Pedal Library Manager</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --bg-elev: #12161f;
+    --bg-card: #171c27;
+    --bg-card-hover: #1d2433;
+    --border: #252e40;
+    --border-hi: #34415b;
+    --text: #eef2fa;
+    --text-dim: #9aa7bd;
+    --text-muted: #68758d;
+    --cyan: #00e5ff;
+    --amber: #ffb000;
+    --magenta: #ff28c8;
+    --emerald: #28eb6e;
+    --danger: #ff4757;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at 20% -10%, #172133 0%, var(--bg) 52%);
+    color: var(--text);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input {
+    font-family: inherit;
+  }
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(11, 13, 18, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-led {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #394457;
+    box-shadow: 0 0 0 2px #1c2434;
+    transition: all 0.25s ease;
+  }
+  .brand-led.connected {
+    background: var(--emerald);
+    box-shadow: 0 0 12px var(--emerald), 0 0 0 2px rgba(40, 235, 110, 0.25);
+  }
+  .brand-led.demo {
+    background: var(--amber);
+    box-shadow: 0 0 12px var(--amber), 0 0 0 2px rgba(255, 176, 0, 0.25);
+  }
+  .brand-title {
+    display: flex;
+    flex-direction: column;
+  }
+  .brand-title h1 {
+    margin: 0;
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 800;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.04em;
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  .status-pill.connected {
+    border-color: rgba(40, 235, 110, 0.45);
+    color: #93f9b8;
+    background: rgba(40, 235, 110, 0.08);
+  }
+  .status-pill.demo {
+    border-color: rgba(255, 176, 0, 0.45);
+    color: #ffd780;
+    background: rgba(255, 176, 0, 0.08);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-hi);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) {
+    background: #222b3d;
+    border-color: #4b5d80;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #00b8d4, #00e5ff);
+    color: #051117;
+    border-color: #3df0ff;
+    font-weight: 700;
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.22);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #16cef0, #59f1ff);
+    border-color: #82f5ff;
+  }
+  .btn-amber {
+    background: rgba(255, 176, 0, 0.14);
+    border-color: rgba(255, 176, 0, 0.5);
+    color: #ffd475;
+  }
+  .btn-amber:hover:not(:disabled) {
+    background: rgba(255, 176, 0, 0.24);
+  }
+  .btn-danger {
+    background: rgba(255, 71, 87, 0.12);
+    border-color: rgba(255, 71, 87, 0.45);
+    color: #ff8c96;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: rgba(255, 71, 87, 0.24);
+    color: #fff;
+  }
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 11.5px;
+    border-radius: 6px;
+  }
+  .btn-emerald {
+    background: rgba(40, 235, 110, 0.14);
+    border-color: rgba(40, 235, 110, 0.45);
+    color: #8bf7b1;
+  }
+  .btn-emerald:hover:not(:disabled) {
+    background: rgba(40, 235, 110, 0.22);
+  }
+
+  /* Storage Telemetry Strip */
+  .telemetry-strip {
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .gauge-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    flex: 1 1 520px;
+  }
+  .gauge {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 220px;
+    flex: 1 1 240px;
+  }
+  .gauge-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    color: var(--text-dim);
+  }
+  .gauge-head strong {
+    color: var(--text);
+  }
+  .bar-track {
+    height: 8px;
+    background: #0a0d14;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    transition: width 0.25s ease;
+  }
+  .bar-fill.fs {
+    background: linear-gradient(90deg, #3782ff, var(--cyan));
+  }
+  .bar-fill.warn {
+    background: linear-gradient(90deg, var(--amber), var(--danger));
+  }
+  .standalone-note {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    max-width: 420px;
+    line-height: 1.35;
+  }
+
+  /* Browser Support Banner */
+  .banner {
+    margin: 12px 20px 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .banner.show { display: flex; }
+  .banner.warn {
+    background: rgba(255, 176, 0, 0.11);
+    border: 1px solid rgba(255, 176, 0, 0.35);
+    color: #ffe09e;
+  }
+
+  /* Progress Bar for Batch Operations */
+  .batch-progress {
+    display: none;
+    margin: 12px 20px 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(0, 229, 255, 0.08);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .batch-progress.show { display: flex; }
+  .batch-progress-text {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #aef4ff;
+  }
+  .batch-bar {
+    flex: 1;
+    max-width: 340px;
+    height: 8px;
+    background: #091018;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .batch-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--cyan);
+    transition: width 0.12s linear;
+  }
+
+  /* Main Two-Panel Workspace */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+    gap: 16px;
+    padding: 16px 20px 20px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+  .panel {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .panel-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.015);
+  }
+  .panel-header h2 {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .count-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #232c3d;
+    color: var(--cyan);
+    border: 1px solid var(--border-hi);
+  }
+
+  /* Search & Filter Controls */
+  .controls-box {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1 1 240px;
+    background: #0c1018;
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 8px 12px;
+    font-size: 13px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.16);
+  }
+  .cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: #141925;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .cat-pill:hover {
+    border-color: var(--border-hi);
+    color: var(--text);
+  }
+  .cat-pill.active {
+    background: #212a3d;
+    color: #fff;
+    border-color: var(--pill-color, var(--cyan));
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.12);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .batch-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2px;
+  }
+  .batch-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Library Card Grid */
+  .library-grid {
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 10px;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  .pedal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    position: relative;
+  }
+  .pedal-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-hi);
+  }
+  .pedal-card.installed {
+    border-color: rgba(40, 235, 110, 0.35);
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pedal-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+  }
+  .pedal-led {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .pedal-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text);
+  }
+  .pedal-meta {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+  .badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .cat-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+  .circuit-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #0f131c;
+    border: 1px solid #273145;
+    color: #b7c5dc;
+  }
+  .trails-badge {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: rgba(155, 75, 255, 0.16);
+    border: 1px solid rgba(155, 75, 255, 0.4);
+    color: #d6b6ff;
+  }
+  .card-footer {
+    margin-top: auto;
+    padding-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .inspect-link {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 3px 4px;
+  }
+  .inspect-link:hover {
+    color: var(--cyan);
+    text-decoration: underline;
+  }
+
+  /* Right Panel: Installed on Pedal */
+  .installed-actions {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dropzone {
+    margin: 10px 14px 4px;
+    padding: 9px 12px;
+    border: 1px dashed var(--border-hi);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    background: rgba(0, 229, 255, 0.02);
+    transition: all 0.15s ease;
+  }
+  .dropzone.dragover {
+    border-color: var(--cyan);
+    background: rgba(0, 229, 255, 0.1);
+    color: var(--text);
+  }
+  .installed-list {
+    padding: 10px 14px 14px;
+    max-height: 62vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cat-group {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #131823;
+  }
+  .cat-group-head {
+    padding: 7px 10px;
+    background: #181f2d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    user-select: none;
+  }
+  .cat-group-head-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .installed-row {
+    padding: 7px 10px;
+    border-top: 1px solid rgba(37, 46, 64, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .installed-row:hover {
+    background: rgba(255, 255, 255, 0.025);
+  }
+  .installed-row-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .slot-num {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+    min-width: 26px;
+  }
+  .installed-row-text {
+    min-width: 0;
+  }
+  .installed-row-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .installed-row-sub {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row-btns {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .empty-state {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  /* Activity Console Drawer */
+  .log-panel {
+    margin: 0 20px 20px;
+    background: #0d1017;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .log-head {
+    padding: 8px 14px;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    color: var(--text-dim);
+  }
+  .log-body {
+    padding: 8px 14px;
+    max-height: 130px;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.45;
+    color: #9bb0cf;
+  }
+  .log-line.ok { color: #7ef2a6; }
+  .log-line.err { color: #ff8c96; }
+  .log-line.info { color: #8adfff; }
+
+  /* Recipe Inspection Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 11, 0.78);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 620px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-hi);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  }
+  .modal-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .modal-head h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+  .modal-body {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+  .bank-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .knob-cell {
+    background: #10141e;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px;
+    text-align: center;
+  }
+  .knob-cell-bank {
+    font-size: 9.5px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .knob-cell-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .knob-cell-val {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-dim);
+    margin-top: 3px;
+  }
+  .modal-foot {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div id="brandLed" class="brand-led"></div>
+    <div class="brand-title">
+      <h1>Scentless Apprentice V3</h1>
+      <div class="brand-sub">USB-C Pedal Model Library Uploader &amp; Memory Manager</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span id="statusPill" class="status-pill">DISCONNECTED</span>
+    <button id="btnConnect" class="btn btn-primary" type="button">Connect Pedal (USB-C)</button>
+    <button id="btnDemo" class="btn btn-amber" type="button">Offline Demo Mode</button>
+    <button id="btnRefresh" class="btn" type="button" disabled>Refresh</button>
+  </div>
+</header>
+
+<section class="telemetry-strip">
+  <div class="gauge-group">
+    <div class="gauge">
+      <div class="gauge-head">
+        <span>ON-PEDAL MODELS</span>
+        <strong id="modelsStat">0 / 160 models</strong>
+      </div>
+      <div class="bar-track"><div id="modelsBar" class="bar-fill"></div></div>
+    </div>
+    <div class="gauge">
+      <div class="gauge-head">
+        <span>LITTLEFS STORAGE</span>
+        <strong id="fsStat">0.0 KB / 1,536 KB</strong>
+      </div>
+      <div class="bar-track"><div id="fsBar" class="bar-fill fs"></div></div>
+    </div>
+  </div>
+  <div class="standalone-note">
+    All playing, MAIN library browsing, P1–P4 shaping &amp; settings run 100% standalone on the pedal.
+    USB-C is strictly for uploading &amp; removing pedal models in on-board LittleFS memory.
+  </div>
+</section>
+
+<div id="webSerialWarn" class="banner warn">
+  <span>Web Serial API requires Chrome, Edge, or Opera over HTTPS or local file. You can use <strong>Offline Demo Mode</strong> right now or <code>python3 tools/sa_cli.py</code>.</span>
+  <button id="btnDismissWarn" class="btn btn-sm" type="button">Dismiss</button>
+</div>
+
+<div id="batchProgress" class="batch-progress">
+  <span id="batchText" class="batch-progress-text">Uploading...</span>
+  <div class="batch-bar"><div id="batchBarFill" class="batch-bar-fill"></div></div>
+  <button id="btnCancelBatch" class="btn btn-sm btn-danger" type="button">Cancel</button>
+</div>
+
+<main class="workspace">
+  <!-- LEFT PANEL: COMPLETE ICONIC PEDAL LIBRARY -->
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Iconic Pedal Library <span id="libCountBadge" class="count-badge">0</span></h2>
+      <div class="batch-buttons">
+        <button id="btnUploadStarter" class="btn btn-sm btn-emerald" type="button" disabled>Upload Starter Pack (24)</button>
+        <button id="btnUploadCategory" class="btn btn-sm" type="button" disabled>Upload Filtered</button>
+        <button id="btnUploadAll" class="btn btn-sm" type="button" disabled>Upload All</button>
+      </div>
+    </div>
+    <div class="controls-box">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search 137 iconic pedals by name, brand, year, engine, or circuit (e.g. TS808, RAT, Big Muff, Plexi, Space Echo)..." />
+        <button id="btnClearSearch" class="btn btn-sm" type="button">Clear</button>
+      </div>
+      <div id="catPills" class="cat-pills"></div>
+    </div>
+    <div id="libraryGrid" class="library-grid"></div>
+  </section>
+
+  <!-- RIGHT PANEL: INSTALLED ON SCENTLESS APPRENTICE MEMORY -->
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Installed on Pedal <span id="instCountBadge" class="count-badge">0 / 160</span></h2>
+      <div class="batch-buttons">
+        <button id="btnImportJson" class="btn btn-sm" type="button" disabled>Import .json</button>
+        <input id="fileImportInput" type="file" accept=".json,application/json" style="display:none" />
+        <button id="btnFactoryReset" class="btn btn-sm btn-danger" type="button" disabled>Factory Reset</button>
+      </div>
+    </div>
+    <div class="installed-actions">
+      <input id="installedSearch" class="search-input" type="search" placeholder="Filter installed models..." style="padding:6px 10px;font-size:12px;" />
+    </div>
+    <div id="dropzone" class="dropzone">
+      Drop a custom <code>.json</code> pedal recipe file here to upload it straight to Scentless Apprentice
+    </div>
+    <div id="installedList" class="installed-list"></div>
+  </section>
+</main>
+
+<section class="log-panel">
+  <div class="log-head">
+    <span>USB-C SERIAL TRANSFER LOG (115200 BAUD JSON)</span>
+    <button id="btnClearLog" class="btn btn-sm" type="button" style="padding:2px 8px;font-size:10.5px;">Clear Log</button>
+  </div>
+  <div id="logBody" class="log-body"></div>
+</section>
+
+<!-- RECIPE INSPECTION MODAL (READ-ONLY CIRCUIT & FACTORY KNOB CALIBRATION) -->
+<div id="recipeModal" class="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle">Pedal Name</h3>
+        <div id="modalSubtitle" class="brand-sub"></div>
+      </div>
+      <button id="btnCloseModal" class="btn btn-sm" type="button">Close</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+    <div class="modal-foot">
+      <button id="btnModalDownload" class="btn btn-sm" type="button">Download .json</button>
+      <button id="btnModalAction" class="btn btn-sm btn-primary" type="button">Upload to Pedal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const EMBEDDED_CATALOG = {"name":"Scentless Apprentice V3 Iconic Pedal Catalog","version":"3.0.0","total_pedals":137,"total_compact_bytes":48725,"categories":[{"id":0,"name":"Overdrive","short":"OD","color":[40,235,85]},{"id":1,"name":"Distortion","short":"DIST","color":[255,115,20]},{"id":2,"name":"Fuzz","short":"FUZZ","color":[255,35,95]},{"id":3,"name":"Boost & Preamp","short":"BOOST","color":[255,210,30]},{"id":4,"name":"Amp & Cab Sim","short":"AMP","color":[255,65,35]},{"id":5,"name":"Dynamics & EQ","short":"DYN","color":[45,220,255]},{"id":6,"name":"Filter & Wah","short":"WAH","color":[195,255,35]},{"id":7,"name":"Modulation","short":"MOD","color":[55,130,255]},{"id":8,"name":"Delay & Echo","short":"DELAY","color":[155,75,255]},{"id":9,"name":"Reverb","short":"VERB","color":[30,240,195]},{"id":10,"name":"Pitch & Synth","short":"PITCH","color":[255,50,225]},{"id":11,"name":"Utility","short":"UTIL","color":[220,235,255]}],"engines":["tube_screamer","klon_centaur","bluesbreaker","timmy_od","ocd_mosfet","blues_driver","nobels_odr","zen_dumble","treble_booster","ep3_preamp","clean_boost","tube_overdrive","proco_rat","boss_ds1","metal_zone","hm2_chainsaw","marshall_dist","modern_metal","big_muff","fuzz_face","tone_bender","octave_fuzz","fuzz_factory","woolly_bass_fuzz","fender_amp","vox_amp","marshall_amp","high_gain_amp","sansamp_bass","ota_compressor","optical_comp","fet_limiter","noise_gate","graphic_para_eq","inductor_wah","envelope_filter","bbd_chorus","dimension_chorus","analog_flanger","ota_phaser","uni_vibe","rotary_speaker","tremolo","pitch_vibrato","bbd_delay","tape_echo","digital_delay","reverse_delay","spring_reverb","plate_reverb","hall_reverb","shimmer_reverb","octave_pitch","ring_mod_crush","chromatic_tuner","stereo_looper"],"starter_pack_slugs":["ibanez-ts808","klon-centaur","proco-rat2","boss-mt2","ehx-big-muff-rams-head","fuzz-face-germanium","dallas-rangemaster","xotic-ep-booster","fender-65-twin","marshall-jcm800-2203","mxr-dyna-comp","boss-ge7","dunlop-crybaby-gcb95","mutron-iii","boss-ce2","mxr-phase90-script","ehx-deluxe-memory-man","roland-re201","fender-6g15-spring","strymon-bigsky-cloud","ehx-pog2","moogerfooger-mf102","tc-polytune-3","boss-rc1"],"pedals":[{"slug":"ibanez-ts808","name":"Ibanez TS808 Tube Screamer","brand":"Ibanez","year":1979,"category":0,"engine":"tube_screamer","trails":false,"led":[25,225,75],"circuit_tag":"ADAA Sym Si + 720Hz Mid","defaults":[0.52,0.5,0.66,0.0,0.62,0.16,0.55,0.0,0.0,0.0,0.0,0.0],"param_labels":["OVERDRIVE","TONE","LEVEL","CLIP","MID HUMP","CLEAN","BASS CUT","VOLTAGE","","","",""]},{"slug":"ibanez-ts9","name":"Ibanez TS9 Tube Screamer","brand":"Ibanez","year":1982,"category":0,"engine":"tube_screamer","trails":false,"led":[40,240,85],"circuit_tag":"Sym Si + Bright Out Buf","defaults":[0.56,0.58,0.68,0.0,0.66,0.12,0.62,0.0,0.0,0.0,0.0,0.0],"param_labels":["DRIVE","TONE","LEVEL","CLIP","MID HUMP","CLEAN","BASS CUT","VOLTAGE","","","",""]},{"slug":"boss-sd1","name":"Boss SD-1 Super OverDrive","brand":"Boss","year":1981,"category":0,"engine":"tube_screamer","trails":false,"led":[255,215,20],"circuit_tag":"Asym 3-Diode Si Clip","defaults":[0.58,0.52,0.65,0.5,0.56,0.1,0.5,0.0,0.0,0.0,0.0,0.0],"param_labels":["DRIVE","TONE","LEVEL","ASYM CLIP","MID HUMP","CLEAN","BASS CUT","VOLTAGE","","","",""]},{"slug":"maxon-od808","name":"Maxon OD808 Overdrive","brand":"Maxon","year":1979,"category":0,"engine":"tube_screamer","trails":false,"led":[30,210,95],"circuit_tag":"JRC4558 Sym Si Classic","defaults":[0.48,0.52,0.68,0.0,0.58,0.2,0.52,0.0,0.0,0.0,0.0,0.0],"param_labels":["OVERDRIVE","TONE","BALANCE","CLIP","MID HUMP","CLEAN","BASS CUT","VOLTAGE","","","",""]},{"slug":"eqd-plumes","name":"EarthQuaker Devices Plumes","brand":"EarthQuaker","year":2019,"category":0,"engine":"tube_screamer","trails":false,"led":[85,245,55],"circuit_tag":"Sym LED + 18V JFET Input","defaults":[0.54,0.55,0.64,1.0,0.48,0.15,0.36,1.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","TONE","LEVEL","MODE","MID HUMP","CLEAN","LOW END","HEADROOM","","","",""]},{"slug":"klon-centaur","name":"Klon Centaur (Gold)","brand":"Klon","year":1994,"category":0,"engine":"klon_centaur","trails":false,"led":[255,195,35],"circuit_tag":"1N34A Ge + 18V Clean Mix","defaults":[0.46,0.54,0.66,0.0,0.5,0.56,1.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","TREBLE","OUTPUT","DIODE","BASS","CLEAN MIX","CHARGEPMP","","","","",""]},{"slug":"ehx-soul-food","name":"Electro-Harmonix Soul Food","brand":"EHX","year":2013,"category":0,"engine":"klon_centaur","trails":false,"led":[230,225,190],"circuit_tag":"Si Hard Clip + Clean Bld","defaults":[0.52,0.58,0.66,0.5,0.46,0.48,1.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DRIVE","TREBLE","VOL","DIODE","BASS","CLEAN MIX","CHARGEPMP","","","","",""]},{"slug":"wampler-tumnus","name":"Wampler Tumnus","brand":"Wampler","year":2015,"category":0,"engine":"klon_centaur","trails":false,"led":[240,175,45],"circuit_tag":"Warm Ge Klone + Low-Mid","defaults":[0.5,0.52,0.66,0.0,0.64,0.52,1.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","TREBLE","LEVEL","DIODE","LOWS","CLEAN MIX","CHARGEPMP","","","","",""]},{"slug":"marshall-bluesbreaker","name":"Marshall Bluesbreaker MkI","brand":"Marshall","year":1991,"category":0,"engine":"bluesbreaker","trails":false,"led":[55,130,235],"circuit_tag":"Soft Dual-Pair Si Series","defaults":[0.54,0.52,0.72,0.0,0.0,0.48,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","TONE","VOLUME","MODE","BRIGHT","PRESENCE","HI-GAIN","","","","",""]},{"slug":"analogman-kot","name":"AnalogMan King of Tone","brand":"AnalogMan","year":2003,"category":0,"engine":"bluesbreaker","trails":false,"led":[195,45,185],"circuit_tag":"MA856/1S1588 Hi-Gain BB","defaults":[0.62,0.55,0.68,0.0,0.0,0.58,1.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DRIVE","TONE","VOLUME","MODE","BRIGHT","PRESENCE","RED SIDE","","","","",""]},{"slug":"jhs-morning-glory","name":"JHS Morning Glory","brand":"JHS Pedals","year":2009,"category":0,"engine":"bluesbreaker","trails":false,"led":[255,220,95],"circuit_tag":"Transparent BB + Bright","defaults":[0.48,0.56,0.68,0.0,1.0,0.54,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DRIVE","TONE","VOLUME","MODE","HI CUT","PRESENCE","GAIN SW","","","","",""]},{"slug":"cochrane-timmy","name":"Paul Cochrane Timmy","brand":"Paul Cochrane","year":2004,"category":0,"engine":"timmy_od","trails":false,"led":[65,165,255],"circuit_tag":"Cut-Only Pre-Bass/Post-T","defaults":[0.48,0.5,0.52,0.66,0.0,0.35,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","BASS","TREBLE","VOLUME","CLIP SW","SAT","","","","","",""]},{"slug":"vemuram-jan-ray","name":"Vemuram Jan Ray","brand":"Vemuram","year":2012,"category":0,"engine":"timmy_od","trails":false,"led":[210,145,65],"circuit_tag":"Blackface Asym + Sat Trim","defaults":[0.46,0.56,0.54,0.68,0.5,0.6,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","BASS","TREBLE","LEVEL","CLIP","SAT TRIM","","","","","",""]},{"slug":"fulltone-ocd-v14","name":"Fulltone OCD v1.4","brand":"Fulltone","year":2008,"category":0,"engine":"ocd_mosfet","trails":false,"led":[235,240,255],"circuit_tag":"2N7000 MOSFET + Ge HP/LP","defaults":[0.58,0.52,0.62,1.0,1.0,0.72,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DRIVE","TONE","VOLUME","HP / LP","9V / 18V","MOSFET","","","","","",""]},{"slug":"boss-bd2","name":"Boss BD-2 Blues Driver","brand":"Boss","year":1995,"category":0,"engine":"blues_driver","trails":false,"led":[35,105,255],"circuit_tag":"Cascaded Discrete JFET","defaults":[0.54,0.5,0.64,0.0,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","TONE","LEVEL","PHAT MOD","BIAS","","","","","","",""]},{"slug":"nobels-odr1","name":"Nobels ODR-1 Natural Overdrive","brand":"Nobels","year":1993,"category":0,"engine":"nobels_odr","trails":false,"led":[20,185,85],"circuit_tag":"Nashville Spectrum Tilt","defaults":[0.5,0.54,0.66,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DRIVE","SPECTRUM","LEVEL","BASS CUT","CLIP","","","","","","",""]},{"slug":"hermida-zendrive","name":"Hermida Zendrive","brand":"Hermida Audio","year":2004,"category":0,"engine":"zen_dumble","trails":false,"led":[225,200,145],"circuit_tag":"MOSFET+Ge Dumble Voice","defaults":[0.56,0.58,0.54,0.66,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","VOICE","TONE","VOLUME","JAZZ/RCK","DEEP","","","","","",""]},{"slug":"butler-tube-driver","name":"BK Butler Tube Driver","brand":"BK Butler","year":1985,"category":0,"engine":"tube_overdrive","trails":false,"led":[255,130,35],"circuit_tag":"Starved 12AX7 Triode OD","defaults":[0.58,0.54,0.52,0.64,0.52,0.45,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["TUBE DRV","LOW","HIGH","OUTPUT","BIAS","SAG","","","","","",""]},{"slug":"dallas-rangemaster","name":"Dallas Rangemaster Treble Booster","brand":"Dallas Musical","year":1966,"category":3,"engine":"treble_booster","trails":false,"led":[255,190,30],"circuit_tag":"OC44 Germanium Class-A","defaults":[0.72,0.0,0.6,0.0,0.52,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["BOOST","RANGE","TONE","OC44/SI","BIAS","","","","","","",""]},{"slug":"xotic-ep-booster","name":"Xotic EP Booster","brand":"Xotic","year":2009,"category":3,"engine":"ep3_preamp","trails":false,"led":[255,225,70],"circuit_tag":"EP-3 Discrete JFET +18V","defaults":[0.46,0.58,0.54,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["BOOST","BASS DIP","BRIGHT","VOICING","9V / 18V","","","","","","",""]},{"slug":"maestro-ep3-preamp","name":"Maestro Echoplex EP-3 Preamp","brand":"Maestro","year":1969,"category":3,"engine":"ep3_preamp","trails":false,"led":[230,175,60],"circuit_tag":"TIS58 JFET Tape Preamp","defaults":[0.52,0.54,0.52,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["PREAMP","LOWS","HIGHS","VOICING","HEADROOM","","","","","","",""]},{"slug":"mxr-micro-amp","name":"MXR Micro Amp","brand":"MXR","year":1978,"category":3,"engine":"clean_boost","trails":false,"led":[245,245,235],"circuit_tag":"Op-Amp +26dB Clean Boost","defaults":[0.55,0.5,0.52,0.0,0.66,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","BASS","TREBLE","VOICE","LEVEL","","","","","","",""]},{"slug":"tc-spark-booster","name":"TC Electronic Spark Booster","brand":"TC Electronic","year":2012,"category":3,"engine":"clean_boost","trails":false,"led":[255,230,95],"circuit_tag":"Active 2-Band Fat Boost","defaults":[0.48,0.56,0.54,0.5,0.68,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","BASS","TREBLE","FAT/MID","LEVEL","","","","","","",""]},{"slug":"keeley-katana","name":"Keeley Katana Clean Boost","brand":"Keeley","year":2005,"category":3,"engine":"clean_boost","trails":false,"led":[190,235,255],"circuit_tag":"Dual JFET Charge-Pump","defaults":[0.62,0.52,0.55,1.0,0.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["BOOST","BASS","TREBLE","PULL SW","OUTPUT","","","","","","",""]},{"slug":"benson-preamp","name":"Benson Preamp","brand":"Benson Amps","year":2018,"category":3,"engine":"tube_overdrive","trails":false,"led":[245,185,90],"circuit_tag":"Chimera FET-as-Tube Pre","defaults":[0.44,0.56,0.58,0.66,0.48,0.35,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DRIVE","BASS","TREBLE","VOLUME","BIAS","SAG","","","","","",""]},{"slug":"boss-fa1-fet","name":"Boss FA-1 FET Amplifier","brand":"Boss","year":1984,"category":3,"engine":"ep3_preamp","trails":false,"led":[165,225,195],"circuit_tag":"Edge-Style JFET Pre+EQ","defaults":[0.58,0.52,0.64,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","BASS","TREBLE","LOW CUT","VOLTAGE","","","","","","",""]},{"slug":"proco-rat2","name":"ProCo RAT 2","brand":"ProCo","year":1988,"category":1,"engine":"proco_rat","trails":false,"led":[235,45,45],"circuit_tag":"LM308 Slew + 1N914 Si","defaults":[0.64,0.45,0.62,0.0,0.68,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DIST","FILTER","VOLUME","DIODES","LM308 SLW","RUETZ","","","","","",""]},{"slug":"proco-turbo-rat","name":"ProCo Turbo RAT","brand":"ProCo","year":1989,"category":1,"engine":"proco_rat","trails":false,"led":[255,30,30],"circuit_tag":"LM308 Slew + Red LED Clip","defaults":[0.68,0.42,0.68,0.5,0.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DIST","FILTER","VOLUME","LED CLIP","LM308 SLW","RUETZ","","","","","",""]},{"slug":"proco-dirty-rat","name":"ProCo You Dirty RAT","brand":"ProCo","year":2004,"category":1,"engine":"proco_rat","trails":false,"led":[195,125,55],"circuit_tag":"LM308 Slew + Ge Clip Fuzz","defaults":[0.72,0.48,0.64,1.0,0.74,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DIST","FILTER","VOLUME","GE CLIP","LM308 SLW","RUETZ","","","","","",""]},{"slug":"proco-whiteface-rat","name":"ProCo Whiteface RAT","brand":"ProCo","year":1984,"category":1,"engine":"proco_rat","trails":false,"led":[235,235,240],"circuit_tag":"Vintage 1984 LM308N Si","defaults":[0.62,0.46,0.64,0.0,0.84,0.14,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DIST","FILTER","VOLUME","DIODES","LM308N","RUETZ","","","","","",""]},{"slug":"boss-ds1","name":"Boss DS-1 Distortion","brand":"Boss","year":1978,"category":1,"engine":"boss_ds1","trails":false,"led":[255,115,15],"circuit_tag":"Hard Si + Tilt Mid Scoop","defaults":[0.7,0.42,0.65,0.0,0.45,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DIST","TONE","LEVEL","MOD","LOW END","","","","","","",""]},{"slug":"boss-ds1-keeley","name":"Boss DS-1 (Keeley Ultra)","brand":"Boss / Keeley","year":2002,"category":1,"engine":"boss_ds1","trails":false,"led":[255,145,25],"circuit_tag":"Asym LED Ultra + Fat Low","defaults":[0.74,0.48,0.7,1.0,0.68,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DIST","TONE","LEVEL","ULTRA SW","LOW END","","","","","","",""]},{"slug":"boss-mt2","name":"Boss MT-2 Metal Zone","brand":"Boss","year":1991,"category":1,"engine":"metal_zone","trails":false,"led":[255,80,15],"circuit_tag":"3-Band Active Gyrator EQ","defaults":[0.76,0.62,0.58,0.6,0.4,0.46,0.0,0.28,0.0,0.0,0.0,0.0],"param_labels":["DIST","LOW","HIGH","LEVEL","MIDDLE","MID FREQ","CUSTOM","GATE","","","",""]},{"slug":"boss-hm2","name":"Boss HM-2 Heavy Metal","brand":"Boss","year":1983,"category":1,"engine":"hm2_chainsaw","trails":false,"led":[255,95,10],"circuit_tag":"Dual-Gyrator Chainsaw EQ","defaults":[0.9,0.95,0.95,0.62,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DIST","COLOR L","COLOR H","LEVEL","CHAINSAW","BLEND","","","","","",""]},{"slug":"marshall-guvnor","name":"Marshall Guv'nor MkI","brand":"Marshall","year":1988,"category":1,"engine":"marshall_dist","trails":false,"led":[220,165,45],"circuit_tag":"Red LED Clip + JCM TMB","defaults":[0.64,0.58,0.56,0.54,0.64,0.5,0.42,0.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","BASS","MIDDLE","TREBLE","LEVEL","PRESENCE","TIGHT","CLIP","","","",""]},{"slug":"mi-audio-crunch-box","name":"MI Audio Crunch Box","brand":"MI Audio","year":2006,"category":1,"engine":"marshall_dist","trails":false,"led":[230,35,35],"circuit_tag":"Hot-Rodded JCM800 Si Dist","defaults":[0.74,0.52,0.58,0.58,0.64,0.6,0.56,0.5,0.0,0.0,0.0,0.0],"param_labels":["GAIN","BASS","MID","TONE","VOLUME","PRESENCE","TIGHT","CLIP","","","",""]},{"slug":"friedman-be-od","name":"Friedman BE-OD","brand":"Friedman","year":2016,"category":1,"engine":"marshall_dist","trails":false,"led":[245,175,40],"circuit_tag":"BE-100 Cascaded + Tight","defaults":[0.8,0.6,0.52,0.6,0.62,0.62,0.68,1.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","BASS","MID","TREBLE","VOL","PRES","TIGHT","VOICE","","","",""]},{"slug":"revv-g3","name":"Revv G3 Distortion","brand":"Revv Amps","year":2018,"category":1,"engine":"modern_metal","trails":false,"led":[165,55,255],"circuit_tag":"Purple Ch Hi-Gain + Gate","defaults":[0.78,0.56,0.54,0.6,0.62,0.72,0.42,0.5,0.0,0.0,0.0,0.0],"param_labels":["GAIN","BASS","MIDDLE","TREBLE","VOLUME","TIGHT","GATE","AGGR","","","",""]},{"slug":"horizon-precision-drive","name":"Horizon Devices Precision Drive","brand":"Horizon Devices","year":2017,"category":1,"engine":"modern_metal","trails":false,"led":[40,210,255],"circuit_tag":"Djent Tight HPF + Gate","defaults":[0.52,0.46,0.62,0.64,0.68,0.86,0.58,1.0,0.0,0.0,0.0,0.0],"param_labels":["DRIVE","BASS","MID","BRIGHT","VOLUME","ATTACK","GATE","MODE","","","",""]},{"slug":"mxr-distortion-plus","name":"MXR Distortion+","brand":"MXR","year":1973,"category":1,"engine":"proco_rat","trails":false,"led":[255,200,25],"circuit_tag":"LM741 + 1N270 Ge Hard Clip","defaults":[0.68,0.3,0.66,1.0,0.45,0.28,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DIST","TONE","OUTPUT","1N270 GE","SLEW","LOWS","","","","","",""]},{"slug":"ehx-big-muff-triangle","name":"EHX Big Muff Pi (Triangle)","brand":"EHX","year":1969,"category":2,"engine":"big_muff","trails":false,"led":[230,45,55],"circuit_tag":"4-Stage 1969 Triangle Pi","defaults":[0.72,0.52,0.62,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["SUSTAIN","TONE","VOLUME","ERA","WICKER","GATE","","","","","",""]},{"slug":"ehx-big-muff-rams-head","name":"EHX Big Muff Pi (Ram's Head)","brand":"EHX","year":1973,"category":2,"engine":"big_muff","trails":false,"led":[185,55,115],"circuit_tag":"1973 Violet Ram's Head","defaults":[0.76,0.54,0.64,0.333,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["SUSTAIN","TONE","VOLUME","ERA","WICKER","GATE","","","","","",""]},{"slug":"ehx-big-muff-russian","name":"EHX Big Muff Pi (Green Russian)","brand":"Sovtek / EHX","year":1994,"category":2,"engine":"big_muff","trails":false,"led":[65,185,75],"circuit_tag":"Sovtek Tall-Font Low-Mid","defaults":[0.74,0.46,0.64,0.667,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["SUSTAIN","TONE","VOLUME","ERA","WICKER","GATE","","","","","",""]},{"slug":"ehx-big-muff-opamp","name":"EHX Big Muff Pi (Op-Amp)","brand":"EHX","year":1978,"category":2,"engine":"big_muff","trails":false,"led":[255,105,25],"circuit_tag":"1978 IC Op-Amp Wall Fuzz","defaults":[0.82,0.56,0.62,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["SUSTAIN","TONE","VOLUME","ERA","TONE BYP","GATE","","","","","",""]},{"slug":"ehx-big-muff-civil-war","name":"EHX Big Muff Pi (Civil War)","brand":"Sovtek / EHX","year":1991,"category":2,"engine":"big_muff","trails":false,"led":[80,125,220],"circuit_tag":"1991 Sovtek Mid-Rich Pi","defaults":[0.7,0.5,0.65,0.667,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["SUSTAIN","TONE","VOLUME","ERA","FLAT MID","GATE","","","","","",""]},{"slug":"fuzz-face-germanium","name":"Arbiter Fuzz Face (Germanium)","brand":"Dallas Arbiter","year":1966,"category":2,"engine":"fuzz_face","trails":false,"led":[230,35,55],"circuit_tag":"NKT275 Ge + Vol Cleanup","defaults":[0.82,0.66,0.5,0.0,0.72,0.48,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["FUZZ","VOLUME","BIAS","NKT275/SI","CLEANUP","TONE","","","","","",""]},{"slug":"fuzz-face-silicon","name":"Dallas Arbiter Fuzz Face (Silicon)","brand":"Dallas Arbiter","year":1969,"category":2,"engine":"fuzz_face","trails":false,"led":[45,155,255],"circuit_tag":"BC108C Silicon High-Gain","defaults":[0.86,0.64,0.54,1.0,0.58,0.58,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["FUZZ","VOLUME","BIAS","GE/BC108","CLEANUP","TONE","","","","","",""]},{"slug":"tone-bender-mk2","name":"Sola Sound Tone Bender MkII","brand":"Sola Sound","year":1966,"category":2,"engine":"tone_bender","trails":false,"led":[180,185,200],"circuit_tag":"3x OC81D Ge Cascaded","defaults":[0.78,0.65,0.54,0.0,0.52,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["ATTACK","LEVEL","TONE","MKII/III","BIAS","","","","","","",""]},{"slug":"tone-bender-mk3","name":"Sola Sound Tone Bender MkIII","brand":"Sola Sound","year":1968,"category":2,"engine":"tone_bender","trails":false,"led":[210,155,55],"circuit_tag":"3-Transistor Ge + Tone","defaults":[0.74,0.65,0.52,1.0,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["FUZZ","LEVEL","TREB/BASS","MKII/III","BIAS","","","","","","",""]},{"slug":"tycobrahe-octavia","name":"Tycobrahe Octavia","brand":"Tycobrahe","year":1972,"category":2,"engine":"octave_fuzz","trails":false,"led":[255,65,145],"circuit_tag":"Full-Wave Rectifier Oct+","defaults":[0.72,0.76,0.56,0.65,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["BOOST","OCTAVE","TONE","LEVEL","VOICE","SCOOP","","","","","",""]},{"slug":"univox-superfuzz","name":"Univox SuperFuzz","brand":"Univox","year":1968,"category":2,"engine":"octave_fuzz","trails":false,"led":[255,95,35],"circuit_tag":"Shin-Ei FY-6 Oct + Scoop","defaults":[0.84,0.8,0.52,0.64,0.5,1.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["EXPANDER","OCTAVE","TONE","BALANCE","VOICE","TONE SW","","","","","",""]},{"slug":"foxx-tone-machine","name":"Foxx Tone Machine","brand":"Foxx","year":1971,"category":2,"engine":"octave_fuzz","trails":false,"led":[220,45,165],"circuit_tag":"Flocked Octave-Up Fuzz","defaults":[0.8,0.72,0.6,0.64,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["SUSTAIN","OCTAVE","FUZZ MELL","VOLUME","VOICE","SCOOP","","","","","",""]},{"slug":"zvex-fuzz-factory","name":"Z.Vex Fuzz Factory","brand":"Z.Vex","year":1995,"category":2,"engine":"fuzz_factory","trails":false,"led":[255,45,130],"circuit_tag":"5-Knob Self-Osc Ge Velcro","defaults":[0.72,0.35,0.4,0.78,0.58,0.5,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DRIVE","GATE","COMP","STAB","VOLUME","SUB SW","","","","","",""]},{"slug":"zvex-woolly-mammoth","name":"Z.Vex Woolly Mammoth","brand":"Z.Vex","year":1999,"category":2,"engine":"woolly_bass_fuzz","trails":false,"led":[80,215,95],"circuit_tag":"Sub-Heavy Gated Bass Fuzz","defaults":[0.74,0.42,0.54,0.62,0.12,1.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["WOOL","PINCH","EQ","OUTPUT","DRY MIX","SUB BST","","","","","",""]},{"slug":"ehx-bass-big-muff","name":"EHX Bass Big Muff Pi","brand":"EHX","year":2008,"category":2,"engine":"woolly_bass_fuzz","trails":false,"led":[45,195,85],"circuit_tag":"Russian Bass Fuzz + Dry","defaults":[0.72,0.18,0.5,0.64,0.42,1.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["SUSTAIN","PINCH","TONE","VOLUME","DRY BLND","BASS BST","","","","","",""]},{"slug":"fender-65-twin","name":"Fender '65 Twin Reverb","brand":"Fender","year":1965,"category":4,"engine":"fender_amp","trails":false,"led":[190,220,255],"circuit_tag":"AB763 Blackface + 2x12 IR","defaults":[0.32,0.54,0.48,0.62,0.68,1.0,0.25,0.667,0.0,0.54,0.0,0.0],"param_labels":["GAIN","BASS","MIDDLE","TREBLE","VOLUME","BRIGHT","SAG","CAB IR","MODEL","PRESENCE","",""]},{"slug":"fender-59-bassman","name":"Fender '59 Bassman","brand":"Fender","year":1959,"category":4,"engine":"fender_amp","trails":false,"led":[235,185,95],"circuit_tag":"5F6-A Tweed + 4x10/12 IR","defaults":[0.54,0.58,0.56,0.58,0.66,0.0,0.56,1.0,0.5,0.58,0.0,0.0],"param_labels":["VOLUME","BASS","MIDDLE","TREBLE","MASTER","BRIGHT","SAG","CAB IR","MODEL","PRESENCE","",""]},{"slug":"fender-65-deluxe","name":"Fender '65 Deluxe Reverb","brand":"Fender","year":1965,"category":4,"engine":"fender_amp","trails":false,"led":[155,200,255],"circuit_tag":"AB763 6V6 Sag + 1x12 IR","defaults":[0.46,0.52,0.5,0.58,0.66,1.0,0.62,0.333,1.0,0.5,0.0,0.0],"param_labels":["VOLUME","BASS","MID","TREBLE","MASTER","BRIGHT","6V6 SAG","CAB IR","MODEL","PRESENCE","",""]},{"slug":"vox-ac30-top-boost","name":"Vox AC30 Top Boost","brand":"Vox","year":1964,"category":4,"engine":"vox_amp","trails":false,"led":[235,115,45],"circuit_tag":"EL84 Class-A + 2x12 Blue","defaults":[0.52,0.5,0.62,0.38,0.66,1.0,0.5,0.333,0.68,0.0,0.0,0.0],"param_labels":["TOP BST","BASS","TREBLE","TONE CUT","VOLUME","CHANNEL","SAG","CAB IR","CHIME","","",""]},{"slug":"marshall-1959-plexi","name":"Marshall 1959 Super Lead Plexi","brand":"Marshall","year":1968,"category":4,"engine":"marshall_amp","trails":false,"led":[255,180,40],"circuit_tag":"EL34 Plexi + 4x12 Grnbk","defaults":[0.62,0.52,0.64,0.6,0.66,0.58,0.0,0.333,0.55,1.0,0.0,0.0],"param_labels":["LOUDNESS","BASS","MIDDLE","TREBLE","MASTER","PRESENCE","VOICING","CAB IR","SAG","BRIGHT","",""]},{"slug":"marshall-jcm800-2203","name":"Marshall JCM800 2203","brand":"Marshall","year":1981,"category":4,"engine":"marshall_amp","trails":false,"led":[255,140,30],"circuit_tag":"Cascaded 12AX7 + 4x12 IR","defaults":[0.72,0.54,0.62,0.58,0.64,0.6,0.5,0.333,0.42,0.0,0.0,0.0],"param_labels":["PRE-AMP","BASS","MIDDLE","TREBLE","MASTER","PRESENCE","VOICING","CAB IR","SAG","BRIGHT","",""]},{"slug":"mesa-dual-rectifier","name":"Mesa/Boogie Dual Rectifier","brand":"Mesa/Boogie","year":1992,"category":4,"engine":"high_gain_amp","trails":false,"led":[255,45,35],"circuit_tag":"5U4G Recto Red + 4x12 V30","defaults":[0.78,0.6,0.48,0.62,0.6,0.6,0.0,0.333,0.48,0.35,0.0,0.0],"param_labels":["GAIN","BASS","MID","TREBLE","MASTER","PRESENCE","AMP","CAB IR","TIGHT","GATE","",""]},{"slug":"peavey-5150","name":"Peavey 5150","brand":"Peavey","year":1992,"category":4,"engine":"high_gain_amp","trails":false,"led":[245,65,35],"circuit_tag":"5-Stage 6L6 Lead + V30 IR","defaults":[0.8,0.56,0.54,0.6,0.6,0.64,0.5,0.333,0.68,0.4,0.0,0.0],"param_labels":["PRE GAIN","LOW","MID","HIGH","POST","PRESENCE","AMP","CAB IR","TIGHT","GATE","",""]},{"slug":"soldano-slo-100","name":"Soldano SLO-100","brand":"Soldano","year":1987,"category":4,"engine":"high_gain_amp","trails":false,"led":[225,85,45],"circuit_tag":"Cold-Clipper 12AX7 + V30","defaults":[0.76,0.54,0.6,0.58,0.62,0.58,1.0,0.333,0.58,0.32,0.0,0.0],"param_labels":["OVERDRIVE","BASS","MIDDLE","TREBLE","MASTER","PRESENCE","AMP","CAB IR","TIGHT","GATE","",""]},{"slug":"tech21-sansamp-bass","name":"Tech 21 SansAmp Bass Driver DI","brand":"Tech 21","year":1994,"category":4,"engine":"sansamp_bass","trails":false,"led":[255,200,35],"circuit_tag":"SVT Tube Emul + 8x10 IR","defaults":[0.54,0.62,0.6,0.58,0.66,0.52,0.58,0.333,1.0,0.5,0.0,0.0],"param_labels":["DRIVE","BLEND","BASS","TREBLE","LEVEL","MID","PRESENCE","CAB IR","MODE","MID FRQ","",""]},{"slug":"darkglass-b7k","name":"Darkglass Microtubes B7K","brand":"Darkglass","year":2011,"category":4,"engine":"sansamp_bass","trails":false,"led":[160,175,195],"circuit_tag":"Modern CMOS Bass + 8x10","defaults":[0.68,0.56,0.58,0.62,0.66,0.54,0.66,0.333,0.5,0.5,0.0,0.0],"param_labels":["DRIVE","BLEND","BASS","TREBLE","LEVEL","LO MIDS","GRUNT","CAB IR","MODE","MID FRQ","",""]},{"slug":"mxr-dyna-comp","name":"MXR Dyna Comp","brand":"MXR","year":1974,"category":5,"engine":"ota_compressor","trails":false,"led":[235,40,45],"circuit_tag":"CA3080 Feedback OTA Comp","defaults":[0.62,0.64,1.0,0.28,0.5,1.0,0.45,0.0,0.0,0.0,0.0,0.0],"param_labels":["SENSITIV","OUTPUT","BLEND","ATTACK","TONE","WARMTH","RELEASE","","","","",""]},{"slug":"ross-compressor","name":"Ross Compressor","brand":"Ross","year":1978,"category":5,"engine":"ota_compressor","trails":false,"led":[175,185,195],"circuit_tag":"Low-Noise CA3080 OTA","defaults":[0.58,0.65,1.0,0.34,0.52,0.0,0.52,0.0,0.0,0.0,0.0,0.0],"param_labels":["SUSTAIN","LEVEL","BLEND","ATTACK","TONE","CLIP","RELEASE","","","","",""]},{"slug":"keeley-comp-plus","name":"Keeley Compressor Plus","brand":"Keeley","year":2017,"category":5,"engine":"ota_compressor","trails":false,"led":[45,215,255],"circuit_tag":"Ross OTA + Parallel Blend","defaults":[0.55,0.64,0.72,0.38,0.56,0.0,0.48,0.0,0.0,0.0,0.0,0.0],"param_labels":["SUSTAIN","LEVEL","BLEND","SINGLE/HB","TONE","CLIP","RELEASE","","","","",""]},{"slug":"teletronix-la2a","name":"Teletronix LA-2A Optical","brand":"Teletronix","year":1965,"category":5,"engine":"optical_comp","trails":false,"led":[185,215,235],"circuit_tag":"T4B Vactrol Opto Leveler","defaults":[0.56,0.62,0.5,1.0,0.0,0.42,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["PEAK RED","GAIN","EQ TILT","BLEND","CMP/LIM","SPEED","","","","","",""]},{"slug":"diamond-cpr1","name":"Diamond CPR-1 Compressor","brand":"Diamond","year":2005,"category":5,"engine":"optical_comp","trails":false,"led":[255,210,35],"circuit_tag":"VTL5C1 Opto + Tilt EQ","defaults":[0.5,0.64,0.56,0.85,0.0,0.55,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["COMP","VOLUME","EQ TILT","BLEND","MODE","SPEED","","","","","",""]},{"slug":"urei-1176","name":"Urei 1176 Limiting Amplifier","brand":"Urei","year":1967,"category":5,"engine":"fet_limiter","trails":false,"led":[60,165,255],"circuit_tag":"Ultra-Fast FET 4/8/12/20","defaults":[0.58,0.62,0.25,0.35,0.333,1.0,0.22,0.0,0.0,0.0,0.0,0.0],"param_labels":["INPUT","OUTPUT","ATTACK","RELEASE","RATIO","BLEND","SC HPF","","","","",""]},{"slug":"origin-cali76","name":"Origin Effects Cali76","brand":"Origin Effects","year":2012,"category":5,"engine":"fet_limiter","trails":false,"led":[195,210,225],"circuit_tag":"1176 FET + Dry Parallel","defaults":[0.55,0.64,0.3,0.4,0.0,0.7,0.3,0.0,0.0,0.0,0.0,0.0],"param_labels":["IN","OUT","ATTACK","RELEASE","RATIO","DRY BLD","HPF","","","","",""]},{"slug":"isp-decimator-ii","name":"ISP Decimator II","brand":"ISP Tech","year":2013,"category":5,"engine":"noise_gate","trails":false,"led":[170,225,255],"circuit_tag":"Adaptive Hysteresis Gate","defaults":[0.36,0.3,0.2,0.9,0.45,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["THRESH","DECAY","HOLD","RANGE","HYST","MODE","","","","","",""]},{"slug":"boss-ns2","name":"Boss NS-2 Noise Suppressor","brand":"Boss","year":1987,"category":5,"engine":"noise_gate","trails":false,"led":[240,245,255],"circuit_tag":"Smooth Reduction / Mute","defaults":[0.38,0.42,0.25,0.82,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["THRESH","DECAY","HOLD","REDUCT","HYST","RED/MUTE","","","","","",""]},{"slug":"boss-ge7","name":"Boss GE-7 Equalizer","brand":"Boss","year":1981,"category":5,"engine":"graphic_para_eq","trails":false,"led":[230,235,245],"circuit_tag":"7-Band Active Graphic EQ","defaults":[0.52,0.48,0.56,0.54,0.5,0.54,0.5,0.55,0.5,0.5,0.4,0.0],"param_labels":["100Hz","400Hz","800Hz","3.2kHz","200Hz","1.6kHz","6.4kHz","LEVEL","PARA FRQ","PARA GN","PARA Q",""]},{"slug":"mxr-10band-eq","name":"MXR 10-Band EQ","brand":"MXR","year":1979,"category":5,"engine":"graphic_para_eq","trails":false,"led":[40,195,255],"circuit_tag":"Studio 18V Graphic+Para","defaults":[0.56,0.46,0.54,0.56,0.52,0.52,0.54,0.58,0.45,0.58,0.52,0.0],"param_labels":["100Hz","400Hz","800Hz","3.2kHz","200Hz","1.6kHz","6.4kHz","GAIN","MID FRQ","MID GAIN","MID Q",""]},{"slug":"dunlop-crybaby-gcb95","name":"Dunlop CryBaby GCB95","brand":"Dunlop","year":1982,"category":6,"engine":"inductor_wah","trails":false,"led":[210,255,45],"circuit_tag":"500mH Fasel ZDF SVF Wah","defaults":[0.5,0.62,0.0,0.0,0.35,0.7,1.0,0.64,0.0,0.0,0.0,0.0],"param_labels":["PEDAL","Q PEAK","MODE","VOICING","RATE","DEPTH","MIX","LEVEL","","","",""]},{"slug":"vox-v847-wah","name":"Vox V847 Wah","brand":"Vox","year":1967,"category":6,"engine":"inductor_wah","trails":false,"led":[225,235,215],"circuit_tag":"Vocal Sweet-Mid Inductor","defaults":[0.52,0.54,0.0,0.5,0.35,0.68,1.0,0.64,0.0,0.0,0.0,0.0],"param_labels":["PEDAL","Q PEAK","MODE","VOICING","RATE","DEPTH","MIX","LEVEL","","","",""]},{"slug":"fulltone-clyde-deluxe","name":"Fulltone Clyde Deluxe Wah","brand":"Fulltone","year":1999,"category":6,"engine":"inductor_wah","trails":false,"led":[245,245,220],"circuit_tag":"60s Vocal Halo Inductor","defaults":[0.48,0.68,0.0,1.0,0.35,0.75,1.0,0.68,0.0,0.0,0.0,0.0],"param_labels":["PEDAL","RESON","MODE","JIMI/SHFT","RATE","DEPTH","MIX","LEVEL","","","",""]},{"slug":"dunlop-auto-q-wah","name":"Dunlop Auto-Q Wah","brand":"Dunlop","year":1996,"category":6,"engine":"inductor_wah","trails":false,"led":[165,255,40],"circuit_tag":"LFO/Env Swept Fasel Wah","defaults":[0.45,0.66,0.5,0.0,0.42,0.78,1.0,0.64,0.0,0.0,0.0,0.0],"param_labels":["RANGE","Q PEAK","AUTO/ENV","VOICING","RATE","DEPTH","MIX","LEVEL","","","",""]},{"slug":"mutron-iii","name":"Mu-Tron III Envelope Filter","brand":"Musitronics","year":1972,"category":6,"engine":"envelope_filter","trails":false,"led":[215,255,55],"circuit_tag":"Opto SVF Funk Env Filter","defaults":[0.62,0.72,0.5,0.0,0.0,0.36,1.0,0.66,0.0,0.0,0.0,0.0],"param_labels":["GAIN","PEAK","MODE","UP/DOWN","RANGE","DECAY","BLEND","LEVEL","","","",""]},{"slug":"ehx-qtron-plus","name":"EHX Q-Tron Plus","brand":"EHX","year":1998,"category":6,"engine":"envelope_filter","trails":false,"led":[180,245,70],"circuit_tag":"Beigel Multi-Mode Q-SVF","defaults":[0.64,0.74,0.0,0.0,1.0,0.4,0.9,0.66,0.0,0.0,0.0,0.0],"param_labels":["GAIN","PEAK","LP/BP/HP","SWEEP","RANGE","DECAY","BLEND","BOOST","","","",""]},{"slug":"boss-aw3","name":"Boss AW-3 Dynamic Wah","brand":"Boss","year":2000,"category":6,"engine":"envelope_filter","trails":false,"led":[165,235,85],"circuit_tag":"Dynamic Formant Env Wah","defaults":[0.6,0.66,0.5,0.0,1.0,0.32,0.95,0.64,0.0,0.0,0.0,0.0],"param_labels":["SENS","MANUAL","MODE","UP/DOWN","RANGE","DECAY","MIX","LEVEL","","","",""]},{"slug":"dod-fx25b","name":"DOD FX25B Envelope Filter","brand":"DOD","year":1998,"category":6,"engine":"envelope_filter","trails":false,"led":[110,235,65],"circuit_tag":"Punchy Bass-Ready LP Env","defaults":[0.66,0.68,0.0,0.0,0.0,0.3,0.8,0.68,0.0,0.0,0.0,0.0],"param_labels":["SENS","RANGE","FILTER","DRIVE","BASS/HI","DECAY","BLEND","LEVEL","","","",""]},{"slug":"boss-ce1","name":"Boss CE-1 Chorus Ensemble","brand":"Boss","year":1976,"category":7,"engine":"bbd_chorus","trails":false,"led":[145,175,210],"circuit_tag":"MN3002 BBD + Preamp Warmth","defaults":[0.34,0.62,0.56,0.55,0.5,0.48,1.0,0.85,0.0,0.0,0.0,0.0],"param_labels":["INTENS","DEPTH","LAG","MIX","CE-1","TONE","WAVE","STEREO","","","",""]},{"slug":"boss-ce2","name":"Boss CE-2 Chorus","brand":"Boss","year":1979,"category":7,"engine":"bbd_chorus","trails":false,"led":[55,165,255],"circuit_tag":"MN3007 Lush Analog BBD","defaults":[0.38,0.58,0.48,0.5,0.0,0.55,0.0,0.8,0.0,0.0,0.0,0.0],"param_labels":["RATE","DEPTH","LAG","MIX","CE-2","TONE","WAVE","STEREO","","","",""]},{"slug":"ehx-small-clone","name":"EHX Small Clone","brand":"EHX","year":1979,"category":7,"engine":"bbd_chorus","trails":false,"led":[45,210,245],"circuit_tag":"MN3007 Deep Kurt Swirl","defaults":[0.36,0.78,0.62,0.54,1.0,0.52,0.0,0.72,0.0,0.0,0.0,0.0],"param_labels":["RATE","DEPTH SW","LAG","MIX","CLONE","TONE","WAVE","STEREO","","","",""]},{"slug":"walrus-julia","name":"Walrus Audio Julia","brand":"Walrus Audio","year":2016,"category":7,"engine":"bbd_chorus","trails":false,"led":[75,145,255],"circuit_tag":"BBD Lag + Dry-Chorus-Vib","defaults":[0.42,0.64,0.68,0.62,0.0,0.58,1.0,0.88,0.0,0.0,0.0,0.0],"param_labels":["RATE","DEPTH","LAG","D-C-V","VOICE","TONE","WAVE","STEREO","","","",""]},{"slug":"boss-dc2","name":"Boss DC-2 Dimension C","brand":"Boss","year":1985,"category":7,"engine":"dimension_chorus","trails":false,"led":[175,85,255],"circuit_tag":"4-Button Static Stereo BBD","defaults":[0.667,0.62,0.9,0.55,0.58,0.42,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["MODE I-IV","DEPTH","WIDTH","MIX","TONE","RATE","","","","","",""]},{"slug":"ehx-electric-mistress","name":"EHX Electric Mistress","brand":"EHX","year":1976,"category":7,"engine":"analog_flanger","trails":false,"led":[55,225,155],"circuit_tag":"SAD1024 Filter-Matrix Flg","defaults":[0.32,0.64,0.48,0.58,0.0,0.52,0.0,0.78,0.0,0.0,0.0,0.0],"param_labels":["RATE","RANGE","MANUAL","COLOR","MISTRESS","MIX","MATRIX","WIDTH","","","",""]},{"slug":"boss-bf2","name":"Boss BF-2 Flanger","brand":"Boss","year":1980,"category":7,"engine":"analog_flanger","trails":false,"led":[195,55,215],"circuit_tag":"MN3207 Jet-Sweep Flanger","defaults":[0.38,0.68,0.45,0.64,0.5,0.54,0.0,0.75,0.0,0.0,0.0,0.0],"param_labels":["RATE","DEPTH","MANUAL","RES","BF-2","MIX","MATRIX","WIDTH","","","",""]},{"slug":"mxr-m117r-flanger","name":"MXR M117R Flanger","brand":"MXR","year":1976,"category":7,"engine":"analog_flanger","trails":false,"led":[160,175,195],"circuit_tag":"18V Wide-Range Jet BBD","defaults":[0.28,0.72,0.38,0.68,0.5,0.56,0.0,0.82,0.0,0.0,0.0,0.0],"param_labels":["SPEED","WIDTH","MANUAL","REGEN","MODE","MIX","MATRIX","STEREO","","","",""]},{"slug":"strymon-deco-tzf","name":"Strymon Deco TZF Flanger","brand":"Strymon","year":2014,"category":7,"engine":"analog_flanger","trails":false,"led":[185,210,235],"circuit_tag":"Dual-Deck Through-Zero","defaults":[0.26,0.66,0.5,0.35,1.0,0.52,0.0,0.9,0.0,0.0,0.0,0.0],"param_labels":["SPEED","DEPTH","LAG TIME","REGEN","TZF","BLEND","MATRIX","WIDE","","","",""]},{"slug":"mxr-phase90-script","name":"MXR Phase 90 (Script)","brand":"MXR","year":1974,"category":7,"engine":"ota_phaser","trails":false,"led":[255,125,25],"circuit_tag":"4-Stage Warm JFET Script","defaults":[0.38,0.68,0.2,0.0,0.5,0.52,0.0,0.65,0.0,0.0,0.0,0.0],"param_labels":["SPEED","DEPTH","FEEDBACK","STAGES","CENTER","MIX","SCRIPT","STEREO","","","",""]},{"slug":"mxr-phase90-block","name":"MXR Phase 90 (Block)","brand":"MXR","year":1977,"category":7,"engine":"ota_phaser","trails":false,"led":[255,100,15],"circuit_tag":"4-Stage Chewy Block R28","defaults":[0.42,0.74,0.48,0.0,0.54,0.55,1.0,0.65,0.0,0.0,0.0,0.0],"param_labels":["SPEED","DEPTH","R28 FB","STAGES","CENTER","MIX","BLOCK","STEREO","","","",""]},{"slug":"ehx-small-stone","name":"EHX Small Stone","brand":"EHX","year":1974,"category":7,"engine":"ota_phaser","trails":false,"led":[235,75,55],"circuit_tag":"4-Stage OTA + Color Sw","defaults":[0.34,0.76,0.68,0.0,0.46,0.56,1.0,0.72,0.0,0.0,0.0,0.0],"param_labels":["RATE","DEPTH","COLOR","STAGES","CENTER","MIX","VOICING","STEREO","","","",""]},{"slug":"mutron-biphase","name":"Mu-Tron Bi-Phase","brand":"Musitronics","year":1974,"category":7,"engine":"ota_phaser","trails":false,"led":[190,195,210],"circuit_tag":"12-Stage Dual Opto Phaser","defaults":[0.3,0.8,0.56,1.0,0.5,0.58,0.0,0.92,0.0,0.0,0.0,0.0],"param_labels":["RATE","DEPTH","FEEDBACK","12-STAGE","CENTER","MIX","VOICE","STEREO","","","",""]},{"slug":"shinei-univibe","name":"Shin-Ei Uni-Vibe","brand":"Shin-Ei","year":1968,"category":7,"engine":"uni_vibe","trails":false,"led":[95,145,255],"circuit_tag":"4x Staggered Optical LDR","defaults":[0.44,0.74,0.0,0.66,0.68,0.5,0.45,0.0,0.0,0.0,0.0,0.0],"param_labels":["SPEED","INTENS","CHR/VIB","VOLUME","THROB","OFFSET","PREAMP","","","","",""]},{"slug":"leslie-122","name":"Leslie 122 Rotary Speaker","brand":"Leslie","year":1963,"category":7,"engine":"rotary_speaker","trails":false,"led":[185,120,65],"circuit_tag":"Dual-Band Horn+Drum Doppl","defaults":[1.0,0.38,0.54,0.45,0.65,0.3,0.52,0.0,0.0,0.0,0.0,0.0],"param_labels":["CHOR/TREM","DRIVE","HORN/DRM","MIC DIST","FAST SPD","SLOW SPD","RAMP","BRAKE","","","",""]},{"slug":"fender-blackface-trem","name":"Fender Blackface Optical Tremolo","brand":"Fender","year":1964,"category":7,"engine":"tremolo","trails":false,"led":[90,175,255],"circuit_tag":"Vactrol Roach Opto Trem","defaults":[0.46,0.66,0.0,0.4,0.5,0.66,0.35,0.0,0.0,0.0,0.0,0.0],"param_labels":["SPEED","INTENS","OPTO","SHAPE","SYM","LEVEL","STEREO","","","","",""]},{"slug":"fender-brownface-trem","name":"Fender Brownface Harmonic Tremolo","brand":"Fender","year":1961,"category":7,"engine":"tremolo","trails":false,"led":[195,130,75],"circuit_tag":"Dual-Band Split-Phase 6G","defaults":[0.44,0.72,1.0,0.35,0.5,0.66,0.65,0.0,0.0,0.0,0.0,0.0],"param_labels":["SPEED","INTENS","HARMONIC","SHAPE","SYM","LEVEL","STEREO","","","","",""]},{"slug":"boss-vb2","name":"Boss VB-2 Vibrato","brand":"Boss","year":1982,"category":7,"engine":"pitch_vibrato","trails":false,"led":[55,125,245],"circuit_tag":"MN3007 BBD + Rise Ramp","defaults":[0.48,0.56,0.42,1.0,0.54,1.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["RATE","DEPTH","RISE TIME","LATCH/RS","TONE","MIX","","","","","",""]},{"slug":"boss-dm2","name":"Boss DM-2 Delay","brand":"Boss","year":1981,"category":8,"engine":"bbd_delay","trails":true,"led":[220,50,85],"circuit_tag":"MN3005 330ms Warm BBD","defaults":[0.34,0.48,0.42,0.12,0.3,0.38,0.42,0.0,0.0,0.0,0.0,0.0],"param_labels":["REP RATE","INTENS","ECHO","MOD DPTH","MOD RATE","TONE","BBD GRIT","SUBDIV","","","",""]},{"slug":"ehx-deluxe-memory-man","name":"EHX Deluxe Memory Man","brand":"EHX","year":1976,"category":8,"engine":"bbd_delay","trails":true,"led":[130,195,255],"circuit_tag":"MN3005 BBD + Lush Chorus","defaults":[0.46,0.52,0.46,0.52,0.36,0.48,0.52,0.333,0.0,0.0,0.0,0.0],"param_labels":["DELAY","FEEDBACK","BLEND","CHOR/VIB","MOD RATE","TONE","OVERLOAD","SUBDIV","","","",""]},{"slug":"mxr-carbon-copy","name":"MXR Carbon Copy","brand":"MXR","year":2008,"category":8,"engine":"bbd_delay","trails":true,"led":[45,165,95],"circuit_tag":"600ms Dark BBD + Mod Sw","defaults":[0.48,0.5,0.44,0.34,0.28,0.32,0.36,0.0,0.0,0.0,0.0,0.0],"param_labels":["DELAY","REGEN","MIX","MOD","MOD SPD","DARKNESS","GRIT","SUBDIV","","","",""]},{"slug":"roland-re201","name":"Roland RE-201 Space Echo","brand":"Roland","year":1974,"category":8,"engine":"tape_echo","trails":true,"led":[45,220,125],"circuit_tag":"3-Head Tape + Spring Tank","defaults":[0.44,0.54,0.46,1.0,0.42,0.48,0.32,0.0,0.0,0.0,0.0,0.0],"param_labels":["REP RATE","INTENS","ECHO VOL","HEAD MODE","WOW/FLUT","TAPE AGE","REVERB","SUBDIV","","","",""]},{"slug":"maestro-ep3-tape","name":"Maestro Echoplex EP-3 Tape","brand":"Maestro","year":1969,"category":8,"engine":"tape_echo","trails":true,"led":[225,165,65],"circuit_tag":"Sliding Head + JFET Warm","defaults":[0.42,0.48,0.44,0.0,0.46,0.52,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DELAY","SUSTAIN","ECHO VOL","HEAD","WOW/FLUT","TAPE AGE","SPRING","SUBDIV","","","",""]},{"slug":"strymon-el-capistan","name":"Strymon El Capistan","brand":"Strymon","year":2010,"category":8,"engine":"tape_echo","trails":true,"led":[165,180,195],"circuit_tag":"dTape Multi-Head + Crinkle","defaults":[0.48,0.56,0.48,0.333,0.56,0.58,0.24,0.333,0.0,0.0,0.0,0.0],"param_labels":["TIME","REPEATS","MIX","TAPE HEAD","WOW/FLUT","TAPE AGE","SPRING","SUBDIV","","","",""]},{"slug":"tc-2290","name":"TC Electronic 2290 Dynamic Delay","brand":"TC Electronic","year":1985,"category":8,"engine":"digital_delay","trails":true,"led":[95,175,255],"circuit_tag":"24-Bit Studio Ducking PP","defaults":[0.48,0.5,0.44,0.5,0.45,0.28,0.78,0.333,0.18,0.0,0.0,0.0],"param_labels":["DELAY","FEEDBACK","MIX","PINGPONG","DUCKING","MOD","HI CUT","SUBDIV","LO CUT","","",""]},{"slug":"boss-dd3","name":"Boss DD-3 Digital Delay","brand":"Boss","year":1986,"category":8,"engine":"digital_delay","trails":true,"led":[225,235,255],"circuit_tag":"Crisp 12/16-Bit Digital","defaults":[0.4,0.46,0.42,0.0,0.0,0.0,0.86,0.0,0.12,0.0,0.0,0.0],"param_labels":["D.TIME","F.BACK","E.LEVEL","MODE","DUCK","MOD","HI CUT","SUBDIV","LO CUT","","",""]},{"slug":"strymon-timeline","name":"Strymon TimeLine","brand":"Strymon","year":2011,"category":8,"engine":"digital_delay","trails":true,"led":[155,95,255],"circuit_tag":"Dual Stereo Studio Delay","defaults":[0.5,0.54,0.46,1.0,0.22,0.36,0.72,0.333,0.22,0.0,0.0,0.0],"param_labels":["TIME","REPEATS","MIX","DUAL","DUCK","MOD","FILTER","SUBDIV","GRIT/LO","","",""]},{"slug":"danelectro-back-talk","name":"Danelectro Back Talk Reverse","brand":"Danelectro","year":1999,"category":8,"engine":"reverse_delay","trails":true,"led":[185,115,255],"circuit_tag":"Warm Backwards Tape Env","defaults":[0.5,0.38,0.65,0.0,0.54,0.18,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["SPEED","REPEATS","MIX","MODE","TONE","MOD","SUBDIV","","","","",""]},{"slug":"boss-dd7-reverse","name":"Boss DD-7 Reverse Delay","brand":"Boss","year":2008,"category":8,"engine":"reverse_delay","trails":true,"led":[170,145,255],"circuit_tag":"Hann-Window Reverse Dly","defaults":[0.54,0.46,0.72,0.0,0.68,0.12,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["D.TIME","F.BACK","E.LEVEL","REVERSE","TONE","MOD","SUBDIV","","","","",""]},{"slug":"montreal-count-to-5","name":"Montreal Assembly Count to 5","brand":"Montreal Assy","year":2014,"category":8,"engine":"reverse_delay","trails":true,"led":[85,195,255],"circuit_tag":"Octave-Up Reverse Birds","defaults":[0.44,0.58,0.58,0.5,0.62,0.26,0.333,0.0,0.0,0.0,0.0,0.0],"param_labels":["LEN/DIR","FEEDBACK","MIX","OCT-REV","TONE","MOD","QUANT","","","","",""]},{"slug":"fender-6g15-spring","name":"Fender 6G15 Outboard Spring","brand":"Fender","year":1961,"category":9,"engine":"spring_reverb","trails":true,"led":[45,235,185],"circuit_tag":"16-AP Dispersive Surf Drip","defaults":[0.64,0.48,0.58,0.72,0.15,0.42,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DWELL","MIX","TONE","DRIP","PRE-DLY","TUBE DRV","","","","","",""]},{"slug":"surfybear-metal-spring","name":"SurfyBear Metal Spring","brand":"Surfy Ind.","year":2018,"category":9,"engine":"spring_reverb","trails":true,"led":[35,245,215],"circuit_tag":"FET Tank Splashy Surf","defaults":[0.72,0.54,0.64,0.84,0.12,0.48,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DWELL","MIXER","TONE","SPLASH","PRE-DLY","DRIVE","","","","","",""]},{"slug":"emt-140-plate","name":"EMT 140 Plate Reverb","brand":"EMT","year":1957,"category":9,"engine":"plate_reverb","trails":true,"led":[75,225,205],"circuit_tag":"Steel Sheet 8x8 Hadamard","defaults":[0.58,0.42,0.46,0.22,0.28,0.2,0.85,0.0,0.0,0.0,0.0,0.0],"param_labels":["DECAY","MIX","DAMP","PRE-DLY","LO CUT","MOD","WIDTH","","","","",""]},{"slug":"ua-golden-plate","name":"Universal Audio Golden Plate","brand":"Universal Audio","year":2021,"category":9,"engine":"plate_reverb","trails":true,"led":[245,205,85],"circuit_tag":"Vintage Studio Plate 240","defaults":[0.64,0.44,0.42,0.26,0.24,0.3,0.92,0.0,0.0,0.0,0.0,0.0],"param_labels":["DECAY","MIX","TREBLE","PREDELAY","BASS CUT","MOD","WIDTH","","","","",""]},{"slug":"lexicon-224-hall","name":"Lexicon 224 Hall","brand":"Lexicon","year":1978,"category":9,"engine":"hall_reverb","trails":true,"led":[40,215,235],"circuit_tag":"Modulated 8x8 Concert FDN","defaults":[0.66,0.44,0.72,0.44,0.28,0.46,0.54,0.0,0.0,0.0,0.0,0.0],"param_labels":["DECAY","MIX","SIZE","DAMP","PRE-DLY","MOD","BASS","","","","",""]},{"slug":"strymon-bigsky-hall","name":"Strymon BigSky Hall","brand":"Strymon","year":2013,"category":9,"engine":"hall_reverb","trails":true,"led":[55,195,255],"circuit_tag":"Lush Studio Concert Hall","defaults":[0.68,0.46,0.78,0.4,0.32,0.42,0.52,0.0,0.0,0.0,0.0,0.0],"param_labels":["DECAY","MIX","SIZE","TONE","PRE-DLY","MOD","LOW END","","","","",""]},{"slug":"boss-rv6-room","name":"Boss RV-6 Room","brand":"Boss","year":2015,"category":9,"engine":"hall_reverb","trails":true,"led":[95,220,230],"circuit_tag":"Tight Studio Ambient Room","defaults":[0.36,0.38,0.38,0.52,0.12,0.16,0.48,0.0,0.0,0.0,0.0,0.0],"param_labels":["TIME","E.LEVEL","SIZE","TONE","PRE-DLY","MOD","BASS","","","","",""]},{"slug":"strymon-bigsky-cloud","name":"Strymon BigSky Cloud","brand":"Strymon","year":2013,"category":9,"engine":"shimmer_reverb","trails":true,"led":[90,240,255],"circuit_tag":"Ambient Blooming Cloud","defaults":[0.84,0.54,0.38,0.0,0.36,0.88,0.58,0.34,0.0,0.0,0.0,0.0],"param_labels":["DECAY","MIX","BLOOM","INTERVAL","TONE","SIZE","MOD","PRE-DLY","","","",""]},{"slug":"eventide-blackhole","name":"Eventide Blackhole","brand":"Eventide","year":2012,"category":9,"engine":"shimmer_reverb","trails":true,"led":[115,75,255],"circuit_tag":"Infinite Cosmic Gravity","defaults":[0.92,0.58,0.22,0.5,0.34,0.96,0.64,0.42,0.0,0.0,0.0,0.0],"param_labels":["GRAVITY","MIX","SHIMMER","INTERVAL","DAMP","SIZE","MOD","PRE-DLY","","","",""]},{"slug":"neunaber-immerse-shimmer","name":"Neunaber Immerse Shimmer","brand":"Neunaber","year":2016,"category":9,"engine":"shimmer_reverb","trails":true,"led":[45,255,210],"circuit_tag":"W3T FDN + Oct/+5th Shimmer","defaults":[0.78,0.52,0.72,1.0,0.4,0.82,0.52,0.28,0.0,0.0,0.0,0.0],"param_labels":["DEPTH","MIX","SHIMMER","OCT+5TH","TONE","SIZE","MOD","PRE-DLY","","","",""]},{"slug":"ehx-pog2","name":"EHX POG2 Polyphonic Octave","brand":"EHX","year":2009,"category":10,"engine":"octave_pitch","trails":false,"led":[255,45,125],"circuit_tag":"Poly -2/-1/Dry/+1/+2 Oct","defaults":[0.82,0.65,0.6,0.0,0.36,0.3,0.5,0.72,0.0,0.0,0.0,0.0],"param_labels":["DRY","SUB -1","OCT +1","MODE","SUB -2","OCT +2","DETUNE","LP FILTER","","","",""]},{"slug":"boss-oc2","name":"Boss OC-2 Octave","brand":"Boss","year":1982,"category":10,"engine":"octave_pitch","trails":false,"led":[175,110,55],"circuit_tag":"Analog Sub -1/-2 Octaver","defaults":[0.8,0.76,0.0,0.0,0.56,0.0,0.5,0.58,0.0,0.0,0.0,0.0],"param_labels":["DIRECT","OCT 1","OCT +1","MODE","OCT 2","OCT +2","SHIFT","LPF","","","",""]},{"slug":"digitech-whammy-iv","name":"DigiTech Whammy IV","brand":"DigiTech","year":2000,"category":10,"engine":"octave_pitch","trails":false,"led":[255,30,55],"circuit_tag":"Dual-Window +1 Oct Shift","defaults":[0.0,0.0,0.9,0.5,0.0,0.0,1.0,0.85,0.0,0.0,0.0,0.0],"param_labels":["DRY","SUB -1","WET LVL","WHAMMY","SUB -2","OCT +2","PITCH","TONE","","","",""]},{"slug":"eventide-micropitch","name":"Eventide MicroPitch Detune","brand":"Eventide","year":1988,"category":10,"engine":"octave_pitch","trails":false,"led":[225,85,255],"circuit_tag":"H3000 +/-9c Stereo Wide","defaults":[0.85,0.0,0.68,1.0,0.0,0.0,0.54,0.88,0.0,0.0,0.0,0.0],"param_labels":["DRY","SUB -1","WET","DETUNE","SUB -2","OCT +2","CENTS","TONE","","","",""]},{"slug":"moogerfooger-mf102","name":"Moogerfooger MF-102 Ring Mod","brand":"Moog","year":1998,"category":10,"engine":"ring_mod_crush","trails":false,"led":[255,70,210],"circuit_tag":"Carrier Ring Mod + LFO","defaults":[0.48,0.58,1.0,1.0,0.82,0.25,0.36,0.34,0.0,0.0,0.0,0.0],"param_labels":["FREQ","MIX","BITS","SRATE","FILTER","RESO","LFO RATE","LFO AMT","","","",""]},{"slug":"meris-ottobit-jr","name":"Meris Ottobit Jr.","brand":"Meris","year":2017,"category":10,"engine":"ring_mod_crush","trails":false,"led":[255,165,40],"circuit_tag":"Bit/Sample Crush + ZDF LP","defaults":[0.1,0.86,0.38,0.42,0.62,0.48,0.25,0.15,0.0,0.0,0.0,0.0],"param_labels":["RING FRQ","MIX","BITS","SAMPLE R","FILTER","RESO","LFO SPD","LFO AMT","","","",""]},{"slug":"boss-syb5","name":"Boss SYB-5 Synth Filter","brand":"Boss","year":2004,"category":10,"engine":"ring_mod_crush","trails":false,"led":[160,175,195],"circuit_tag":"Resonant Swept Synth ZDF","defaults":[0.24,0.74,0.68,0.72,0.48,0.78,0.42,0.56,0.0,0.0,0.0,0.0],"param_labels":["FREQ","DIRECT","WAVE BIT","GRIT","CUTOFF","RESO","RATE","ENV/LFO","","","",""]},{"slug":"ehx-freeze","name":"EHX Freeze Sound Retainer","brand":"EHX","year":2010,"category":10,"engine":"hall_reverb","trails":true,"led":[125,230,255],"circuit_tag":"Infinite Pad Sustain FDN","defaults":[0.98,0.62,0.9,0.42,0.08,0.22,0.5,0.0,0.0,0.0,0.0,0.0],"param_labels":["SUSTAIN","LEVEL","SIZE","TONE","ATTACK","MOD","LOWS","","","","",""]},{"slug":"tc-polytune-3","name":"TC Electronic PolyTune 3","brand":"TC Electronic","year":2017,"category":11,"engine":"chromatic_tuner","trails":false,"led":[235,245,255],"circuit_tag":"YIN Sub-Cent + BonaFide","defaults":[1.0,0.5,1.0,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["MUTE","A4 REF","BUFFER","DIM","","","","","","","",""]},{"slug":"boss-tu3","name":"Boss TU-3 Chromatic Tuner","brand":"Boss","year":2009,"category":11,"engine":"chromatic_tuner","trails":false,"led":[220,240,255],"circuit_tag":"YIN Stage Tuner + Buffer","defaults":[1.0,0.5,0.8,0.15,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["MUTE","A4 REF","BUFFER","BRIGHT","","","","","","","",""]},{"slug":"boss-rc1","name":"Boss RC-1 Loop Station","brand":"Boss","year":2014,"category":11,"engine":"stereo_looper","trails":false,"led":[245,45,55],"circuit_tag":"10s Stereo PSRAM Looper","defaults":[0.78,1.0,0.0,0.0,0.92,0.8,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["LOOP LVL","DRY LVL","REVERSE","HALF SPD","OVERDUB","TONE","","","","","",""]},{"slug":"tc-ditto-plus","name":"TC Electronic Ditto+ Looper","brand":"TC Electronic","year":2020,"category":11,"engine":"stereo_looper","trails":false,"led":[210,225,240],"circuit_tag":"24-Bit Stereo + Rev/Half","defaults":[0.8,1.0,0.0,0.0,0.95,0.85,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["LOOP LVL","DRY LVL","REVERSE","1/2 SPD","OVERDUB","TONE","","","","","",""]}]};
+
+(function () {
+  "use strict";
+
+  const CATEGORIES = EMBEDDED_CATALOG.categories;
+  const CATALOG_PEDALS = EMBEDDED_CATALOG.pedals;
+  const STARTER_SLUGS = new Set(EMBEDDED_CATALOG.starter_pack_slugs || []);
+  const CATALOG_BY_SLUG = new Map(CATALOG_PEDALS.map((p) => [p.slug, p]));
+  const CAT_BY_ID = new Map(CATEGORIES.map((c) => [c.id, c]));
+
+  const state = {
+    mode: "disconnected", // "disconnected" | "serial" | "demo"
+    port: null,
+    reader: null,
+    writer: null,
+    readBuffer: "",
+    lineQueue: [],
+    lineWaiters: [],
+    serialBusy: false,
+    batchAbort: false,
+    batchRunning: false,
+
+    fw: "3.0.0",
+    maxCapacity: 160,
+    fsUsedBytes: 0,
+    fsTotalBytes: 1536 * 1024,
+    activeSlot: 0,
+    installed: [], // Array of installed summaries/recipes
+
+    selectedCategory: -1, // -1 = All
+    searchQuery: "",
+    installedFilter: "",
+    collapsedGroups: new Set(),
+    modalPedal: null,
+
+    // Demo simulated LittleFS map (slug -> full recipe)
+    demoMap: new Map(),
+  };
+
+  // DOM helpers
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    brandLed: $("brandLed"),
+    statusPill: $("statusPill"),
+    btnConnect: $("btnConnect"),
+    btnDemo: $("btnDemo"),
+    btnRefresh: $("btnRefresh"),
+    modelsStat: $("modelsStat"),
+    modelsBar: $("modelsBar"),
+    fsStat: $("fsStat"),
+    fsBar: $("fsBar"),
+    webSerialWarn: $("webSerialWarn"),
+    btnDismissWarn: $("btnDismissWarn"),
+    batchProgress: $("batchProgress"),
+    batchText: $("batchText"),
+    batchBarFill: $("batchBarFill"),
+    btnCancelBatch: $("btnCancelBatch"),
+    libCountBadge: $("libCountBadge"),
+    btnUploadStarter: $("btnUploadStarter"),
+    btnUploadCategory: $("btnUploadCategory"),
+    btnUploadAll: $("btnUploadAll"),
+    searchInput: $("searchInput"),
+    btnClearSearch: $("btnClearSearch"),
+    catPills: $("catPills"),
+    libraryGrid: $("libraryGrid"),
+    instCountBadge: $("instCountBadge"),
+    btnImportJson: $("btnImportJson"),
+    fileImportInput: $("fileImportInput"),
+    btnFactoryReset: $("btnFactoryReset"),
+    installedSearch: $("installedSearch"),
+    dropzone: $("dropzone"),
+    installedList: $("installedList"),
+    logBody: $("logBody"),
+    btnClearLog: $("btnClearLog"),
+    recipeModal: $("recipeModal"),
+    modalTitle: $("modalTitle"),
+    modalSubtitle: $("modalSubtitle"),
+    modalBody: $("modalBody"),
+    btnCloseModal: $("btnCloseModal"),
+    btnModalDownload: $("btnModalDownload"),
+    btnModalAction: $("btnModalAction"),
+  };
+
+  function rgbCss(rgb, alpha) {
+    const r = rgb && rgb[0] != null ? rgb[0] : 0;
+    const g = rgb && rgb[1] != null ? rgb[1] : 229;
+    const b = rgb && rgb[2] != null ? rgb[2] : 255;
+    return alpha == null ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function log(msg, cls) {
+    const div = document.createElement("div");
+    div.className = "log-line" + (cls ? " " + cls : "");
+    const ts = new Date().toLocaleTimeString([], { hour12: false });
+    div.textContent = `[${ts}] ${msg}`;
+    el.logBody.appendChild(div);
+    el.logBody.scrollTop = el.logBody.scrollHeight;
+  }
+
+  function recipeToWireJson(r) {
+    const led = Array.isArray(r.led) ? r.led.slice(0, 3).map((v) => Math.max(0, Math.min(255, Number(v) | 0))) : [0, 0, 0];
+    while (led.length < 3) led.push(0);
+    const defaults = Array.isArray(r.defaults) ? r.defaults.slice(0, 12).map((v) => Number(Number(v || 0).toFixed(4))) : [];
+    while (defaults.length < 12) defaults.push(0.0);
+    const labels = Array.isArray(r.param_labels || r.paramLabels)
+      ? (r.param_labels || r.paramLabels).slice(0, 12).map((s) => String(s || "").slice(0, 9))
+      : [];
+    while (labels.length < 12) labels.push("");
+    const payload = {
+      slug: String(r.slug || "").slice(0, 31),
+      name: String(r.name || "").slice(0, 35),
+      brand: String(r.brand || "").slice(0, 19),
+      year: Number(r.year || 0) | 0,
+      category: Number(r.category || 0) | 0,
+      engine: r.engine,
+      trails: Boolean(r.trails),
+      led,
+      circuit_tag: String(r.circuit_tag || r.circuitTag || r.circuit || "").slice(0, 27),
+      defaults,
+      param_labels: labels,
+    };
+    return JSON.stringify(payload);
+  }
+
+  // =========================================================================
+  // Transport Layer: Web-Serial (115200 baud) + Offline Demo Simulator
+  // =========================================================================
+  async function startReadLoop() {
+    const decoder = new TextDecoderStream();
+    const readableClosed = state.port.readable.pipeTo(decoder.writable);
+    state.reader = decoder.readable.getReader();
+    state.readBuffer = "";
+    try {
+      while (true) {
+        const { value, done } = await state.reader.read();
+        if (done) break;
+        state.readBuffer += value;
+        let nlIdx;
+        while ((nlIdx = state.readBuffer.indexOf("\n")) >= 0) {
+          const line = state.readBuffer.slice(0, nlIdx).replace(/\r$/, "").trim();
+          state.readBuffer = state.readBuffer.slice(nlIdx + 1);
+          if (!line) continue;
+          if (state.lineWaiters.length > 0) {
+            const waiter = state.lineWaiters.shift();
+            waiter(line);
+          } else {
+            state.lineQueue.push(line);
+          }
+        }
+      }
+    } catch (err) {
+      if (state.mode === "serial") {
+        log("Serial read ended: " + err.message, "err");
+      }
+    } finally {
+      try { await readableClosed; } catch (_e) {}
+    }
+  }
+
+  function nextLine(timeoutMs) {
+    if (state.lineQueue.length > 0) {
+      return Promise.resolve(state.lineQueue.shift());
+    }
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        const idx = state.lineWaiters.indexOf(onLine);
+        if (idx >= 0) state.lineWaiters.splice(idx, 1);
+        reject(new Error("Serial response timeout (" + timeoutMs + " ms)"));
+      }, timeoutMs);
+      function onLine(line) {
+        clearTimeout(timer);
+        resolve(line);
+      }
+      state.lineWaiters.push(onLine);
+    });
+  }
+
+  async function sendSerialCommand(cmd, timeoutMs = 4000) {
+    if (state.mode === "demo") {
+      return handleDemoCommand(cmd);
+    }
+    if (state.mode !== "serial" || !state.writer) {
+      throw new Error("Not connected to pedal");
+    }
+    // Serialize access so concurrent clicks never interleave lines
+    while (state.serialBusy) {
+      await new Promise((r) => setTimeout(r, 15));
+    }
+    state.serialBusy = true;
+    try {
+      state.lineQueue.length = 0;
+      const bytes = new TextEncoder().encode(cmd.trim() + "\n");
+      await state.writer.write(bytes);
+      const deadline = Date.now() + timeoutMs;
+      while (Date.now() < deadline) {
+        const rem = Math.max(100, deadline - Date.now());
+        const line = await nextLine(rem);
+        if (line.startsWith("{") && line.endsWith("}")) {
+          try {
+            return JSON.parse(line);
+          } catch (_parseErr) {
+            // Ignore malformed debug noise
+          }
+        }
+      }
+      throw new Error("No JSON response for " + cmd.split(" ")[0]);
+    } finally {
+      state.serialBusy = false;
+    }
+  }
+
+  // Simulated Scentless Apprentice V3 LittleFS pedal for Offline Demo Mode
+  function initDemoPedal() {
+    state.demoMap.clear();
+    for (const p of CATALOG_PEDALS) {
+      if (STARTER_SLUGS.has(p.slug)) {
+        state.demoMap.set(p.slug, JSON.parse(JSON.stringify(p)));
+      }
+    }
+    state.activeSlot = 0;
+  }
+
+  function demoFsUsedBytes() {
+    let bytes = 8192; // LittleFS metadata superblock overhead
+    for (const r of state.demoMap.values()) {
+      bytes += recipeToWireJson(r).length + 64;
+    }
+    return bytes;
+  }
+
+  async function handleDemoCommand(cmd) {
+    await new Promise((r) => setTimeout(r, 12));
+    const trimmed = cmd.trim();
+    if (trimmed === "INFO") {
+      const list = Array.from(state.demoMap.values());
+      const catCounts = new Map(CATEGORIES.map((c) => [c.id, 0]));
+      for (const p of list) catCounts.set(p.category, (catCounts.get(p.category) || 0) + 1);
+      return {
+        ok: true,
+        fw: "3.0.0-demo",
+        name: "Scentless Apprentice",
+        installed: list.length,
+        max_capacity: 160,
+        fs_used_bytes: demoFsUsedBytes(),
+        fs_total_bytes: 1536 * 1024,
+        active_slot: state.activeSlot,
+        active_slug: list[state.activeSlot] ? list[state.activeSlot].slug : "",
+        categories: CATEGORIES.map((c) => ({ ...c, installed: catCounts.get(c.id) || 0 })),
+        engines: EMBEDDED_CATALOG.engines,
+      };
+    }
+    if (trimmed === "LIST") {
+      const list = Array.from(state.demoMap.values());
+      return {
+        ok: true,
+        count: list.length,
+        max: 160,
+        active_slot: state.activeSlot,
+        pedals: list.map((p, idx) => ({
+          slot: idx,
+          slug: p.slug,
+          name: p.name,
+          brand: p.brand,
+          year: p.year,
+          category: p.category,
+          category_name: (CAT_BY_ID.get(p.category) || { name: "Other" }).name,
+          engine: p.engine,
+          trails: p.trails,
+          led: p.led,
+          circuit_tag: p.circuit_tag,
+        })),
+      };
+    }
+    if (trimmed.startsWith("INSTALL ")) {
+      const obj = JSON.parse(trimmed.slice(8));
+      if (!obj.slug || !obj.name) return { ok: false, err: "Missing slug or name" };
+      const existed = state.demoMap.has(obj.slug);
+      if (!existed && state.demoMap.size >= 160) {
+        return { ok: false, err: "Library full (160/160)" };
+      }
+      state.demoMap.set(obj.slug, obj);
+      const slugs = Array.from(state.demoMap.keys());
+      return {
+        ok: true,
+        slot: slugs.indexOf(obj.slug),
+        slug: obj.slug,
+        name: obj.name,
+        updated: existed,
+        installed: state.demoMap.size,
+      };
+    }
+    if (trimmed.startsWith("UNINSTALL ")) {
+      const slug = trimmed.slice(10).trim();
+      if (state.demoMap.size <= 1) {
+        return { ok: false, err: "Cannot remove the last remaining pedal" };
+      }
+      if (!state.demoMap.has(slug)) {
+        return { ok: false, err: "Pedal not found: " + slug };
+      }
+      state.demoMap.delete(slug);
+      if (state.activeSlot >= state.demoMap.size) state.activeSlot = 0;
+      return {
+        ok: true,
+        slug,
+        installed: state.demoMap.size,
+        active_slot: state.activeSlot,
+      };
+    }
+    if (trimmed.startsWith("EXPORT ")) {
+      const slug = trimmed.slice(7).trim();
+      const rec = state.demoMap.get(slug);
+      if (!rec) return { ok: false, err: "Pedal not found: " + slug };
+      return { ok: true, recipe: rec };
+    }
+    if (trimmed === "FACTORY-RESET") {
+      initDemoPedal();
+      return { ok: true, installed: state.demoMap.size, active_slot: 0 };
+    }
+    return { ok: false, err: "Unknown command" };
+  }
+
+  async function connectSerial() {
+    if (!("serial" in navigator)) {
+      el.webSerialWarn.classList.add("show");
+      log("Web Serial API unavailable in this browser.", "err");
+      return;
+    }
+    try {
+      if (state.mode === "serial") {
+        await disconnectAll();
+        return;
+      }
+      const port = await navigator.serial.requestPort();
+      await port.open({ baudRate: 115200 });
+      state.port = port;
+      state.writer = port.writable.getWriter();
+      state.mode = "serial";
+      startReadLoop();
+      log("Connected to Scentless Apprentice over USB-C (115200 baud).", "ok");
+      await refreshFromPedal();
+    } catch (err) {
+      if (err && err.name === "NotFoundError") return; // user cancelled picker
+      log("USB-C connect failed: " + err.message, "err");
+      await disconnectAll();
+    }
+  }
+
+  async function toggleDemoMode() {
+    if (state.mode === "demo") {
+      await disconnectAll();
+      return;
+    }
+    if (state.mode === "serial") {
+      await disconnectAll();
+    }
+    initDemoPedal();
+    state.mode = "demo";
+    log("Offline Demo Mode active — simulated 1,536 KB LittleFS loaded with 24-pedal starter pack.", "info");
+    await refreshFromPedal();
+  }
+
+  async function disconnectAll() {
+    state.batchAbort = true;
+    const prev = state.mode;
+    state.mode = "disconnected";
+    if (state.reader) {
+      try { await state.reader.cancel(); } catch (_e) {}
+      try { state.reader.releaseLock(); } catch (_e) {}
+      state.reader = null;
+    }
+    if (state.writer) {
+      try { state.writer.releaseLock(); } catch (_e) {}
+      state.writer = null;
+    }
+    if (state.port) {
+      try { await state.port.close(); } catch (_e) {}
+      state.port = null;
+    }
+    state.installed = [];
+    state.fsUsedBytes = 0;
+    if (prev !== "disconnected") log("Disconnected.", "info");
+    renderAll();
+  }
+
+  async function refreshFromPedal() {
+    if (state.mode === "disconnected") return;
+    try {
+      const info = await sendSerialCommand("INFO", 4000);
+      if (info.ok) {
+        state.fw = info.fw || "3.0.0";
+        state.maxCapacity = info.max_capacity || 160;
+        state.fsUsedBytes = info.fs_used_bytes || 0;
+        state.fsTotalBytes = info.fs_total_bytes || (1536 * 1024);
+        state.activeSlot = info.active_slot || 0;
+      }
+      const list = await sendSerialCommand("LIST", 6000);
+      if (list.ok) {
+        state.installed = Array.isArray(list.pedals) ? list.pedals : [];
+      }
+      renderAll();
+    } catch (err) {
+      log("Refresh error: " + err.message, "err");
+    }
+  }
+
+  // =========================================================================
+  // Model Operations: Upload, Remove, Batch Upload, Export, Import, Reset
+  // =========================================================================
+  async function uploadSingle(recipe, silentRefresh) {
+    if (state.mode === "disconnected") {
+      log("Connect your pedal or enable Offline Demo Mode first.", "err");
+      return false;
+    }
+    try {
+      const wire = recipeToWireJson(recipe);
+      const res = await sendSerialCommand("INSTALL " + wire, 5000);
+      if (!res.ok) {
+        log(`Upload failed (${recipe.slug}): ${res.err || res.error || "error"}`, "err");
+        return false;
+      }
+      log(`${res.updated ? "Updated" : "Uploaded"} ${recipe.name} -> slot #${res.slot}`, "ok");
+      if (!silentRefresh) await refreshFromPedal();
+      return true;
+    } catch (err) {
+      log(`Upload error (${recipe.slug}): ${err.message}`, "err");
+      return false;
+    }
+  }
+
+  async function removeSingle(slug, name) {
+    if (state.mode === "disconnected") return;
+    if (state.installed.length <= 1) {
+      log("Cannot remove the last remaining pedal on Scentless Apprentice.", "err");
+      return;
+    }
+    try {
+      const res = await sendSerialCommand("UNINSTALL " + slug, 4000);
+      if (!res.ok) {
+        log(`Remove failed (${slug}): ${res.err || res.error || "error"}`, "err");
+        return;
+      }
+      log(`Removed ${name || slug} from pedal memory.`, "info");
+      await refreshFromPedal();
+    } catch (err) {
+      log(`Remove error (${slug}): ${err.message}`, "err");
+    }
+  }
+
+  async function uploadBatch(recipes, label) {
+    if (state.mode === "disconnected" || state.batchRunning || recipes.length === 0) return;
+    state.batchRunning = true;
+    state.batchAbort = false;
+    el.batchProgress.classList.add("show");
+    let ok = 0;
+    let fail = 0;
+    for (let i = 0; i < recipes.length; i++) {
+      if (state.batchAbort || state.mode === "disconnected") {
+        log(`Batch cancelled after ${ok}/${recipes.length} models.`, "info");
+        break;
+      }
+      const r = recipes[i];
+      const pct = Math.round(((i + 1) / recipes.length) * 100);
+      el.batchText.textContent = `${label}: [${i + 1}/${recipes.length}] ${r.name}`;
+      el.batchBarFill.style.width = pct + "%";
+      const success = await uploadSingle(r, true);
+      if (success) ok++;
+      else fail++;
+    }
+    state.batchRunning = false;
+    el.batchProgress.classList.remove("show");
+    log(`Batch "${label}" complete: ${ok} uploaded, ${fail} failed.`, fail ? "err" : "ok");
+    await refreshFromPedal();
+  }
+
+  async function exportInstalledSlug(slug) {
+    if (state.mode === "disconnected") return;
+    try {
+      const res = await sendSerialCommand("EXPORT " + slug, 4000);
+      if (!res.ok || !res.recipe) {
+        log(`Export failed (${slug}): ${res.err || res.error || "unknown"}`, "err");
+        return;
+      }
+      downloadJsonFile(slug + ".json", res.recipe);
+      log(`Exported ${slug}.json from pedal memory.`, "ok");
+    } catch (err) {
+      log(`Export error (${slug}): ${err.message}`, "err");
+    }
+  }
+
+  function downloadJsonFile(filename, obj) {
+    const blob = new Blob([JSON.stringify(obj, null, 2) + "\n"], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function importJsonFiles(files) {
+    if (!files || files.length === 0) return;
+    if (state.mode === "disconnected") {
+      log("Connect your pedal or enable Offline Demo Mode before importing .json files.", "err");
+      return;
+    }
+    const toInstall = [];
+    for (const file of files) {
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (Array.isArray(parsed)) {
+          for (const item of parsed) toInstall.push(item);
+        } else if (parsed && Array.isArray(parsed.pedals)) {
+          for (const item of parsed.pedals) toInstall.push(item);
+        } else if (parsed && parsed.recipe) {
+          toInstall.push(parsed.recipe);
+        } else if (parsed && parsed.slug && parsed.name) {
+          toInstall.push(parsed);
+        } else {
+          log(`Invalid pedal JSON in ${file.name} (missing slug/name).`, "err");
+        }
+      } catch (err) {
+        log(`Failed reading ${file.name}: ${err.message}`, "err");
+      }
+    }
+    if (toInstall.length === 1) {
+      await uploadSingle(toInstall[0], false);
+    } else if (toInstall.length > 1) {
+      await uploadBatch(toInstall, "Custom JSON Import");
+    }
+  }
+
+  async function factoryResetPedal() {
+    if (state.mode === "disconnected") return;
+    if (!window.confirm("Factory reset Scentless Apprentice on-board library? Custom models will be replaced with the factory library.")) {
+      return;
+    }
+    try {
+      const res = await sendSerialCommand("FACTORY-RESET", 15000);
+      if (!res.ok) {
+        log("Factory reset failed: " + (res.err || res.error || "error"), "err");
+        return;
+      }
+      log(`Factory reset complete (${res.installed} factory models ready).`, "ok");
+      await refreshFromPedal();
+    } catch (err) {
+      log("Factory reset error: " + err.message, "err");
+    }
+  }
+
+  // =========================================================================
+  // Filtering & Rendering
+  // =========================================================================
+  function getFilteredCatalog() {
+    const q = state.searchQuery.trim().toLowerCase();
+    return CATALOG_PEDALS.filter((p) => {
+      if (state.selectedCategory >= 0 && p.category !== state.selectedCategory) return false;
+      if (!q) return true;
+      const cat = CAT_BY_ID.get(p.category);
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q) ||
+        p.slug.toLowerCase().includes(q) ||
+        String(p.year).includes(q) ||
+        p.engine.toLowerCase().includes(q) ||
+        p.circuit_tag.toLowerCase().includes(q) ||
+        (cat && cat.name.toLowerCase().includes(q))
+      );
+    });
+  }
+
+  function renderHeaderAndGauges() {
+    const connected = state.mode !== "disconnected";
+    el.brandLed.className = "brand-led" + (state.mode === "serial" ? " connected" : state.mode === "demo" ? " demo" : "");
+    el.statusPill.className = "status-pill" + (state.mode === "serial" ? " connected" : state.mode === "demo" ? " demo" : "");
+    if (state.mode === "serial") {
+      el.statusPill.textContent = `CONNECTED · USB-C 115200 · FW ${state.fw}`;
+      el.btnConnect.textContent = "Disconnect USB-C";
+      el.btnDemo.textContent = "Offline Demo Mode";
+    } else if (state.mode === "demo") {
+      el.statusPill.textContent = `DEMO MODE · SIMULATED PEDAL`;
+      el.btnConnect.textContent = "Connect Pedal (USB-C)";
+      el.btnDemo.textContent = "Exit Demo Mode";
+    } else {
+      el.statusPill.textContent = "DISCONNECTED";
+      el.btnConnect.textContent = "Connect Pedal (USB-C)";
+      el.btnDemo.textContent = "Offline Demo Mode";
+    }
+
+    el.btnRefresh.disabled = !connected || state.batchRunning;
+    el.btnUploadStarter.disabled = !connected || state.batchRunning;
+    el.btnUploadCategory.disabled = !connected || state.batchRunning;
+    el.btnUploadAll.disabled = !connected || state.batchRunning;
+    el.btnImportJson.disabled = !connected || state.batchRunning;
+    el.btnFactoryReset.disabled = !connected || state.batchRunning;
+
+    const instCount = state.installed.length;
+    const maxCap = state.maxCapacity || 160;
+    const modelPct = Math.min(100, (instCount / maxCap) * 100);
+    el.modelsStat.textContent = `${instCount} / ${maxCap} models`;
+    el.modelsBar.style.width = modelPct.toFixed(1) + "%";
+    el.modelsBar.className = "bar-fill" + (modelPct > 88 ? " warn" : "");
+
+    const usedKb = state.fsUsedBytes / 1024;
+    const totalKb = Math.max(1, state.fsTotalBytes / 1024);
+    const fsPct = Math.min(100, (usedKb / totalKb) * 100);
+    el.fsStat.textContent = `${usedKb.toFixed(1)} KB / ${Math.round(totalKb).toLocaleString()} KB (${fsPct.toFixed(1)}%)`;
+    el.fsBar.style.width = fsPct.toFixed(1) + "%";
+    el.fsBar.className = "bar-fill fs" + (fsPct > 85 ? " warn" : "");
+    el.instCountBadge.textContent = `${instCount} / ${maxCap}`;
+  }
+
+  function renderCategoryPills() {
+    const counts = new Map();
+    for (const p of CATALOG_PEDALS) {
+      counts.set(p.category, (counts.get(p.category) || 0) + 1);
+    }
+    const frag = document.createDocumentFragment();
+
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "cat-pill" + (state.selectedCategory === -1 ? " active" : "");
+    allBtn.style.setProperty("--pill-color", "#00e5ff");
+    allBtn.innerHTML = `<span class="dot" style="background:#00e5ff"></span>All (${CATALOG_PEDALS.length})`;
+    allBtn.addEventListener("click", () => {
+      state.selectedCategory = -1;
+      renderCategoryPills();
+      renderLibraryGrid();
+    });
+    frag.appendChild(allBtn);
+
+    for (const c of CATEGORIES) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const col = rgbCss(c.color);
+      btn.className = "cat-pill" + (state.selectedCategory === c.id ? " active" : "");
+      btn.style.setProperty("--pill-color", col);
+      btn.innerHTML = `<span class="dot" style="background:${col};box-shadow:0 0 6px ${col}"></span>${escapeHtml(c.name)} (${counts.get(c.id) || 0})`;
+      btn.addEventListener("click", () => {
+        state.selectedCategory = c.id;
+        renderCategoryPills();
+        renderLibraryGrid();
+      });
+      frag.appendChild(btn);
+    }
+    el.catPills.innerHTML = "";
+    el.catPills.appendChild(frag);
+  }
+
+  function renderLibraryGrid() {
+    const filtered = getFilteredCatalog();
+    const installedSlugs = new Set(state.installed.map((p) => p.slug));
+    const connected = state.mode !== "disconnected";
+
+    el.libCountBadge.textContent = `${filtered.length} / ${CATALOG_PEDALS.length}`;
+    if (state.selectedCategory >= 0) {
+      const c = CAT_BY_ID.get(state.selectedCategory);
+      el.btnUploadCategory.textContent = `Upload ${c ? c.short : "Cat"} (${filtered.length})`;
+    } else if (state.searchQuery.trim()) {
+      el.btnUploadCategory.textContent = `Upload Filtered (${filtered.length})`;
+    } else {
+      el.btnUploadCategory.textContent = `Upload Visible (${filtered.length})`;
+    }
+
+    if (filtered.length === 0) {
+      el.libraryGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">No iconic pedals match "${escapeHtml(state.searchQuery)}".</div>`;
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    for (const p of filtered) {
+      const isInst = installedSlugs.has(p.slug);
+      const cat = CAT_BY_ID.get(p.category) || CATEGORIES[0];
+      const catCol = rgbCss(cat.color);
+      const ledCol = rgbCss(p.led);
+
+      const card = document.createElement("article");
+      card.className = "pedal-card" + (isInst ? " installed" : "");
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="pedal-title-wrap">
+            <span class="pedal-led" style="background:${ledCol};box-shadow:0 0 8px ${ledCol}"></span>
+            <div>
+              <div class="pedal-name">${escapeHtml(p.name)}</div>
+              <div class="pedal-meta">${escapeHtml(p.brand)} · ${p.year}</div>
+            </div>
+          </div>
+        </div>
+        <div class="badges-row">
+          <span class="cat-tag" style="color:${catCol};background:${rgbCss(cat.color, 0.12)};border-color:${rgbCss(cat.color, 0.32)}">${escapeHtml(cat.short)}</span>
+          <span class="circuit-badge">${escapeHtml(p.circuit_tag)}</span>
+          ${p.trails ? '<span class="trails-badge">TRAILS</span>' : ''}
+        </div>
+        <div class="card-footer">
+          <button type="button" class="inspect-link" data-inspect="${escapeHtml(p.slug)}">Recipe &amp; Knobs</button>
+          ${
+            isInst
+              ? `<button type="button" class="btn btn-sm btn-emerald" data-remove="${escapeHtml(p.slug)}" ${!connected || state.installed.length <= 1 ? "disabled" : ""} title="Click to remove from pedal">Installed ✓ · Remove</button>`
+              : `<button type="button" class="btn btn-sm btn-primary" data-upload="${escapeHtml(p.slug)}" ${!connected ? "disabled" : ""}>+ Upload to Pedal</button>`
+          }
+        </div>
+      `;
+      frag.appendChild(card);
+    }
+    el.libraryGrid.innerHTML = "";
+    el.libraryGrid.appendChild(frag);
+  }
+
+  function renderInstalledPanel() {
+    if (state.mode === "disconnected") {
+      el.installedList.innerHTML = `
+        <div class="empty-state">
+          Connect your <strong>Scentless Apprentice V3</strong> via USB-C to view, upload, or remove pedal models from on-board LittleFS memory.<br/><br/>
+          No hardware handy? Click <strong>Offline Demo Mode</strong> in the header to test the complete graphical uploader right now.
+        </div>`;
+      return;
+    }
+    const q = state.installedFilter.trim().toLowerCase();
+    const list = state.installed.filter((p) => {
+      if (!q) return true;
+      return (
+        (p.name || "").toLowerCase().includes(q) ||
+        (p.slug || "").toLowerCase().includes(q) ||
+        (p.brand || "").toLowerCase().includes(q) ||
+        (p.circuit_tag || "").toLowerCase().includes(q)
+      );
+    });
+
+    if (list.length === 0) {
+      el.installedList.innerHTML = `<div class="empty-state">No installed models match your filter.</div>`;
+      return;
+    }
+
+    // Group installed pedals by CategoryId 0..11
+    const groups = new Map();
+    for (const p of list) {
+      const cid = Number(p.category || 0);
+      if (!groups.has(cid)) groups.set(cid, []);
+      groups.get(cid).push(p);
+    }
+
+    const frag = document.createDocumentFragment();
+    for (const cat of CATEGORIES) {
+      const rows = groups.get(cat.id);
+      if (!rows || rows.length === 0) continue;
+      const collapsed = state.collapsedGroups.has(cat.id);
+      const col = rgbCss(cat.color);
+
+      const box = document.createElement("div");
+      box.className = "cat-group";
+
+      const head = document.createElement("div");
+      head.className = "cat-group-head";
+      head.innerHTML = `
+        <span class="cat-group-head-left">
+          <span class="dot" style="background:${col};box-shadow:0 0 6px ${col}"></span>
+          <span>${escapeHtml(cat.name)}</span>
+        </span>
+        <span style="font-family:var(--font-mono);color:var(--text-dim)">${rows.length} ${collapsed ? "▸" : "▾"}</span>
+      `;
+      head.addEventListener("click", () => {
+        if (state.collapsedGroups.has(cat.id)) state.collapsedGroups.delete(cat.id);
+        else state.collapsedGroups.add(cat.id);
+        renderInstalledPanel();
+      });
+      box.appendChild(head);
+
+      if (!collapsed) {
+        for (const p of rows) {
+          const ledCol = rgbCss(p.led && (p.led[0] || p.led[1] || p.led[2]) ? p.led : cat.color);
+          const row = document.createElement("div");
+          row.className = "installed-row";
+          row.innerHTML = `
+            <div class="installed-row-main">
+              <span class="slot-num">#${String(p.slot != null ? p.slot : 0).padStart(2, "0")}</span>
+              <span class="dot" style="background:${ledCol};box-shadow:0 0 6px ${ledCol}"></span>
+              <div class="installed-row-text">
+                <div class="installed-row-name" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
+                <div class="installed-row-sub">${escapeHtml(p.circuit_tag || p.engine || "")}</div>
+              </div>
+            </div>
+            <div class="row-btns">
+              <button type="button" class="btn btn-sm" data-export="${escapeHtml(p.slug)}" title="Export recipe JSON">JSON</button>
+              <button type="button" class="btn btn-sm btn-danger" data-remove="${escapeHtml(p.slug)}" data-name="${escapeHtml(p.name)}" ${state.installed.length <= 1 ? "disabled" : ""} title="Remove from pedal memory">✕</button>
+            </div>
+          `;
+          box.appendChild(row);
+        }
+      }
+      frag.appendChild(box);
+    }
+
+    el.installedList.innerHTML = "";
+    el.installedList.appendChild(frag);
+  }
+
+  function openRecipeModal(slug) {
+    const p = CATALOG_BY_SLUG.get(slug);
+    if (!p) return;
+    state.modalPedal = p;
+    const cat = CAT_BY_ID.get(p.category) || CATEGORIES[0];
+    const installedSlugs = new Set(state.installed.map((x) => x.slug));
+    const isInst = installedSlugs.has(p.slug);
+
+    el.modalTitle.textContent = p.name;
+    el.modalSubtitle.textContent = `${p.brand} (${p.year}) · ${cat.name} · DSP Engine: ${p.engine} · ${p.circuit_tag}`;
+
+    const bankMeta = [
+      { name: "Bank 1 · Cyan", color: "#00e5ff" },
+      { name: "Bank 2 · Amber", color: "#ffb000" },
+      { name: "Bank 3 · Magenta", color: "#ff28c8" },
+    ];
+    let banksHtml = "";
+    for (let b = 0; b < 3; b++) {
+      let cells = "";
+      let anyUsed = false;
+      for (let k = 0; k < 4; k++) {
+        const idx = b * 4 + k;
+        const lbl = p.param_labels[idx] || "";
+        const val = p.defaults[idx];
+        if (lbl) anyUsed = true;
+        cells += `
+          <div class="knob-cell" style="opacity:${lbl ? 1 : 0.35}">
+            <div class="knob-cell-bank" style="color:${bankMeta[b].color}">P${k + 1}</div>
+            <div class="knob-cell-lbl">${escapeHtml(lbl || "—")}</div>
+            <div class="knob-cell-val">${lbl ? Math.round(val * 100) + "%" : "unused"}</div>
+          </div>
+        `;
+      }
+      if (anyUsed) {
+        banksHtml += `
+          <div>
+            <div style="font-size:11px;font-family:var(--font-mono);color:${bankMeta[b].color};margin-bottom:6px;">${bankMeta[b].name}</div>
+            <div class="bank-grid">${cells}</div>
+          </div>
+        `;
+      }
+    }
+
+    el.modalBody.innerHTML = `
+      <div class="badges-row">
+        <span class="circuit-badge">slug: ${escapeHtml(p.slug)}</span>
+        <span class="circuit-badge">engine: ${escapeHtml(p.engine)}</span>
+        <span class="circuit-badge">LED RGB: [${p.led.join(", ")}]</span>
+        <span class="circuit-badge">trails: ${p.trails ? "ON" : "OFF"}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-dim);">Calibrated factory knob defaults loaded onto P1–P4 (3 virtual banks):</div>
+      ${banksHtml}
+    `;
+
+    el.btnModalAction.disabled = state.mode === "disconnected" || (isInst && state.installed.length <= 1);
+    el.btnModalAction.textContent = isInst ? "Remove from Pedal" : "Upload to Pedal";
+    el.btnModalAction.className = "btn btn-sm " + (isInst ? "btn-danger" : "btn-primary");
+    el.recipeModal.classList.add("open");
+  }
+
+  function closeRecipeModal() {
+    el.recipeModal.classList.remove("open");
+    state.modalPedal = null;
+  }
+
+  function renderAll() {
+    renderHeaderAndGauges();
+    renderCategoryPills();
+    renderLibraryGrid();
+    renderInstalledPanel();
+  }
+
+  // =========================================================================
+  // Event Listeners
+  // =========================================================================
+  el.btnConnect.addEventListener("click", connectSerial);
+  el.btnDemo.addEventListener("click", toggleDemoMode);
+  el.btnRefresh.addEventListener("click", refreshFromPedal);
+  el.btnDismissWarn.addEventListener("click", () => el.webSerialWarn.classList.remove("show"));
+  el.btnCancelBatch.addEventListener("click", () => { state.batchAbort = true; });
+  el.btnClearLog.addEventListener("click", () => { el.logBody.innerHTML = ""; });
+
+  el.searchInput.addEventListener("input", () => {
+    state.searchQuery = el.searchInput.value;
+    renderLibraryGrid();
+  });
+  el.btnClearSearch.addEventListener("click", () => {
+    state.searchQuery = "";
+    state.selectedCategory = -1;
+    el.searchInput.value = "";
+    renderCategoryPills();
+    renderLibraryGrid();
+  });
+  el.installedSearch.addEventListener("input", () => {
+    state.installedFilter = el.installedSearch.value;
+    renderInstalledPanel();
+  });
+
+  el.btnUploadStarter.addEventListener("click", () => {
+    const list = CATALOG_PEDALS.filter((p) => STARTER_SLUGS.has(p.slug));
+    uploadBatch(list, "Curated Starter Pack");
+  });
+  el.btnUploadCategory.addEventListener("click", () => {
+    const list = getFilteredCatalog();
+    const label = state.selectedCategory >= 0
+      ? (CAT_BY_ID.get(state.selectedCategory) || { name: "Category" }).name
+      : "Filtered Models";
+    uploadBatch(list, label);
+  });
+  el.btnUploadAll.addEventListener("click", () => {
+    if (window.confirm(`Upload all ${CATALOG_PEDALS.length} iconic pedal models to Scentless Apprentice LittleFS memory?`)) {
+      uploadBatch(CATALOG_PEDALS, "Full Factory Library");
+    }
+  });
+
+  el.btnImportJson.addEventListener("click", () => el.fileImportInput.click());
+  el.fileImportInput.addEventListener("change", (ev) => {
+    importJsonFiles(ev.target.files);
+    ev.target.value = "";
+  });
+  el.btnFactoryReset.addEventListener("click", factoryResetPedal);
+
+  // Drag & drop custom .json recipes
+  el.dropzone.addEventListener("dragover", (ev) => {
+    ev.preventDefault();
+    el.dropzone.classList.add("dragover");
+  });
+  el.dropzone.addEventListener("dragleave", () => el.dropzone.classList.remove("dragover"));
+  el.dropzone.addEventListener("drop", (ev) => {
+    ev.preventDefault();
+    el.dropzone.classList.remove("dragover");
+    importJsonFiles(ev.dataTransfer.files);
+  });
+
+  // Delegated clicks inside Library Grid
+  el.libraryGrid.addEventListener("click", (ev) => {
+    const upBtn = ev.target.closest("[data-upload]");
+    if (upBtn) {
+      const p = CATALOG_BY_SLUG.get(upBtn.getAttribute("data-upload"));
+      if (p) uploadSingle(p, false);
+      return;
+    }
+    const rmBtn = ev.target.closest("[data-remove]");
+    if (rmBtn) {
+      const slug = rmBtn.getAttribute("data-remove");
+      const p = CATALOG_BY_SLUG.get(slug);
+      removeSingle(slug, p ? p.name : slug);
+      return;
+    }
+    const insBtn = ev.target.closest("[data-inspect]");
+    if (insBtn) {
+      openRecipeModal(insBtn.getAttribute("data-inspect"));
+    }
+  });
+
+  // Delegated clicks inside Installed Panel
+  el.installedList.addEventListener("click", (ev) => {
+    const expBtn = ev.target.closest("[data-export]");
+    if (expBtn) {
+      exportInstalledSlug(expBtn.getAttribute("data-export"));
+      return;
+    }
+    const rmBtn = ev.target.closest("[data-remove]");
+    if (rmBtn) {
+      removeSingle(rmBtn.getAttribute("data-remove"), rmBtn.getAttribute("data-name"));
+    }
+  });
+
+  // Modal controls
+  el.btnCloseModal.addEventListener("click", closeRecipeModal);
+  el.recipeModal.addEventListener("click", (ev) => {
+    if (ev.target === el.recipeModal) closeRecipeModal();
+  });
+  el.btnModalDownload.addEventListener("click", () => {
+    if (state.modalPedal) downloadJsonFile(state.modalPedal.slug + ".json", state.modalPedal);
+  });
+  el.btnModalAction.addEventListener("click", async () => {
+    if (!state.modalPedal) return;
+    const p = state.modalPedal;
+    const isInst = state.installed.some((x) => x.slug === p.slug);
+    closeRecipeModal();
+    if (isInst) await removeSingle(p.slug, p.name);
+    else await uploadSingle(p, false);
+  });
+
+  // Boot UI
+  if (!("serial" in navigator)) {
+    el.webSerialWarn.classList.add("show");
+  }
+  log(`Loaded ${CATALOG_PEDALS.length} iconic pedal models across ${CATEGORIES.length} categories (${EMBEDDED_CATALOG.engines.length} white-box DSP engines).`, "info");
+  renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"slug":"fuzz-face-silicon","name":"Dallas Arbiter Fuzz Face (Silicon)","brand":"Dallas Arbiter","year":1969,"category":2,"engine":"fuzz_face","trails":false,"led":[45,155,255],"circuit_tag":"BC108C Silicon High-Gain","defaults":[0.86,0.64,0.54,1.0,0.58,0.58,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["FUZZ","VOLUME","BIAS","GE/BC108","CLEANUP","TONE","","","","","",""]}

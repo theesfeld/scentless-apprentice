@@ -1,4 +1,4 @@
-# Scentless Apprentice (V2)
+# Scentless Apprentice (V2 Hardware · V3 Studio DSP & Firmware)
 
 <p align="center">
   <img src="https://img.shields.io/badge/Controls-5%20Push--Encoders%20(4%20Param%20%2B%20Side%20Master)-0ea5e9?style=for-the-badge" alt="5 Push-Encoders"/>
@@ -8,13 +8,14 @@
   <img src="https://img.shields.io/badge/3D%20Clearance-HITS%200%20%7C%2033%2F33%200.000%20mm%C2%B3-16a34a?style=for-the-badge" alt="3D Clearance 0 Hits"/>
   <img src="https://img.shields.io/badge/KiCad%20ERC-0%20Errors%20%7C%200%20Warnings-16a34a?style=for-the-badge" alt="ERC 0 Errors"/>
   <img src="https://img.shields.io/badge/KiCad%20DRC-0%20Errors%20%7C%200%20Unrouted-16a34a?style=for-the-badge" alt="DRC 0 Errors"/>
-  <img src="https://img.shields.io/badge/Firmware-PlatformIO%20Pass%20(11%20Models)-7c3aed?style=for-the-badge" alt="PlatformIO Pass"/>
+  <img src="https://img.shields.io/badge/V3%20Firmware-56%20White--Box%20Engines%20%7C%20137%20Pedals-7c3aed?style=for-the-badge" alt="V3 Firmware 56 Engines 137 Pedals"/>
+  <img src="https://img.shields.io/badge/Audio%20Lab%20%26%20HIL-100%25%20PASS%20(217%2F217)-16a34a?style=for-the-badge" alt="Audio Lab and HIL 100% Pass"/>
 </p>
 
-> **Studio-Grade Multi-Effect Digital Guitar Pedal in a Standard 1590BB Enclosure (V2 Production Architecture)**  
-> **Core Engine:** AI-Thinker `ESP32-A1S` V2.3 (`ES8388` 24-bit Stereo Codec + 8 MB PSRAM) running dual-core FreeRTOS DSP (adapted from Blackstomp) with **11 pedal models across 8 categories**  
+> **Studio-Grade Multi-Effect Digital Guitar Pedal in a Standard 1590BB Enclosure (V2 Production Hardware · V3 White-Box DSP Firmware)**  
+> **Core Engine (V3):** AI-Thinker `ESP32-A1S` V2.3 (`ES8388` 24-bit Stereo Codec + 8 MB PSRAM) running dual-core FreeRTOS DSP (adapted from Blackstomp) with **56 white-box analog-modeled DSP engines** (`ADAA1`, 2×/4× polyphase oversampling, KCL TMB tone stacks, ZDF SVF, 8×8 Hadamard FDN, 5× 64-tap Cab IRs, sub-cent YIN Tuner, 10 s persistent PSRAM Stereo Looper) and **137 iconic guitar & bass pedals across 12 categories** stored in a `1.50 MB` LittleFS library (`160`-model capacity)  
 > **UI & Optics:** Bare-glass 2.4" `BuyDisplay ER-TFT024-3` (`320 × 240` ILI9341 4-wire SPI LCD, 50-pin FPC direct into Unified UI PCB) + **5 push-button rotary encoders** (**4 smooth live Parameter knobs `P1–P4`** across the top row directly above `4× 80 px` LCD gauge columns + **1 clicky 24-detent `MAIN` selector** to the left of the LCD) — all 5 wearing matching **`14.9 mm` matte black knurled aluminum knobs** surrounded by **5 unified seamless 360° color-changing RGB light-pipe halos (`20× SK6812-EC20`)** + **super-bright multi-color Activated LED (`LED[0]`, `21` RGB LEDs total)** + silent momentary footswitch  
-> **Enclosure & Power:** Right-side-up Tayda 1590BB (`A-5880` Matte Black Sand Texture, **32 CNC features**), **100% Single-Sided Top-Only PCBA on BOTH boards**, tool-free 4-screw blank bottom lid for **5-second 9 V battery swaps**, automatic Boss 9 V DC priority over battery, and rear **USB-C** single-cable flashing & pedal management
+> **Enclosure & Power:** Right-side-up Tayda 1590BB (`A-5880` Matte Black Sand Texture, **32 CNC features**), **100% Single-Sided Top-Only PCBA on BOTH boards**, tool-free 4-screw blank bottom lid for **5-second 9 V battery swaps**, automatic Boss 9 V DC priority over battery, and rear **USB-C** single-cable flashing & offline graphical pedal model uploader
 
 <p align="center">
   <img src="FAB/RENDERS/01-hero-closed.png" alt="Scentless Apprentice V2 — Closed Studio Hero Render" width="100%"/>
@@ -24,21 +25,22 @@
 
 ## Plain-English Quick Start (How Everything Fits Together)
 
-Never ordered a custom PCB or 3D-printed chassis before? Here is the entire V2 build in plain English:
+Never ordered a custom PCB or 3D-printed chassis before? Here is the entire build in plain English:
 
 1. **You do NOT hand-solder tiny surface-mount parts — and BOTH boards are single-sided Top-Only PCBA.** JLCPCB builds **both PCBs pre-populated on the Top side only** (**180** machine-soldered SMT components total: `105` Top on the 4-layer Main PCB + `75` Top / `0` Bottom on the 2-layer Unified UI PCB, including the 50-pin Hirose LCD FPC ZIF socket!). You only reflow the `ESP32-A1S` module onto the Main PCB, hand-solder the 5 encoders (`F.Cu`) + 2 pin headers (`B.Cu`) onto the Unified UI PCB, fold the bare-glass LCD ribbon gently into its ZIF latch, and plug in zero-crimp harnesses.
 2. **One 3D-printed drop-in bracket holds everything rock-solid (zero rattle).** The 2.4" `ER-TFT024-3` bare-glass screen, precision rear C-frame LCD spacer (`lcd-clamp.stl`), super-bright Activated LED light pipe, all 5 RGB knob light baffles, both PCBs, and the 9 V battery cradle all lock into a single black PA12-HP nylon carrier (`FAB/3D/chassis.stl`). Closing the blank 4-screw bottom plate gently compresses 1 mm foam strips to lock the stack tight — and **zero wires attach to the bottom plate**, so swapping a 9 V battery takes 5 seconds.
-3. **How the 5 push-knobs & glowing RGB collars work on stage:**
-   - **Left clicky Master knob (`MAIN` / `ENC0`):** Turn to browse pedal models in the active category; short-press to open the **8-Category browser** (`DISTORTION`, `OVERDRIVE`, `FUZZ`, `MODULATION`, `DELAY`, `REVERB`, `AMP SIM`, `UTILITY`) → turn & press to hot-swap any pedal with a 15 ms click-free crossfade. Its 360° halo tracks the **Effect Category color**.
+3. **100% Standalone On-Stage Operation (Zero USB Required to Play, Browse, or Configure):**
+   - **Left clicky Master knob (`MAIN` / `ENC0`):** Turn to browse pedals in the active category; short-press to open the **12-Category Library Grid** (`Overdrive`, `Distortion`, `Fuzz`, `Boost & Preamp`, `Amp & Cab Sim`, `Dynamics & EQ`, `Filter & Wah`, `Modulation`, `Delay & Echo`, `Reverb`, `Pitch & Synth`, `Utility` — **137 iconic pedals pre-installed**, up to 160 slots!) → turn & press to hot-swap with a **15 ms click-free cosine crossfade**. **Long-press `MAIN`** to open the standalone **System Settings** screen (Input Headroom Pad, Delay/Reverb Trails, LCD/LED Brightness, Activated LED Stage Color, Reset Active Pedal).
    - **Top-row 4 smooth live Parameter knobs (`P1–P4` / `ENC1–ENC4`):** Aligned directly above the **4× `80 px` rotary gauge columns** on the 2.4" LCD for immediate hands-on tweaking. **Press any knob to cycle its virtual bank or mode switch** (up to **12 parameters** across 3 banks per pedal!) — its **glowing 360° RGB collar immediately changes color** (`Cyan` Bank 1 → `Amber` Bank 2 → `Magenta` Bank 3 → `Emerald/Slate` Toggle) to match the active column on screen.
-   - **Super-bright Activated LED (`LED[0]`):** Lights up in the active effect's signature color when engaged and goes **completely dark `(0, 0, 0)`** on bypass.
-4. **Update or load/unload pedals over USB-C without opening the box:** Plug any USB-C cable into the rear port to flash firmware (`pio run -t upload`) or control presets/LEDs over the 115200-baud Serial CLI — safe even if a 9 V Boss power supply is plugged in at the same time.
+   - **Silent Footswitch & Super-bright Activated LED (`LED[0]`):** Short-press toggles bypass (forcing `LED[0]` **completely dark `(0, 0, 0)`** on hard bypass, or engaging ES8388 soft-bypass Trails on Delay/Reverb); double-tap sets **Tap Tempo**; long-hold jumps straight into the **Sub-Cent Chromatic Tuner** (and controls Record/Play/Overdub/Stop/Undo/Clear when on the **10-Second Stereo Looper**).
+4. **USB-C Strictly for Firmware Flashing & Graphical Pedal Model Uploading/Removing:** Plug a USB-C cable into the rear port to run the one-command flasher in **[`PACKAGES/06_FIRMWARE/`](PACKAGES/06_FIRMWARE/)** or open the 100% offline **Graphical Web-Serial Pedal Library Manager** (**[`tools/pedal-manager.html`](tools/pedal-manager.html)**) in Chrome/Edge to upload new iconic/custom `.json` pedal models or remove models from on-board LittleFS memory — safe even while a 9 V Boss PSU is connected.
 
 ---
 
 ## Table of Contents
 
 1. [Visual Preview & Review Gallery](#1-visual-preview--review-gallery)
+   - [V3 Studio DSP Firmware, 137 Iconic Pedals, Graphical USB-C Uploader & Audio Lab Proof](#v3-studio-dsp-firmware-137-iconic-pedals-graphical-usb-c-uploader--audio-lab-proof)
 2. [Baby-Steps Ordering Guide ("Send-Out Map" — 6 Simple Stops)](#2-baby-steps-ordering-guide-send-out-map--6-simple-stops)
    - [Before You Order: Critical Alerts & Prototype #1 Cost Rollup](#before-you-order-critical-alerts--prototype-1-cost-rollup)
    - [Stop 1 — JLCPCB: Pre-Populated Single-Sided Top-Only PCBs (2 Boards)](#stop-1--jlcpcb-jlcpcbcom--pre-populated-single-sided-top-only-pcbs-2-boards)
@@ -50,7 +52,7 @@ Never ordered a custom PCB or 3D-printed chassis before? Here is the entire V2 b
 3. [Step-by-Step Build, Bench Test & USB-C Flashing Guide](#3-step-by-step-build-bench-test--usb-c-flashing-guide)
    - [Phase 1: Receiving & Pre-Flight Inspection](#phase-1-receiving--pre-flight-inspection)
    - [Phase 2: Hand-Soldering, 50-Pin FPC Seating & Brass Heat-Set Inserts](#phase-2-hand-soldering-50-pin-fpc-seating--brass-heat-set-inserts)
-   - [Phase 3: Open-Bench Power Bring-Up & USB-C Flashing (Before Boxing!)](#phase-3-open-bench-power-bring-up--usb-c-flashing-before-boxing)
+   - [Phase 3: Open-Bench Power Bring-Up, V3 USB-C Flashing & Pedal Library Manager](#phase-3-open-bench-power-bring-up-v3-usb-c-flashing--pedal-library-manager)
    - [Phase 4: Exact Off-Board & Inter-Board Wiring Table](#phase-4-exact-off-board--inter-board-wiring-table)
    - [Phase 5: Mechanical Drop-In Assembly & 5-Second Battery Swap](#phase-5-mechanical-drop-in-assembly--5-second-battery-swap)
 4. [Key Electrical & Mechanical Engineering Notes](#4-key-electrical--mechanical-engineering-notes)
@@ -152,6 +154,53 @@ Never ordered a custom PCB or 3D-printed chassis before? Here is the entire V2 b
   <b><a href="CAD/1590BB-drill.pdf">CAD/1590BB-drill.pdf</a></b> — All 32 Tayda CNC coordinates (<code>H1–H7</code>, 20× optical holes, <code>W1</code> at <code>+9.00, +3.50</code>, with mandatory <code>+0.40 mm</code> pre-coat oversize) + 100 mm calibration bar
 </p>
 
+### V3 Studio DSP Firmware, 137 Iconic Pedals, Graphical USB-C Uploader & Audio Lab Proof
+
+V3 upgrades the firmware on the exact same V2 hardware to a **56-engine white-box analog-modeled DSP suite** pre-loaded with **137 iconic guitar & bass pedals across 12 categories** (`1.50 MB` LittleFS library, up to `160` models on board):
+
+- **Pre-Compiled Production Flash Bundle:** **[`PACKAGES/06_FIRMWARE/`](PACKAGES/06_FIRMWARE/)** — one-command USB-C flashers ([`flash.sh`](PACKAGES/06_FIRMWARE/flash.sh) for macOS/Linux, [`flash.bat`](PACKAGES/06_FIRMWARE/flash.bat) for Windows) + verified `bootloader.bin`, `partitions.bin`, `boot_app0.bin`, `firmware.bin` (`29.7%` Flash, `22.5%` RAM), and `littlefs.bin` (`137` pedals pre-packed) + baby-step [`README.md`](PACKAGES/06_FIRMWARE/README.md).
+- **100% Offline Graphical USB-C Pedal Library Uploader:** **[`tools/pedal-manager.html`](tools/pedal-manager.html)** — double-click in Chrome/Edge (zero CDN dependencies!) to connect over Web-Serial (`115200 baud`) or test immediately in **Offline Demo Mode**; search all 137 iconic pedals, inspect circuit tags & factory knob calibrations, upload/remove models, batch-load a 24-pedal Starter Pack, drag-and-drop custom `.json` recipes, or use the Python CLI **[`tools/sa_cli.py`](tools/sa_cli.py)**. *USB-C is strictly for uploading & removing models — all playing, browsing, parameter shaping, and settings run 100% standalone on the pedal!*
+- **Full Quantitative Firmware & Simulation Verification Report:** **[`docs/FIRMWARE_QA_REPORT.md`](docs/FIRMWARE_QA_REPORT.md)** — **8/8 V3 QA gates PASS**, **217/217 Virtual Pedal HIL assertions**, **56/56 engines & 137/137 pedals** verified with **0 NaNs/Infs**, plus **12 playable stereo 44.1 kHz WAV audio demos** in **[`sim/output/wav/`](sim/output/wav/)**.
+
+| Category (`12`) | Count | Iconic Pedals Included in Factory LittleFS Library (`137` Total) |
+| :--- | :---: | :--- |
+| **Overdrive** | `18` | Ibanez TS808 / TS9, Boss SD-1, Maxon OD808, EQD Plumes, Klon Centaur (Gold), EHX Soul Food, Wampler Tumnus, Marshall Bluesbreaker, AnalogMan King of Tone, JHS Morning Glory, Paul Cochrane Timmy, Vemuram Jan Ray, Fulltone OCD v1.4, Boss BD-2, Nobels ODR-1, Hermida Zendrive, BK Butler Tube Driver |
+| **Distortion** | `14` | ProCo RAT 2 / Turbo / Dirty / Whiteface, Boss DS-1 / Keeley Ultra, Boss MT-2 Metal Zone, Boss HM-2 Heavy Metal, Marshall Guv'nor, MI Audio Crunch Box, Friedman BE-OD, Revv G3, Horizon Precision Drive, MXR Distortion+ |
+| **Fuzz** | `15` | EHX Big Muff Pi (Triangle, Ram's Head, Green Russian, Op-Amp, Civil War, Bass), Fuzz Face (Ge & Si), Tone Bender MkII / MkIII, Tycobrahe Octavia, Univox SuperFuzz, Foxx Tone Machine, Z.Vex Fuzz Factory & Woolly Mammoth |
+| **Boost & Preamp** | `8` | Dallas Rangemaster, Xotic EP Booster, Maestro EP-3 Preamp, MXR Micro Amp, TC Spark Booster, Keeley Katana, Benson Preamp, Boss FA-1 FET |
+| **Amp & Cab Sim** | `11` | Fender '65 Twin / '59 Bassman / '65 Deluxe, Vox AC30 Top Boost, Marshall 1959 Plexi / JCM800 2203, Mesa Dual Rectifier, Peavey 5150, Soldano SLO-100, Tech 21 SansAmp Bass DI, Darkglass Microtubes B7K *(5× 64-tap Cab IRs)* |
+| **Dynamics & EQ** | `11` | MXR Dyna Comp, Ross Comp, Keeley Comp+, Teletronix LA-2A, Diamond CPR-1, Urei 1176, Origin Cali76, ISP Decimator II, Boss NS-2, Boss GE-7, MXR 10-Band EQ |
+| **Filter & Wah** | `8` | Dunlop CryBaby GCB95, Vox V847, Fulltone Clyde Deluxe, Dunlop Auto-Q, Mu-Tron III, EHX Q-Tron+, Boss AW-3, DOD FX25B |
+| **Modulation** | `18` | Boss CE-1 / CE-2 / DC-2 / BF-2 / VB-2, EHX Small Clone / Electric Mistress / Small Stone, Walrus Julia, MXR M117R / Phase 90 (Script & Block), Strymon Deco TZF, Mu-Tron Bi-Phase, Shin-Ei Uni-Vibe, Leslie 122 Rotary, Fender Blackface Opto & Brownface Harmonic Tremolo |
+| **Delay & Echo** | `12` | Boss DM-2 / DD-3 / DD-7 Reverse, EHX Deluxe Memory Man, MXR Carbon Copy, Roland RE-201 Space Echo, Maestro EP-3 Tape, Strymon El Capistan / TimeLine, TC 2290, Danelectro Back Talk, Montreal Assembly Count to 5 |
+| **Reverb** | `10` | Fender 6G15 Spring, SurfyBear Metal Spring, EMT 140 Plate, UA Golden Plate, Lexicon 224 Hall, Strymon BigSky Hall & Cloud, Boss RV-6 Room, Eventide Blackhole, Neunaber Immerse Shimmer |
+| **Pitch & Synth** | `8` | EHX POG2 / Freeze, Boss OC-2 / SYB-5, DigiTech Whammy IV, Eventide MicroPitch, Moogerfooger MF-102 Ring Mod, Meris Ottobit Jr. |
+| **Utility** | `4` | TC Electronic PolyTune 3 & Boss TU-3 (`< 0.03 c` YIN Tuner), Boss RC-1 & TC Ditto+ (`10 s` persistent PSRAM Stereo Looper) |
+
+<p align="center">
+  <img src="sim/output/screens/virtual_pedal_showcase.png" alt="Scentless Apprentice V3 Virtual Pedal HIL Showcase — 7 Pixel-Exact 320x240 LCD Screens and 21-LED Telemetry" width="100%"/><br/>
+  <b>Pixel-Exact 320×240 ILI9341 LCD Framebuffers &amp; Live 21-LED Telemetry (Virtual Pedal HIL — 217/217 PASS)</b>
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="sim/output/plots/harmonics_and_aliasing.png" alt="Nonlinear Clipping Harmonics and 3.5 kHz Anti-Aliasing"/><br/>
+      <b><a href="sim/output/plots/harmonics_and_aliasing.png">1 kHz Clipping Harmonics (THD) &amp; 3.5 kHz Aliasing Suppression (31.6–56.4 dB)</a></b>
+    </td>
+    <td align="center" width="50%">
+      <img src="sim/output/plots/tone_stacks_and_cabs.png" alt="White-Box Tone Stacks, Wah and 5 Speaker Cab IRs"/><br/>
+      <b><a href="sim/output/plots/tone_stacks_and_cabs.png">White-Box Tone Stacks, CryBaby Wah (411→1866 Hz) &amp; 5× 64-Tap Cab IRs</a></b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="sim/output/plots/tuner_and_cpu_budget.png" alt="YIN Sub-Cent Chromatic Tuner and 56-Engine CPU Budget" width="82%"/><br/>
+      <b><a href="sim/output/plots/tuner_and_cpu_budget.png">YIN 6-String Chromatic Tuner (&lt; 0.03 cents error) &amp; 56-Engine Native Host CPU Profile</a></b>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## 2. Baby-Steps Ordering Guide ("Send-Out Map" — 6 Simple Stops)
@@ -166,6 +215,7 @@ Everything needed to build Prototype #1 comes from **6 simple vendor stops** —
 | **[`PACKAGES/04-DigiKey-Upload/`](PACKAGES/04-DigiKey-Upload/)** | [digikey.com/en/mylists](https://www.digikey.com/en/mylists) | `digikey-upload.csv` (15 live-verified `-ND` SKUs, `$35.62` core, 1-click upload) |
 | **[`PACKAGES/05-Mouser-Backup-Upload/`](PACKAGES/05-Mouser-Backup-Upload/)** | [mouser.com/en/bomtool](https://www.mouser.com/en/bomtool/) | `mouser-upload.csv` (11 live-verified Mouser backup/alt SKUs) |
 | **[`PACKAGES/06-Direct-Order-Links/`](PACKAGES/06-Direct-Order-Links/)** | Direct vendor checkouts | [`ORDER_LINKS_CHECKLIST.md`](PACKAGES/06-Direct-Order-Links/ORDER_LINKS_CHECKLIST.md) — every live-verified direct product URL |
+| **[`PACKAGES/06_FIRMWARE/`](PACKAGES/06_FIRMWARE/)** | *(Pre-Compiled V3 Binaries)* | One-command [`flash.sh`](PACKAGES/06_FIRMWARE/flash.sh) / [`flash.bat`](PACKAGES/06_FIRMWARE/flash.bat) + `bootloader.bin`, `partitions.bin`, `boot_app0.bin`, `firmware.bin` & `littlefs.bin` (137 pedals!) |
 
 > **Pro Tip — Order in Lead-Time Order:** Place **Stop 3 (Tayda CNC/UV, ~10–15 business days)**, **BuyDisplay `ER-TFT024-3` (~7–14 days)**, and **`ESP32-A1S` V2.3 (`ES8388`) in Stop 6 (~7–14 days)** first, then **Stops 1 + 2 together in one JLCPCB cart (~5–8 business days)** to save `~$15–$20` on shipping, and finally **Stops 4, 5, and remaining Stop 6 items (~2–5 business days)**.
 
@@ -382,42 +432,41 @@ Full verified links & backup vendors are also collected in **[`PACKAGES/06-Direc
    - Slide the stiffened FPC end straight into `J3` from the RIGHT (`+X_kb`) with the **gold conductors facing DOWN** onto the bottom-contact `F.Cu` ZIF fingers and **Pin 1 (`LEDA`) at Heel-Top (`Y_kb = 35.75 mm`)** (Pin 50 `GND` at Toe-Bottom `Y_kb = 60.25 mm`).
    - Close the Hirose flip-lock actuator firmly until flat and visually verify the FPC edge is 100% square and parallel to the connector body.
 
-### Phase 3: Open-Bench Power Bring-Up & USB-C Flashing (Before Boxing!)
+### Phase 3: Open-Bench Power Bring-Up, V3 USB-C Flashing & Pedal Library Manager
 
 1. **Multimeter Short Check (Unpowered):** Check resistance to `GND` on `+9V_IN`, `+5V_BUS`, `+5V_LED`, `+3V3_DIG`, and `+3V3_CODEC`. Confirm no dead shorts (`> 1 kΩ` after caps charge).
 2. **USB-C Power Bring-Up:** Plug a USB-C data cable from your computer into Main PCB `J2` (**no 9 V DC yet**).
    - Measure rails: `+5V_BUS ≈ 4.65–4.70 V`, `+3V3_DIG = 3.30 V ±0.05 V`, `+3V3_CODEC = 3.30 V ±0.05 V`, `+9V_IN = 0.00 V` *(zero back-feed!)*.
    - Confirm a `CH340C` USB serial port enumerates on your PC (`/dev/ttyUSB0`, `/dev/cu.wchusbserial*`, or `COMx`).
-3. **Compile & Flash Firmware Over USB-C:**
-   - The onboard `CH340C` + dual-`MMBT3904` auto-reset circuit (`DTR#`/`RTS#` → `EN`/`IO0`) flashes hands-free with zero buttons:
+3. **Flash V3 Firmware + 137-Pedal LittleFS Factory Image Over USB-C:**
+   - The onboard `CH340C` + dual-`MMBT3904` auto-reset circuit (`DTR#`/`RTS#` → `EN`/`IO0`) flashes hands-free with zero buttons.
+   - **Option A — One-Command Pre-Compiled Production Flasher (Easiest! Zero IDE needed):** See **[`PACKAGES/06_FIRMWARE/README.md`](PACKAGES/06_FIRMWARE/README.md)**:
+   ```bash
+   # Install esptool once: pip install esptool
+   cd PACKAGES/06_FIRMWARE
+
+   # macOS / Linux (flashes bootloader + partitions + boot_app0 + V3 firmware + 137-pedal LittleFS):
+   ./flash.sh
+   # Windows:
+   flash.bat
+   ```
+   - **Option B — Build & Flash From Source via PlatformIO:**
    ```bash
    cd firmware
-
-   # Option A — PlatformIO (Recommended): build, auto-flash & open 115200-baud CLI
-   pio run -e esp32-a1s -t upload
-   pio device monitor -b 115200
+   pio run -e esp32-a1s -t upload      # Compiles & flashes V3 firmware (0x10000)
+   pio run -e esp32-a1s -t uploadfs    # Packs & flashes 137-pedal LittleFS image (0x280000)
    ```
-   - Or flash the compiled `.bin` files directly with standalone **`esptool.py`** (replace `/dev/ttyUSB0` with your port):
-   ```bash
-   esptool.py --chip esp32 --port /dev/ttyUSB0 --baud 921600 \
-     --before default_reset --after hard_reset write_flash -z \
-     --flash_mode dio --flash_freq 80m --flash_size 4MB \
-     0x1000  .pio/build/esp32-a1s/bootloader.bin \
-     0x8000  .pio/build/esp32-a1s/partitions.bin \
-     0x10000 .pio/build/esp32-a1s/firmware.bin
-   ```
-4. **Bench Subsystems & Audio Verification:**
-   - Unplug USB-C, connect **BOTH** straight 1:1 8-pin PH2.0 cables (**`Main J5 ↔ UI J1`** UI Bus AND **`Main J4 ↔ UI J2`** LCD SPI/Backlight) and the **footswitch** (`J6`), verify the `ER-TFT024-3` FPC is locked in `UI J3`, then reconnect USB-C.
-   - Type `STATUS` and `TEST-LED CHASE` in the 115200-baud Serial Monitor (see [`firmware/README.md`](firmware/README.md) for all JSON CLI commands: `LIST`, `LOAD <slug>`, `SET <0..11> <v>`, `BYPASS`, `LED`, `TEST-LED`, `GAIN`, `STATUS`, `SAVE`).
-   - Verify:
-     - `ES8388` (`0x10`) and `TCA9555PWR` (`0x20`) both detect cleanly at boot.
-     - 2.4" `ER-TFT024-3` LCD displays the **4-column stage UI** (`4× 80 px` gauges) with smooth `20 kHz` PWM backlight (`Q1` `AO3400A` low-side sink).
-     - `TEST-LED CHASE` walks cleanly through all **21 RGB LEDs** (`LED[0]` Main `D6` → `LED[1..4]` `SW5` MAIN → `LED[5..20]` `SW1–SW4` `P1–P4`).
-     - Turning/pressing `SW5` (`MAIN`) browses the 8 categories & 11 models; turning/pressing **`SW1–SW4` (`P1–P4`)** adjusts live parameters and cycles virtual knob banks (`Cyan` / `Amber` / `Magenta` / `Emerald`) on both the 4 LCD columns and their 4-LED RGB halos.
-     - Pressing the footswitch toggles bypass and **immediately turns `D6` (`LED[0]`) completely OFF `(0, 0, 0)`** when bypassed!
+4. **Bench Subsystems & Standalone Audio Verification:**
+   - Unplug USB-C, connect **BOTH** straight 1:1 8-pin PH2.0 cables (**`Main J5 ↔ UI J1`** UI Bus AND **`Main J4 ↔ UI J2`** LCD SPI/Backlight) and the **footswitch** (`J6`), verify the `ER-TFT024-3` FPC is locked in `UI J3`, then reconnect USB-C (or 9 V DC).
+   - Verify **100% standalone on-pedal operation** (no USB needed!):
+     - `ES8388` (`0x10`) and `TCA9555PWR` (`0x20`) both detect cleanly at boot; 2.4" `ER-TFT024-3` displays the **4-column stage UI** (`4× 80 px` gauges) with smooth `20 kHz` PWM backlight (`Q1` `AO3400A`).
+     - Turning/pressing `SW5` (`MAIN`) browses all **12 categories & 137 iconic pedals** and hot-swaps with a 15 ms cosine crossfade; **long-pressing `MAIN`** opens standalone **System Settings** (Input Headroom Pad, Delay/Reverb Trails, LCD/LED Brightness, Activated LED Stage Color).
+     - Turning/pressing **`SW1–SW4` (`P1–P4`)** adjusts live parameters and cycles virtual knob banks (`Cyan` B1 / `Amber` B2 / `Magenta` B3 / `Emerald` Toggle) on both the 4 LCD columns and their 4-LED RGB halos (`<= 174/255` thermal cap).
+     - Pressing the footswitch toggles bypass and **immediately turns `D6` (`LED[0]`) completely OFF `(0, 0, 0)`** on hard bypass; double-tap sets Tap Tempo; long-hold jumps to the **Sub-Cent Chromatic Tuner**.
+   - **Manage On-Board Pedal Models Over USB-C (Optional):** Open **[`tools/pedal-manager.html`](tools/pedal-manager.html)** in Chrome/Edge (100% offline — or run `python3 tools/sa_cli.py info` / `list` / `upload` / `remove`) to view LittleFS storage, upload custom `.json` recipes, or remove models you don't use.
    - Plug in a **9 V center-negative guitar PSU** (you can leave USB-C connected simultaneously — dual `SS34` ORing guarantees zero back-feed to your PC!):
      - Verify `+5V_BUS = 5.00 V`, `+9V_ANALOG ≈ 8.50 V`, `VREF ≈ 4.25 V`, and **`OUT_TIP = 0.000 V DC`**!
-     - Connect guitar + amp via `J3`/`J7` harness and audition analog bypass (`BYPASS 1`) and all 11 DSP models (`rat`, `metal`, `808`, `blues`, `muff`, `chorus`, `trem`, `tape`, `hall`, `amp`, `utility`).
+     - Connect guitar + amp via `J3`/`J7` harness and audition ES8388 hardware analog bypass, soft-bypass Delay/Reverb trails, and the 137 iconic pedal models.
 
 ### Phase 4: Exact Off-Board & Inter-Board Wiring Table
 
@@ -514,18 +563,23 @@ Once Prototype #1 is physically validated, this V2 architecture scales cleanly t
 
 ## 6. Honest Verification Summary (What Is Proved vs. What Requires Prototype #1)
 
-### What Automated CAD, EDA, Packaging & Firmware Checks PROVED
+### What Automated CAD, EDA, Packaging, Firmware & Simulation Checks PROVED
 - **KiCad Schematics ERC:** **0 Errors, 0 Warnings** on both [`FAB/PCB/main/erc.rpt`](FAB/PCB/main/erc.rpt) (`106` components, `91` nets, `388` wires) and [`FAB/PCB/ui/erc.rpt`](FAB/PCB/ui/erc.rpt) (`82` components, `60` nets, `350` wires).
 - **KiCad Routed PCBs DRC:** **0 Errors, 0 Unconnected Pads, 0 Footprint Errors** on both [`FAB/PCB/main/drc.rpt`](FAB/PCB/main/drc.rpt) (4-layer `JLC04161H-7628`, `105` Top SMT) and [`FAB/PCB/ui/drc.rpt`](FAB/PCB/ui/drc.rpt) (2-layer, `75` Top SMT / `0` Bottom). Remaining DRC entries are strictly non-blocking `warning`-level silkscreen clearances (including intentional white reflective LED chamber circles on UI) and minor copper-fill warnings.
 - **3D Mechanical Fit & Interference (`CLEARANCE.txt`):** **AABB `HITS 0`** and exact **`manifold3d` boolean intersection volume `0.000 mm³` overlap** across all **33/33** tested solid mesh pairs (`chassis`, `lcd-clamp`, `box-shell`, `lid-shell`, `ui-pcb-solid`, `main-pcb-solid`, `lcd-glass`, `lcd-fpc-bend`, `lcd-fpc-return`, `lcd-fpc-zif`, `enc-bodies-all5`, `enc-pins-all5`, `ui-j1-hdr`, `ui-j2-hdr`, `battery-9v`, `footswitch`, `jack-in`, `jack-out`, `dc-jack`, `usb-c`, `esp32-a1s`, `act-led-5050`).
-- **3D Print Fabrication Meshes & Vendor Packages (`scripts/build_packages.py`):** All production STLs in `FAB/3D/` verified closed/watertight manifold geometry (`1` shell each for `chassis`, `lcd-clamp`, `rgb-collector`, `rgb-halo`; `10` shells for `rgb-optics-plate`). All 23 SHA-256 package copies, Gerber ZIPs (verified zero `B.Paste` on UI), BOM/CPL parity, 32-feature `holes.csv`, and Tayda UV V2 PDFs (`RDG_WHITE`, 0 live fonts, 0 RGB) pass automated checks.
-- **Firmware Compilation:** PlatformIO (`pio run -e esp32-a1s`) compiles cleanly with zero errors into flashable `bootloader.bin`, `partitions.bin`, and `firmware.bin` (`583 KB`) with 8 MB PSRAM, HSPI `ER-TFT024-3` 4-column UI, mutex-protected I2C (`ES8388` + `TCA9555PWR` 5-encoder map), hardware RMT 21-LED RGB driver + `TEST-LED` CLI, and all 11 DSP pedal models.
+- **3D Print Fabrication Meshes & Vendor Packages (`scripts/build_packages.py`):** All production STLs in `FAB/3D/` verified closed/watertight manifold geometry (`1` shell each for `chassis`, `lcd-clamp`, `rgb-collector`, `rgb-halo`; `10` shells for `rgb-optics-plate`). All 23 SHA-256 package copies, Gerber ZIPs (verified zero `B.Paste` on UI), BOM/CPL parity, 32-feature `holes.csv`, and Tayda UV V2 PDFs (`RDG_WHITE`, 0 live fonts, 0 RGB) pass automated checks (see [`docs/QA_VERIFICATION_REPORT.md`](docs/QA_VERIFICATION_REPORT.md)).
+- **V3 ESP32-A1S Firmware, Audio DSP Lab & Virtual Pedal HIL ([`docs/FIRMWARE_QA_REPORT.md`](docs/FIRMWARE_QA_REPORT.md)):**
+  - **PlatformIO Cross-Compile (`esp32-a1s` + `buildfs`):** **0 errors, 0 warnings** across all 14 project `.cpp` files; static internal DRAM **`22.5%`** (`73,592 / 327,680 B`), Flash `app0` **`29.7%`** (`760,341 / 2,555,904 B`), `littlefs.bin` (`1.50 MB`, **137 iconic pedals** packed = `38.0%` used). Packaged with verified offsets & SHA-256 checksums in **[`PACKAGES/06_FIRMWARE/`](PACKAGES/06_FIRMWARE/)**.
+  - **Native Audio DSP Lab (`sim/sim_audio_lab.cpp`):** All **56/56 white-box DSP engines** & **137/137 iconic pedals** verified with **0 NaNs/Infs/denormals**, genuine nonlinear THD (`22.6–88.5%`), `31.65–56.35 dB` 3.5 kHz aliasing suppression, verified tone-stack/Wah/Cab-IR sweeps, **`< 0.03 cents`** 6-string YIN tuner error, **10/10** persistent PSRAM Stereo Looper lifecycle checks, **4/4** click-free 15 ms cosine crossfade swaps, and **12 playable stereo WAV demos** in `sim/output/wav/`.
+  - **Virtual Pedal HIL (`sim/sim_hil_pedal.cpp`):** **217/217 assertions PASS** driving real `TCA9555` Gray-code quadrature, GPIO19 footswitch, `HwRgb` (`LED[0]==(0,0,0)` on bypass, all 20 collars `<= 174`), `HwDisplay` 320×240 RGB565 framebuffers (7 captured screens), `StorageNvs`, `ES8388` bypass/trails/headroom traces, and `SerialCli` (`HELP`/`INFO`/`LIST`/`EXPORT`/`INSTALL`/`UNINSTALL`/`FACTORY-RESET`).
+  - **Offline Web-Serial Uploader & Python CLI:** [`tools/pedal-manager.html`](tools/pedal-manager.html) (`0` external URLs, `node --check` PASS, 137 embedded pedals + Offline Demo Mode) & [`tools/sa_cli.py`](tools/sa_cli.py) (`py_compile` PASS) strictly scoped to USB-C model uploading/removal with zero dependency on USB for live playing or configuration.
 
 ### What Software & CAD Verification CANNOT Prove (Verify Physically on Prototype #1!)
 - **No Physical Enclosure Fit Test Yet:** Real die-cast Tayda 1590BB shells have casting draft variance, corner boss fillet tolerance, powder-coat thickness variation, and `±0.5 mm` CNC drill tolerance. **Measure your physical shell with calipers** and dry-fit the carrier before final assembly.
 - **No Physical `ER-TFT024-3` FPC Loop & ZIF Seating Test Yet:** Real-world 180° bend stiffness of the BuyDisplay 50-pin FPC, `Hirose FH12-50S-0.5SH(55)` contact alignment (Pin 1 Heel-Top, conductors DOWN), `LCD_ROTATION_LANDSCAPE` orientation (`1` vs `3`), and `lcd-clamp.stl` cushion pressure must be verified physically on the bench.
-- **No Electrical Lab Bring-Up Yet:** Power-rail sequencing, `LMR51430` switching ripple under real 21-LED + 72 mA LCD backlight PWM load, steady-state thermal rise of `U1`/`U2`/`Q1` inside a sealed 1590BB, USB-C `CH340C` auto-reset reliability across your OS/cable, and real 9 V alkaline battery runtime must be measured on Prototype #1.
-- **No Listening or Noise-Floor Test Yet:** Real-world guitar pickup noise floor, high-gain hiss/whine audit, `ES8388` input headroom with hot humbuckers (`GAIN 0..4`), `analogBypass()` tone transparency, and zero-pop footswitch/plug switching can only be confirmed with a real guitar and amplifier.
+- **No Real-Silicon Xtensa LX6 CPU / PSRAM Cache Profiling Yet:** Native x86_64 timings prove relative efficiency across all 56 engines, not live 240 MHz Xtensa LX6 cycle counts or PSRAM SPI-cache contention during concurrent HSPI LCD updates. Profile heavy engines (`proco_rat` 4× OS, `high_gain_amp`, `marshall_amp`, PSRAM Reverbs/Looper) on live ESP32-A1S hardware.
+- **No Electrical Lab Bring-Up Yet:** Power-rail sequencing, `LMR51430` switching ripple under real 21-LED + 72 mA LCD backlight PWM load, steady-state thermal rise of `U1`/`U2`/`Q1` inside a sealed 1590BB, USB-C `CH340C` auto-reset & Web-Serial reliability across your OS/cable, and real 9 V alkaline battery runtime must be measured on Prototype #1.
+- **No Listening or Noise-Floor Test Yet:** Real-world guitar pickup noise floor, high-gain hiss/whine audit, `ES8388` input headroom with hot humbuckers (via standalone Settings Input Headroom Pad), `analogBypass()` / `analogSoftBypass()` transparency, and zero-pop footswitch/plug switching can only be confirmed with a real guitar and amplifier.
 - **No Physical Optical or Ergonomic Test Yet:** Real-world 360° glow uniformity of JLC3DP's 5× oiled collectors + 5× frosted halos, `PLP5-2-750` stage brightness vs. LCD glare, `PEC11R` push-click feel, and shaft trim clearance must be inspected visually and by hand on Prototype #1.
 
 ---
@@ -534,9 +588,10 @@ Once Prototype #1 is physically validated, this V2 architecture scales cleanly t
 
 ```text
 scentless-apprentice/
-├── README.md                          # You are here — complete V2 ordering, build & verification guide
+├── README.md                          # You are here — V2 hardware ordering/build + V3 DSP/firmware guide
 ├── CLEARANCE.txt                      # Automated AABB + manifold3d 0.000 mm³ clearance report (33/33 pairs)
-├── PACKAGES/                          # Ready-to-upload vendor bundles (01..06) + ORDER_LINKS_CHECKLIST.md
+├── PACKAGES/                          # Ready-to-upload vendor bundles (01..06) + 06_FIRMWARE/ flash bundle
+│   └── 06_FIRMWARE/                   # Pre-compiled ESP32-A1S V3 .bins (137-pedal littlefs.bin), flash.sh/.bat, README
 ├── BOM/
 │   ├── scentless-apprentice-bom.xlsx  # 6-tab master Excel BOM & cost workbook
 │   ├── scentless-apprentice-bom.csv   # Unified master CSV BOM (99 lines)
@@ -559,7 +614,13 @@ scentless-apprentice/
 │   │   ├── main/                      # 4-layer Main PCB Gerbers ZIP, JLCPCB BOM/CPL, KiCad files, ERC/DRC
 │   │   └── ui/                        # 2-layer Unified UI PCB Gerbers ZIP, JLCPCB BOM/CPL (Top-Only!), ERC/DRC
 │   └── RENDERS/                       # Three.js interactive 3D HTML, 8 Blender Cycles PNGs, .blend, PCB/Sch PNGs
-├── firmware/                          # PlatformIO ESP32-A1S (ES8388) dual-core DSP firmware & README (V2)
-├── docs/                              # Architecture specs (Power/Analog, RGB Optics, Pin Contract, Schematics)
+├── firmware/                          # PlatformIO ESP32-A1S V3 firmware (56 white-box DSP engines + LittleFS data/)
+├── library/                           # Single-source generator + 137 iconic pedal JSON recipes (catalog.json + pedals/)
+├── tools/
+│   ├── pedal-manager.html             # 100% offline Graphical USB-C Web-Serial Pedal Library Manager (137 models + Demo)
+│   └── sa_cli.py                      # Python USB-C Pedal Library CLI uploader/remover (info/list/upload/remove/export)
+├── sim/                               # Native x86_64 Audio DSP Lab & Virtual Pedal HIL simulator (exact firmware C++)
+│   └── output/                        # 12 stereo WAV demos, 7 LCD screen PNGs + showcase, 3 DSP plots, JSON reports
+├── docs/                              # Architecture specs, V2 Hardware QA & V3 FIRMWARE_QA_REPORT.md
 └── scripts/                           # Parametric CAD, PCB, schematic, BOM, package, render & verification scripts
 ```

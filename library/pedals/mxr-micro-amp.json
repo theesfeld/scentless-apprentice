@@ -1,0 +1,43 @@
+{
+  "slug": "mxr-micro-amp",
+  "name": "MXR Micro Amp",
+  "brand": "MXR",
+  "year": 1978,
+  "category": 3,
+  "engine": "clean_boost",
+  "trails": false,
+  "led": [
+    245,
+    245,
+    235
+  ],
+  "circuit_tag": "Op-Amp +26dB Clean Boost",
+  "defaults": [
+    0.55,
+    0.5,
+    0.52,
+    0.0,
+    0.66,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "GAIN",
+    "BASS",
+    "TREBLE",
+    "VOICE",
+    "LEVEL",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

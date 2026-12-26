@@ -1,0 +1,43 @@
+{
+  "slug": "maestro-ep3-tape",
+  "name": "Maestro Echoplex EP-3 Tape",
+  "brand": "Maestro",
+  "year": 1969,
+  "category": 8,
+  "engine": "tape_echo",
+  "trails": true,
+  "led": [
+    225,
+    165,
+    65
+  ],
+  "circuit_tag": "Sliding Head + JFET Warm",
+  "defaults": [
+    0.42,
+    0.48,
+    0.44,
+    0.0,
+    0.46,
+    0.52,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "DELAY",
+    "SUSTAIN",
+    "ECHO VOL",
+    "HEAD",
+    "WOW/FLUT",
+    "TAPE AGE",
+    "SPRING",
+    "SUBDIV",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

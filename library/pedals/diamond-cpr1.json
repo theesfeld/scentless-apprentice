@@ -1,0 +1,43 @@
+{
+  "slug": "diamond-cpr1",
+  "name": "Diamond CPR-1 Compressor",
+  "brand": "Diamond",
+  "year": 2005,
+  "category": 5,
+  "engine": "optical_comp",
+  "trails": false,
+  "led": [
+    255,
+    210,
+    35
+  ],
+  "circuit_tag": "VTL5C1 Opto + Tilt EQ",
+  "defaults": [
+    0.5,
+    0.64,
+    0.56,
+    0.85,
+    0.0,
+    0.55,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "COMP",
+    "VOLUME",
+    "EQ TILT",
+    "BLEND",
+    "MODE",
+    "SPEED",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

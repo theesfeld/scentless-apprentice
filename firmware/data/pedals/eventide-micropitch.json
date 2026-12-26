@@ -1,0 +1,1 @@
+{"slug":"eventide-micropitch","name":"Eventide MicroPitch Detune","brand":"Eventide","year":1988,"category":10,"engine":"octave_pitch","trails":false,"led":[225,85,255],"circuit_tag":"H3000 +/-9c Stereo Wide","defaults":[0.85,0.0,0.68,1.0,0.0,0.0,0.54,0.88,0.0,0.0,0.0,0.0],"param_labels":["DRY","SUB -1","WET","DETUNE","SUB -2","OCT +2","CENTS","TONE","","","",""]}

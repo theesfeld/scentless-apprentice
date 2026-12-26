@@ -1,0 +1,1 @@
+{"slug":"proco-rat2","name":"ProCo RAT 2","brand":"ProCo","year":1988,"category":1,"engine":"proco_rat","trails":false,"led":[235,45,45],"circuit_tag":"LM308 Slew + 1N914 Si","defaults":[0.64,0.45,0.62,0.0,0.68,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["DIST","FILTER","VOLUME","DIODES","LM308 SLW","RUETZ","","","","","",""]}

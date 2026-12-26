@@ -1,0 +1,43 @@
+{
+  "slug": "leslie-122",
+  "name": "Leslie 122 Rotary Speaker",
+  "brand": "Leslie",
+  "year": 1963,
+  "category": 7,
+  "engine": "rotary_speaker",
+  "trails": false,
+  "led": [
+    185,
+    120,
+    65
+  ],
+  "circuit_tag": "Dual-Band Horn+Drum Doppl",
+  "defaults": [
+    1.0,
+    0.38,
+    0.54,
+    0.45,
+    0.65,
+    0.3,
+    0.52,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "CHOR/TREM",
+    "DRIVE",
+    "HORN/DRM",
+    "MIC DIST",
+    "FAST SPD",
+    "SLOW SPD",
+    "RAMP",
+    "BRAKE",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

@@ -7,8 +7,11 @@
 
 #include "bsdsp.h"
 #include "blackstomp.h"
+#ifndef SIM_HOST
 #include <Arduino.h>
+#endif
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
 
 //######################################################################
@@ -170,7 +173,7 @@ bool fractionalDelay::init(float maxDelayInMs)
     sampleCountPerMs = static_cast<float>(SAMPLE_RATE) / 1000.0f;
     bufflength = static_cast<int>(ceilf(maxDelayInMs * sampleCountPerMs)) + 2;
 
-#if defined(BOARD_HAS_PSRAM)
+#if defined(BOARD_HAS_PSRAM) && !defined(SIM_HOST)
     if (psramFound()) {
         buffer = static_cast<float*>(ps_malloc(static_cast<size_t>(bufflength) * sizeof(float)));
     }

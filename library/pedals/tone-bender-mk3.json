@@ -1,0 +1,43 @@
+{
+  "slug": "tone-bender-mk3",
+  "name": "Sola Sound Tone Bender MkIII",
+  "brand": "Sola Sound",
+  "year": 1968,
+  "category": 2,
+  "engine": "tone_bender",
+  "trails": false,
+  "led": [
+    210,
+    155,
+    55
+  ],
+  "circuit_tag": "3-Transistor Ge + Tone",
+  "defaults": [
+    0.74,
+    0.65,
+    0.52,
+    1.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "FUZZ",
+    "LEVEL",
+    "TREB/BASS",
+    "MKII/III",
+    "BIAS",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

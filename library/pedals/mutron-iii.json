@@ -1,0 +1,43 @@
+{
+  "slug": "mutron-iii",
+  "name": "Mu-Tron III Envelope Filter",
+  "brand": "Musitronics",
+  "year": 1972,
+  "category": 6,
+  "engine": "envelope_filter",
+  "trails": false,
+  "led": [
+    215,
+    255,
+    55
+  ],
+  "circuit_tag": "Opto SVF Funk Env Filter",
+  "defaults": [
+    0.62,
+    0.72,
+    0.5,
+    0.0,
+    0.0,
+    0.36,
+    1.0,
+    0.66,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "GAIN",
+    "PEAK",
+    "MODE",
+    "UP/DOWN",
+    "RANGE",
+    "DECAY",
+    "BLEND",
+    "LEVEL",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

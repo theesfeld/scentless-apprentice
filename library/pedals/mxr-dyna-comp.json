@@ -1,0 +1,43 @@
+{
+  "slug": "mxr-dyna-comp",
+  "name": "MXR Dyna Comp",
+  "brand": "MXR",
+  "year": 1974,
+  "category": 5,
+  "engine": "ota_compressor",
+  "trails": false,
+  "led": [
+    235,
+    40,
+    45
+  ],
+  "circuit_tag": "CA3080 Feedback OTA Comp",
+  "defaults": [
+    0.62,
+    0.64,
+    1.0,
+    0.28,
+    0.5,
+    1.0,
+    0.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "SENSITIV",
+    "OUTPUT",
+    "BLEND",
+    "ATTACK",
+    "TONE",
+    "WARMTH",
+    "RELEASE",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

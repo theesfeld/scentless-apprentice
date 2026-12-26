@@ -1,0 +1,43 @@
+{
+  "slug": "boss-bf2",
+  "name": "Boss BF-2 Flanger",
+  "brand": "Boss",
+  "year": 1980,
+  "category": 7,
+  "engine": "analog_flanger",
+  "trails": false,
+  "led": [
+    195,
+    55,
+    215
+  ],
+  "circuit_tag": "MN3207 Jet-Sweep Flanger",
+  "defaults": [
+    0.38,
+    0.68,
+    0.45,
+    0.64,
+    0.5,
+    0.54,
+    0.0,
+    0.75,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "RATE",
+    "DEPTH",
+    "MANUAL",
+    "RES",
+    "BF-2",
+    "MIX",
+    "MATRIX",
+    "WIDTH",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

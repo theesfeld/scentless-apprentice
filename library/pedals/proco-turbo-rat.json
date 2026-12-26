@@ -1,0 +1,43 @@
+{
+  "slug": "proco-turbo-rat",
+  "name": "ProCo Turbo RAT",
+  "brand": "ProCo",
+  "year": 1989,
+  "category": 1,
+  "engine": "proco_rat",
+  "trails": false,
+  "led": [
+    255,
+    30,
+    30
+  ],
+  "circuit_tag": "LM308 Slew + Red LED Clip",
+  "defaults": [
+    0.68,
+    0.42,
+    0.68,
+    0.5,
+    0.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "DIST",
+    "FILTER",
+    "VOLUME",
+    "LED CLIP",
+    "LM308 SLW",
+    "RUETZ",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

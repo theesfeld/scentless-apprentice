@@ -1,0 +1,1 @@
+{"slug":"montreal-count-to-5","name":"Montreal Assembly Count to 5","brand":"Montreal Assy","year":2014,"category":8,"engine":"reverse_delay","trails":true,"led":[85,195,255],"circuit_tag":"Octave-Up Reverse Birds","defaults":[0.44,0.58,0.58,0.5,0.62,0.26,0.333,0.0,0.0,0.0,0.0,0.0],"param_labels":["LEN/DIR","FEEDBACK","MIX","OCT-REV","TONE","MOD","QUANT","","","","",""]}

@@ -1,0 +1,1 @@
+{"slug":"urei-1176","name":"Urei 1176 Limiting Amplifier","brand":"Urei","year":1967,"category":5,"engine":"fet_limiter","trails":false,"led":[60,165,255],"circuit_tag":"Ultra-Fast FET 4/8/12/20","defaults":[0.58,0.62,0.25,0.35,0.333,1.0,0.22,0.0,0.0,0.0,0.0,0.0],"param_labels":["INPUT","OUTPUT","ATTACK","RELEASE","RATIO","BLEND","SC HPF","","","","",""]}

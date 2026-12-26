@@ -1,0 +1,43 @@
+{
+  "slug": "dallas-rangemaster",
+  "name": "Dallas Rangemaster Treble Booster",
+  "brand": "Dallas Musical",
+  "year": 1966,
+  "category": 3,
+  "engine": "treble_booster",
+  "trails": false,
+  "led": [
+    255,
+    190,
+    30
+  ],
+  "circuit_tag": "OC44 Germanium Class-A",
+  "defaults": [
+    0.72,
+    0.0,
+    0.6,
+    0.0,
+    0.52,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "BOOST",
+    "RANGE",
+    "TONE",
+    "OC44/SI",
+    "BIAS",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

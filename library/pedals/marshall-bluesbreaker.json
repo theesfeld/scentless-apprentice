@@ -1,0 +1,43 @@
+{
+  "slug": "marshall-bluesbreaker",
+  "name": "Marshall Bluesbreaker MkI",
+  "brand": "Marshall",
+  "year": 1991,
+  "category": 0,
+  "engine": "bluesbreaker",
+  "trails": false,
+  "led": [
+    55,
+    130,
+    235
+  ],
+  "circuit_tag": "Soft Dual-Pair Si Series",
+  "defaults": [
+    0.54,
+    0.52,
+    0.72,
+    0.0,
+    0.0,
+    0.48,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "GAIN",
+    "TONE",
+    "VOLUME",
+    "MODE",
+    "BRIGHT",
+    "PRESENCE",
+    "HI-GAIN",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

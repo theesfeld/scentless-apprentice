@@ -1,0 +1,43 @@
+{
+  "slug": "univox-superfuzz",
+  "name": "Univox SuperFuzz",
+  "brand": "Univox",
+  "year": 1968,
+  "category": 2,
+  "engine": "octave_fuzz",
+  "trails": false,
+  "led": [
+    255,
+    95,
+    35
+  ],
+  "circuit_tag": "Shin-Ei FY-6 Oct + Scoop",
+  "defaults": [
+    0.84,
+    0.8,
+    0.52,
+    0.64,
+    0.5,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "EXPANDER",
+    "OCTAVE",
+    "TONE",
+    "BALANCE",
+    "VOICE",
+    "TONE SW",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

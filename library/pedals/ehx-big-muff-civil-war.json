@@ -1,0 +1,43 @@
+{
+  "slug": "ehx-big-muff-civil-war",
+  "name": "EHX Big Muff Pi (Civil War)",
+  "brand": "Sovtek / EHX",
+  "year": 1991,
+  "category": 2,
+  "engine": "big_muff",
+  "trails": false,
+  "led": [
+    80,
+    125,
+    220
+  ],
+  "circuit_tag": "1991 Sovtek Mid-Rich Pi",
+  "defaults": [
+    0.7,
+    0.5,
+    0.65,
+    0.667,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "SUSTAIN",
+    "TONE",
+    "VOLUME",
+    "ERA",
+    "FLAT MID",
+    "GATE",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

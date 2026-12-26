@@ -1,0 +1,43 @@
+{
+  "slug": "ehx-big-muff-russian",
+  "name": "EHX Big Muff Pi (Green Russian)",
+  "brand": "Sovtek / EHX",
+  "year": 1994,
+  "category": 2,
+  "engine": "big_muff",
+  "trails": false,
+  "led": [
+    65,
+    185,
+    75
+  ],
+  "circuit_tag": "Sovtek Tall-Font Low-Mid",
+  "defaults": [
+    0.74,
+    0.46,
+    0.64,
+    0.667,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "SUSTAIN",
+    "TONE",
+    "VOLUME",
+    "ERA",
+    "WICKER",
+    "GATE",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

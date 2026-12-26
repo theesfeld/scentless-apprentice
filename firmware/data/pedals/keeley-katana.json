@@ -1,0 +1,1 @@
+{"slug":"keeley-katana","name":"Keeley Katana Clean Boost","brand":"Keeley","year":2005,"category":3,"engine":"clean_boost","trails":false,"led":[190,235,255],"circuit_tag":"Dual JFET Charge-Pump","defaults":[0.62,0.52,0.55,1.0,0.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["BOOST","BASS","TREBLE","PULL SW","OUTPUT","","","","","","",""]}

@@ -1,0 +1,43 @@
+{
+  "slug": "mutron-biphase",
+  "name": "Mu-Tron Bi-Phase",
+  "brand": "Musitronics",
+  "year": 1974,
+  "category": 7,
+  "engine": "ota_phaser",
+  "trails": false,
+  "led": [
+    190,
+    195,
+    210
+  ],
+  "circuit_tag": "12-Stage Dual Opto Phaser",
+  "defaults": [
+    0.3,
+    0.8,
+    0.56,
+    1.0,
+    0.5,
+    0.58,
+    0.0,
+    0.92,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "RATE",
+    "DEPTH",
+    "FEEDBACK",
+    "12-STAGE",
+    "CENTER",
+    "MIX",
+    "VOICE",
+    "STEREO",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

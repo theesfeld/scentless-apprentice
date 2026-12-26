@@ -1,0 +1,1 @@
+{"slug":"foxx-tone-machine","name":"Foxx Tone Machine","brand":"Foxx","year":1971,"category":2,"engine":"octave_fuzz","trails":false,"led":[220,45,165],"circuit_tag":"Flocked Octave-Up Fuzz","defaults":[0.8,0.72,0.6,0.64,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["SUSTAIN","OCTAVE","FUZZ MELL","VOLUME","VOICE","SCOOP","","","","","",""]}

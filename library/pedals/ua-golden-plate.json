@@ -1,0 +1,43 @@
+{
+  "slug": "ua-golden-plate",
+  "name": "Universal Audio Golden Plate",
+  "brand": "Universal Audio",
+  "year": 2021,
+  "category": 9,
+  "engine": "plate_reverb",
+  "trails": true,
+  "led": [
+    245,
+    205,
+    85
+  ],
+  "circuit_tag": "Vintage Studio Plate 240",
+  "defaults": [
+    0.64,
+    0.44,
+    0.42,
+    0.26,
+    0.24,
+    0.3,
+    0.92,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "DECAY",
+    "MIX",
+    "TREBLE",
+    "PREDELAY",
+    "BASS CUT",
+    "MOD",
+    "WIDTH",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

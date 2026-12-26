@@ -1,0 +1,1 @@
+{"slug":"origin-cali76","name":"Origin Effects Cali76","brand":"Origin Effects","year":2012,"category":5,"engine":"fet_limiter","trails":false,"led":[195,210,225],"circuit_tag":"1176 FET + Dry Parallel","defaults":[0.55,0.64,0.3,0.4,0.0,0.7,0.3,0.0,0.0,0.0,0.0,0.0],"param_labels":["IN","OUT","ATTACK","RELEASE","RATIO","DRY BLD","HPF","","","","",""]}

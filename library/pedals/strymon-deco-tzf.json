@@ -1,0 +1,43 @@
+{
+  "slug": "strymon-deco-tzf",
+  "name": "Strymon Deco TZF Flanger",
+  "brand": "Strymon",
+  "year": 2014,
+  "category": 7,
+  "engine": "analog_flanger",
+  "trails": false,
+  "led": [
+    185,
+    210,
+    235
+  ],
+  "circuit_tag": "Dual-Deck Through-Zero",
+  "defaults": [
+    0.26,
+    0.66,
+    0.5,
+    0.35,
+    1.0,
+    0.52,
+    0.0,
+    0.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "SPEED",
+    "DEPTH",
+    "LAG TIME",
+    "REGEN",
+    "TZF",
+    "BLEND",
+    "MATRIX",
+    "WIDE",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

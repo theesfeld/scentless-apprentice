@@ -1,0 +1,43 @@
+{
+  "slug": "proco-whiteface-rat",
+  "name": "ProCo Whiteface RAT",
+  "brand": "ProCo",
+  "year": 1984,
+  "category": 1,
+  "engine": "proco_rat",
+  "trails": false,
+  "led": [
+    235,
+    235,
+    240
+  ],
+  "circuit_tag": "Vintage 1984 LM308N Si",
+  "defaults": [
+    0.62,
+    0.46,
+    0.64,
+    0.0,
+    0.84,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "DIST",
+    "FILTER",
+    "VOLUME",
+    "DIODES",
+    "LM308N",
+    "RUETZ",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

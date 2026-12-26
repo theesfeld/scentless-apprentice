@@ -1,0 +1,1 @@
+{"slug":"ehx-deluxe-memory-man","name":"EHX Deluxe Memory Man","brand":"EHX","year":1976,"category":8,"engine":"bbd_delay","trails":true,"led":[130,195,255],"circuit_tag":"MN3005 BBD + Lush Chorus","defaults":[0.46,0.52,0.46,0.52,0.36,0.48,0.52,0.333,0.0,0.0,0.0,0.0],"param_labels":["DELAY","FEEDBACK","BLEND","CHOR/VIB","MOD RATE","TONE","OVERLOAD","SUBDIV","","","",""]}

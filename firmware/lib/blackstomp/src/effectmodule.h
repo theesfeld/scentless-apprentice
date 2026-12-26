@@ -1,6 +1,6 @@
 /*!
  *  @file       effectmodule.h
- *  Project     Blackstomp Arduino Library (Adapted for Scentless Apprentice)
+ *  Project     Blackstomp Audio Engine (Adapted for Scentless Apprentice V3)
  *  @author     Hasan Murod (Original) / Scentless Apprentice Firmware Team
  *  @license    MIT
  */
@@ -8,7 +8,7 @@
 #ifndef EFFECTMODULE_H_
 #define EFFECTMODULE_H_
 
-#include <Arduino.h>
+#include <stdint.h>
 
 typedef enum
 {
@@ -19,17 +19,18 @@ typedef enum
 class effectModule
 {
   public:
-    String name;
-    INPUT_MODE inputMode;
+    const char* name;
+    INPUT_MODE  inputMode;
 
     effectModule();
     virtual ~effectModule();
 
+    // Called safely when the module becomes active (or during silent crossfade midpoint)
     virtual void init() {}
     virtual void deInit() {}
 
     // Real-time audio callback on Core 1 (44.1 kHz, 32-sample frames)
-    // MUST NOT call I2C, SPI, RMT, Serial, NVS, or malloc/free!
+    // MUST NOT call I2C, SPI, RMT, Serial, NVS, LittleFS, or malloc/free!
     virtual void process(float* inLeft, float* inRight, float* outLeft, float* outRight, int sampleCount) = 0;
 };
 

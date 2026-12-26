@@ -5,6 +5,7 @@
  *  @license    MIT
  */
 
+#ifndef SIM_HOST
 #include "blackstomp.h"
 #include "driver/i2s.h"
 #include "esp_task_wdt.h"
@@ -46,8 +47,14 @@ static volatile bool _muteLeftAdcIn  = false;
 static volatile bool _muteRightAdcIn = false;
 
 // Active & pending module pointers for lock-free crossfade swap
-static effectModule* volatile _activeModule  = nullptr;
-static std::atomic<effectModule*> _pendingModule{nullptr};
+struct SwapRequest {
+    effectModule* mod;
+    void (*onMidpoint)(void*);
+    void* ctx;
+};
+static effectModule* volatile _activeModule = nullptr;
+static SwapRequest _pendingReq = { nullptr, nullptr, nullptr };
+static std::atomic<bool> _hasPendingSwap{false};
 
 enum class SwapPhase : uint8_t { Idle = 0, FadeOut, FadeIn };
 
@@ -98,7 +105,7 @@ static void i2s_task(void* arg)
 
     SwapPhase swapPhase = SwapPhase::Idle;
     int       swapPos   = 0;
-    effectModule* stagedNext = nullptr;
+    SwapRequest staged  = { nullptr, nullptr, nullptr };
 
     float inPeakSmooth  = 0.0f;
     float outPeakSmooth = 0.0f;
@@ -114,12 +121,11 @@ static void i2s_task(void* arg)
         uint32_t usedStart = xthal_get_ccount();
 
         // Check for pending click-free effect swap
-        if (swapPhase == SwapPhase::Idle) {
-            effectModule* req = _pendingModule.exchange(nullptr, std::memory_order_acq_rel);
-            if (req != nullptr && req != _activeModule) {
-                stagedNext = req;
-                swapPhase  = SwapPhase::FadeOut;
-                swapPos    = 0;
+        if (swapPhase == SwapPhase::Idle && _hasPendingSwap.exchange(false, std::memory_order_acq_rel)) {
+            staged = _pendingReq;
+            if (staged.mod != nullptr) {
+                swapPhase = SwapPhase::FadeOut;
+                swapPos   = 0;
             }
         }
 
@@ -171,10 +177,19 @@ static void i2s_task(void* arg)
                     gain = 0.5f * (1.0f + cosf(3.14159265f * t));
                     swapPos++;
                     if (swapPos >= CROSSFADE_LEN) {
-                        _activeModule = stagedNext;
-                        stagedNext    = nullptr;
-                        swapPhase     = SwapPhase::FadeIn;
-                        swapPos       = 0;
+                        if (_activeModule && _activeModule != staged.mod) {
+                            _activeModule->deInit();
+                        }
+                        if (staged.onMidpoint) {
+                            staged.onMidpoint(staged.ctx);
+                        }
+                        _activeModule = staged.mod;
+                        if (_activeModule) {
+                            _activeModule->init();
+                        }
+                        staged = { nullptr, nullptr, nullptr };
+                        swapPhase = SwapPhase::FadeIn;
+                        swapPos   = 0;
                     }
                 } else if (swapPhase == SwapPhase::FadeIn) {
                     float t = static_cast<float>(swapPos) / static_cast<float>(CROSSFADE_LEN);
@@ -190,18 +205,20 @@ static void i2s_task(void* arg)
             }
         }
 
-        // Convert float -> saturated 24-bit I2S int32 and update peak meters
+        // Convert float -> NaN-safe saturated 24-bit I2S int32 and update peak meters
         float blockOutPeak = 0.0f;
         const float outScale = _outCorrectionGain * 8388607.0f;
         for (int i = 0, k = 0; k < SAMPLECOUNT; k++, i += 2) {
-            float aOut = fabsf(outleft[k]);
+            float ol = isfinite(outleft[k])  ? outleft[k]  : 0.0f;
+            float orr = isfinite(outright[k]) ? outright[k] : 0.0f;
+            float aOut = fabsf(ol);
             if (aOut > blockOutPeak) blockOutPeak = aOut;
 
-            float sL = outleft[k] * outScale;
+            float sL = ol * outScale;
             if (sL >  8388607.0f) sL =  8388607.0f;
             if (sL < -8388607.0f) sL = -8388607.0f;
 
-            float sR = outright[k] * outScale;
+            float sR = orr * outScale;
             if (sR >  8388607.0f) sR =  8388607.0f;
             if (sR < -8388607.0f) sR = -8388607.0f;
 
@@ -259,6 +276,9 @@ static void i2s_setup(bool useAltBatch)
 bool blackstompSetup(effectModule* initialModule)
 {
     _activeModule = initialModule;
+    if (_activeModule) {
+        _activeModule->init();
+    }
 
     // 1. Initialize shared I2C bus (GPIO18 SDA, GPIO23 SCL @ 100 kHz) + FreeRTOS mutex
     codecBusInit(SA_I2C_SDA_PRIMARY, SA_I2C_SCL_PRIMARY, SA_I2C_CLOCK_HZ);
@@ -293,10 +313,11 @@ bool blackstompSetup(effectModule* initialModule)
     return _codecIsReady;
 }
 
-void blackstompSwapModule(effectModule* nextModule)
+void blackstompSwapModule(effectModule* nextModule, void (*onMidpointSwap)(void*), void* ctx)
 {
     if (nextModule == nullptr) return;
-    _pendingModule.store(nextModule, std::memory_order_release);
+    _pendingReq = { nextModule, onMidpointSwap, ctx };
+    _hasPendingSwap.store(true, std::memory_order_release);
 }
 
 bool analogBypass(bool bypass, BYPASS_MODE bm)
@@ -395,3 +416,4 @@ bool isAltEs8388Batch()
 {
     return _isAltBatch;
 }
+#endif // !SIM_HOST

@@ -1,0 +1,119 @@
+{
+  "summary": {
+    "checks_passed": 217,
+    "failures": 0,
+    "passed": true,
+    "screens_captured": 7,
+    "collar_max_cap": 174
+  },
+  "es8388_hil_stats": {
+    "analog_bypass_calls": 146,
+    "analog_bypass_on": 1,
+    "analog_bypass_off": 145,
+    "analog_soft_bypass_calls": 4,
+    "analog_soft_bypass_on": 1,
+    "analog_soft_bypass_off": 3,
+    "optimize_conversion_calls": 1,
+    "swap_requests": 144,
+    "swap_midpoints": 6,
+    "swap_completed": 6
+  },
+  "serial_cli_audit": {
+    "help_ok": true,
+    "info_ok": true,
+    "list_ok": true,
+    "export_ok": true,
+    "install_ok": true,
+    "main_knob_sees_new": true,
+    "uninstall_ok": true,
+    "last_pedal_guard_ok": true,
+    "factory_reset_ok": true,
+    "factory_reset_count": 19
+  },
+  "screens": [
+    {
+      "id": "01_play_view",
+      "title": "1. Play View - Ibanez TS808 Tube Screamer (Engaged)",
+      "ppm_file": "01_play_view.ppm",
+      "active_pedal": "Ibanez TS808 Tube Screamer",
+      "ui_mode": "Play",
+      "bypassed": false,
+      "trails_active": false,
+      "lcd_backlight": 220,
+      "non_bg_pixels": 71076,
+      "leds": [[25,225,75],[27,160,58],[27,160,58],[27,160,58],[27,160,58],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142]]
+    },
+    {
+      "id": "02_bypass_view",
+      "title": "2. Hard Analog Bypass - ES8388 Bypass ON, LED[0] OFF",
+      "ppm_file": "02_bypass_view.ppm",
+      "active_pedal": "Ibanez TS808 Tube Screamer",
+      "ui_mode": "Play",
+      "bypassed": true,
+      "trails_active": false,
+      "lcd_backlight": 220,
+      "non_bg_pixels": 71208,
+      "leds": [[0,0,0],[9,54,19],[9,54,19],[9,54,19],[9,54,19],[0,39,43],[0,39,43],[0,39,43],[0,39,43],[0,39,43],[0,39,43],[0,39,43],[0,39,43],[0,39,43],[0,39,43],[0,39,43],[0,39,43],[0,39,43],[0,39,43],[0,39,43],[0,39,43]]
+    },
+    {
+      "id": "03_browse_categories",
+      "title": "3. Level 1 Browse - 12 Effect Categories (Delay Highlighted)",
+      "ppm_file": "03_browse_categories.ppm",
+      "active_pedal": "Marshall JCM800 2203",
+      "ui_mode": "BrowseCat",
+      "bypassed": false,
+      "trails_active": false,
+      "lcd_backlight": 220,
+      "non_bg_pixels": 64184,
+      "leds": [[255,140,30],[104,50,171],[104,50,171],[104,50,171],[104,50,171],[142,0,111],[142,0,111],[142,0,111],[142,0,111],[142,98,0],[142,98,0],[142,98,0],[142,98,0],[142,98,0],[142,98,0],[142,98,0],[142,98,0],[174,120,0],[174,120,0],[174,120,0],[174,120,0]]
+    },
+    {
+      "id": "04_browse_pedals",
+      "title": "4. Level 2 Browse - Delay & Echo (Roland RE-201 Selected)",
+      "ppm_file": "04_browse_pedals.ppm",
+      "active_pedal": "Marshall JCM800 2203",
+      "ui_mode": "BrowsePedal",
+      "bypassed": false,
+      "trails_active": false,
+      "lcd_backlight": 220,
+      "non_bg_pixels": 65640,
+      "leds": [[255,140,30],[10,5,17],[10,5,17],[10,5,17],[10,5,17],[142,0,111],[142,0,111],[142,0,111],[142,0,111],[142,98,0],[142,98,0],[142,98,0],[142,98,0],[142,98,0],[142,98,0],[142,98,0],[142,98,0],[174,120,0],[174,120,0],[174,120,0],[174,120,0]]
+    },
+    {
+      "id": "05_settings",
+      "title": "5. Standalone Settings - Headroom, Trails, LCD/LED, Stage Color",
+      "ppm_file": "05_settings.ppm",
+      "active_pedal": "Roland RE-201 Space Echo",
+      "ui_mode": "Settings",
+      "bypassed": false,
+      "trails_active": true,
+      "lcd_backlight": 204,
+      "non_bg_pixels": 62621,
+      "leds": [[0,214,239],[80,107,114],[80,107,114],[80,107,114],[80,107,114],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133]]
+    },
+    {
+      "id": "06_tuner_a4",
+      "title": "6. Chromatic Tuner - TC PolyTune 3 (A4 440.0 Hz In-Tune Green)",
+      "ppm_file": "06_tuner_a4.ppm",
+      "active_pedal": "TC Electronic PolyTune 3",
+      "ui_mode": "Play",
+      "bypassed": false,
+      "trails_active": false,
+      "lcd_backlight": 204,
+      "non_bg_pixels": 70080,
+      "leds": [[0,255,70],[150,160,174],[150,160,174],[150,160,174],[150,160,174],[22,142,61],[22,142,61],[22,142,61],[22,142,61],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142]]
+    },
+    {
+      "id": "07_looper_overdub",
+      "title": "7. Stereo Looper - Boss RC-1 (Overdubbing w/ Amber LED[0])",
+      "ppm_file": "07_looper_overdub.ppm",
+      "active_pedal": "Boss RC-1 Loop Station",
+      "ui_mode": "Play",
+      "bypassed": false,
+      "trails_active": false,
+      "lcd_backlight": 204,
+      "non_bg_pixels": 69583,
+      "leds": [[255,170,0],[150,160,174],[150,160,174],[150,160,174],[150,160,174],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[39,50,61],[39,50,61],[39,50,61],[39,50,61],[39,50,61],[39,50,61],[39,50,61],[39,50,61]]
+    }
+  ]
+}

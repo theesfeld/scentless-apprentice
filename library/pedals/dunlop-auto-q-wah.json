@@ -1,0 +1,43 @@
+{
+  "slug": "dunlop-auto-q-wah",
+  "name": "Dunlop Auto-Q Wah",
+  "brand": "Dunlop",
+  "year": 1996,
+  "category": 6,
+  "engine": "inductor_wah",
+  "trails": false,
+  "led": [
+    165,
+    255,
+    40
+  ],
+  "circuit_tag": "LFO/Env Swept Fasel Wah",
+  "defaults": [
+    0.45,
+    0.66,
+    0.5,
+    0.0,
+    0.42,
+    0.78,
+    1.0,
+    0.64,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "RANGE",
+    "Q PEAK",
+    "AUTO/ENV",
+    "VOICING",
+    "RATE",
+    "DEPTH",
+    "MIX",
+    "LEVEL",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

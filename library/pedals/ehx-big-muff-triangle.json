@@ -1,0 +1,43 @@
+{
+  "slug": "ehx-big-muff-triangle",
+  "name": "EHX Big Muff Pi (Triangle)",
+  "brand": "EHX",
+  "year": 1969,
+  "category": 2,
+  "engine": "big_muff",
+  "trails": false,
+  "led": [
+    230,
+    45,
+    55
+  ],
+  "circuit_tag": "4-Stage 1969 Triangle Pi",
+  "defaults": [
+    0.72,
+    0.52,
+    0.62,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "SUSTAIN",
+    "TONE",
+    "VOLUME",
+    "ERA",
+    "WICKER",
+    "GATE",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

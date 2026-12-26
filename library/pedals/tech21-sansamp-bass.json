@@ -1,0 +1,43 @@
+{
+  "slug": "tech21-sansamp-bass",
+  "name": "Tech 21 SansAmp Bass Driver DI",
+  "brand": "Tech 21",
+  "year": 1994,
+  "category": 4,
+  "engine": "sansamp_bass",
+  "trails": false,
+  "led": [
+    255,
+    200,
+    35
+  ],
+  "circuit_tag": "SVT Tube Emul + 8x10 IR",
+  "defaults": [
+    0.54,
+    0.62,
+    0.6,
+    0.58,
+    0.66,
+    0.52,
+    0.58,
+    0.333,
+    1.0,
+    0.5,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "DRIVE",
+    "BLEND",
+    "BASS",
+    "TREBLE",
+    "LEVEL",
+    "MID",
+    "PRESENCE",
+    "CAB IR",
+    "MODE",
+    "MID FRQ",
+    "",
+    ""
+  ]
+}

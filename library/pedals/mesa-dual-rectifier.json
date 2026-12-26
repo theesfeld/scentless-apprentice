@@ -1,0 +1,43 @@
+{
+  "slug": "mesa-dual-rectifier",
+  "name": "Mesa/Boogie Dual Rectifier",
+  "brand": "Mesa/Boogie",
+  "year": 1992,
+  "category": 4,
+  "engine": "high_gain_amp",
+  "trails": false,
+  "led": [
+    255,
+    45,
+    35
+  ],
+  "circuit_tag": "5U4G Recto Red + 4x12 V30",
+  "defaults": [
+    0.78,
+    0.6,
+    0.48,
+    0.62,
+    0.6,
+    0.6,
+    0.0,
+    0.333,
+    0.48,
+    0.35,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "GAIN",
+    "BASS",
+    "MID",
+    "TREBLE",
+    "MASTER",
+    "PRESENCE",
+    "AMP",
+    "CAB IR",
+    "TIGHT",
+    "GATE",
+    "",
+    ""
+  ]
+}

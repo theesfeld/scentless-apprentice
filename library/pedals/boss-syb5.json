@@ -1,0 +1,43 @@
+{
+  "slug": "boss-syb5",
+  "name": "Boss SYB-5 Synth Filter",
+  "brand": "Boss",
+  "year": 2004,
+  "category": 10,
+  "engine": "ring_mod_crush",
+  "trails": false,
+  "led": [
+    160,
+    175,
+    195
+  ],
+  "circuit_tag": "Resonant Swept Synth ZDF",
+  "defaults": [
+    0.24,
+    0.74,
+    0.68,
+    0.72,
+    0.48,
+    0.78,
+    0.42,
+    0.56,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "FREQ",
+    "DIRECT",
+    "WAVE BIT",
+    "GRIT",
+    "CUTOFF",
+    "RESO",
+    "RATE",
+    "ENV/LFO",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

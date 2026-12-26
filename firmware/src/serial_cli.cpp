@@ -1,257 +1,404 @@
 #include "serial_cli.h"
 #include "board_config.h"
-#include "pedal_state.h"
 #include "dsp_effects.h"
-#include "hw_encoders.h"
-#include "hw_rgb.h"
-#include "storage_nvs.h"
-#include "blackstomp.h"
+#include "pedal_library.h"
+#include "pedal_state.h"
+#include "platform_compat.h"
 
-#include <Arduino.h>
-#include <freertos/FreeRTOS.h>
-#include <freertos/task.h>
+#include <ctype.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
+
+#ifndef SIM_HOST
+    #include <Arduino.h>
+    #include <freertos/FreeRTOS.h>
+    #include <freertos/task.h>
+#endif
 
 namespace SerialCli {
 
-static void printHelp()
-{
-    Serial.println(F("{\"ok\":true,\"commands\":["
-                     "\"LIST\","
-                     "\"LOAD <id|slug>\","
-                     "\"SET <param 0..11> <val 0..100 or 0.0..1.0>\","
-                     "\"BYPASS [0|1|TOGGLE]\","
-                     "\"LED <r> <g> <b> | AUTO\","
-                     "\"TEST-LED [CHASE | OFF | <idx 0..20> <r> <g> <b>]\","
-                     "\"GAIN <0..4>\","
-                     "\"STATUS\","
-                     "\"SAVE\","
-                     "\"HELP\"]}"));
-}
+// Small dynamic-free chunked emitter so even a 160-pedal LIST never blows the stack!
+struct JsonEmitter {
+    void (*writeOut)(const char*);
+    char   buf[512];
+    size_t pos;
 
-static void cmdList()
-{
-    Serial.print(F("{\"ok\":true,\"pedals\":["));
-    int count = DspEffects::getPedalCount();
-    for (int i = 0; i < count; i++) {
-        DspEffects::PedalModel* p = DspEffects::getPedalById(i);
-        if (!p) continue;
-        const auto& cat = DspEffects::getCategoryInfo(p->category());
-        if (i > 0) Serial.print(',');
-        Serial.printf("{\"id\":%d,\"slug\":\"%s\",\"name\":\"%s\",\"category\":\"%s\",\"trails\":%s,\"params\":%d}",
-                      p->id(), p->slug(), p->displayName(), cat.name,
-                      p->supportsTrails() ? "true" : "false", p->activeParamCount());
+    explicit JsonEmitter(void (*fn)(const char*)) : writeOut(fn), pos(0) {
+        buf[0] = '\0';
     }
-    Serial.println(F("]}"));
+
+    void flush() {
+        if (pos > 0 && writeOut) {
+            buf[pos] = '\0';
+            writeOut(buf);
+        }
+        pos = 0;
+        buf[0] = '\0';
+    }
+
+    void putChar(char c) {
+        if (pos + 1 >= sizeof(buf)) flush();
+        buf[pos++] = c;
+    }
+
+    void putRaw(const char* s) {
+        if (!s) return;
+        while (*s) {
+            putChar(*s++);
+        }
+    }
+
+    void putJsonStr(const char* s) {
+        putChar('"');
+        if (s) {
+            for (const char* p = s; *p != '\0'; p++) {
+                unsigned char c = static_cast<unsigned char>(*p);
+                if (c == '"' || c == '\\') {
+                    putChar('\\');
+                    putChar(static_cast<char>(c));
+                } else if (c == '\n') {
+                    putRaw("\\n");
+                } else if (c == '\r') {
+                    putRaw("\\r");
+                } else if (c == '\t') {
+                    putRaw("\\t");
+                } else if (c >= 0x20 && c < 0x7F) {
+                    putChar(static_cast<char>(c));
+                }
+            }
+        }
+        putChar('"');
+    }
+
+    void endLine() {
+        putChar('\n');
+        flush();
+    }
+};
+
+static void emitError(void (*writeOut)(const char*), const char* errMsg)
+{
+    JsonEmitter em(writeOut);
+    em.putRaw("{\"ok\":false,\"err\":");
+    em.putJsonStr(errMsg ? errMsg : "error");
+    em.putRaw("}");
+    em.endLine();
 }
 
-static void cmdStatus()
+static void cmdHelp(void (*writeOut)(const char*))
+{
+    JsonEmitter em(writeOut);
+    em.putRaw("{\"ok\":true,\"commands\":["
+              "\"HELP\","
+              "\"INFO\","
+              "\"LIST\","
+              "\"INSTALL <json>\","
+              "\"UNINSTALL <slug>\","
+              "\"EXPORT <slug>\","
+              "\"FACTORY-RESET\"]}");
+    em.endLine();
+}
+
+static void cmdInfo(void (*writeOut)(const char*))
 {
     PedalState::RuntimeSnapshot snap;
     PedalState::getSnapshot(snap);
-    DspEffects::PedalModel* p = DspEffects::getPedalById(snap.activePedalId);
-    const auto& cat = p ? DspEffects::getCategoryInfo(p->category())
-                        : DspEffects::getCategoryInfo(DspEffects::CategoryId::Distortion);
-    BoardConfig::RgbColor ledCol = PedalState::getActivatedLedColor(snap);
+    const PedalLibrary::LibrarySlot* activeSl = PedalLibrary::getSlot(snap.activeSlotIdx);
 
-    const char* expName = "NONE";
-    if (HwEncoders::getDetectedChip() == HwEncoders::ExpanderChip::TCA9555) expName = "TCA9555";
-    else if (HwEncoders::getDetectedChip() == HwEncoders::ExpanderChip::MCP23017) expName = "MCP23017";
+    JsonEmitter em(writeOut);
+    char numBuf[192];
 
-    Serial.printf("{\"ok\":true,\"fw\":\"%s\",\"num_encoders\":%d,\"num_param_knobs\":%d,\"num_rgb_leds\":%d,"
-                  "\"pedal_id\":%d,\"slug\":\"%s\",\"name\":\"%s\","
-                  "\"category\":\"%s\",\"bypass\":%s,\"trails\":%s,"
-                  "\"knob_banks\":[%u,%u,%u,%u],"
-                  "\"led\":[%u,%u,%u],\"led_override\":%s,\"led_test\":%s,"
-                  "\"conv_range\":%d,\"codec_ready\":%s,\"es8388_batch\":\"%s\","
-                  "\"expander\":\"%s\",\"expander_port\":\"0x%04X\",\"cpu_pct\":%.1f,\"audio_fps\":%d,"
-                  "\"heap_free\":%u,\"psram_free\":%u,\"params\":[",
-                  BoardConfig::FW_VERSION,
-                  BoardConfig::NUM_ENCODERS,
-                  DspEffects::NUM_PARAM_KNOBS,
-                  BoardConfig::NUM_RGB_LEDS,
-                  snap.activePedalId,
-                  p ? p->slug() : "",
-                  p ? p->displayName() : "",
-                  cat.name,
-                  snap.bypassed ? "true" : "false",
-                  snap.trailsActive ? "true" : "false",
-                  static_cast<unsigned>(snap.knobBank[0] + 1),
-                  static_cast<unsigned>(snap.knobBank[1] + 1),
-                  static_cast<unsigned>(snap.knobBank[2] + 1),
-                  static_cast<unsigned>(snap.knobBank[3] + 1),
-                  ledCol.r, ledCol.g, ledCol.b,
-                  snap.customLedOverride ? "true" : "false",
-                  HwRgb::isTestModeActive() ? "true" : "false",
-                  getOptimizedRange(),
-                  isCodecReady() ? "true" : "false",
-                  isAltEs8388Batch() ? "3378/B238" : "2974",
-                  expName,
-                  static_cast<unsigned>(HwEncoders::getLastPortState()),
-                  getCpuUsage() * 100.0f,
-                  getAudioFps(),
-                  static_cast<unsigned>(ESP.getFreeHeap()),
-                  static_cast<unsigned>(ESP.getFreePsram()));
+    em.putRaw("{\"ok\":true,\"fw\":");
+    em.putJsonStr(BoardConfig::FW_VERSION);
+    em.putRaw(",\"name\":");
+    em.putJsonStr(BoardConfig::FW_NAME);
 
-    bool first = true;
-    if (p) {
-        for (int i = 0; i < DspEffects::MAX_PARAMS_PER_PEDAL; i++) {
-            if (!p->isParamUsed(i)) continue;
-            char valBuf[16];
-            p->formatParamValue(i, valBuf, sizeof(valBuf));
-            if (!first) Serial.print(',');
-            first = false;
-            int knobNum = (i % DspEffects::NUM_PARAM_KNOBS) + 1;
-            int bankNum = (i / DspEffects::NUM_PARAM_KNOBS) + 1;
-            Serial.printf("{\"idx\":%d,\"knob\":%d,\"bank\":%d,\"name\":\"%s\",\"norm\":%.3f,\"display\":\"%s\"}",
-                          i, knobNum, bankNum, p->paramDef(i).name, p->getParam(i), valBuf);
-        }
+    snprintf(numBuf, sizeof(numBuf),
+             ",\"installed\":%d,\"max_capacity\":%d,\"fs_used_bytes\":%u,\"fs_total_bytes\":%u,\"active_slot\":%d,\"active_slug\":",
+             PedalLibrary::getInstalledCount(),
+             BoardConfig::MAX_LIBRARY_PEDALS,
+             static_cast<unsigned>(PedalLibrary::getFsUsedBytes()),
+             static_cast<unsigned>(PedalLibrary::getFsTotalBytes()),
+             snap.activeSlotIdx);
+    em.putRaw(numBuf);
+    em.putJsonStr(activeSl ? activeSl->recipe.slug : "");
+
+    // Categories with installed counts
+    em.putRaw(",\"categories\":[");
+    for (int c = 0; c < DspEffects::getCategoryCount(); c++) {
+        DspEffects::CategoryId cid = static_cast<DspEffects::CategoryId>(c);
+        const auto& info = DspEffects::getCategoryInfo(cid);
+        if (c > 0) em.putChar(',');
+        snprintf(numBuf, sizeof(numBuf), "{\"id\":%d,\"name\":", c);
+        em.putRaw(numBuf);
+        em.putJsonStr(info.name);
+        em.putRaw(",\"short\":");
+        em.putJsonStr(info.shortName);
+        snprintf(numBuf, sizeof(numBuf), ",\"color\":[%u,%u,%u],\"installed\":%d}",
+                 static_cast<unsigned>(info.color.r),
+                 static_cast<unsigned>(info.color.g),
+                 static_cast<unsigned>(info.color.b),
+                 PedalLibrary::getCategoryInstalledCount(cid));
+        em.putRaw(numBuf);
     }
-    Serial.println(F("]}"));
+
+    // All 56 canonical white-box DSP engine slugs
+    em.putRaw("],\"engines\":[");
+    for (int e = 0; e < DspEffects::getEngineCount(); e++) {
+        if (e > 0) em.putChar(',');
+        em.putJsonStr(DspEffects::getEngineName(static_cast<DspEffects::EngineId>(e)));
+    }
+    em.putRaw("]}");
+    em.endLine();
 }
 
-static void handleLine(char* line)
+static void cmdList(void (*writeOut)(const char*))
 {
-    // Strip leading/trailing whitespace
-    while (*line && isspace(static_cast<unsigned char>(*line))) line++;
-    size_t len = strlen(line);
-    while (len > 0 && isspace(static_cast<unsigned char>(line[len - 1]))) {
-        line[--len] = '\0';
-    }
-    if (len == 0) return;
+    PedalState::RuntimeSnapshot snap;
+    PedalState::getSnapshot(snap);
 
-    char* cmd = strtok(line, " \t");
-    if (!cmd) return;
+    int count = PedalLibrary::getInstalledCount();
+    JsonEmitter em(writeOut);
+    char numBuf[128];
+
+    snprintf(numBuf, sizeof(numBuf), "{\"ok\":true,\"count\":%d,\"max\":%d,\"active_slot\":%d,\"pedals\":[",
+             count, BoardConfig::MAX_LIBRARY_PEDALS, snap.activeSlotIdx);
+    em.putRaw(numBuf);
+
+    for (int i = 0; i < count; i++) {
+        const PedalLibrary::LibrarySlot* sl = PedalLibrary::getSlot(i);
+        if (!sl) continue;
+        const PedalLibrary::PedalRecipe& r = sl->recipe;
+        const auto& catInfo = DspEffects::getCategoryInfo(r.category);
+
+        if (i > 0) em.putChar(',');
+        snprintf(numBuf, sizeof(numBuf), "{\"slot\":%d,\"slug\":", i);
+        em.putRaw(numBuf);
+        em.putJsonStr(r.slug);
+        em.putRaw(",\"name\":");
+        em.putJsonStr(r.name);
+        em.putRaw(",\"brand\":");
+        em.putJsonStr(r.brand);
+        snprintf(numBuf, sizeof(numBuf), ",\"year\":%u,\"category\":%u,\"category_name\":",
+                 static_cast<unsigned>(r.year),
+                 static_cast<unsigned>(r.category));
+        em.putRaw(numBuf);
+        em.putJsonStr(catInfo.name);
+        em.putRaw(",\"engine\":");
+        em.putJsonStr(DspEffects::getEngineName(r.engineId));
+        snprintf(numBuf, sizeof(numBuf), ",\"trails\":%s,\"led\":[%u,%u,%u],\"circuit_tag\":",
+                 r.trails ? "true" : "false",
+                 static_cast<unsigned>(r.ledColor.r),
+                 static_cast<unsigned>(r.ledColor.g),
+                 static_cast<unsigned>(r.ledColor.b));
+        em.putRaw(numBuf);
+        em.putJsonStr(r.circuitTag);
+        em.putChar('}');
+    }
+
+    em.putRaw("]}");
+    em.endLine();
+}
+
+static void cmdInstall(const char* jsonArg, void (*writeOut)(const char*))
+{
+    if (!jsonArg || !jsonArg[0]) {
+        emitError(writeOut, "usage: INSTALL <single-line JSON recipe>");
+        return;
+    }
+
+    PedalState::RuntimeSnapshot snap;
+    PedalState::getSnapshot(snap);
+    int prevCount = PedalLibrary::getInstalledCount();
+
+    char err[96] = {};
+    int slotIdx = PedalLibrary::installFromJson(jsonArg, true, err, sizeof(err));
+    if (slotIdx < 0) {
+        emitError(writeOut, err[0] ? err : "install failed");
+        return;
+    }
+
+    bool updated = (PedalLibrary::getInstalledCount() == prevCount);
+    const PedalLibrary::LibrarySlot* sl = PedalLibrary::getSlot(slotIdx);
+
+    // If the currently active pedal was updated in-place, rebind immediately; otherwise refresh UI counts
+    if (slotIdx == snap.activeSlotIdx) {
+        PedalState::onLibraryChanged(slotIdx);
+    } else {
+        PedalState::onLibraryChanged(-1);
+    }
+
+    if (sl) {
+        char toast[36];
+        snprintf(toast, sizeof(toast), "%s: %.23s", updated ? "UPDATED" : "ADDED", sl->recipe.name);
+        PedalState::showToast(toast, 1800);
+    }
+
+    JsonEmitter em(writeOut);
+    char numBuf[128];
+    snprintf(numBuf, sizeof(numBuf), "{\"ok\":true,\"slot\":%d,\"slug\":", slotIdx);
+    em.putRaw(numBuf);
+    em.putJsonStr(sl ? sl->recipe.slug : "");
+    em.putRaw(",\"name\":");
+    em.putJsonStr(sl ? sl->recipe.name : "");
+    snprintf(numBuf, sizeof(numBuf), ",\"updated\":%s,\"installed\":%d}",
+             updated ? "true" : "false",
+             PedalLibrary::getInstalledCount());
+    em.putRaw(numBuf);
+    em.endLine();
+}
+
+static void cmdUninstall(const char* slugArg, void (*writeOut)(const char*))
+{
+    if (!slugArg || !slugArg[0]) {
+        emitError(writeOut, "usage: UNINSTALL <slug>");
+        return;
+    }
+
+    // Preserve active pedal identity if a different pedal is removed
+    PedalState::RuntimeSnapshot snap;
+    PedalState::getSnapshot(snap);
+    char prevActiveSlug[32] = {};
+    const PedalLibrary::LibrarySlot* prevSl = PedalLibrary::getSlot(snap.activeSlotIdx);
+    if (prevSl) {
+        snprintf(prevActiveSlug, sizeof(prevActiveSlug), "%s", prevSl->recipe.slug);
+    }
+    bool removingActive = (prevActiveSlug[0] != '\0' && strcasecmp(prevActiveSlug, slugArg) == 0);
+
+    char err[96] = {};
+    if (!PedalLibrary::uninstallBySlug(slugArg, err, sizeof(err))) {
+        emitError(writeOut, err[0] ? err : "uninstall failed");
+        return;
+    }
+
+    int nextActive = 0;
+    if (!removingActive && prevActiveSlug[0] != '\0') {
+        int found = PedalLibrary::findSlotBySlug(prevActiveSlug);
+        nextActive = (found >= 0) ? found : 0;
+    } else {
+        nextActive = (snap.activeSlotIdx < PedalLibrary::getInstalledCount()) ? snap.activeSlotIdx : 0;
+    }
+
+    PedalState::onLibraryChanged(nextActive);
+    char toast[36];
+    snprintf(toast, sizeof(toast), "REMOVED: %.25s", slugArg);
+    PedalState::showToast(toast, 1600);
+
+    PedalState::getSnapshot(snap);
+    JsonEmitter em(writeOut);
+    char numBuf[128];
+    em.putRaw("{\"ok\":true,\"slug\":");
+    em.putJsonStr(slugArg);
+    snprintf(numBuf, sizeof(numBuf), ",\"installed\":%d,\"active_slot\":%d}",
+             PedalLibrary::getInstalledCount(), snap.activeSlotIdx);
+    em.putRaw(numBuf);
+    em.endLine();
+}
+
+static void cmdExport(const char* slugArg, void (*writeOut)(const char*))
+{
+    if (!slugArg || !slugArg[0]) {
+        emitError(writeOut, "usage: EXPORT <slug>");
+        return;
+    }
+    int slotIdx = PedalLibrary::findSlotBySlug(slugArg);
+    if (slotIdx < 0) {
+        emitError(writeOut, "pedal not found");
+        return;
+    }
+    static char s_exportBuf[1536];
+    if (!PedalLibrary::exportSlotJson(slotIdx, s_exportBuf, sizeof(s_exportBuf))) {
+        emitError(writeOut, "export buffer overflow");
+        return;
+    }
+    JsonEmitter em(writeOut);
+    em.putRaw("{\"ok\":true,\"recipe\":");
+    em.putRaw(s_exportBuf);
+    em.putChar('}');
+    em.endLine();
+}
+
+static void cmdFactoryReset(void (*writeOut)(const char*))
+{
+    if (!PedalLibrary::factoryReset()) {
+        emitError(writeOut, "factory reset failed");
+        return;
+    }
+    PedalState::onLibraryChanged(0);
+    PedalState::showToast("FACTORY LIBRARY RESET", 2000);
+
+    JsonEmitter em(writeOut);
+    char numBuf[96];
+    snprintf(numBuf, sizeof(numBuf), "{\"ok\":true,\"installed\":%d,\"active_slot\":0}",
+             PedalLibrary::getInstalledCount());
+    em.putRaw(numBuf);
+    em.endLine();
+}
+
+void processLine(const char* line, void (*writeOut)(const char*))
+{
+    if (!line || !writeOut) return;
+
+    // Trim leading whitespace
+    while (*line && isspace(static_cast<unsigned char>(*line))) line++;
+    if (*line == '\0') return;
+
+    // Extract command verb (up to first whitespace)
+    char cmd[32];
+    size_t cmdLen = 0;
+    const char* p = line;
+    while (*p && !isspace(static_cast<unsigned char>(*p))) {
+        if (cmdLen + 1 < sizeof(cmd)) {
+            cmd[cmdLen++] = *p;
+        }
+        p++;
+    }
+    cmd[cmdLen] = '\0';
+
+    // Trim leading whitespace before argument
+    while (*p && isspace(static_cast<unsigned char>(*p))) p++;
+
+    // Copy argument with trailing whitespace stripped
+    static char s_argBuf[2048];
+    size_t argLen = strlen(p);
+    while (argLen > 0 && isspace(static_cast<unsigned char>(p[argLen - 1]))) {
+        argLen--;
+    }
+    if (argLen >= sizeof(s_argBuf)) argLen = sizeof(s_argBuf) - 1;
+    memcpy(s_argBuf, p, argLen);
+    s_argBuf[argLen] = '\0';
 
     if (strcasecmp(cmd, "HELP") == 0 || strcmp(cmd, "?") == 0) {
-        printHelp();
+        cmdHelp(writeOut);
+    } else if (strcasecmp(cmd, "INFO") == 0) {
+        cmdInfo(writeOut);
     } else if (strcasecmp(cmd, "LIST") == 0) {
-        cmdList();
-    } else if (strcasecmp(cmd, "STATUS") == 0) {
-        cmdStatus();
-    } else if (strcasecmp(cmd, "LOAD") == 0) {
-        char* arg = strtok(nullptr, " \t");
-        if (!arg) {
-            Serial.println(F("{\"ok\":false,\"err\":\"usage: LOAD <id|slug>\"}"));
-            return;
-        }
-        DspEffects::PedalModel* target = nullptr;
-        if (isdigit(static_cast<unsigned char>(arg[0]))) {
-            target = DspEffects::getPedalById(atoi(arg));
-        } else {
-            target = DspEffects::getPedalBySlug(arg);
-        }
-        if (!target) {
-            Serial.println(F("{\"ok\":false,\"err\":\"unknown pedal\"}"));
-            return;
-        }
-        PedalState::loadPedal(target->id(), true);
-        Serial.printf("{\"ok\":true,\"loaded_id\":%d,\"name\":\"%s\"}\n", target->id(), target->displayName());
-    } else if (strcasecmp(cmd, "SET") == 0) {
-        char* pStr = strtok(nullptr, " \t");
-        char* vStr = strtok(nullptr, " \t");
-        if (!pStr || !vStr) {
-            Serial.println(F("{\"ok\":false,\"err\":\"usage: SET <p 0..11> <v>\"}"));
-            return;
-        }
-        int pIdx = atoi(pStr);
-        float v  = strtof(vStr, nullptr);
-        // Accept both normalized 0.0..1.0 and percentage 0..100 cleanly
-        if (v > 1.0f) v /= 100.0f;
-        if (v < 0.0f) v = 0.0f;
-        if (v > 1.0f) v = 1.0f;
-        if (pIdx < 0 || pIdx >= DspEffects::MAX_PARAMS_PER_PEDAL) {
-            Serial.println(F("{\"ok\":false,\"err\":\"param index out of range 0..11\"}"));
-            return;
-        }
-        PedalState::setParameterValue(pIdx, v, true);
-        Serial.printf("{\"ok\":true,\"param\":%d,\"knob\":%d,\"bank\":%d,\"norm\":%.3f}\n",
-                      pIdx, (pIdx % DspEffects::NUM_PARAM_KNOBS) + 1,
-                      (pIdx / DspEffects::NUM_PARAM_KNOBS) + 1, v);
-    } else if (strcasecmp(cmd, "BYPASS") == 0) {
-        char* arg = strtok(nullptr, " \t");
-        if (!arg || strcasecmp(arg, "TOGGLE") == 0) {
-            PedalState::toggleBypass();
-        } else if (strcmp(arg, "1") == 0 || strcasecmp(arg, "ON") == 0 || strcasecmp(arg, "TRUE") == 0) {
-            PedalState::setBypass(true, true);
-        } else {
-            PedalState::setBypass(false, true);
-        }
-        PedalState::RuntimeSnapshot snap;
-        PedalState::getSnapshot(snap);
-        Serial.printf("{\"ok\":true,\"bypass\":%s}\n", snap.bypassed ? "true" : "false");
-    } else if (strcasecmp(cmd, "LED") == 0) {
-        char* a1 = strtok(nullptr, " \t");
-        if (!a1) {
-            Serial.println(F("{\"ok\":false,\"err\":\"usage: LED <r> <g> <b> | AUTO\"}"));
-            return;
-        }
-        if (strcasecmp(a1, "AUTO") == 0) {
-            PedalState::clearCustomLedColor();
-            Serial.println(F("{\"ok\":true,\"led_override\":false}"));
-            return;
-        }
-        char* a2 = strtok(nullptr, " \t");
-        char* a3 = strtok(nullptr, " \t");
-        if (!a2 || !a3) {
-            Serial.println(F("{\"ok\":false,\"err\":\"usage: LED <r> <g> <b>\"}"));
-            return;
-        }
-        int r = constrain(atoi(a1), 0, 255);
-        int g = constrain(atoi(a2), 0, 255);
-        int b = constrain(atoi(a3), 0, 255);
-        PedalState::setCustomLedColor(static_cast<uint8_t>(r), static_cast<uint8_t>(g), static_cast<uint8_t>(b));
-        Serial.printf("{\"ok\":true,\"led\":[%d,%d,%d],\"led_override\":true}\n", r, g, b);
-    } else if (strcasecmp(cmd, "TEST-LED") == 0 || strcasecmp(cmd, "TESTLED") == 0) {
-        char* a1 = strtok(nullptr, " \t");
-        if (!a1 || strcasecmp(a1, "CHASE") == 0) {
-            HwRgb::startTestChase();
-            Serial.printf("{\"ok\":true,\"test_led\":\"chase\",\"count\":%d}\n", BoardConfig::NUM_RGB_LEDS);
-            return;
-        }
-        if (strcasecmp(a1, "OFF") == 0 || strcasecmp(a1, "STOP") == 0) {
-            HwRgb::stopTestMode();
-            Serial.println(F("{\"ok\":true,\"test_led\":\"off\"}"));
-            return;
-        }
-        int idx = atoi(a1);
-        if (idx < 0 || idx >= BoardConfig::NUM_RGB_LEDS) {
-            Serial.println(F("{\"ok\":false,\"err\":\"led index out of range 0..20\"}"));
-            return;
-        }
-        char* a2 = strtok(nullptr, " \t");
-        char* a3 = strtok(nullptr, " \t");
-        char* a4 = strtok(nullptr, " \t");
-        int r = a2 ? constrain(atoi(a2), 0, 255) : 255;
-        int g = a3 ? constrain(atoi(a3), 0, 255) : 255;
-        int b = a4 ? constrain(atoi(a4), 0, 255) : 255;
-        HwRgb::startTestSingleLed(idx, { static_cast<uint8_t>(r), static_cast<uint8_t>(g), static_cast<uint8_t>(b) });
-        Serial.printf("{\"ok\":true,\"test_led\":\"single\",\"idx\":%d,\"rgb\":[%d,%d,%d]}\n", idx, r, g, b);
-    } else if (strcasecmp(cmd, "GAIN") == 0) {
-        char* arg = strtok(nullptr, " \t");
-        if (!arg) {
-            Serial.printf("{\"ok\":true,\"conv_range\":%d}\n", getOptimizedRange());
-            return;
-        }
-        int rng = constrain(atoi(arg), 0, 4);
-        optimizeConversion(rng);
-        StorageNvs::requestSave();
-        Serial.printf("{\"ok\":true,\"conv_range\":%d}\n", rng);
-    } else if (strcasecmp(cmd, "SAVE") == 0) {
-        bool ok = StorageNvs::saveNow();
-        PedalState::showToast(ok ? "PRESET SAVED" : "NVS SAVE ERR");
-        Serial.printf("{\"ok\":%s}\n", ok ? "true" : "false");
+        cmdList(writeOut);
+    } else if (strcasecmp(cmd, "INSTALL") == 0) {
+        cmdInstall(s_argBuf, writeOut);
+    } else if (strcasecmp(cmd, "UNINSTALL") == 0) {
+        cmdUninstall(s_argBuf, writeOut);
+    } else if (strcasecmp(cmd, "EXPORT") == 0) {
+        cmdExport(s_argBuf, writeOut);
+    } else if (strcasecmp(cmd, "FACTORY-RESET") == 0 || strcasecmp(cmd, "FACTORY_RESET") == 0) {
+        cmdFactoryReset(writeOut);
     } else {
-        Serial.println(F("{\"ok\":false,\"err\":\"unknown command; type HELP\"}"));
+        emitError(writeOut, "unknown command; USB-C supports HELP, INFO, LIST, INSTALL, UNINSTALL, EXPORT, FACTORY-RESET");
     }
+}
+
+#ifndef SIM_HOST
+static char s_rxBuf[2048];
+
+static void uartWriteOut(const char* chunk)
+{
+    if (chunk) Serial.print(chunk);
 }
 
 static void serial_cli_task(void* arg)
 {
     (void)arg;
-    char buf[128];
     size_t pos = 0;
 
     while (true) {
@@ -259,15 +406,15 @@ static void serial_cli_task(void* arg)
             char c = static_cast<char>(Serial.read());
             if (c == '\r' || c == '\n') {
                 if (pos > 0) {
-                    buf[pos] = '\0';
-                    handleLine(buf);
+                    s_rxBuf[pos] = '\0';
+                    processLine(s_rxBuf, uartWriteOut);
                     pos = 0;
                 }
-            } else if (pos < sizeof(buf) - 1) {
-                buf[pos++] = c;
+            } else if (pos < sizeof(s_rxBuf) - 1) {
+                s_rxBuf[pos++] = c;
             }
         }
-        vTaskDelay(pdMS_TO_TICKS(15));
+        vTaskDelay(pdMS_TO_TICKS(10));
     }
 }
 
@@ -276,12 +423,18 @@ void begin()
     xTaskCreatePinnedToCore(
         serial_cli_task,
         "serial_cli",
-        4096,
+        6144,
         nullptr,
         BoardConfig::PRIO_SERIAL_CLI,
         nullptr,
         BoardConfig::CORE_UI
     );
 }
+#else
+void begin()
+{
+    // In SIM_HOST, callers invoke SerialCli::processLine() directly
+}
+#endif
 
 } // namespace SerialCli

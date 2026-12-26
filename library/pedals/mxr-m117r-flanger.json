@@ -1,0 +1,43 @@
+{
+  "slug": "mxr-m117r-flanger",
+  "name": "MXR M117R Flanger",
+  "brand": "MXR",
+  "year": 1976,
+  "category": 7,
+  "engine": "analog_flanger",
+  "trails": false,
+  "led": [
+    160,
+    175,
+    195
+  ],
+  "circuit_tag": "18V Wide-Range Jet BBD",
+  "defaults": [
+    0.28,
+    0.72,
+    0.38,
+    0.68,
+    0.5,
+    0.56,
+    0.0,
+    0.82,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "SPEED",
+    "WIDTH",
+    "MANUAL",
+    "REGEN",
+    "MODE",
+    "MIX",
+    "MATRIX",
+    "STEREO",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

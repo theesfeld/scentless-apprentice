@@ -1,0 +1,43 @@
+{
+  "slug": "marshall-guvnor",
+  "name": "Marshall Guv'nor MkI",
+  "brand": "Marshall",
+  "year": 1988,
+  "category": 1,
+  "engine": "marshall_dist",
+  "trails": false,
+  "led": [
+    220,
+    165,
+    45
+  ],
+  "circuit_tag": "Red LED Clip + JCM TMB",
+  "defaults": [
+    0.64,
+    0.58,
+    0.56,
+    0.54,
+    0.64,
+    0.5,
+    0.42,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "GAIN",
+    "BASS",
+    "MIDDLE",
+    "TREBLE",
+    "LEVEL",
+    "PRESENCE",
+    "TIGHT",
+    "CLIP",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "boss-aw3",
+  "name": "Boss AW-3 Dynamic Wah",
+  "brand": "Boss",
+  "year": 2000,
+  "category": 6,
+  "engine": "envelope_filter",
+  "trails": false,
+  "led": [
+    165,
+    235,
+    85
+  ],
+  "circuit_tag": "Dynamic Formant Env Wah",
+  "defaults": [
+    0.6,
+    0.66,
+    0.5,
+    0.0,
+    1.0,
+    0.32,
+    0.95,
+    0.64,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "SENS",
+    "MANUAL",
+    "MODE",
+    "UP/DOWN",
+    "RANGE",
+    "DECAY",
+    "MIX",
+    "LEVEL",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

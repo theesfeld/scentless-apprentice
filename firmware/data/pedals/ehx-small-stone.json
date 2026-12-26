@@ -1,0 +1,1 @@
+{"slug":"ehx-small-stone","name":"EHX Small Stone","brand":"EHX","year":1974,"category":7,"engine":"ota_phaser","trails":false,"led":[235,75,55],"circuit_tag":"4-Stage OTA + Color Sw","defaults":[0.34,0.76,0.68,0.0,0.46,0.56,1.0,0.72,0.0,0.0,0.0,0.0],"param_labels":["RATE","DEPTH","COLOR","STAGES","CENTER","MIX","VOICING","STEREO","","","",""]}

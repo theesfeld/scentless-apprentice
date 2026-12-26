@@ -1,0 +1,43 @@
+{
+  "slug": "soldano-slo-100",
+  "name": "Soldano SLO-100",
+  "brand": "Soldano",
+  "year": 1987,
+  "category": 4,
+  "engine": "high_gain_amp",
+  "trails": false,
+  "led": [
+    225,
+    85,
+    45
+  ],
+  "circuit_tag": "Cold-Clipper 12AX7 + V30",
+  "defaults": [
+    0.76,
+    0.54,
+    0.6,
+    0.58,
+    0.62,
+    0.58,
+    1.0,
+    0.333,
+    0.58,
+    0.32,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "OVERDRIVE",
+    "BASS",
+    "MIDDLE",
+    "TREBLE",
+    "MASTER",
+    "PRESENCE",
+    "AMP",
+    "CAB IR",
+    "TIGHT",
+    "GATE",
+    "",
+    ""
+  ]
+}

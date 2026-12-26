@@ -1,0 +1,1 @@
+{"slug":"ehx-qtron-plus","name":"EHX Q-Tron Plus","brand":"EHX","year":1998,"category":6,"engine":"envelope_filter","trails":false,"led":[180,245,70],"circuit_tag":"Beigel Multi-Mode Q-SVF","defaults":[0.64,0.74,0.0,0.0,1.0,0.4,0.9,0.66,0.0,0.0,0.0,0.0],"param_labels":["GAIN","PEAK","LP/BP/HP","SWEEP","RANGE","DECAY","BLEND","BOOST","","","",""]}

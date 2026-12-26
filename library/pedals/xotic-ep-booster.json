@@ -1,0 +1,43 @@
+{
+  "slug": "xotic-ep-booster",
+  "name": "Xotic EP Booster",
+  "brand": "Xotic",
+  "year": 2009,
+  "category": 3,
+  "engine": "ep3_preamp",
+  "trails": false,
+  "led": [
+    255,
+    225,
+    70
+  ],
+  "circuit_tag": "EP-3 Discrete JFET +18V",
+  "defaults": [
+    0.46,
+    0.58,
+    0.54,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "BOOST",
+    "BASS DIP",
+    "BRIGHT",
+    "VOICING",
+    "9V / 18V",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

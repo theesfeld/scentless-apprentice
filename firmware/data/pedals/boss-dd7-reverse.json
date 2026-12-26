@@ -1,0 +1,1 @@
+{"slug":"boss-dd7-reverse","name":"Boss DD-7 Reverse Delay","brand":"Boss","year":2008,"category":8,"engine":"reverse_delay","trails":true,"led":[170,145,255],"circuit_tag":"Hann-Window Reverse Dly","defaults":[0.54,0.46,0.72,0.0,0.68,0.12,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["D.TIME","F.BACK","E.LEVEL","REVERSE","TONE","MOD","SUBDIV","","","","",""]}

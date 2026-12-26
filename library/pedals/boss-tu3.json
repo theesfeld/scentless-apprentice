@@ -1,0 +1,43 @@
+{
+  "slug": "boss-tu3",
+  "name": "Boss TU-3 Chromatic Tuner",
+  "brand": "Boss",
+  "year": 2009,
+  "category": 11,
+  "engine": "chromatic_tuner",
+  "trails": false,
+  "led": [
+    220,
+    240,
+    255
+  ],
+  "circuit_tag": "YIN Stage Tuner + Buffer",
+  "defaults": [
+    1.0,
+    0.5,
+    0.8,
+    0.15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "MUTE",
+    "A4 REF",
+    "BUFFER",
+    "BRIGHT",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

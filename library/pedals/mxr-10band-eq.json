@@ -1,0 +1,43 @@
+{
+  "slug": "mxr-10band-eq",
+  "name": "MXR 10-Band EQ",
+  "brand": "MXR",
+  "year": 1979,
+  "category": 5,
+  "engine": "graphic_para_eq",
+  "trails": false,
+  "led": [
+    40,
+    195,
+    255
+  ],
+  "circuit_tag": "Studio 18V Graphic+Para",
+  "defaults": [
+    0.56,
+    0.46,
+    0.54,
+    0.56,
+    0.52,
+    0.52,
+    0.54,
+    0.58,
+    0.45,
+    0.58,
+    0.52,
+    0.0
+  ],
+  "param_labels": [
+    "100Hz",
+    "400Hz",
+    "800Hz",
+    "3.2kHz",
+    "200Hz",
+    "1.6kHz",
+    "6.4kHz",
+    "GAIN",
+    "MID FRQ",
+    "MID GAIN",
+    "MID Q",
+    ""
+  ]
+}

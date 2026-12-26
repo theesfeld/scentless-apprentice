@@ -1,0 +1,1 @@
+{"slug":"emt-140-plate","name":"EMT 140 Plate Reverb","brand":"EMT","year":1957,"category":9,"engine":"plate_reverb","trails":true,"led":[75,225,205],"circuit_tag":"Steel Sheet 8x8 Hadamard","defaults":[0.58,0.42,0.46,0.22,0.28,0.2,0.85,0.0,0.0,0.0,0.0,0.0],"param_labels":["DECAY","MIX","DAMP","PRE-DLY","LO CUT","MOD","WIDTH","","","","",""]}

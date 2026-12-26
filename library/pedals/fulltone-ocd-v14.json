@@ -1,0 +1,43 @@
+{
+  "slug": "fulltone-ocd-v14",
+  "name": "Fulltone OCD v1.4",
+  "brand": "Fulltone",
+  "year": 2008,
+  "category": 0,
+  "engine": "ocd_mosfet",
+  "trails": false,
+  "led": [
+    235,
+    240,
+    255
+  ],
+  "circuit_tag": "2N7000 MOSFET + Ge HP/LP",
+  "defaults": [
+    0.58,
+    0.52,
+    0.62,
+    1.0,
+    1.0,
+    0.72,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "DRIVE",
+    "TONE",
+    "VOLUME",
+    "HP / LP",
+    "9V / 18V",
+    "MOSFET",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

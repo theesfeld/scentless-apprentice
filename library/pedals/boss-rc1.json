@@ -1,0 +1,43 @@
+{
+  "slug": "boss-rc1",
+  "name": "Boss RC-1 Loop Station",
+  "brand": "Boss",
+  "year": 2014,
+  "category": 11,
+  "engine": "stereo_looper",
+  "trails": false,
+  "led": [
+    245,
+    45,
+    55
+  ],
+  "circuit_tag": "10s Stereo PSRAM Looper",
+  "defaults": [
+    0.78,
+    1.0,
+    0.0,
+    0.0,
+    0.92,
+    0.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "param_labels": [
+    "LOOP LVL",
+    "DRY LVL",
+    "REVERSE",
+    "HALF SPD",
+    "OVERDUB",
+    "TONE",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

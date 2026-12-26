@@ -2,10 +2,12 @@
 
 namespace SerialCli {
 
-// Start USB-C Serial CLI task on Core 0 (115200 baud)
-// Commands: HELP, LIST, LOAD <id|slug>, SET <p 0..11> <v>, BYPASS [0|1|TOGGLE],
-//           LED <r> <g> <b> | AUTO, TEST-LED [CHASE|OFF|<idx> <r> <g> <b>],
-//           GAIN <0..4>, STATUS, SAVE
+// Start USB-C Serial Library Loader task on Core 0 (115200 baud, newline JSON protocol)
+// USB-C is strictly for managing installed pedal models in PedalLibrary:
+//   HELP, INFO, LIST, INSTALL <json>, UNINSTALL <slug>, EXPORT <slug>, FACTORY-RESET
 void begin();
+
+// Shared line processor executed identically by ESP32 UART task AND SIM_HOST test harness
+void processLine(const char* line, void (*writeOut)(const char*));
 
 } // namespace SerialCli
