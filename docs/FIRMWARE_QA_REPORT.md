@@ -1,36 +1,39 @@
-# Scentless Apprentice V3 — ESP32-A1S Firmware, DSP Audio Lab & Virtual Pedal HIL QA Report
+# Scentless Apprentice V3.1 — ESP32-A1S Firmware, DSP Audio Lab, Virtual Pedal HIL & QEMU Silicon QA Report
 
-**Audit Date:** 2026-12-26  
-**Target Hardware:** AI-Thinker `ESP32-A1S` V2.3 (`ES8388` 24-bit Stereo Codec, 240 MHz Dual-Core Xtensa LX6, 320 KB Internal DRAM, 8 MB PSRAM, 4 MB Flash) + BuyDisplay `ER-TFT024-3` (320×240 ILI9341 HSPI) + `TCA9555PWR` (5 Push-Encoders) + 21 Addressable RGB LEDs (`WS2812B-B-V6` + 20× `SK6812-EC20`)  
-**Firmware Version:** V3.0.0 (`56` White-Box Analog-Modeled DSP Engines, `137` Iconic Guitar & Bass Pedals across `12` Categories, `1.50 MB` LittleFS Loadable Library, 100% Standalone On-Pedal Operation)  
-**Hardware Baseline Preserved:** V2 Production Hardware (see [`docs/QA_VERIFICATION_REPORT.md`](QA_VERIFICATION_REPORT.md) for the 8/8 hardware/CAD/EDA QA gates)  
-**Overall Verdict:** **PASS (8/8 V3 Firmware & Simulation Release Gates Passed — 0 Compiler Errors, 0 Warnings, 0 Audio Lab Failures, 217/217 HIL Assertions Passed)**
+**Audit Date:** 2026-12-27  
+**Target Hardware:** AI-Thinker `ESP32-A1S` V2.3 (`ES8388` 24-bit Stereo Codec, 240 MHz Dual-Core Xtensa LX6, 320 KB Internal DRAM, 8 MB PSRAM [4 MB MMU-mapped], 4 MB Flash) + BuyDisplay `ER-TFT024-3` (320×240 ILI9341 HSPI) + `TCA9555PWR` (5 Push-Encoders) + 21 Addressable RGB LEDs (`WS2812B-B-V6` + 20× `SK6812-EC20`)  
+**Firmware Version:** V3.1 (`56` White-Box Analog-Modeled DSP Engines, `137` Iconic Guitar & Bass Pedals across `12` Categories, `1.50 MB` LittleFS Loadable Library, Built-In Muted Quick Chromatic Tuner [Option 3], 15-Item Standalone Settings Menu, Per-Pedal Last Settings Persistence, 3-Tab Offline USB-C Studio Manager)  
+**Hardware Baseline Preserved:** V2 Production Hardware + SPICE-verified `BAV99,215` ESD Fix (see [`docs/QA_VERIFICATION_REPORT.md`](QA_VERIFICATION_REPORT.md) & [`docs/HARDWARE_SIMULATION_REPORT.md`](HARDWARE_SIMULATION_REPORT.md))  
+**Overall Verdict:** **PASS (9/9 V3.1 Firmware, HIL & ESP32 QEMU Silicon Release Gates Passed — 0 Compiler Errors, 0 Warnings, 0 Audio Lab Failures, 258/258 HIL Assertions Passed, Real ESP32 QEMU Phase 1 + Phase 2 Cold-Reboot Persistence Passed)**
 
 ---
 
-## 1. Executive Summary — 8-Gate V3 Release Matrix
+## 1. Executive Summary — 9-Gate V3.1 Release Matrix
 
 | # | Verification Gate | Status | Key Live-Verified Evidence |
 | :---: | :--- | :---: | :--- |
-| **1** | **ESP32-A1S Clean Cross-Compile (`PlatformIO`)** | **PASS** | `pio run -e esp32-a1s` compiled all 14 project `.cpp` files + `blackstomp` with **0 errors, 0 warnings** (`6.88 s`). RAM: **22.5%** (`73,592 / 327,680 B`); Flash `app0`: **29.7%** (`760,341 / 2,555,904 B`). |
-| **2** | **LittleFS 137-Pedal Factory Image (`buildfs`)** | **PASS** | `pio run -e esp32-a1s -t buildfs` packed all **137** iconic pedal `.json` files (`48,862 B` / `47.72 KB` raw) into `littlefs.bin` (`1,572,864 B` = `1.50 MB`; `146 / 384` 4 KB blocks = **38.0%** used, `~952 KB` free). |
-| **3** | **Production Flash Bundle (`PACKAGES/06_FIRMWARE/`)** | **PASS** | All 5 binaries (`bootloader.bin`, `partitions.bin`, `boot_app0.bin`, `firmware.bin`, `littlefs.bin`) SHA-256 verified against build outputs; exact offsets (`0x1000`, `0x8000`, `0xe000`, `0x10000`, `0x280000`) verified via `pio run -v` & `gen_esp32part.py`; `flash.sh` (`bash -n` PASS), `flash.bat`, and baby-steps `README.md` delivered. |
-| **4** | **56 White-Box Engines & 137 Iconic Pedals Audio Lab** | **PASS** | Native x86_64 Audio Lab compiling exact production C++ (`-DSIM_HOST=1 -O2 -Wall -Wextra`, 0 warnings): **56/56 engines** & **137/137 pedals** (incl. 3-point bank param sweeps) — **0 NaNs, 0 Infs, 0 denormals**, `max \|DC\| = 0.0147` (`< 0.05`), non-tuner peaks `0.2082..1.1948` (`<= 3.5`), 5/5 tap-tempo, 4/4 click-free 15 ms cosine swaps, **12 stereo WAV demos** exported. |
-| **5** | **Nonlinear Harmonics, Aliasing, Tone Stacks & Cab IRs** | **PASS** | Authentic THD (`TS808 22.6%`, `Klon 32.5%`, `RAT 2 23.7%`, `Big Muff 88.5%`, `JCM800 34.6%` vs `0.00%` Clean DI), 3.5 kHz aliasing suppression **31.65–56.35 dB** (all far above 12 dB gate), verified 20 Hz–12 kHz curves for TS808 720 Hz hump, Big Muff 1 kHz scoop, MT-2 ±15 dB mid sweep, HM-2 chainsaw, CryBaby Wah (`411 -> 928 -> 1866 Hz`), and all 5 64-tap Cab IRs. |
-| **6** | **YIN Chromatic Tuner & 10s PSRAM Stereo Looper** | **PASS** | YIN tuner verified across all 6 open guitar strings + A4 440 Hz with **max error `0.025 cents`** (`< 1.0 c` gate). Stereo Looper passed **10/10 lifecycle checks** (Record → Play → Overdub → Undo → Reverse → Half-Speed → survives pedal swap in PSRAM → Stop → Clear). |
-| **7** | **Virtual Pedal HIL (`217/217` Assertions + 7 LCD Screens)** | **PASS** | Real `HwEncoders::feedPortState` (TCA9555 Gray code + GPIO19 footswitch), `PedalState`, `HwRgb::renderFrame`, `HwDisplay` (320×240 RGB565), `StorageNvs`, and `SerialCli::processLine`: **217/217 PASS**, **`LED[0]==(0,0,0)`** on bypass, all 20 collars **`<= 174`**, `ES8388 analogBypass` & `analogSoftBypass` trails verified, 7 crisp LCD PNGs + showcase composite generated. |
-| **8** | **Graphical Web-Serial Uploader & Python CLI Audit** | **PASS** | `tools/pedal-manager.html` (`110.6 KB`, **0** external URLs, `node --check` exit `0`, 137 embedded pedals, Offline Demo Mode) & `tools/sa_cli.py` (`py_compile` clean) audited: **100% aligned with standalone rule** (USB strictly uploads/removes/inspects LittleFS models; zero remote playing/selection/parameter dependency). |
+| **1** | **ESP32-A1S Clean Cross-Compile (`PlatformIO`)** | **PASS** | `pio run -e esp32-a1s` compiled all project `.cpp` files + `blackstomp` with **0 errors, 0 warnings** (`5.50 s`). RAM: **25.0%** (`81,840 / 327,680 B`); Flash `app0`: **30.2%** (`771,629 / 2,555,904 B`). |
+| **2** | **LittleFS 137-Pedal Factory Image (`buildfs`)** | **PASS** | `pio run -e esp32-a1s -t buildfs` packed all **137** iconic pedals into atomic `/pedals.jsonl` (`48,862 B` raw) inside `littlefs.bin` (`1,572,864 B` = `1.50 MB`; **`56 / 1536 KB` = `3.6%`** used on live ESP32, `~1.44 MB` free!). |
+| **3** | **Production Flash Bundle (`PACKAGES/06_FIRMWARE/`)** | **PASS** | All 5 binaries (`bootloader.bin`, `partitions.bin`, `boot_app0.bin`, `firmware.bin`, `littlefs.bin`) byte-identical (`cmp -s`) & SHA-256 verified against build outputs; exact offsets (`0x1000`, `0x8000`, `0xe000`, `0x10000`, `0x280000`) verified via `pio run -v` & QEMU boot. |
+| **4** | **56 White-Box Engines & 137 Iconic Pedals Audio Lab** | **PASS** | Native x86_64 Audio Lab compiling exact production C++ (`-DSIM_HOST=1 -O2 -Wall -Wextra`, 0 warnings): **56/56 engines** & **137/137 pedals** (incl. 3-point bank param sweeps) — **0 NaNs, 0 Infs, 0 denormals**, `max \|DC\| < 0.05`, 5/5 tap-tempo, 4/4 click-free 15 ms cosine swaps, **12 stereo WAV demos** exported. |
+| **5** | **Nonlinear Harmonics, Aliasing, Tone Stacks & Cab IRs** | **PASS** | Authentic THD (`TS808 22.6%`, `Klon 32.5%`, `RAT 2 23.7%`, `Big Muff 88.5%`, `JCM800 34.6%` vs `0.00%` Clean DI), 3.5 kHz aliasing suppression **31.65–56.35 dB** (all far above 12 dB gate), CryBaby Wah (`411 -> 928 -> 1866 Hz`), and all 5 64-tap Cab IRs verified. |
+| **6** | **YIN Chromatic Tuner & 8s PSRAM Stereo Looper** | **PASS** | YIN tuner verified across all 6 open guitar strings + A4 440 Hz with **max error `< 0.03 cents`** (`< 1.0 c` gate). Built-in Quick Chromatic Tuner (Option 3) verified for strict `0.000 V` mute (`RMS < 1e-5`), `HOLD` & `2xTAP` triggers, 1-tap exit, and operation even with zero tuner recipes installed. Stereo Looper (`8.00 s` stereo float inside `3584 KB` MMU-safe PSRAM pool) passed **10/10 lifecycle checks**. |
+| **7** | **Virtual Pedal HIL (`258/258` Assertions + 7 LCD Screens)** | **PASS** | Real `HwEncoders::feedPortState`, `PedalState`, `HwRgb::renderFrame`, `HwDisplay` (320×240 RGB565), `StorageNvs`, and `SerialCli::processLine`: **258/258 PASS** covering Quick Tuner (`HOLD` / `2xTAP` / `OFF`), all **15** standalone Settings menu items, per-pedal Last Settings + cold reload, `LED[0]==(0,0,0)` on bypass, all 20 collars `<= 174`, and all **11** USB-C CLI commands. |
+| **8** | **Real ESP32 Xtensa LX6 QEMU Silicon & Cold-Reboot Test** | **PASS** | Boots exact `PACKAGES/06_FIRMWARE/` 4 MB SPI flash image on Espressif `qemu-system-xtensa -machine esp32 -m 4M`: exercises all **11** live UART0 CLI commands (`HELP`, `INFO`, `LIST`, `EXPORT`, `UNINSTALL`, `INSTALL`, `GET/SET-CONFIG`, `GET-PEDAL-STATE`, `SET-PEDAL-CUSTOM`), then performs a **full Phase 2 cold reboot** verifying mutated library, atomic `cfg_v4` NVS global settings, `klon-centaur` custom LED `[255,0,180]`, and `/last_params.jsonl` all survive with **0 panics and 0 WDT resets**. |
+| **9** | **3-Tab Offline Web-Serial Studio Manager & Python CLI** | **PASS** | `tools/pedal-manager.html` (`221 KB`, **0** external CDN URLs, `node --check` exit `0`, 137 embedded pedals, full interactive Offline Demo Mode across Tabs 1–3) & `tools/sa_cli.py` (`py_compile` clean) verified: Tab 1 Pedal Library, Tab 2 Pedal Defaults / Last Settings / Custom LED Colors, Tab 3 Global Device Settings & Firmware Guide. |
 
 ---
 
-## 2. Issues Caught & Fixed During V3 QA Verification Loops
+## 2. Issues Caught & Fixed During V3 / V3.1 QA & QEMU Silicon Loops
 
-Every defect below was discovered by automated compilation, linking, or Audio Lab gates and verified 100% resolved before final packaging:
+Every defect below was discovered by automated compilation, Audio Lab, or live ESP32 QEMU silicon simulation and verified 100% resolved before final packaging:
 
-1. **Partition Table Overlap (`firmware/partitions.csv`):** Initial table placed `nvs` (`0x9000`, size `0x6000`) + `otadata` (`0xF000`, size `0x2000`, ending `0x11000`), overlapping `app0` at `0x10000`. Fixed to standard Arduino ESP32 layout (`nvs` `0x9000` size `0x5000`, `otadata` `0xe000` size `0x2000`, `app0` `0x10000` size `0x270000`, `spiffs` `0x280000` size `0x180000`), verified via `gen_esp32part.py` and `pio run -v`.
-2. **Static Internal DRAM Overflow (`firmware/src/pedal_library.cpp`):** Initial `PedalLibrary::s_slots[160]` (`55,040 B`) + I/O scratch buffers in static `.dram0.bss` overflowed `dram0_0_seg` by `7,632 B` during Xtensa linking. Moving `s_slots[160]` and file I/O buffers into PSRAM via `saPsramAlloc()` (never touched per-sample on Core 1 audio ISR) reduced static DRAM from overflow to **`73,592 / 327,680 B` (22.5%)** — `~254 KB` free internal DRAM!
-3. **ProCo RAT High-Frequency Aliasing (`firmware/src/dsp/dsp_dist_fuzz.cpp`):** Audio Lab caught `proco-rat2` measuring only `8.10 dB` aliasing suppression at 3.5 kHz because the LM308 `tanh` input clip and `SlewLimiter` ran at 1× (44.1 kHz) ahead of the 2× diode clipper. Moving the entire LM308 op-amp ADAA clip, scaled slew limiter (`0.25×` per-sample `dV/dt`), and diode ADAA clip inside `Oversampler4x` (176.4 kHz polyphase IIR half-band) improved suppression by **`+23.55 dB`** to **`31.65 dB`**.
-4. **Graphic/Parametric EQ Dimed Rail Overflow (`firmware/src/dsp/dsp_amp_dyn_filter.cpp`):** Sweeping all 8 bands + Level of `boss-ge7` / `mxr-10band-eq` to `0.95` (+13.5 dB stacked) hit the `±4.0` safety clamp. Adding a C1-continuous `softOpAmpRail()` (transparent linear unity up to `±1.2`, smooth `tanhf` analog op-amp rail asymptote at `±2.2`) brought dimed peak cleanly to `2.20` (`<= 3.5` DAC headroom gate) while keeping unity gain transparent.
+1. **Partition Table Overlap (`firmware/partitions.csv`):** Fixed to standard Arduino ESP32 layout (`nvs` `0x9000` size `0x5000`, `otadata` `0xe000` size `0x2000`, `app0` `0x10000` size `0x270000`, `spiffs` `0x280000` size `0x180000`).
+2. **Static Internal DRAM Overflow (`firmware/src/pedal_library.cpp`):** Moved `s_slots[160]` and file I/O scratch buffers into PSRAM via `saPsramAlloc()`, reducing static DRAM to **`81,840 / 327,680 B` (25.0%)** (`~245 KB` free internal DRAM).
+3. **ProCo RAT High-Frequency Aliasing (`firmware/src/dsp/dsp_dist_fuzz.cpp`):** Moved LM308 op-amp ADAA clip, slew limiter, and diode ADAA clip inside `Oversampler4x` (`176.4 kHz`), improving 3.5 kHz aliasing suppression by **`+23.55 dB`** to **`31.65 dB`**.
+4. **Graphic/Parametric EQ Dimed Rail Overflow (`firmware/src/dsp/dsp_amp_dyn_filter.cpp`):** Added C1-continuous `softOpAmpRail()` (`±2.2` asymptote) keeping dimed EQ cleanly within DAC headroom (`<= 3.5`).
+5. **NVS 15-Commit Interrupt WDT Panic (Caught by ESP32 QEMU!):** Writing 15 separate Arduino `Preferences::put*()` keys in `StorageNvs::saveNow()` triggered 15 back-to-back SPI-flash commits and an Interrupt WDT timeout on CPU 0. Replaced with a **single atomic 52-byte `NvsSettingsBlob` (`prefs.putBytes("cfg_v4", ...)`)**, cutting flash wear & Core 1 cache stalls by **15×** and guaranteeing zero torn writes on sudden power loss.
+6. **High-Priority `i2c_control` Task WDT & Boot Footswitch Latch (Caught by ESP32 QEMU Phase 2!):** Offloaded `onFootswitchLongPress()` and `loadSlot()` persistence calls to non-blocking `StorageNvs::requestSaveImmediate()` on the low-priority `nvs_storage` task (stack `6144 B`), latched initial `GPIO19` level on boot in `i2c_control_task` (preventing phantom holds if the switch is depressed during power-up), and optimized `/last_params.jsonl` to write **delta-only** modified pedals (zero flash writes when no knobs differ from defaults, using POSIX `stat()` for clean VFS checks).
 
 ---
 
@@ -42,36 +45,18 @@ Every defect below was discovered by automated compilation, linking, or Audio La
 | :--- | :---: | :---: | :--- | ---: | :--- |
 | **Bootloader** | `0x1000` | `< 28 KB` | `bootloader.bin` | `17,568 B` | `DIO`, `80 MHz`, `4 MB` |
 | **Partition Table** | `0x8000` | `4 KB` (`0x1000`) | `partitions.bin` | `3,072 B` | Validated by `gen_esp32part.py` |
-| **`nvs`** | `0x9000` | `20 KB` (`0x5000`) | *(runtime NVS)* | — | Slug-hashed preset & settings store |
+| **`nvs`** | `0x9000` | `20 KB` (`0x5000`) | *(runtime NVS)* | — | Atomic `cfg_v4` global settings blob |
 | **`otadata`** | `0xe000` | `8 KB` (`0x2000`) | `boot_app0.bin` | `8,192 B` | Initial `app0` boot descriptor |
-| **`app0`** (`ota_0`) | `0x10000` | `2,496 KB` (`0x270000` / `2.44 MB`) | `firmware.bin` | `760,960 B` | **`29.7%`** (`760,341 / 2,555,904 B`) |
-| **`spiffs`** (LittleFS) | `0x280000` | `1,536 KB` (`0x180000` / `1.50 MB`) | `littlefs.bin` | `1,572,864 B` | **137 pedals** (`47.72 KB` raw; `146/384` blocks = **`38.0%`**, `~952 KB` free) |
+| **`app0`** (`ota_0`) | `0x10000` | `2,496 KB` (`0x270000` / `2.44 MB`) | `firmware.bin` | `772,256 B` | **`30.2%`** (`771,629 / 2,555,904 B`) |
+| **`spiffs`** (LittleFS) | `0x280000` | `1,536 KB` (`0x180000` / `1.50 MB`) | `littlefs.bin` | `1,572,864 B` | **137 pedals** in `/pedals.jsonl` (**`56 / 1536 KB` = `3.6%`**, `~1.44 MB` free!) |
 
-### 3.2 Internal DRAM, PSRAM & Per-Object ELF Breakdown
+### 3.2 Internal DRAM & PSRAM Breakdown
 
-- **Internal DRAM (320 KB total / `327,680 B`):** **`73,592 B` (`22.5%`)** static `.data` + `.bss`, leaving **`254,088 B` (~248 KB)** free for FreeRTOS task stacks, DMA buffers, LittleFS caches, and runtime heap.
-- **External PSRAM (8 MB total on ESP32-A1S V2.3, `-DBOARD_HAS_PSRAM -mfix-esp32-psram-cache-issue`):**
-  - **`5.5 MB` DSP `ScratchPool`**: `2.1 MB` shared active-engine workspace (reused cleanly across pedal swaps) + `3.4 MB` dedicated persistent 10-second stereo looper buffer (`441,000` stereo frames, survives pedal swaps!).
+- **Internal DRAM (320 KB total / `327,680 B`):** **`81,840 B` (`25.0%`)** static `.data` + `.bss`, leaving **`245,840 B` (~240 KB)** free for FreeRTOS task stacks, DMA buffers, LittleFS caches, and runtime heap.
+- **External PSRAM (8 MB total on ESP32-A1S V2.3; `4 MB` hardware MMU-mapped window):**
+  - **`3.5 MB` (`3584 KB`) DSP `ScratchPool`**: `~700 KB` shared active-engine workspace + `~2.82 MB` dedicated persistent **8.00-second** stereo float looper buffer (`352,800` stereo frames, survives pedal swaps!).
   - **`~57 KB` `PedalLibrary` index**: `160 × PedalRecipe` slots + serial/file scratch buffers allocated via `saPsramAlloc()`.
-  - **`~2.4 MB` free PSRAM headroom** remaining.
-
-| Object File (`firmware/.pio/build/esp32-a1s/`) | `.text` (B) | `.data` (B) | `.bss` (B) | Role |
-| :--- | ---: | ---: | ---: | :--- |
-| `src/dsp/dsp_time_pitch_util.cpp.o` | `32,103` | `0` | `15,824` | Delay, Reverb, Pitch, Tuner, Looper (Engines 44–55) |
-| `src/dsp/dsp_amp_dyn_filter.cpp.o` | `29,260` | `0` | `12,600` | Amps, Comps, Gate, EQ, Wah, Env Filter (Engines 24–35) |
-| `src/dsp/dsp_dist_fuzz.cpp.o` | `21,909` | `0` | `0` | Distortion & Fuzz white-box engines (Engines 12–23) |
-| `src/dsp/dsp_modulation.cpp.o` | `21,750` | `0` | `7,312` | Chorus, Flange, Phase, Vibe, Rotary, Trem, Vib (36–43) |
-| `src/dsp/dsp_primitives.cpp.o` | `20,874` | `0` | `0` | ADAA1, 2×/4× Polyphase OS, ZDF SVF, TMB, FDN8, Cab IR, YIN |
-| `src/dsp/dsp_drive.cpp.o` | `19,176` | `0` | `0` | Overdrive & Boost/Preamp engines (Engines 0–11) |
-| `src/pedal_library.cpp.o` | `15,023` | `0` | `13` | Zero-dep JSON parser, LittleFS persistence, 19-pedal seed |
-| `src/hw_display.cpp.o` | `12,210` | `9` | `276` | 320×240 ILI9341 6-view UI (`TFT_eSPI` / RGB565) |
-| `src/main.cpp.o` | `8,129` | `4` | `103` | Standalone `PedalState` FSM, boot (WiFi/BT OFF) |
-| `src/dsp/dsp_registry.cpp.o` | `5,821` | `0` | `261` | 12 Categories, 56 Engine slug registry, ScratchPool |
-| `src/serial_cli.cpp.o` | `5,709` | `0` | `5,632` | 115200-baud JSON Library Loader (`2048 B` line buf) |
-| `src/hw_rgb.cpp.o` | `3,141` | `4` | `2,097` | ESP32 RMT 21-LED GRB driver + bypass black/collar cap |
-| `src/hw_encoders.cpp.o` | `2,412` | `142` | `30` | TCA9555 Gray-code 5-encoder + GPIO19 footswitch |
-| `src/storage_nvs.cpp.o` | `1,742` | `0` | `9` | Debounced slug-hashed NVS persistence |
-| `lib41d/blackstomp/*.o` (4 files) | `10,029` | `16` | `1,101` | Core 1 I2S DSP loop, 15 ms crossfade, ES8388 I2C |
+  - **`~455 KB` free MMU-mapped PSRAM headroom** remaining.
 
 ### 3.3 Packaged Binary SHA-256 Checksums (`PACKAGES/06_FIRMWARE/`)
 
@@ -79,8 +64,8 @@ Every defect below was discovered by automated compilation, linking, or Audio La
 5b1b0cd6bcbfd6de6d388652a46e9b6e341f36adb9127d1e654d21dadeae74bd  PACKAGES/06_FIRMWARE/bootloader.bin
 1ab13e610650ffdd101b83a5e091c9a8a0937addb27f4e95c54e9400eb0acdf5  PACKAGES/06_FIRMWARE/partitions.bin
 f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0  PACKAGES/06_FIRMWARE/boot_app0.bin
-93d9bc5f0a8b293d16c5cde748f74a5452867995dbbdbd1ce7372e10145fa25a  PACKAGES/06_FIRMWARE/firmware.bin
-449df548b6723dfb00b48e36e7b79766b432745796ebd5821f5afcafcb33f64c  PACKAGES/06_FIRMWARE/littlefs.bin
+6b5b9beb60451c36b661500bb027709f00a5165ae0b43c8ed24eddb77e3e7858  PACKAGES/06_FIRMWARE/firmware.bin
+ebd81bfe3366d1b333e66cc13cc0446b8467f92788078f7cb916ae239a4fedca  PACKAGES/06_FIRMWARE/littlefs.bin
 ```
 
 ---

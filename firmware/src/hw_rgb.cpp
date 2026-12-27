@@ -180,22 +180,26 @@ void renderFrame(uint32_t nowMs)
     DspEffects::PedalModel* pedal = PedalState::getActiveEngine();
 
     // 1. LED[0]: Super-Bright Activated Status LED (WS2812B-B-V6 on Main PCB)
-    //    CRITICAL INVARIANT: Strictly (0, 0, 0) black immediately when bypassed!
-    if (snap.bypassed) {
+    //    CRITICAL INVARIANT: Strictly (0, 0, 0) black immediately when bypassed (and not tuning)!
+    if (snap.bypassed && !snap.quickTunerActive) {
         s_pixels[BoardConfig::RGB_IDX_ACTIVATED] = BoardConfig::COLOR_BLACK;
     } else {
         BoardConfig::RgbColor actColor = PedalState::getActivatedLedColor(snap);
         DspEffects::TunerData td = {};
         DspEffects::LooperData ld = {};
-        if (pedal && pedal->getTunerData(td) && td.valid && td.freqHz > 40.0f) {
-            if (fabsf(td.cents) < 5.0f) {
-                actColor = { 0, 255, 70 };    // In tune: Bright Green
-            } else if (td.cents < 0.0f) {
-                actColor = { 255, 160, 0 };   // Flat: Amber
-            } else {
-                actColor = { 255, 30, 30 };   // Sharp: Red
+        if (pedal && pedal->getTunerData(td)) {
+            if (td.valid && td.freqHz > 40.0f) {
+                if (fabsf(td.cents) < 5.0f) {
+                    actColor = { 0, 255, 70 };    // In tune: Bright Green
+                } else if (td.cents < 0.0f) {
+                    actColor = { 255, 160, 0 };   // Flat: Amber
+                } else {
+                    actColor = { 255, 30, 30 };   // Sharp: Red
+                }
+            } else if (snap.quickTunerActive) {
+                actColor = BoardConfig::COLOR_BANK_0; // Ready/listening cyan while tuning
             }
-        } else if (pedal && pedal->getLooperData(ld)) {
+        } else if (!snap.quickTunerActive && pedal && pedal->getLooperData(ld)) {
             switch (ld.state) {
                 case DspEffects::LooperState::Recording: actColor = { 255,  24,  24 }; break;
                 case DspEffects::LooperState::Playing:   actColor = {  24, 255,  80 }; break;
@@ -208,10 +212,12 @@ void renderFrame(uint32_t nowMs)
     }
 
     // 2. LED[1..4]: ENC0 (MAIN) Halo Ring
-    //    Tracks active Category color in Play, breathes in Browse, pulses white-cyan in Settings
+    //    Tracks active Category color in Play, Cyan in Quick Tuner, breathes in Browse, pulses white-cyan in Settings
     BoardConfig::RgbColor mainCol;
     if (snap.uiMode == PedalState::UiMode::Settings) {
         mainCol = { 180, 240, 255 };
+    } else if (snap.quickTunerActive) {
+        mainCol = BoardConfig::COLOR_BANK_0;
     } else {
         DspEffects::CategoryId mainCat = snap.browseCategory;
         if (snap.uiMode == PedalState::UiMode::Play) {
@@ -221,7 +227,7 @@ void renderFrame(uint32_t nowMs)
         mainCol = DspEffects::getCategoryInfo(mainCat).color;
     }
 
-    uint8_t mainScale = snap.bypassed ? static_cast<uint8_t>(collarCap / 3u) : collarCap;
+    uint8_t mainScale = (snap.bypassed && !snap.quickTunerActive) ? static_cast<uint8_t>(collarCap / 3u) : collarCap;
     if (snap.uiMode != PedalState::UiMode::Play) {
         float pulse = 0.55f + 0.45f * sinf(static_cast<float>(nowMs) * 0.008f);
         mainScale = static_cast<uint8_t>(static_cast<float>(collarCap) * pulse);
@@ -295,8 +301,9 @@ static void rgb_led_task(void* arg)
         DspEffects::PedalModel* pedal = PedalState::getActiveEngine();
         DspEffects::TunerData td = {};
         DspEffects::LooperData ld = {};
-        bool liveTelemetry = !snap.bypassed && pedal &&
-                             ((pedal->getTunerData(td) && td.valid) || pedal->getLooperData(ld));
+        bool liveTelemetry = snap.quickTunerActive ||
+                             (!snap.bypassed && pedal &&
+                              ((pedal->getTunerData(td) && td.valid) || pedal->getLooperData(ld)));
 
         if (wasTesting || snap.rgbRevision != lastRev || animating || liveTelemetry || (highlightActive != lastHighlightActive)) {
             wasTesting          = false;

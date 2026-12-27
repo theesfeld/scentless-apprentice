@@ -46,9 +46,9 @@ static uint32_t        s_lastFootswTapMs   = 0;
 static bool            s_preTapBypassState = false;
 static int             s_preTunerSlotIdx   = -1;
 static bool            s_preTunerBypassed  = false;
-static bool            s_inQuickTuner      = false;
+static bool            s_lastParamsDirty   = false;
 
-// Curated Activated LED Color Presets (0 = Auto, 1..7 = Stage Presets)
+// Curated Global Activated LED Color Override Presets (0 = Auto/Per-Pedal, 1..7 = Stage Presets)
 static constexpr uint8_t kLedPresetCount = 8;
 static const BoardConfig::RgbColor kLedPresetColors[kLedPresetCount] = {
     {   0,   0,   0 }, // 0: Auto (Pedal LED / Category Color)
@@ -61,15 +61,61 @@ static const BoardConfig::RgbColor kLedPresetColors[kLedPresetCount] = {
     { 255, 255, 255 }  // 7: Pure White
 };
 
+// Curated Per-Pedal Custom LED Colors (0 = DEFAULT Category Color, 1..8 = Stage Swatches)
+static constexpr int kPedalColorCount = 9;
+static const BoardConfig::RgbColor kPedalStageColors[kPedalColorCount] = {
+    {   0,   0,   0 }, // 0: DEFAULT (Category Color)
+    {   0, 229, 255 }, // 1: CYAN
+    { 255,  28,  28 }, // 2: RED
+    {  30, 255, 100 }, // 3: EMERALD
+    { 255, 170,   0 }, // 4: AMBER
+    { 255,   0, 200 }, // 5: MAGENTA
+    { 150,  50, 255 }, // 6: VIOLET
+    { 255, 215,   0 }, // 7: GOLD
+    { 255, 255, 255 }  // 8: WHITE
+};
+
+static inline int clampInt(int v, int lo, int hi)
+{
+    return (v < lo) ? lo : ((v > hi) ? hi : v);
+}
+
+static void configureQuickTunerEngine(DspEffects::PedalModel* tunerEng, bool mute, uint16_t refHz)
+{
+    if (!tunerEng) return;
+    tunerEng->clearCustomParamLabels();
+    float refNorm = saClampf((static_cast<float>(refHz) - 432.0f) / 16.0f, 0.0f, 1.0f);
+    tunerEng->setParam(0, mute ? 1.0f : 0.0f); // MUTE = 1.0f -> strictly 0.000 V silence!
+    tunerEng->setParam(1, refNorm);            // A4 REF (432..448 Hz)
+    tunerEng->setParam(2, 0.50f);              // BUFFER = 50%
+    tunerEng->setParam(3, 0.00f);              // DIM = 0% (strict zero bleed when muted)
+}
+
 // Runs on Core 1 at the exact silent zero-gain midpoint of the 15 ms cosine crossfade!
 static void midpointBindSlotCallback(void* ctx)
 {
-    int slotIdx = static_cast<int>(reinterpret_cast<intptr_t>(ctx));
-    PedalLibrary::bindSlotToEngine(slotIdx);
+    intptr_t packed = reinterpret_cast<intptr_t>(ctx);
+    int  slotIdx = static_cast<int>(packed >> 1);
+    bool useLast = ((packed & 1) != 0);
+    PedalLibrary::bindSlotToEngine(slotIdx, useLast);
+}
+
+static void midpointBindQuickTunerCallback(void* ctx)
+{
+    intptr_t packed = reinterpret_cast<intptr_t>(ctx);
+    bool     mute  = ((packed & 1) != 0);
+    uint16_t refHz = static_cast<uint16_t>(packed >> 1);
+    DspEffects::PedalModel* tunerEng = DspEffects::getEngine(DspEffects::EngineId::ChromaticTuner);
+    configureQuickTunerEngine(tunerEng, mute, refHz);
 }
 
 static void applyHardwareBypass(const RuntimeSnapshot& s)
 {
+    if (s.quickTunerActive) {
+        // Keep audio feeding YIN pitch tracker while ChromaticTuner outputs strict 0.000 V mute!
+        analogBypass(false, BM_LR);
+        return;
+    }
     const PedalLibrary::LibrarySlot* sl = PedalLibrary::getSlot(s.activeSlotIdx);
     bool useTrails = sl && sl->recipe.trails && s.globalTrailsEnabled;
     if (useTrails) {
@@ -93,13 +139,21 @@ void initState()
     s_snap.activeSlotIdx       = 0;
     s_snap.bypassed            = false;
     s_snap.trailsActive        = false;
-    s_snap.globalTrailsEnabled = true;
+    s_snap.quickTunerActive    = false;
     s_snap.uiMode              = UiMode::Play;
     s_snap.browseCategory      = DspEffects::CategoryId::Overdrive;
     s_snap.browseCatIndex      = 0;
     s_snap.browsePedalIndex    = 0;
     s_snap.settingsIndex       = 0;
     s_snap.highlightedKnob     = -1;
+    s_snap.globalTrailsEnabled = true;
+    s_snap.tunerTrigger        = TunerTriggerMode::Hold;
+    s_snap.holdTimeMs          = 650;
+    s_snap.doubleTapWindowMs   = 400;
+    s_snap.tunerMuteOutput     = true;
+    s_snap.tunerRefHz          = 440;
+    s_snap.tapTempoEnabled     = true;
+    s_snap.rememberLastParams  = true;
     s_snap.lcdBrightness       = BoardConfig::LCD_BL_DEFAULT;
     s_snap.ledBrightness       = 255;
     s_snap.ledColorPreset      = 0;
@@ -110,7 +164,7 @@ void initState()
     s_preTapBypassState        = false;
     s_preTunerSlotIdx          = -1;
     s_preTunerBypassed         = false;
-    s_inQuickTuner             = false;
+    s_lastParamsDirty          = false;
     unlockState();
 }
 
@@ -121,13 +175,34 @@ void getSnapshot(RuntimeSnapshot& out)
     unlockState();
 }
 
+uint32_t getHoldTimeMs()
+{
+    lockState();
+    uint32_t v = s_snap.holdTimeMs;
+    unlockState();
+    return v;
+}
+
+uint32_t getDoubleTapWindowMs()
+{
+    lockState();
+    uint32_t v = s_snap.doubleTapWindowMs;
+    unlockState();
+    return v;
+}
+
 DspEffects::PedalModel* getActiveEngine()
 {
-    int slotIdx = 0;
+    int  slotIdx = 0;
+    bool quickTuner = false;
     lockState();
-    slotIdx = s_snap.activeSlotIdx;
+    slotIdx    = s_snap.activeSlotIdx;
+    quickTuner = s_snap.quickTunerActive;
     unlockState();
 
+    if (quickTuner) {
+        return DspEffects::getEngine(DspEffects::EngineId::ChromaticTuner);
+    }
     const PedalLibrary::LibrarySlot* sl = PedalLibrary::getSlot(slotIdx);
     if (!sl) return nullptr;
     return DspEffects::getEngine(sl->recipe.engineId);
@@ -143,6 +218,83 @@ void showToast(const char* msg, uint32_t durationMs)
     HwDisplay::requestRedraw();
 }
 
+static void enterQuickTunerInternal(bool useExplicitBypass, bool explicitBypass)
+{
+    DspEffects::PedalModel* tunerEng = DspEffects::getEngine(DspEffects::EngineId::ChromaticTuner);
+    if (!tunerEng) return;
+
+    bool     mute  = true;
+    uint16_t refHz = 440;
+
+    lockState();
+    if (s_snap.quickTunerActive) {
+        unlockState();
+        return;
+    }
+    s_preTunerSlotIdx       = s_snap.activeSlotIdx;
+    s_preTunerBypassed      = useExplicitBypass ? explicitBypass : s_snap.bypassed;
+    s_snap.quickTunerActive = true;
+    s_snap.bypassed         = false;
+    s_snap.uiMode           = UiMode::Play;
+    s_snap.highlightedKnob  = -1;
+    s_snap.uiRevision++;
+    s_snap.rgbRevision++;
+    mute  = s_snap.tunerMuteOutput;
+    refHz = s_snap.tunerRefHz;
+    unlockState();
+
+    // Configure ChromaticTuner immediately AND at cosine crossfade midpoint
+    configureQuickTunerEngine(tunerEng, mute, refHz);
+    intptr_t packed = (static_cast<intptr_t>(refHz) << 1) | (mute ? 1 : 0);
+    blackstompSwapModule(tunerEng, midpointBindQuickTunerCallback, reinterpret_cast<void*>(packed));
+
+    // Clear analog bypass so instrument feeds YIN tracker while DAC outputs silence (0.000 V when muted)
+    analogBypass(false, BM_LR);
+
+    HwRgb::forceRefreshNow();
+    HwDisplay::requestRedraw();
+}
+
+void enterQuickTuner()
+{
+    enterQuickTunerInternal(false, false);
+}
+
+void exitQuickTuner()
+{
+    int  prevSlot = -1;
+    bool prevByp  = false;
+
+    lockState();
+    if (!s_snap.quickTunerActive) {
+        unlockState();
+        return;
+    }
+    prevSlot                = s_preTunerSlotIdx;
+    prevByp                 = s_preTunerBypassed;
+    s_snap.quickTunerActive = false;
+    s_preTunerSlotIdx       = -1;
+    s_snap.uiMode           = UiMode::Play;
+    s_snap.uiRevision++;
+    s_snap.rgbRevision++;
+    unlockState();
+
+    int total = PedalLibrary::getInstalledCount();
+    if (prevSlot < 0 || prevSlot >= total) prevSlot = 0;
+
+    loadSlot(prevSlot, false);
+    setBypass(prevByp, false);
+    showToast("TUNER EXIT", 1200);
+}
+
+bool isQuickTunerActive()
+{
+    lockState();
+    bool active = s_snap.quickTunerActive;
+    unlockState();
+    return active;
+}
+
 void loadSlot(int slotIdx, bool saveToNvs)
 {
     int total = PedalLibrary::getInstalledCount();
@@ -156,9 +308,17 @@ void loadSlot(int slotIdx, bool saveToNvs)
     DspEffects::PedalModel* nextEng = DspEffects::getEngine(sl->recipe.engineId);
     if (!nextEng) return;
 
+    int  prevSlotIdx = -1;
+    bool flushLastParams = false;
     RuntimeSnapshot copy;
     lockState();
+    prevSlotIdx = s_snap.activeSlotIdx;
+    if (saveToNvs && s_lastParamsDirty && prevSlotIdx != slotIdx) {
+        flushLastParams   = true;
+        s_lastParamsDirty = false;
+    }
     s_snap.activeSlotIdx    = slotIdx;
+    s_snap.quickTunerActive = false;
     s_snap.trailsActive     = sl->recipe.trails && s_snap.globalTrailsEnabled;
     s_snap.uiMode           = UiMode::Play;
     s_snap.browseCategory   = sl->recipe.category;
@@ -169,20 +329,24 @@ void loadSlot(int slotIdx, bool saveToNvs)
     s_snap.highlightedKnob  = -1;
     s_snap.uiRevision++;
     s_snap.rgbRevision++;
-    if (sl->recipe.engineId != DspEffects::EngineId::ChromaticTuner) {
-        s_inQuickTuner = false;
-    }
     copy = s_snap;
     unlockState();
+
+    if (flushLastParams) {
+        StorageNvs::requestSaveImmediate();
+    }
+
+    const bool useLast = copy.rememberLastParams;
 
     // If switching to a different engine instance (or codec isn't running audio ticks),
     // bind immediately so UI/SIM reads exact params without waiting, AND still bind cleanly at crossfade midpoint!
     if (nextEng != prevEng || !isCodecReady()) {
-        PedalLibrary::bindSlotToEngine(slotIdx);
+        PedalLibrary::bindSlotToEngine(slotIdx, useLast);
     }
 
     // 1. Trigger click-free 15 ms cosine crossfade swap on Core 1 audio engine with midpoint bindSlotToEngine!
-    blackstompSwapModule(nextEng, midpointBindSlotCallback, reinterpret_cast<void*>(static_cast<intptr_t>(slotIdx)));
+    intptr_t packed = (static_cast<intptr_t>(slotIdx) << 1) | (useLast ? 1 : 0);
+    blackstompSwapModule(nextEng, midpointBindSlotCallback, reinterpret_cast<void*>(packed));
 
     // 2. Re-apply ES8388 hardware bypass mode (hard bypass vs trails soft-bypass)
     applyHardwareBypass(copy);
@@ -225,10 +389,16 @@ void toggleBypass()
 
 void setParameterValue(int paramIndex, float normVal, bool markKnobHighlight)
 {
-    int slotIdx = 0;
+    int  slotIdx    = 0;
+    bool quickTuner = false;
     lockState();
-    slotIdx = s_snap.activeSlotIdx;
+    slotIdx    = s_snap.activeSlotIdx;
+    quickTuner = s_snap.quickTunerActive;
     unlockState();
+
+    if (quickTuner) {
+        return;
+    }
 
     const PedalLibrary::LibrarySlot* sl = PedalLibrary::getSlot(slotIdx);
     if (!sl) return;
@@ -243,6 +413,7 @@ void setParameterValue(int paramIndex, float normVal, bool markKnobHighlight)
     int bankIdx = paramIndex / DspEffects::NUM_PARAM_KNOBS;
 
     lockState();
+    s_lastParamsDirty = true;
     if (markKnobHighlight) {
         s_snap.knobBank[knobIdx] = static_cast<uint8_t>(bankIdx);
         s_snap.highlightedKnob   = static_cast<int8_t>(knobIdx);
@@ -255,11 +426,6 @@ void setParameterValue(int paramIndex, float normVal, bool markKnobHighlight)
     HwRgb::forceRefreshNow();
     HwDisplay::requestRedraw();
     StorageNvs::requestSave();
-}
-
-static inline int clampInt(int v, int lo, int hi)
-{
-    return (v < lo) ? lo : ((v > hi) ? hi : v);
 }
 
 static void adjustSettingItem(int itemIdx, int dir, bool isPress)
@@ -284,6 +450,51 @@ static void adjustSettingItem(int itemIdx, int dir, bool isPress)
             setGlobalTrails(nxt, true);
             break;
         }
+        case SettingItem::TunerTrigger: {
+            int cur = static_cast<int>(snap.tunerTrigger);
+            int nxt = isPress ? ((cur + 1) % 3) : ((cur + dir + 3) % 3);
+            setTunerTrigger(static_cast<TunerTriggerMode>(nxt), true);
+            break;
+        }
+        case SettingItem::HoldMs: {
+            static const uint16_t kHoldOpts[3] = { 500, 650, 850 };
+            int curIdx = 1;
+            if (snap.holdTimeMs <= 575) curIdx = 0;
+            else if (snap.holdTimeMs >= 750) curIdx = 2;
+            int nxtIdx = isPress ? ((curIdx + 1) % 3) : clampInt(curIdx + dir, 0, 2);
+            setHoldTimeMs(kHoldOpts[nxtIdx], true);
+            break;
+        }
+        case SettingItem::DoubleTapMs: {
+            static const uint16_t kDtapOpts[3] = { 300, 400, 500 };
+            int curIdx = 1;
+            if (snap.doubleTapWindowMs <= 350) curIdx = 0;
+            else if (snap.doubleTapWindowMs >= 450) curIdx = 2;
+            int nxtIdx = isPress ? ((curIdx + 1) % 3) : clampInt(curIdx + dir, 0, 2);
+            setDoubleTapWindowMs(kDtapOpts[nxtIdx], true);
+            break;
+        }
+        case SettingItem::TunerMute: {
+            bool nxt = isPress ? !snap.tunerMuteOutput : (dir > 0);
+            setTunerMuteOutput(nxt, true);
+            break;
+        }
+        case SettingItem::TunerRefHz: {
+            int cur = static_cast<int>(snap.tunerRefHz);
+            int nxt = isPress ? ((cur >= 448) ? 432 : (cur + 1)) : clampInt(cur + dir, 432, 448);
+            setTunerRefHz(static_cast<uint16_t>(nxt), true);
+            break;
+        }
+        case SettingItem::TapTempoEnable: {
+            bool nxt = isPress ? !snap.tapTempoEnabled : (dir > 0);
+            setTapTempoEnabled(nxt, true);
+            break;
+        }
+        case SettingItem::RememberLast: {
+            bool nxt = isPress ? !snap.rememberLastParams : (dir > 0);
+            setRememberLastParams(nxt, true);
+            break;
+        }
         case SettingItem::LcdBrightness: {
             int cur = static_cast<int>(snap.lcdBrightness);
             int nxt = isPress
@@ -302,7 +513,32 @@ static void adjustSettingItem(int itemIdx, int dir, bool isPress)
             setLedBrightness(static_cast<uint8_t>(nxt), true);
             break;
         }
-        case SettingItem::ActivatedColor: {
+        case SettingItem::PedalLedColor: {
+            const PedalLibrary::LibrarySlot* sl = PedalLibrary::getSlot(snap.activeSlotIdx);
+            if (sl) {
+                int curIdx = -1;
+                for (int i = 0; i < kPedalColorCount; i++) {
+                    if (sl->recipe.ledColor.r == kPedalStageColors[i].r &&
+                        sl->recipe.ledColor.g == kPedalStageColors[i].g &&
+                        sl->recipe.ledColor.b == kPedalStageColors[i].b) {
+                        curIdx = i;
+                        break;
+                    }
+                }
+                int nxtIdx = (curIdx < 0)
+                    ? ((dir >= 0) ? 1 : (kPedalColorCount - 1))
+                    : ((curIdx + (isPress ? 1 : dir) + kPedalColorCount) % kPedalColorCount);
+                PedalLibrary::setSlotLedColor(snap.activeSlotIdx, kPedalStageColors[nxtIdx], true);
+                lockState();
+                s_snap.uiRevision++;
+                s_snap.rgbRevision++;
+                unlockState();
+                HwRgb::forceRefreshNow();
+                HwDisplay::requestRedraw();
+            }
+            break;
+        }
+        case SettingItem::GlobalLedOvr: {
             int cur = static_cast<int>(snap.ledColorPreset);
             int nxt = isPress
                 ? ((cur + 1) % kLedPresetCount)
@@ -310,18 +546,30 @@ static void adjustSettingItem(int itemIdx, int dir, bool isPress)
             setLedColorPreset(static_cast<uint8_t>(nxt), true);
             break;
         }
+        case SettingItem::SaveAsDefault: {
+            if (isPress) {
+                bool ok = PedalLibrary::saveCurrentAsDefault(snap.activeSlotIdx);
+                lockState();
+                s_snap.uiRevision++;
+                unlockState();
+                HwDisplay::requestRedraw();
+                showToast(ok ? "DEFAULTS SAVED" : "SAVE FAILED", 1800);
+            }
+            break;
+        }
         case SettingItem::ResetPedal: {
             if (isPress) {
-                PedalLibrary::resetSlotToDefaults(snap.activeSlotIdx);
-                PedalLibrary::bindSlotToEngine(snap.activeSlotIdx);
+                PedalLibrary::resetSlotToDefaults(snap.activeSlotIdx, true);
+                PedalLibrary::bindSlotToEngine(snap.activeSlotIdx, true);
                 lockState();
+                s_lastParamsDirty = false;
                 s_snap.uiRevision++;
                 s_snap.rgbRevision++;
                 unlockState();
                 HwRgb::forceRefreshNow();
                 HwDisplay::requestRedraw();
                 StorageNvs::requestSave();
-                showToast("PEDAL RESET TO DEFAULTS", 1800);
+                showToast("RESET TO DEFAULTS", 1800);
             }
             break;
         }
@@ -334,18 +582,32 @@ void adjustParameterKnob(int knobIndex, int steps, float accelStep)
 {
     if (knobIndex < 0 || knobIndex >= DspEffects::NUM_PARAM_KNOBS || steps == 0) return;
 
-    UiMode mode = UiMode::Play;
-    int settingsIdx = 0;
-    int slotIdx = 0;
+    UiMode  mode = UiMode::Play;
+    int     settingsIdx = 0;
+    int     slotIdx = 0;
     uint8_t bank = 0;
+    bool    quickTuner = false;
+    uint16_t curRefHz = 440;
 
     lockState();
-    mode = s_snap.uiMode;
+    mode        = s_snap.uiMode;
     settingsIdx = s_snap.settingsIndex;
+    quickTuner  = s_snap.quickTunerActive;
+    curRefHz    = s_snap.tunerRefHz;
     if (mode == UiMode::Settings) {
         s_menuActiveMs = millis();
         unlockState();
         adjustSettingItem(settingsIdx, (steps > 0) ? +1 : -1, false);
+        return;
+    }
+    if (quickTuner) {
+        unlockState();
+        if (knobIndex == 0) {
+            setTunerMuteOutput(steps > 0, true);
+        } else if (knobIndex == 1) {
+            int nxt = clampInt(static_cast<int>(curRefHz) + ((steps > 0) ? 1 : -1), 432, 448);
+            setTunerRefHz(static_cast<uint16_t>(nxt), true);
+        }
         return;
     }
     slotIdx = s_snap.activeSlotIdx;
@@ -398,6 +660,10 @@ void cycleParameterKnobBank(int knobIndex)
         unlockState();
         HwRgb::forceRefreshNow();
         HwDisplay::requestRedraw();
+        return;
+    }
+    if (s_snap.quickTunerActive) {
+        unlockState();
         return;
     }
 
@@ -578,9 +844,16 @@ void onFootswitchShortPress()
     uint32_t nowMs = millis();
     RuntimeSnapshot snap;
     getSnapshot(snap);
+
+    // 1. Single quick tap while Quick Chromatic Tuner is active -> EXIT cleanly!
+    if (snap.quickTunerActive) {
+        exitQuickTuner();
+        return;
+    }
+
     DspEffects::PedalModel* eng = getActiveEngine();
 
-    // When Stereo Looper is active: Short press = Rec / Play / Overdub!
+    // 2. When Stereo Looper is active: Short press = Rec / Play / Overdub!
     if (eng && eng->engineId() == DspEffects::EngineId::StereoLooper) {
         if (snap.bypassed) {
             setBypass(false, false);
@@ -596,7 +869,7 @@ void onFootswitchShortPress()
         return;
     }
 
-    // Standard pedals: zero-latency bypass/engage toggle!
+    // 3. Standard pedals: zero-latency bypass/engage toggle!
     s_preTapBypassState = snap.bypassed;
     s_lastFootswTapMs   = nowMs;
     toggleBypass();
@@ -607,10 +880,17 @@ void onFootswitchDoubleTap()
     uint32_t nowMs = millis();
     RuntimeSnapshot snap;
     getSnapshot(snap);
+
+    // 1. If Quick Tuner is active -> exit cleanly!
+    if (snap.quickTunerActive) {
+        exitQuickTuner();
+        return;
+    }
+
     DspEffects::PedalModel* eng = getActiveEngine();
     const PedalLibrary::LibrarySlot* sl = PedalLibrary::getSlot(snap.activeSlotIdx);
 
-    // 1. Stereo Looper: Double-tap = STOP!
+    // 2. Stereo Looper: Double-tap = STOP!
     if (eng && eng->engineId() == DspEffects::EngineId::StereoLooper) {
         eng->onLooperFootswitch(1);
         lockState();
@@ -623,8 +903,15 @@ void onFootswitchDoubleTap()
         return;
     }
 
-    // 2. Delay & Modulation pedals: Double-tap = Tap Tempo (restore pre-tap-1 bypass so pedal stays ON!)
-    if (eng && sl &&
+    // 3. Configurable Quick Tuner trigger == DoubleTap (2xTAP):
+    //    Restore pre-tap-1 bypass state as saved state and enter built-in Muted Quick Tuner!
+    if (snap.tunerTrigger == TunerTriggerMode::DoubleTap) {
+        enterQuickTunerInternal(true, s_preTapBypassState);
+        return;
+    }
+
+    // 4. Delay & Modulation pedals: Double-tap = Tap Tempo (if enabled)
+    if (snap.tapTempoEnabled && eng && sl &&
         (sl->recipe.category == DspEffects::CategoryId::DelayEcho ||
          sl->recipe.category == DspEffects::CategoryId::Modulation)) {
         uint32_t dt = (nowMs > s_lastFootswTapMs) ? (nowMs - s_lastFootswTapMs) : 350u;
@@ -644,7 +931,7 @@ void onFootswitchDoubleTap()
         return;
     }
 
-    // 3. Other pedals: second tap simply toggles bypass cleanly
+    // 5. Other pedals (or tap tempo disabled): second tap simply toggles bypass cleanly
     toggleBypass();
 }
 
@@ -652,9 +939,16 @@ void onFootswitchLongPress()
 {
     RuntimeSnapshot snap;
     getSnapshot(snap);
+
+    // 1. If already in Quick Chromatic Tuner -> exit back to previous pedal!
+    if (snap.quickTunerActive) {
+        exitQuickTuner();
+        return;
+    }
+
     DspEffects::PedalModel* eng = getActiveEngine();
 
-    // 1. Stereo Looper: Long hold = Undo / Clear!
+    // 2. Stereo Looper: Long hold = Undo / Clear!
     if (eng && eng->engineId() == DspEffects::EngineId::StereoLooper) {
         eng->onLooperFootswitch(2);
         lockState();
@@ -667,42 +961,18 @@ void onFootswitchLongPress()
         return;
     }
 
-    // 2. If already in Quick Chromatic Tuner -> exit back to previous pedal!
-    if (s_inQuickTuner && s_preTunerSlotIdx >= 0 && s_preTunerSlotIdx < PedalLibrary::getInstalledCount()) {
-        int prevSlot = s_preTunerSlotIdx;
-        bool prevByp = s_preTunerBypassed;
-        s_inQuickTuner    = false;
-        s_preTunerSlotIdx = -1;
-        loadSlot(prevSlot, false);
-        setBypass(prevByp, false);
-        showToast("TUNER EXIT", 1200);
+    // 3. Configurable Quick Tuner trigger == Hold (default): enter built-in Muted Quick Tuner!
+    if (snap.tunerTrigger == TunerTriggerMode::Hold) {
+        enterQuickTuner();
         return;
     }
 
-    // 3. Otherwise enter Quick Chromatic Tuner if a tuner slot is installed!
-    int tunerSlot = -1;
-    int total = PedalLibrary::getInstalledCount();
-    for (int i = 0; i < total; i++) {
-        const PedalLibrary::LibrarySlot* sl = PedalLibrary::getSlot(i);
-        if (sl && sl->recipe.engineId == DspEffects::EngineId::ChromaticTuner) {
-            tunerSlot = i;
-            break;
-        }
-    }
-
-    if (tunerSlot >= 0 && tunerSlot != snap.activeSlotIdx) {
-        s_preTunerSlotIdx  = snap.activeSlotIdx;
-        s_preTunerBypassed = snap.bypassed;
-        s_inQuickTuner     = true;
-        loadSlot(tunerSlot, false);
-        setBypass(false, false); // Engage tuner so audio feeds YIN tracker
-        showToast("TUNER ACTIVE (HOLD: EXIT)", 1600);
-        return;
-    }
-
-    // Fallback if no tuner installed: immediate NVS preset save
-    bool ok = StorageNvs::saveNow();
-    showToast(ok ? "PRESET SAVED TO NVS" : "SAVE FAILED", 1600);
+    // 4. Otherwise (DoubleTap or Off): immediate NVS + last-params save offloaded to low-priority NVS task
+    StorageNvs::requestSaveImmediate();
+    lockState();
+    s_lastParamsDirty = false;
+    unlockState();
+    showToast("SETTINGS & PARAMS SAVED", 1600);
 }
 
 void setGlobalTrails(bool en, bool save)
@@ -717,6 +987,108 @@ void setGlobalTrails(bool en, bool save)
     unlockState();
 
     applyHardwareBypass(copy);
+    HwDisplay::requestRedraw();
+    if (save) StorageNvs::requestSave();
+}
+
+void setTunerTrigger(TunerTriggerMode mode, bool save)
+{
+    if (static_cast<uint8_t>(mode) > static_cast<uint8_t>(TunerTriggerMode::Off)) {
+        mode = TunerTriggerMode::Hold;
+    }
+    lockState();
+    s_snap.tunerTrigger = mode;
+    s_snap.uiRevision++;
+    unlockState();
+
+    HwDisplay::requestRedraw();
+    if (save) StorageNvs::requestSave();
+}
+
+void setHoldTimeMs(uint16_t ms, bool save)
+{
+    if (ms < 300)  ms = 300;
+    if (ms > 1500) ms = 1500;
+    lockState();
+    s_snap.holdTimeMs = ms;
+    s_snap.uiRevision++;
+    unlockState();
+
+    HwDisplay::requestRedraw();
+    if (save) StorageNvs::requestSave();
+}
+
+void setDoubleTapWindowMs(uint16_t ms, bool save)
+{
+    if (ms < 150) ms = 150;
+    if (ms > 800) ms = 800;
+    lockState();
+    s_snap.doubleTapWindowMs = ms;
+    s_snap.uiRevision++;
+    unlockState();
+
+    HwDisplay::requestRedraw();
+    if (save) StorageNvs::requestSave();
+}
+
+void setTunerMuteOutput(bool mute, bool save)
+{
+    bool qt = false;
+    uint16_t refHz = 440;
+    lockState();
+    s_snap.tunerMuteOutput = mute;
+    qt    = s_snap.quickTunerActive;
+    refHz = s_snap.tunerRefHz;
+    s_snap.uiRevision++;
+    unlockState();
+
+    if (qt) {
+        DspEffects::PedalModel* tunerEng = DspEffects::getEngine(DspEffects::EngineId::ChromaticTuner);
+        configureQuickTunerEngine(tunerEng, mute, refHz);
+    }
+    HwDisplay::requestRedraw();
+    if (save) StorageNvs::requestSave();
+}
+
+void setTunerRefHz(uint16_t hz, bool save)
+{
+    if (hz < 432) hz = 432;
+    if (hz > 448) hz = 448;
+    bool qt   = false;
+    bool mute = true;
+    lockState();
+    s_snap.tunerRefHz = hz;
+    qt   = s_snap.quickTunerActive;
+    mute = s_snap.tunerMuteOutput;
+    s_snap.uiRevision++;
+    unlockState();
+
+    if (qt) {
+        DspEffects::PedalModel* tunerEng = DspEffects::getEngine(DspEffects::EngineId::ChromaticTuner);
+        configureQuickTunerEngine(tunerEng, mute, hz);
+    }
+    HwDisplay::requestRedraw();
+    if (save) StorageNvs::requestSave();
+}
+
+void setTapTempoEnabled(bool en, bool save)
+{
+    lockState();
+    s_snap.tapTempoEnabled = en;
+    s_snap.uiRevision++;
+    unlockState();
+
+    HwDisplay::requestRedraw();
+    if (save) StorageNvs::requestSave();
+}
+
+void setRememberLastParams(bool en, bool save)
+{
+    lockState();
+    s_snap.rememberLastParams = en;
+    s_snap.uiRevision++;
+    unlockState();
+
     HwDisplay::requestRedraw();
     if (save) StorageNvs::requestSave();
 }
@@ -818,11 +1190,16 @@ BoardConfig::RgbColor getKnobCollarColor(const RuntimeSnapshot& snap, int knobIn
     if (knobIndex < 0 || knobIndex >= DspEffects::NUM_PARAM_KNOBS) {
         return BoardConfig::COLOR_UNUSED_SLOT;
     }
-    const PedalLibrary::LibrarySlot* sl = PedalLibrary::getSlot(snap.activeSlotIdx);
-    DspEffects::PedalModel* eng = sl ? DspEffects::getEngine(sl->recipe.engineId) : nullptr;
+    DspEffects::PedalModel* eng = nullptr;
+    if (snap.quickTunerActive) {
+        eng = DspEffects::getEngine(DspEffects::EngineId::ChromaticTuner);
+    } else {
+        const PedalLibrary::LibrarySlot* sl = PedalLibrary::getSlot(snap.activeSlotIdx);
+        eng = sl ? DspEffects::getEngine(sl->recipe.engineId) : nullptr;
+    }
     if (!eng) return BoardConfig::COLOR_UNUSED_SLOT;
 
-    uint8_t bank = snap.knobBank[knobIndex];
+    uint8_t bank = snap.quickTunerActive ? 0 : snap.knobBank[knobIndex];
     int pIdx = static_cast<int>(bank) * DspEffects::NUM_PARAM_KNOBS + knobIndex;
     if (!eng->isParamUsed(pIdx)) {
         return BoardConfig::COLOR_UNUSED_SLOT;
@@ -839,9 +1216,12 @@ BoardConfig::RgbColor getKnobCollarColor(const RuntimeSnapshot& snap, int knobIn
 
 BoardConfig::RgbColor getActivatedLedColor(const RuntimeSnapshot& snap)
 {
-    // CRITICAL: Strictly BLACK (0,0,0) when bypassed!
-    if (snap.bypassed) {
+    // CRITICAL: Strictly BLACK (0,0,0) when bypassed (and not in Quick Tuner)!
+    if (snap.bypassed && !snap.quickTunerActive) {
         return BoardConfig::COLOR_BLACK;
+    }
+    if (snap.quickTunerActive) {
+        return BoardConfig::COLOR_BANK_0;
     }
     if (snap.ledColorPreset > 0 && snap.ledColorPreset < kLedPresetCount) {
         return kLedPresetColors[snap.ledColorPreset];

@@ -178,7 +178,7 @@ void feedPortState(uint16_t port, bool footswLow, uint32_t nowMs)
             } else {
                 if (!s_fs.longFired) {
                     if (s_fs.hasLastShort &&
-                        (nowMs - s_fs.lastShortReleaseMs) <= BoardConfig::FOOTSW_DOUBLE_TAP_MS) {
+                        (nowMs - s_fs.lastShortReleaseMs) <= PedalState::getDoubleTapWindowMs()) {
                         s_fs.hasLastShort = false;
                         PedalState::onFootswitchDoubleTap();
                     } else {
@@ -192,7 +192,7 @@ void feedPortState(uint16_t port, bool footswLow, uint32_t nowMs)
             }
         }
     }
-    if (s_fs.stable && !s_fs.longFired && (nowMs - s_fs.pressStartMs) >= BoardConfig::FOOTSW_LONG_PRESS_MS) {
+    if (s_fs.stable && !s_fs.longFired && (nowMs - s_fs.pressStartMs) >= PedalState::getHoldTimeMs()) {
         s_fs.longFired = true;
         s_fs.hasLastShort = false;
         PedalState::onFootswitchLongPress();
@@ -356,6 +356,12 @@ static void i2c_control_task(void* arg)
 {
     (void)arg;
     resetState(s_lastPort);
+    // Latch initial footswitch state so holding/floating LOW at power-up never triggers a phantom hold event
+    bool initFsLow = (digitalRead(BoardConfig::PIN_FOOTSWITCH) == LOW);
+    s_fs.stable    = initFsLow;
+    s_fs.rawPrev   = initFsLow;
+    s_fs.longFired = initFsLow;
+    s_footswDown   = initFsLow;
 
     while (true) {
         // Wait for EXP_INT FALLING edge notification (or 15 ms tick for footswitch/long-press/housekeeping).
@@ -390,7 +396,7 @@ bool begin()
     xTaskCreatePinnedToCore(
         i2c_control_task,
         "i2c_control",
-        4096,
+        6144,
         nullptr,
         BoardConfig::PRIO_CONTROL_I2C,
         &s_controlTaskHandle,

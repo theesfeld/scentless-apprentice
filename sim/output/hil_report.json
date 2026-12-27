@@ -1,28 +1,32 @@
 {
   "summary": {
-    "checks_passed": 217,
+    "checks_passed": 258,
     "failures": 0,
     "passed": true,
     "screens_captured": 7,
     "collar_max_cap": 174
   },
   "es8388_hil_stats": {
-    "analog_bypass_calls": 146,
-    "analog_bypass_on": 1,
-    "analog_bypass_off": 145,
+    "analog_bypass_calls": 169,
+    "analog_bypass_on": 4,
+    "analog_bypass_off": 165,
     "analog_soft_bypass_calls": 4,
     "analog_soft_bypass_on": 1,
     "analog_soft_bypass_off": 3,
-    "optimize_conversion_calls": 1,
-    "swap_requests": 144,
-    "swap_midpoints": 6,
-    "swap_completed": 6
+    "optimize_conversion_calls": 3,
+    "swap_requests": 156,
+    "swap_midpoints": 18,
+    "swap_completed": 18
   },
   "serial_cli_audit": {
     "help_ok": true,
     "info_ok": true,
     "list_ok": true,
     "export_ok": true,
+    "get_config_ok": true,
+    "set_config_ok": true,
+    "pedal_state_ok": true,
+    "pedal_custom_ok": true,
     "install_ok": true,
     "main_knob_sees_new": true,
     "uninstall_ok": true,
@@ -81,27 +85,27 @@
     },
     {
       "id": "05_settings",
-      "title": "5. Standalone Settings - Headroom, Trails, LCD/LED, Stage Color",
+      "title": "5. Scrollable 15-Item Settings (Quick Tuner, Persistence, Color)",
       "ppm_file": "05_settings.ppm",
       "active_pedal": "Roland RE-201 Space Echo",
       "ui_mode": "Settings",
       "bypassed": false,
       "trails_active": true,
       "lcd_backlight": 204,
-      "non_bg_pixels": 62621,
-      "leds": [[0,214,239],[80,107,114],[80,107,114],[80,107,114],[80,107,114],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133]]
+      "non_bg_pixels": 62193,
+      "leds": [[0,214,239],[71,95,101],[71,95,101],[71,95,101],[71,95,101],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133],[0,119,133]]
     },
     {
       "id": "06_tuner_a4",
-      "title": "6. Chromatic Tuner - TC PolyTune 3 (A4 440.0 Hz In-Tune Green)",
+      "title": "6. Built-In Quick Tuner - Muted A4 440.0 Hz (Green LED[0])",
       "ppm_file": "06_tuner_a4.ppm",
-      "active_pedal": "TC Electronic PolyTune 3",
+      "active_pedal": "Ibanez TS808 Tube Screamer",
       "ui_mode": "Play",
       "bypassed": false,
       "trails_active": false,
       "lcd_backlight": 204,
-      "non_bg_pixels": 70080,
-      "leds": [[0,255,70],[150,160,174],[150,160,174],[150,160,174],[150,160,174],[22,142,61],[22,142,61],[22,142,61],[22,142,61],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142]]
+      "non_bg_pixels": 70212,
+      "leds": [[0,255,70],[0,156,174],[0,156,174],[0,156,174],[0,156,174],[22,142,61],[22,142,61],[22,142,61],[22,142,61],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142],[0,127,142]]
     },
     {
       "id": "07_looper_overdub",

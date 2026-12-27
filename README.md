@@ -154,13 +154,18 @@ Never ordered a custom PCB or 3D-printed chassis before? Here is the entire buil
   <b><a href="CAD/1590BB-drill.pdf">CAD/1590BB-drill.pdf</a></b> — All 32 Tayda CNC coordinates (<code>H1–H7</code>, 20× optical holes, <code>W1</code> at <code>+9.00, +3.50</code>, with mandatory <code>+0.40 mm</code> pre-coat oversize) + 100 mm calibration bar
 </p>
 
-### V3 Studio DSP Firmware, 137 Iconic Pedals, Graphical USB-C Uploader & Audio Lab Proof
+### V3.1 Studio DSP Firmware, 137 Iconic Pedals, Built-In Muted Quick Tuner, Comprehensive Settings & 3-Tab USB-C Studio Manager
 
-V3 upgrades the firmware on the exact same V2 hardware to a **56-engine white-box analog-modeled DSP suite** pre-loaded with **137 iconic guitar & bass pedals across 12 categories** (`1.50 MB` LittleFS library, up to `160` models on board):
+V3.1 upgrades the firmware on the exact same V2 hardware to a **56-engine white-box analog-modeled DSP suite** pre-loaded with **137 iconic guitar & bass pedals across 12 categories** (`1.50 MB` LittleFS library in atomic `/pedals.jsonl` using only `56 / 1536 KB = 3.6%`, up to `160` models on board):
 
-- **Pre-Compiled Production Flash Bundle:** **[`PACKAGES/06_FIRMWARE/`](PACKAGES/06_FIRMWARE/)** — one-command USB-C flashers ([`flash.sh`](PACKAGES/06_FIRMWARE/flash.sh) for macOS/Linux, [`flash.bat`](PACKAGES/06_FIRMWARE/flash.bat) for Windows) + verified `bootloader.bin`, `partitions.bin`, `boot_app0.bin`, `firmware.bin` (`29.7%` Flash, `22.5%` RAM), and `littlefs.bin` (`137` pedals pre-packed) + baby-step [`README.md`](PACKAGES/06_FIRMWARE/README.md).
-- **100% Offline Graphical USB-C Pedal Library Uploader:** **[`tools/pedal-manager.html`](tools/pedal-manager.html)** — double-click in Chrome/Edge (zero CDN dependencies!) to connect over Web-Serial (`115200 baud`) or test immediately in **Offline Demo Mode**; search all 137 iconic pedals, inspect circuit tags & factory knob calibrations, upload/remove models, batch-load a 24-pedal Starter Pack, drag-and-drop custom `.json` recipes, or use the Python CLI **[`tools/sa_cli.py`](tools/sa_cli.py)**. *USB-C is strictly for uploading & removing models — all playing, browsing, parameter shaping, and settings run 100% standalone on the pedal!*
-- **Full Quantitative Firmware & Simulation Verification Report:** **[`docs/FIRMWARE_QA_REPORT.md`](docs/FIRMWARE_QA_REPORT.md)** — **8/8 V3 QA gates PASS**, **217/217 Virtual Pedal HIL assertions**, **56/56 engines & 137/137 pedals** verified with **0 NaNs/Infs**, plus **12 playable stereo 44.1 kHz WAV audio demos** in **[`sim/output/wav/`](sim/output/wav/)**.
+- **Pre-Compiled Production Flash Bundle:** **[`PACKAGES/06_FIRMWARE/`](PACKAGES/06_FIRMWARE/)** — one-command USB-C flashers ([`flash.sh`](PACKAGES/06_FIRMWARE/flash.sh) for macOS/Linux, [`flash.bat`](PACKAGES/06_FIRMWARE/flash.bat) for Windows) + verified `bootloader.bin`, `partitions.bin`, `boot_app0.bin`, `firmware.bin` (`30.2%` Flash, `25.0%` RAM), and `littlefs.bin` (`137` pedals pre-packed) + baby-step [`README.md`](PACKAGES/06_FIRMWARE/README.md).
+- **Always-On Built-In Muted Quick Chromatic Tuner (Option 3):** Selectable trigger (`HOLD` default / `2xTAP` / `OFF`), customizable Hold time (`500/650/850 ms`) & Double-Tap window (`300/400/500 ms`), A4 reference (`432–448 Hz`), strict `0.000 V` muted output (`MUTE` or `THRU`), works even with zero tuner models installed, and **single quick footswitch tap exits** restoring your exact previous pedal & bypass state.
+- **15-Item On-Device System Settings & Per-Pedal Last Settings:** Long-press `MAIN` knob for a 100% standalone scrollable Settings menu (input pad, trails, tuner trigger/timings/mute/A4 ref, tap tempo, `Remember Last Settings: ON/OFF`, LCD/LED brightness, Global LED override, per-pedal custom Activated LED color, `Save As Default`, `Reset Active Pedal`). Every tweaked pedal's last knob positions automatically persist across swaps & power cycles in atomic LittleFS `/last_params.jsonl`, and global settings commit atomically in one `cfg_v4` NVS blob.
+- **100% Offline 3-Tab Graphical USB-C Studio Manager:** **[`tools/pedal-manager.html`](tools/pedal-manager.html)** (`221 KB`, zero external CDN dependencies) — open in Chrome/Edge to connect over Web-Serial (`115200 baud`) or explore immediately in **Offline Demo Mode**:
+  1. **Tab 1 — Pedal Library:** Search all 137 iconic pedals, upload/remove models, batch-load a Starter Pack, or drag-and-drop custom `.json` recipes.
+  2. **Tab 2 — Pedal Defaults, Last Settings & Custom LED Colors:** Inspect live knob ranges/labels, pick a custom per-pedal Activated LED color, edit factory defaults or last-used knob positions, and save/reset per pedal.
+  3. **Tab 3 — Global Device Settings & Firmware Guide:** Configure footswitch tuner triggers, hold/double-tap timings, A4 ref, trails, input pad, LCD/LED brightness, and follow the step-by-step flashing guide (plus Python CLI **[`tools/sa_cli.py`](tools/sa_cli.py)**). *All playing, browsing, settings, colors, and tuning remain 100% standalone on the pedal without USB!*
+- **Full Quantitative Firmware, SPICE & ESP32 QEMU Verification Reports:** **[`docs/FIRMWARE_QA_REPORT.md`](docs/FIRMWARE_QA_REPORT.md)** & **[`docs/HARDWARE_SIMULATION_REPORT.md`](docs/HARDWARE_SIMULATION_REPORT.md)** — **9/9 V3.1 QA gates PASS**, **258/258 Virtual Pedal HIL assertions**, **56/56 engines & 137/137 pedals** verified (`0` NaNs/Infs), **real ESP32 Xtensa LX6 QEMU Phase 1 + Phase 2 cold-reboot persistence PASS (`0` panics, `0` WDT)**, **`ngspice-42` `18/18` PASS**, plus **12 playable stereo 44.1 kHz WAV audio demos** in **[`sim/output/wav/`](sim/output/wav/)**.
 
 | Category (`12`) | Count | Iconic Pedals Included in Factory LittleFS Library (`137` Total) |
 | :--- | :---: | :--- |
@@ -175,11 +180,11 @@ V3 upgrades the firmware on the exact same V2 hardware to a **56-engine white-bo
 | **Delay & Echo** | `12` | Boss DM-2 / DD-3 / DD-7 Reverse, EHX Deluxe Memory Man, MXR Carbon Copy, Roland RE-201 Space Echo, Maestro EP-3 Tape, Strymon El Capistan / TimeLine, TC 2290, Danelectro Back Talk, Montreal Assembly Count to 5 |
 | **Reverb** | `10` | Fender 6G15 Spring, SurfyBear Metal Spring, EMT 140 Plate, UA Golden Plate, Lexicon 224 Hall, Strymon BigSky Hall & Cloud, Boss RV-6 Room, Eventide Blackhole, Neunaber Immerse Shimmer |
 | **Pitch & Synth** | `8` | EHX POG2 / Freeze, Boss OC-2 / SYB-5, DigiTech Whammy IV, Eventide MicroPitch, Moogerfooger MF-102 Ring Mod, Meris Ottobit Jr. |
-| **Utility** | `4` | TC Electronic PolyTune 3 & Boss TU-3 (`< 0.03 c` YIN Tuner), Boss RC-1 & TC Ditto+ (`10 s` persistent PSRAM Stereo Looper) |
+| **Utility** | `4` | TC Electronic PolyTune 3 & Boss TU-3 (`< 0.03 c` YIN Tuner + Always-On Quick Tuner), Boss RC-1 & TC Ditto+ (`8.0 s` persistent PSRAM Stereo Looper) |
 
 <p align="center">
-  <img src="sim/output/screens/virtual_pedal_showcase.png" alt="Scentless Apprentice V3 Virtual Pedal HIL Showcase — 7 Pixel-Exact 320x240 LCD Screens and 21-LED Telemetry" width="100%"/><br/>
-  <b>Pixel-Exact 320×240 ILI9341 LCD Framebuffers &amp; Live 21-LED Telemetry (Virtual Pedal HIL — 217/217 PASS)</b>
+  <img src="sim/output/screens/virtual_pedal_showcase.png" alt="Scentless Apprentice V3.1 Virtual Pedal HIL Showcase — 7 Pixel-Exact 320x240 LCD Screens and 21-LED Telemetry" width="100%"/><br/>
+  <b>Pixel-Exact 320×240 ILI9341 LCD Framebuffers &amp; Live 21-LED Telemetry (Virtual Pedal HIL — 258/258 PASS + Real ESP32 QEMU Cold-Reboot Verified)</b>
 </p>
 
 <table>

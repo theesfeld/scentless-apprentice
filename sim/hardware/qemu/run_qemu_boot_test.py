@@ -114,14 +114,19 @@ def send_cli_cmd(proc, fd, transcript_chunks, cmd_str, timeout_s=90.0):
             text = data.decode("utf-8", "replace")
             transcript_chunks.append(text)
             buf += text
-            for line in buf.splitlines():
+            for line in text.splitlines():
+                s = line.strip()
+                if s and any(k in s for k in ("Guru", "panic", "Backtrace", "rst:", "abort", "assert", "stack", "wdt", "WDT", "CORRUPT", "ERROR")):
+                    print(f"[ESP32-DIAG] {s}", flush=True)
+            while "\n" in buf:
+                line, buf = buf.split("\n", 1)
                 s = line.strip()
                 if s.startswith('{"ok":') and s.endswith("}"):
                     try:
                         return json.loads(s), s
                     except json.JSONDecodeError:
                         pass
-    raise TimeoutError(f"Timed out waiting for JSON response to '{cmd_str}'. Buffer tail: {buf[-300:]!r}")
+    raise TimeoutError(f"Timed out waiting for JSON response to '{cmd_str}'. Buffer tail: {buf[-600:]!r}")
 
 
 def main():
@@ -190,11 +195,11 @@ def main():
         # Small settle delay after [CLI] Ready so serial_cli_task is polling UART0
         time.sleep(0.5)
 
-        # 1. HELP
+        # 1. HELP (V3.1: 11 commands)
         t0 = time.time()
         resp_help, _ = send_cli_cmd(proc, fd, transcript, "HELP")
         assert resp_help.get("ok") is True, f"HELP failed: {resp_help}"
-        assert len(resp_help.get("commands", [])) == 7, f"Expected 7 commands: {resp_help}"
+        assert len(resp_help.get("commands", [])) == 11, f"Expected 11 commands: {resp_help}"
         results["cli_tests"]["HELP"] = {
             "passed": True,
             "elapsed_s": round(time.time() - t0, 2),
@@ -333,10 +338,52 @@ def main():
         }
         print(f"[PASS] LIST (post-mutation) -> 137 pedals, qemu-silicon-od present, ibanez-ts808 removed!", flush=True)
 
+        # 9. GET-CONFIG & SET-CONFIG (V3.1 global settings: Option 3 tuner trigger, timings, remember_last)
+        t0 = time.time()
+        resp_cfg, _ = send_cli_cmd(proc, fd, transcript, "GET-CONFIG")
+        assert resp_cfg.get("ok") is True and resp_cfg.get("tuner_trigger") == "hold"
+        assert resp_cfg.get("tuner_mute") is True and resp_cfg.get("remember_last") is True
+        resp_setcfg, _ = send_cli_cmd(
+            proc, fd, transcript,
+            'SET-CONFIG {"tuner_trigger":"double_tap","hold_ms":850,"double_tap_ms":500,"tuner_ref_hz":432,"input_pad":2}',
+            timeout_s=60.0,
+        )
+        assert resp_setcfg.get("ok") is True
+        assert resp_setcfg.get("tuner_trigger") == "double_tap"
+        assert resp_setcfg.get("hold_ms") == 850 and resp_setcfg.get("tuner_ref_hz") == 432
+        results["cli_tests"]["CONFIG_ROUNDTRIP"] = {
+            "passed": True,
+            "elapsed_s": round(time.time() - t0, 2),
+            "tuner_trigger": resp_setcfg["tuner_trigger"],
+            "tuner_ref_hz": resp_setcfg["tuner_ref_hz"],
+        }
+        print(f"[PASS] GET/SET-CONFIG -> tuner_trigger={resp_setcfg['tuner_trigger']} hold={resp_setcfg['hold_ms']}ms ref={resp_setcfg['tuner_ref_hz']}Hz", flush=True)
+
+        # 10. GET-PEDAL-STATE & SET-PEDAL-CUSTOM (V3.1 per-pedal custom LED color + last settings!)
+        t0 = time.time()
+        resp_ps, _ = send_cli_cmd(proc, fd, transcript, "GET-PEDAL-STATE klon-centaur")
+        assert resp_ps.get("ok") is True and resp_ps.get("slug") == "klon-centaur"
+        assert len(resp_ps.get("last_params", [])) == 12 and len(resp_ps.get("params", [])) >= 4
+        resp_cust, _ = send_cli_cmd(
+            proc, fd, transcript,
+            'SET-PEDAL-CUSTOM {"slug":"klon-centaur","led":[255,0,180],"last_params":[0.88,0.62,0.74,0.5,0.5,0.5,1.0,0.0,0.0,0.0,0.0,0.0]}',
+            timeout_s=120.0,
+        )
+        assert resp_cust.get("ok") is True and resp_cust.get("slug") == "klon-centaur"
+        results["cli_tests"]["PEDAL_CUSTOM"] = {
+            "passed": True,
+            "elapsed_s": round(time.time() - t0, 2),
+            "slug": "klon-centaur",
+            "led": [255, 0, 180],
+        }
+        print(f"[PASS] GET-PEDAL-STATE / SET-PEDAL-CUSTOM -> klon-centaur custom LED [255,0,180] + last_params persisted!", flush=True)
+
         # Give SPI flash writeback a moment before shutting down cleanly
         time.sleep(0.5)
 
     finally:
+        with open(TRANSCRIPT_PATH, "w", encoding="utf-8") as f:
+            f.write("".join(transcript))
         proc.terminate()
         try:
             proc.wait(timeout=5)
@@ -351,7 +398,7 @@ def main():
     print(f"[FLASH] LittleFS SPI flash persistence check (qemu-silicon-od in 0x280000..0x400000): {persisted}", flush=True)
 
     # Phase 2: Full ESP32 QEMU Power-Cycle Reboot on the mutated SPI flash image!
-    print("[HARNESS] Phase 2: Cold-rebooting emulated ESP32 on mutated LittleFS SPI flash to verify persistence...", flush=True)
+    print("[HARNESS] Phase 2: Cold-rebooting emulated ESP32 on mutated LittleFS + NVS SPI flash to verify persistence...", flush=True)
     transcript.append("\n\n=== PHASE 2: ESP32 QEMU COLD REBOOT PERSISTENCE CHECK ===\n")
     t_reb = time.time()
     proc2 = subprocess.Popen(
@@ -379,14 +426,21 @@ def main():
         assert r_exp_reb["recipe"]["circuit_tag"] == "JRC4558D QEMU Verified"
         r_exp_del, _ = send_cli_cmd(proc2, fd2, transcript, "EXPORT ibanez-ts808")
         assert r_exp_del.get("ok") is False  # Confirms ibanez-ts808 stayed uninstalled across reboot!
+        r_cfg_reb, _ = send_cli_cmd(proc2, fd2, transcript, "GET-CONFIG")
+        assert r_cfg_reb.get("tuner_trigger") == "double_tap" and r_cfg_reb.get("tuner_ref_hz") == 432 and r_cfg_reb.get("hold_ms") == 850
+        r_ps_reb, _ = send_cli_cmd(proc2, fd2, transcript, "GET-PEDAL-STATE klon-centaur")
+        assert r_ps_reb.get("led") == [255, 0, 180], f"Custom LED lost after reboot: {r_ps_reb}"
+        assert abs(r_ps_reb["last_params"][0] - 0.88) < 0.01, f"Last params lost after reboot: {r_ps_reb}"
         reboot_res = {
             "passed": True,
             "reboot_elapsed_s": round(time.time() - t_reb, 2),
             "installed_after_reboot": r_info2["installed"],
             "custom_pedal_persisted": True,
             "uninstalled_pedal_stayed_removed": True,
+            "global_settings_persisted": True,
+            "per_pedal_led_and_last_params_persisted": True,
         }
-        print(f"[PASS] REBOOT PERSISTENCE -> installed={r_info2['installed']}, qemu-silicon-od survived power-cycle ({reboot_res['reboot_elapsed_s']}s)!", flush=True)
+        print(f"[PASS] REBOOT PERSISTENCE -> installed={r_info2['installed']}, global settings + klon custom LED & last_params + qemu-silicon-od ALL survived cold reboot ({reboot_res['reboot_elapsed_s']}s)!", flush=True)
     finally:
         proc2.terminate()
         try:

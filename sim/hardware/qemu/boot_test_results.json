@@ -23,7 +23,7 @@
       {
         "file": "firmware.bin",
         "offset": "0x10000",
-        "bytes": 758192
+        "bytes": 772256
       },
       {
         "file": "littlefs.bin",
@@ -33,7 +33,7 @@
     ]
   },
   "boot_ok": true,
-  "boot_elapsed_s": 6.76,
+  "boot_elapsed_s": 7.53,
   "boot_lines": {
     "[BOOT]": "[BOOT] Scentless Apprentice v3.0.0 (ESP32-A1S v2.3 ES8388)",
     "[DSP]": "[DSP]  Initialized 56 white-box engines across 12 categories | Pool=3584 KB (PSRAM)",
@@ -47,7 +47,7 @@
   "cli_tests": {
     "HELP": {
       "passed": true,
-      "elapsed_s": 1.01,
+      "elapsed_s": 0.68,
       "commands": [
         "HELP",
         "INFO",
@@ -55,12 +55,16 @@
         "INSTALL <json>",
         "UNINSTALL <slug>",
         "EXPORT <slug>",
-        "FACTORY-RESET"
+        "FACTORY-RESET",
+        "GET-CONFIG",
+        "SET-CONFIG <json>",
+        "GET-PEDAL-STATE <slug>",
+        "SET-PEDAL-CUSTOM <json>"
       ]
     },
     "INFO": {
       "passed": true,
-      "elapsed_s": 5.01,
+      "elapsed_s": 1.9,
       "fw": "3.0.0",
       "installed": 137,
       "max_capacity": 160,
@@ -68,13 +72,13 @@
       "fs_total_bytes": 1572864,
       "engines_count": 56,
       "categories_count": 12,
-      "active_slug": "boss-tu3"
+      "active_slug": "analogman-kot"
     },
     "LIST": {
       "passed": true,
-      "elapsed_s": 0.72,
+      "elapsed_s": 0.36,
       "count": 137,
-      "json_bytes": 32670,
+      "json_bytes": 32668,
       "sample_slugs": [
         "analogman-kot",
         "butler-tube-driver",
@@ -85,35 +89,51 @@
     },
     "EXPORT": {
       "passed": true,
-      "elapsed_s": 0.01,
+      "elapsed_s": 0.02,
       "slug": "ibanez-ts808",
       "name": "Ibanez TS808 Tube Screamer",
       "engine": "tube_screamer"
     },
     "UNINSTALL": {
       "passed": true,
-      "elapsed_s": 68.62,
+      "elapsed_s": 25.41,
       "slug": "ibanez-ts808",
       "installed_after": 136
     },
     "INSTALL": {
       "passed": true,
-      "elapsed_s": 77.6,
+      "elapsed_s": 28.76,
       "slug": "qemu-silicon-od",
       "slot": 136,
       "installed_after": 137
     },
     "EXPORT_CUSTOM": {
       "passed": true,
-      "elapsed_s": 0.01,
+      "elapsed_s": 0.03,
       "slug": "qemu-silicon-od"
     },
     "LIST_AFTER_MUTATION": {
       "passed": true,
-      "elapsed_s": 0.86,
+      "elapsed_s": 1.66,
       "count": 137,
       "has_custom": true,
       "removed_ts808": true
+    },
+    "CONFIG_ROUNDTRIP": {
+      "passed": true,
+      "elapsed_s": 5.67,
+      "tuner_trigger": "double_tap",
+      "tuner_ref_hz": 432
+    },
+    "PEDAL_CUSTOM": {
+      "passed": true,
+      "elapsed_s": 43.53,
+      "slug": "klon-centaur",
+      "led": [
+        255,
+        0,
+        180
+      ]
     }
   },
   "flash_persistence_verified": true,
@@ -121,9 +141,11 @@
   "all_passed": true,
   "reboot_persistence_test": {
     "passed": true,
-    "reboot_elapsed_s": 20.65,
+    "reboot_elapsed_s": 21.99,
     "installed_after_reboot": 137,
     "custom_pedal_persisted": true,
-    "uninstalled_pedal_stayed_removed": true
+    "uninstalled_pedal_stayed_removed": true,
+    "global_settings_persisted": true,
+    "per_pedal_led_and_last_params_persisted": true
   }
 }

@@ -62,7 +62,9 @@ void removeJsonFilesInDir(const std::string& dirPath)
     struct dirent* ent = nullptr;
     while ((ent = readdir(dir)) != nullptr) {
         std::string name(ent->d_name);
-        if (name.size() > 5 && name.substr(name.size() - 5) == ".json") {
+        if ((name.size() > 5 && name.substr(name.size() - 5) == ".json") ||
+            (name.size() > 6 && name.substr(name.size() - 6) == ".jsonl") ||
+            (name.size() > 4 && name.substr(name.size() - 4) == ".tmp")) {
             unlink((dirPath + "/" + name).c_str());
         }
     }
@@ -215,10 +217,14 @@ std::string runCli(const std::string& cmd)
 }
 
 // Feed sine wave through the active audio engine (completes any pending crossfade too!)
-void feedAudioSine(double freqHz, float amp, int numBlocks)
+// Returns steady-state RMS of the final quarter of blocks.
+float feedAudioSine(double freqHz, float amp, int numBlocks)
 {
     float inL[kBlockSize], inR[kBlockSize], outL[kBlockSize], outR[kBlockSize];
     int sampleIdx = 0;
+    double sumSq = 0.0;
+    int rmsCount = 0;
+    int measureStart = (numBlocks * 3) / 4;
     for (int b = 0; b < numBlocks; ++b) {
         for (int k = 0; k < kBlockSize; ++k) {
             float s = amp * sinf(static_cast<float>(kTwoPi * freqHz * static_cast<double>(sampleIdx++) / static_cast<double>(kFs)));
@@ -226,7 +232,14 @@ void feedAudioSine(double freqHz, float amp, int numBlocks)
             inR[k] = s;
         }
         SimMocks::processAudioBlock(inL, inR, outL, outR, kBlockSize);
+        if (b >= measureStart) {
+            for (int k = 0; k < kBlockSize; ++k) {
+                sumSq += static_cast<double>(outL[k]) * outL[k] + static_cast<double>(outR[k]) * outR[k];
+                rmsCount += 2;
+            }
+        }
     }
+    return (rmsCount > 0) ? static_cast<float>(sqrt(sumSq / static_cast<double>(rmsCount))) : 0.0f;
 }
 
 struct CapturedScreen {
@@ -568,7 +581,7 @@ int main(int argc, char** argv)
     std::cout << "[HIL 5] MAIN 2-level browser, Roland RE-201 load, cosine crossfade & Trails verified.\n";
 
     // ========================================================================
-    // 6. Long-Press MAIN Encoder -> Standalone Settings Screen (100% USB-Free!)
+    // 6. Long-Press MAIN Encoder -> 15-Item Scrollable Standalone Settings Screen!
     // ========================================================================
     {
         bus.pressEncoderSwitch(0, 660); // > 600 ms LONG_PRESS_MS
@@ -580,39 +593,128 @@ int main(int argc, char** argv)
         int convBefore = SimMocks::getStats().optimizeConvCalls;
         bus.turnEncoder(1, +1, 30);
         checkAssert(SimMocks::getStats().optimizeConvCalls == convBefore + 1 && getOptimizedRange() == 2,
-                    "Settings Input Headroom Pad adjusted ES8388 optimizeConversion(2)");
+                    "Settings [0] Input Headroom Pad adjusted ES8388 optimizeConversion(2)");
 
         // Item 1: Trails Enable -> toggle OFF then ON
         bus.turnEncoder(0, +1, 40);
         bus.pressEncoderSwitch(0, 70);
         PedalState::getSnapshot(snap);
-        checkAssert(!snap.globalTrailsEnabled, "Settings toggled Global Trails OFF");
+        checkAssert(!snap.globalTrailsEnabled, "Settings [1] toggled Global Trails OFF");
         bus.pressEncoderSwitch(0, 70);
         PedalState::getSnapshot(snap);
-        checkAssert(snap.globalTrailsEnabled, "Settings toggled Global Trails ON");
+        checkAssert(snap.globalTrailsEnabled, "Settings [1] toggled Global Trails ON");
 
-        // Item 2: LCD Brightness -> adjust via P1 turn
+        // Item 2: Quick Tuner Trigger -> cycle HOLD -> 2xTAP -> OFF -> HOLD
+        bus.turnEncoder(0, +1, 40);
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(snap.tunerTrigger == PedalState::TunerTriggerMode::DoubleTap,
+                    "Settings [2] cycled Quick Tuner Trigger to 2xTAP");
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(snap.tunerTrigger == PedalState::TunerTriggerMode::Off,
+                    "Settings [2] cycled Quick Tuner Trigger to OFF");
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(snap.tunerTrigger == PedalState::TunerTriggerMode::Hold,
+                    "Settings [2] cycled Quick Tuner Trigger back to HOLD");
+
+        // Item 3: Hold Time -> cycle 650 -> 850 -> 500 -> 650
+        bus.turnEncoder(0, +1, 40);
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(snap.holdTimeMs == 850, "Settings [3] Hold Time changed to 850 ms");
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(snap.holdTimeMs == 500, "Settings [3] Hold Time changed to 500 ms");
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(snap.holdTimeMs == 650, "Settings [3] Hold Time restored to 650 ms");
+
+        // Item 4: Double-Tap Window -> cycle 400 -> 500 -> 300 -> 400
+        bus.turnEncoder(0, +1, 40);
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(snap.doubleTapWindowMs == 500, "Settings [4] Double-Tap Window changed to 500 ms");
+        bus.pressEncoderSwitch(0, 70);
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(snap.doubleTapWindowMs == 400, "Settings [4] Double-Tap Window restored to 400 ms");
+
+        // Item 5: Tuner Audio Out (MUTE / THRU)
+        bus.turnEncoder(0, +1, 40);
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(!snap.tunerMuteOutput, "Settings [5] Tuner Mute toggled to THRU");
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(snap.tunerMuteOutput, "Settings [5] Tuner Mute restored to MUTE");
+
+        // Item 6: Tuner Ref A4 -> adjust 440 -> 442 -> 440
+        bus.turnEncoder(0, +1, 40);
+        bus.turnEncoder(1, +2, 30);
+        PedalState::getSnapshot(snap);
+        checkAssert(snap.tunerRefHz == 442, "Settings [6] Tuner Ref A4 adjusted to 442 Hz");
+        bus.turnEncoder(1, -2, 30);
+
+        // Item 7: Tap Tempo Enable
+        bus.turnEncoder(0, +1, 40);
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(!snap.tapTempoEnabled, "Settings [7] Tap Tempo toggled OFF");
+        bus.pressEncoderSwitch(0, 70);
+
+        // Item 8: Remember Last Settings
+        bus.turnEncoder(0, +1, 40);
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(!snap.rememberLastParams, "Settings [8] Remember Last toggled OFF");
+        bus.pressEncoderSwitch(0, 70);
+
+        // Item 9: LCD Brightness -> adjust via P1 turn
         bus.turnEncoder(0, +1, 40);
         uint8_t lcdBefore = snap.lcdBrightness;
         bus.turnEncoder(1, -1, 30);
         PedalState::getSnapshot(snap);
         checkAssert(snap.lcdBrightness != lcdBefore && HwDisplay::getBacklight() == snap.lcdBrightness,
-                    "Settings adjusted 20 kHz PWM LCD Backlight independently");
+                    "Settings [9] adjusted 2 kHz PWM LCD Backlight independently");
 
-        // Item 3: LED Brightness -> adjust via P1 turn
+        // Item 10: LED Brightness -> adjust via P1 turn
         bus.turnEncoder(0, +1, 40);
         uint8_t ledBefore = snap.ledBrightness;
         bus.turnEncoder(1, -1, 30);
         PedalState::getSnapshot(snap);
-        checkAssert(snap.ledBrightness < ledBefore, "Settings adjusted LED Brightness independently");
+        checkAssert(snap.ledBrightness < ledBefore, "Settings [10] adjusted LED Brightness independently");
 
-        // Item 4: Activated LED Color Preset -> select preset 1 (Electric Cyan)
+        // Item 11: Active Pedal Custom LED Color -> cycle onto active pedal recipe!
+        bus.turnEncoder(0, +1, 40);
+        BoardConfig::RgbColor origPedalCol = PedalLibrary::getSlot(snap.activeSlotIdx)->recipe.ledColor;
+        bus.pressEncoderSwitch(0, 70);
+        BoardConfig::RgbColor newPedalCol = PedalLibrary::getSlot(snap.activeSlotIdx)->recipe.ledColor;
+        checkAssert(newPedalCol.r != origPedalCol.r || newPedalCol.g != origPedalCol.g || newPedalCol.b != origPedalCol.b,
+                    "Settings [11] updated active pedal custom LED color directly on recipe");
+        captureScreen("05_settings", "5. Scrollable 15-Item Settings (Quick Tuner, Persistence, Color)", "05_settings.ppm");
+        PedalLibrary::setSlotLedColor(snap.activeSlotIdx, origPedalCol, true);
+
+        // Item 12: Global LED Override -> select preset 1 (Electric Cyan)
         bus.turnEncoder(0, +1, 40);
         bus.pressEncoderSwitch(0, 70);
         PedalState::getSnapshot(snap);
-        checkAssert(snap.ledColorPreset == 1, "Settings changed Activated LED Color Preset to Electric Cyan");
+        checkAssert(snap.ledColorPreset == 1, "Settings [12] changed Global LED Override to Electric Cyan");
 
-        captureScreen("05_settings", "5. Standalone Settings - Headroom, Trails, LCD/LED, Stage Color", "05_settings.ppm");
+        // Item 13: Save Current As Default
+        bus.turnEncoder(0, +1, 40);
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(std::string(snap.toastText) == "DEFAULTS SAVED",
+                    "Settings [13] Save As Default showed DEFAULTS SAVED toast");
+
+        // Item 14: Reset Active Pedal to Defaults
+        bus.turnEncoder(0, +1, 40);
+        bus.pressEncoderSwitch(0, 70);
+        PedalState::getSnapshot(snap);
+        checkAssert(std::string(snap.toastText) == "RESET TO DEFAULTS",
+                    "Settings [14] Reset Pedal showed RESET TO DEFAULTS toast");
 
         // Restore LED Brightness=255 and Color Preset=Auto (0) for Tuner/Looper LED tests
         PedalState::setLedBrightness(255, false);
@@ -623,43 +725,182 @@ int main(int argc, char** argv)
         PedalState::getSnapshot(snap);
         checkAssert(snap.uiMode == PedalState::UiMode::Play, "Long-press MAIN exited Settings back to Play");
     }
-    std::cout << "[HIL 6] Standalone Settings screen (Input Pad, Trails, LCD/LED, Color Preset) verified.\n";
+    std::cout << "[HIL 6] Scrollable 15-Item Standalone Settings screen (all 15 items) verified.\n";
 
     // ========================================================================
-    // 7. Select TC Electronic PolyTune 3 -> Feed 440 Hz A4 & 82.41 Hz E2 ->
-    //    Capture Pixel-Exact Tuner LCD + Green In-Tune LED[0]!
+    // 7. Built-In Always-Available Quick Chromatic Tuner (Option 3: HOLD & 2xTAP)
+    //    Verifies MUTE (0.000 V silence), A4 440 Hz & E2 82.41 Hz lock (<1c),
+    //    Green In-Tune LED[0], AND Single-Tap Exit restoring EXACT pedal + bypass!
     // ========================================================================
     {
-        int tunerSlot = PedalLibrary::findSlotBySlug("tc-polytune-3");
-        checkAssert(tunerSlot >= 0, "Found tc-polytune-3");
-        PedalState::loadSlot(tunerSlot, false);
+        // Load TS808 and set bypassed = true to prove Quick Tuner restores exact bypass state!
+        PedalState::loadSlot(tsSlot, false);
         SimMocks::completePendingSwapWithSilence();
+        PedalState::setBypass(true, false);
+        PedalState::setTunerTrigger(PedalState::TunerTriggerMode::Hold, false);
+        PedalState::setHoldTimeMs(650, false);
+        PedalState::setTunerMuteOutput(true, false);
+        PedalState::setTunerRefHz(440, false);
 
-        // Test 82.407 Hz (Low E2) first
-        feedAudioSine(82.406889, 0.45f, 350);
-        DspEffects::TunerData tdE2 = {};
-        bool gotE2 = PedalState::getActiveEngine()->getTunerData(tdE2);
-        checkAssert(gotE2 && tdE2.valid && std::string(tdE2.noteName) == "E2" && fabsf(tdE2.cents) < 1.0f,
-                    "HIL Tuner locked onto E2 82.41 Hz (< 1.0 cent), got " + std::string(tdE2.noteName) +
-                    " " + std::to_string(tdE2.cents) + "c");
+        // 7a. HOLD footswitch (>= 650 ms) -> enters built-in Muted Quick Chromatic Tuner!
+        bus.tick(520);
+        bus.pressFootswitch(710);
+        SimMocks::completePendingSwapWithSilence();
+        {
+            PedalState::RuntimeSnapshot snap;
+            PedalState::getSnapshot(snap);
+            DspEffects::PedalModel* eng = PedalState::getActiveEngine();
+            checkAssert(snap.quickTunerActive, "Footswitch HOLD entered built-in Quick Chromatic Tuner");
+            checkAssert(eng && eng->engineId() == DspEffects::EngineId::ChromaticTuner,
+                        "Quick Tuner bound ChromaticTuner engine directly");
+            checkAssert(eng && eng->getParam(0) == 1.0f,
+                        "Quick Tuner strictly enforces param 0 (MUTE) == 1.0f");
 
-        // Test 440.00 Hz (A4 concert reference) and capture pixel-exact Tuner LCD + Green LED[0]!
-        feedAudioSine(440.0, 0.45f, 350);
-        DspEffects::TunerData tdA4 = {};
-        bool gotA4 = PedalState::getActiveEngine()->getTunerData(tdA4);
-        checkAssert(gotA4 && tdA4.valid && std::string(tdA4.noteName) == "A4" && fabsf(tdA4.cents) < 1.0f,
-                    "HIL Tuner locked onto A4 440.00 Hz (< 1.0 cent), got " + std::string(tdA4.noteName) +
-                    " " + std::to_string(tdA4.cents) + "c");
+            // Test E2 82.41 Hz -> verifies pitch lock AND strict 0.000 V muted audio output!
+            float rmsE2 = feedAudioSine(82.406889, 0.45f, 350);
+            DspEffects::TunerData tdE2 = {};
+            bool gotE2 = eng->getTunerData(tdE2);
+            checkAssert(rmsE2 < 1e-5f, "Quick Tuner MUTE output strictly silent (0.000 V) on E2, rms=" + std::to_string(rmsE2));
+            checkAssert(gotE2 && tdE2.valid && tdE2.muted && std::string(tdE2.noteName) == "E2" && fabsf(tdE2.cents) < 1.0f,
+                        "Quick Tuner locked onto E2 82.41 Hz (< 1.0 cent), got " + std::string(tdE2.noteName) +
+                        " " + std::to_string(tdE2.cents) + "c");
 
-        HwRgb::renderFrame(simMillis());
-        BoardConfig::RgbColor px[BoardConfig::RGB_LED_COUNT];
-        HwRgb::getLastPixels(px);
-        checkAssert(px[0].r == 0 && px[0].g >= 240 && px[0].b >= 60,
-                    "Tuner In-Tune LED[0] is vivid Green (0, 255, 70)");
+            // Test A4 440.00 Hz -> capture pixel-exact Quick Tuner LCD + Green In-Tune LED[0]!
+            float rmsA4 = feedAudioSine(440.0, 0.45f, 350);
+            DspEffects::TunerData tdA4 = {};
+            bool gotA4 = eng->getTunerData(tdA4);
+            checkAssert(rmsA4 < 1e-5f, "Quick Tuner MUTE output strictly silent (0.000 V) on A4, rms=" + std::to_string(rmsA4));
+            checkAssert(gotA4 && tdA4.valid && tdA4.muted && std::string(tdA4.noteName) == "A4" && fabsf(tdA4.cents) < 1.0f,
+                        "Quick Tuner locked onto A4 440.00 Hz (< 1.0 cent), got " + std::string(tdA4.noteName) +
+                        " " + std::to_string(tdA4.cents) + "c");
 
-        captureScreen("06_tuner_a4", "6. Chromatic Tuner - TC PolyTune 3 (A4 440.0 Hz In-Tune Green)", "06_tuner_a4.ppm");
+            HwRgb::renderFrame(simMillis());
+            BoardConfig::RgbColor px[BoardConfig::RGB_LED_COUNT];
+            HwRgb::getLastPixels(px);
+            checkAssert(px[0].r == 0 && px[0].g >= 240 && px[0].b >= 60,
+                        "Quick Tuner In-Tune LED[0] is vivid Green (0, 255, 70)");
+
+            captureScreen("06_tuner_a4", "6. Built-In Quick Tuner - Muted A4 440.0 Hz (Green LED[0])", "06_tuner_a4.ppm");
+        }
+
+        // Single quick tap exits Quick Tuner -> restores EXACT previous slot (TS808) & bypass (true)!
+        bus.tick(520);
+        bus.pressFootswitch(80);
+        SimMocks::completePendingSwapWithSilence();
+        {
+            PedalState::RuntimeSnapshot snap;
+            PedalState::getSnapshot(snap);
+            checkAssert(!snap.quickTunerActive, "Single quick footswitch tap exited Quick Tuner cleanly");
+            checkAssert(snap.activeSlotIdx == tsSlot, "Quick Tuner exit restored exact previous pedal (TS808)");
+            checkAssert(snap.bypassed == true, "Quick Tuner exit restored exact previous bypass state (true)");
+        }
+
+        // 7b. Switch TunerTrigger to 2xTAP (DoubleTap) -> double-tap enters Muted Quick Tuner -> single tap exits!
+        PedalState::setBypass(false, false);
+        PedalState::setTunerTrigger(PedalState::TunerTriggerMode::DoubleTap, false);
+        PedalState::setDoubleTapWindowMs(400, false);
+        bus.tick(520);
+        bus.pressFootswitch(70);  // Tap 1
+        bus.tick(120);            // Within 400 ms window
+        bus.pressFootswitch(70);  // Tap 2 -> enters Quick Tuner!
+        SimMocks::completePendingSwapWithSilence();
+        {
+            PedalState::RuntimeSnapshot snap;
+            PedalState::getSnapshot(snap);
+            DspEffects::PedalModel* eng = PedalState::getActiveEngine();
+            checkAssert(snap.quickTunerActive, "2xTAP (DoubleTap) entered built-in Quick Chromatic Tuner");
+            checkAssert(eng && eng->engineId() == DspEffects::EngineId::ChromaticTuner && eng->getParam(0) == 1.0f,
+                        "2xTAP Quick Tuner bound ChromaticTuner with MUTE == 1.0f");
+        }
+        // Single short tap exits 2xTAP Quick Tuner -> restores TS808 + bypass == false!
+        bus.tick(520);
+        bus.pressFootswitch(70);
+        SimMocks::completePendingSwapWithSilence();
+        {
+            PedalState::RuntimeSnapshot snap;
+            PedalState::getSnapshot(snap);
+            checkAssert(!snap.quickTunerActive && snap.activeSlotIdx == tsSlot && snap.bypassed == false,
+                        "Single tap exited 2xTAP Quick Tuner restoring exact pre-tap-1 pedal & bypass (false)");
+        }
+        PedalState::setTunerTrigger(PedalState::TunerTriggerMode::Hold, false);
     }
-    std::cout << "[HIL 7] Chromatic Tuner (E2 & A4 440 Hz, <1c error, Green In-Tune LED[0]) verified.\n";
+    std::cout << "[HIL 7] Built-In Muted Quick Chromatic Tuner (HOLD & 2xTAP, 0.000V mute, Green LED, 1-tap exit) verified.\n";
+
+    // ========================================================================
+    // 7c. Per-Pedal "Last Settings" Persistence + Full Simulated Cold Reboot!
+    // ========================================================================
+    {
+        int muffSlot = PedalLibrary::findSlotBySlug("ehx-big-muff-rams-head");
+        checkAssert(muffSlot >= 0, "Found ehx-big-muff-rams-head for Last-Settings persistence test");
+
+        // Tweak TS808 knobs to distinct values
+        PedalState::setRememberLastParams(true, false);
+        PedalState::loadSlot(tsSlot, true);
+        SimMocks::completePendingSwapWithSilence();
+        PedalState::setParameterValue(0, 0.81f, false);
+        PedalState::setParameterValue(1, 0.29f, false);
+        PedalState::setParameterValue(2, 0.74f, false);
+
+        // Switch to Big Muff (flushes TS808 last params!) and tweak Big Muff knobs
+        PedalState::loadSlot(muffSlot, true);
+        SimMocks::completePendingSwapWithSilence();
+        PedalState::setParameterValue(0, 0.91f, false);
+        PedalState::setParameterValue(1, 0.18f, false);
+
+        // Switch back to TS808 -> exact TS808 last settings MUST be restored!
+        PedalState::loadSlot(tsSlot, true);
+        SimMocks::completePendingSwapWithSilence();
+        {
+            DspEffects::PedalModel* eng = PedalState::getActiveEngine();
+            checkAssert(fabsf(eng->getParam(0) - 0.81f) < 0.002f &&
+                        fabsf(eng->getParam(1) - 0.29f) < 0.002f &&
+                        fabsf(eng->getParam(2) - 0.74f) < 0.002f,
+                        "Switching back to TS808 restored exact per-pedal Last Settings (0.81, 0.29, 0.74)");
+        }
+
+        // Save global config + all 137 pedals' last_params.jsonl, then simulate FULL COLD REBOOT!
+        PedalState::setTunerRefHz(442, false);
+        PedalState::setHoldTimeMs(850, false);
+        bool saved = StorageNvs::saveNow();
+        checkAssert(saved, "StorageNvs::saveNow() persisted NVS v4 + last_params.jsonl");
+
+        // Cold reboot simulation: wipe RAM state + reload PedalLibrary + StorageNvs::loadAll()
+        PedalState::initState();
+        bool rebootLibOk = PedalLibrary::init(tmpPedals.c_str());
+        bool rebootNvsOk = StorageNvs::loadAll();
+        SimMocks::completePendingSwapWithSilence();
+        checkAssert(rebootLibOk && rebootNvsOk, "Simulated cold reboot reloaded library & NVS v4 cleanly");
+
+        {
+            PedalState::RuntimeSnapshot snap;
+            PedalState::getSnapshot(snap);
+            const auto* curSl = PedalLibrary::getSlot(snap.activeSlotIdx);
+            DspEffects::PedalModel* eng = PedalState::getActiveEngine();
+            checkAssert(curSl && strcmp(curSl->recipe.slug, "ibanez-ts808") == 0,
+                        "Cold reboot restored active pedal ibanez-ts808");
+            checkAssert(snap.tunerRefHz == 442 && snap.holdTimeMs == 850,
+                        "Cold reboot restored global NVS v4 settings (tunerRefHz=442, holdTimeMs=850)");
+            checkAssert(eng &&
+                        fabsf(eng->getParam(0) - 0.81f) < 0.002f &&
+                        fabsf(eng->getParam(1) - 0.29f) < 0.002f &&
+                        fabsf(eng->getParam(2) - 0.74f) < 0.002f,
+                        "Cold reboot restored TS808 saved Last Settings from last_params.jsonl");
+
+            // Load Big Muff after reboot -> verify Big Muff's Last Settings ALSO survived reboot!
+            int muffPostReboot = PedalLibrary::findSlotBySlug("ehx-big-muff-rams-head");
+            PedalState::loadSlot(muffPostReboot, false);
+            SimMocks::completePendingSwapWithSilence();
+            eng = PedalState::getActiveEngine();
+            checkAssert(eng &&
+                        fabsf(eng->getParam(0) - 0.91f) < 0.002f &&
+                        fabsf(eng->getParam(1) - 0.18f) < 0.002f,
+                        "Cold reboot preserved Big Muff Last Settings (0.91, 0.18) independently!");
+        }
+        // Restore defaults for remaining tests
+        PedalState::setTunerRefHz(440, false);
+        PedalState::setHoldTimeMs(650, false);
+    }
+    std::cout << "[HIL 7c] Per-Pedal Last Settings & Full Simulated Cold Reboot persistence verified.\n";
 
     // ========================================================================
     // 8. Select Boss RC-1 Loop Station -> Footswitch Rec / Play / Overdub ->
@@ -702,13 +943,17 @@ int main(int argc, char** argv)
     std::cout << "[HIL 8] Stereo Looper (Rec/Play/Overdub, Amber LED[0], LCD progress ring) verified.\n";
 
     // ========================================================================
-    // 9. USB-C Serial Library Uploader Round-Trip (SerialCli::processLine)
+    // 9. USB-C Serial Library & V3.1 Config CLI Round-Trip (All 11 Commands!)
     // ========================================================================
     struct CliAudit {
         bool helpOk        = false;
         bool infoOk        = false;
         bool listOk        = false;
         bool exportOk      = false;
+        bool getConfigOk   = false;
+        bool setConfigOk   = false;
+        bool pedalStateOk  = false;
+        bool pedalCustomOk = false;
         bool installOk     = false;
         bool mainSeesNew   = false;
         bool uninstallOk   = false;
@@ -719,8 +964,13 @@ int main(int argc, char** argv)
 
     {
         std::string rHelp = runCli("HELP");
-        cliRep.helpOk = (rHelp.find("\"ok\":true") != std::string::npos && rHelp.find("INSTALL") != std::string::npos);
-        checkAssert(cliRep.helpOk, "CLI HELP returns valid JSON command list");
+        cliRep.helpOk = (rHelp.find("\"ok\":true") != std::string::npos &&
+                         rHelp.find("INSTALL") != std::string::npos &&
+                         rHelp.find("GET-CONFIG") != std::string::npos &&
+                         rHelp.find("SET-CONFIG") != std::string::npos &&
+                         rHelp.find("GET-PEDAL-STATE") != std::string::npos &&
+                         rHelp.find("SET-PEDAL-CUSTOM") != std::string::npos);
+        checkAssert(cliRep.helpOk, "CLI HELP returns all 11 V3.1 commands");
 
         std::string rInfo = runCli("INFO");
         cliRep.infoOk = (rInfo.find("\"ok\":true") != std::string::npos && rInfo.find("\"installed\":137") != std::string::npos);
@@ -734,6 +984,64 @@ int main(int argc, char** argv)
         std::string rExp = runCli("EXPORT ibanez-ts808");
         cliRep.exportOk = (rExp.find("\"ok\":true") != std::string::npos && rExp.find("tube_screamer") != std::string::npos);
         checkAssert(cliRep.exportOk, "CLI EXPORT ibanez-ts808 returns valid JSON recipe");
+
+        // V3.1 GET-CONFIG & SET-CONFIG
+        std::string rGetCfg = runCli("GET-CONFIG");
+        cliRep.getConfigOk = (rGetCfg.find("\"ok\":true") != std::string::npos &&
+                              rGetCfg.find("\"tuner_trigger\":\"hold\"") != std::string::npos &&
+                              rGetCfg.find("\"hold_ms\":650") != std::string::npos &&
+                              rGetCfg.find("\"double_tap_ms\":400") != std::string::npos &&
+                              rGetCfg.find("\"tuner_mute\":true") != std::string::npos &&
+                              rGetCfg.find("\"tuner_ref_hz\":440") != std::string::npos &&
+                              rGetCfg.find("\"remember_last\":true") != std::string::npos);
+        checkAssert(cliRep.getConfigOk, "CLI GET-CONFIG returns complete V3.1 config JSON");
+
+        std::string rSetCfg = runCli(
+            "SET-CONFIG {\"input_pad\":2,\"trails\":false,\"tuner_trigger\":\"double_tap\","
+            "\"hold_ms\":500,\"double_tap_ms\":300,\"tuner_mute\":false,\"tuner_ref_hz\":432,"
+            "\"tap_tempo\":false,\"remember_last\":true,\"lcd_brightness\":180,\"led_brightness\":200,"
+            "\"led_preset\":3,\"active_slug\":\"ibanez-ts808\",\"bypass\":false}");
+        SimMocks::completePendingSwapWithSilence();
+        cliRep.setConfigOk = (rSetCfg.find("\"ok\":true") != std::string::npos &&
+                              rSetCfg.find("\"input_pad\":2") != std::string::npos &&
+                              rSetCfg.find("\"trails\":false") != std::string::npos &&
+                              rSetCfg.find("\"tuner_trigger\":\"double_tap\"") != std::string::npos &&
+                              rSetCfg.find("\"hold_ms\":500") != std::string::npos &&
+                              rSetCfg.find("\"double_tap_ms\":300") != std::string::npos &&
+                              rSetCfg.find("\"tuner_mute\":false") != std::string::npos &&
+                              rSetCfg.find("\"tuner_ref_hz\":432") != std::string::npos &&
+                              rSetCfg.find("\"tap_tempo\":false") != std::string::npos &&
+                              rSetCfg.find("\"active_slug\":\"ibanez-ts808\"") != std::string::npos);
+        checkAssert(cliRep.setConfigOk, "CLI SET-CONFIG applied all keys live, saved NVS, & echoed updated config");
+
+        // Restore defaults via SET-CONFIG
+        runCli("SET-CONFIG {\"trails\":true,\"tuner_trigger\":\"hold\",\"hold_ms\":650,\"double_tap_ms\":400,\"tuner_mute\":true,\"tuner_ref_hz\":440,\"tap_tempo\":true,\"led_preset\":0,\"led_brightness\":255}");
+
+        // V3.1 GET-PEDAL-STATE & SET-PEDAL-CUSTOM
+        std::string rState = runCli("GET-PEDAL-STATE ibanez-ts808");
+        cliRep.pedalStateOk = (rState.find("\"ok\":true") != std::string::npos &&
+                               rState.find("\"slug\":\"ibanez-ts808\"") != std::string::npos &&
+                               rState.find("\"defaults\":[") != std::string::npos &&
+                               rState.find("\"last_params\":[") != std::string::npos &&
+                               rState.find("\"params\":[") != std::string::npos);
+        checkAssert(cliRep.pedalStateOk, "CLI GET-PEDAL-STATE ibanez-ts808 returned full state + params schema");
+
+        std::string rCust = runCli(
+            "SET-PEDAL-CUSTOM {\"slug\":\"ibanez-ts808\",\"led\":[255,0,200],"
+            "\"defaults\":[0.66,0.44,0.77,0.5],\"last_params\":[0.88,0.22,0.55,1.0]}");
+        std::string rStateAfter = runCli("GET-PEDAL-STATE ibanez-ts808");
+        cliRep.pedalCustomOk = (rCust.find("\"ok\":true") != std::string::npos &&
+                                rStateAfter.find("\"led\":[255,0,200]") != std::string::npos &&
+                                rStateAfter.find("0.6600") != std::string::npos &&
+                                rStateAfter.find("0.8800") != std::string::npos);
+        checkAssert(cliRep.pedalCustomOk, "CLI SET-PEDAL-CUSTOM updated LED color, defaults, & last_params live");
+
+        // Test save_last_as_default + reset_last flags
+        std::string rSaveDef = runCli("SET-PEDAL-CUSTOM {\"slug\":\"ibanez-ts808\",\"save_last_as_default\":true}");
+        std::string rCheckDef = runCli("GET-PEDAL-STATE ibanez-ts808");
+        checkAssert(rSaveDef.find("\"ok\":true") != std::string::npos &&
+                    rCheckDef.find("\"defaults\":[0.8800,0.2200,0.5500,1.0000") != std::string::npos,
+                    "CLI SET-PEDAL-CUSTOM save_last_as_default promoted last_params to defaults");
 
         // INSTALL custom boutique pedal JSON!
         const char* customJson =
@@ -789,6 +1097,23 @@ int main(int argc, char** argv)
             if (r.find("\"ok\":true") == std::string::npos) break;
         }
         checkAssert(PedalLibrary::getInstalledCount() == 1, "Uninstalled down to 1 remaining pedal in sandbox");
+        // Verify Built-In Quick Tuner works even with ZERO tuner pedals installed!
+        {
+            PedalState::enterQuickTuner();
+            SimMocks::completePendingSwapWithSilence();
+            PedalState::RuntimeSnapshot qtSnap;
+            PedalState::getSnapshot(qtSnap);
+            DspEffects::PedalModel* qtEng = PedalState::getActiveEngine();
+            checkAssert(qtSnap.quickTunerActive && qtEng &&
+                        qtEng->engineId() == DspEffects::EngineId::ChromaticTuner &&
+                        qtEng->getParam(0) == 1.0f,
+                        "Built-in Quick Tuner works with ZERO tuner pedals installed in PedalLibrary!");
+            PedalState::exitQuickTuner();
+            SimMocks::completePendingSwapWithSilence();
+            PedalState::getSnapshot(qtSnap);
+            checkAssert(!qtSnap.quickTunerActive && qtSnap.activeSlotIdx == 0,
+                        "Quick Tuner exited cleanly back to sole installed pedal");
+        }
         std::string lastSlug = PedalLibrary::getSlot(0)->recipe.slug;
         std::string rGuard = runCli("UNINSTALL " + lastSlug);
         cliRep.lastOneGuard = (rGuard.find("\"ok\":false") != std::string::npos &&
@@ -801,7 +1126,7 @@ int main(int argc, char** argv)
         cliRep.factoryReset = (rReset.find("\"ok\":true") != std::string::npos && cliRep.factoryCount >= 12);
         checkAssert(cliRep.factoryReset, "CLI FACTORY-RESET restored built-in library (" + std::to_string(cliRep.factoryCount) + " pedals)");
     }
-    std::cout << "[HIL 9] USB-C Serial CLI (HELP/INFO/LIST/EXPORT/INSTALL/MAIN-Select/UNINSTALL/1-Pedal-Guard/FACTORY-RESET) verified.\n";
+    std::cout << "[HIL 9] USB-C Serial CLI (all 11 commands incl. GET/SET-CONFIG & GET/SET-PEDAL-CUSTOM) verified.\n";
 
     // Clean up temporary sandbox directory & NVS file so sim/output stays pristine
     removeJsonFilesInDir(tmpPedals);
@@ -840,6 +1165,10 @@ int main(int argc, char** argv)
     jf << "    \"info_ok\": " << (cliRep.infoOk ? "true" : "false") << ",\n";
     jf << "    \"list_ok\": " << (cliRep.listOk ? "true" : "false") << ",\n";
     jf << "    \"export_ok\": " << (cliRep.exportOk ? "true" : "false") << ",\n";
+    jf << "    \"get_config_ok\": " << (cliRep.getConfigOk ? "true" : "false") << ",\n";
+    jf << "    \"set_config_ok\": " << (cliRep.setConfigOk ? "true" : "false") << ",\n";
+    jf << "    \"pedal_state_ok\": " << (cliRep.pedalStateOk ? "true" : "false") << ",\n";
+    jf << "    \"pedal_custom_ok\": " << (cliRep.pedalCustomOk ? "true" : "false") << ",\n";
     jf << "    \"install_ok\": " << (cliRep.installOk ? "true" : "false") << ",\n";
     jf << "    \"main_knob_sees_new\": " << (cliRep.mainSeesNew ? "true" : "false") << ",\n";
     jf << "    \"uninstall_ok\": " << (cliRep.uninstallOk ? "true" : "false") << ",\n";

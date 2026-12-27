@@ -13,6 +13,9 @@ bool loadAll();
 // Mark dirty for 2-second debounced auto-save (never stalls Core 1!)
 void requestSave();
 
+// Request immediate save on the low-priority NVS task (synchronous in SIM_HOST)
+void requestSaveImmediate();
+
 // Force immediate synchronous save
 bool saveNow();
 

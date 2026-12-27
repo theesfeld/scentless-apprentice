@@ -457,6 +457,33 @@ static void drawFitText(const char* str, int x, int y, int maxW, Datum d,
 
 static void drawHeaderBar(const PedalState::RuntimeSnapshot& snap)
 {
+    if (snap.quickTunerActive) {
+        uint16_t cyan565 = BoardConfig::rgbTo565(BoardConfig::COLOR_BANK_0);
+        s_canvas.fillRect(0, 0, 320, 44, COL_HEADER_BG);
+        s_canvas.fillRect(0, 0, 6, 44, cyan565);
+        s_canvas.drawFastHLine(0, 44, 320, cyan565);
+
+        char sub[48];
+        snprintf(sub, sizeof(sub), "QUICK TUNER | A4 %uHz", static_cast<unsigned>(snap.tunerRefHz));
+        drawFitText(sub, 12, 4, 218, Datum::TopLeft, cyan565, COL_HEADER_BG, 1, 1);
+
+        drawFitText("BOSS TU-3 / QUICK TUNER", 12, 24, 222, Datum::MidLeft, COL_TEXT_MAIN, COL_HEADER_BG, 2, 1);
+
+        int bx = 238, by = 8, bw = 74, bh = 28;
+        if (snap.tunerMuteOutput) {
+            s_canvas.fillRoundRect(bx, by, bw, bh, 6, COL_METER_RED);
+            s_canvas.setTextDatum(Datum::MidCenter);
+            s_canvas.setTextColor(COL_WHITE, COL_METER_RED);
+            s_canvas.drawString("MUTED", bx + bw / 2, by + bh / 2 + 1, 2);
+        } else {
+            s_canvas.fillRoundRect(bx, by, bw, bh, 6, COL_ON_GREEN);
+            s_canvas.setTextDatum(Datum::MidCenter);
+            s_canvas.setTextColor(COL_BLACK, COL_ON_GREEN);
+            s_canvas.drawString("THRU", bx + bw / 2, by + bh / 2 + 1, 2);
+        }
+        return;
+    }
+
     const PedalLibrary::LibrarySlot* sl = PedalLibrary::getSlot(snap.activeSlotIdx);
     if (!sl) return;
 
@@ -655,7 +682,7 @@ static void drawKnobCard(const PedalState::RuntimeSnapshot& snap, int knobIdx, u
     }
 }
 
-static void drawTunerView(const DspEffects::TunerData& td)
+static void drawTunerView(const DspEffects::TunerData& td, bool isQuickTuner)
 {
     uint16_t cyan = BoardConfig::rgbTo565(BoardConfig::COLOR_BANK_0);
     s_canvas.fillRoundRect(10, 50, 300, 150, 8, COL_CARD_BG);
@@ -663,7 +690,7 @@ static void drawTunerView(const DspEffects::TunerData& td)
 
     s_canvas.setTextDatum(Datum::TopLeft);
     s_canvas.setTextColor(COL_TEXT_DIM, COL_CARD_BG);
-    s_canvas.drawString("CHROMATIC TUNER", 22, 58, 2);
+    s_canvas.drawString(isQuickTuner ? "QUICK TUNER" : "CHROMATIC TUNER", 22, 58, 2);
 
     // MUTE / THRU badge
     uint16_t mBg = td.muted ? COL_METER_RED : COL_ON_GREEN;
@@ -711,7 +738,8 @@ static void drawTunerView(const DspEffects::TunerData& td)
     } else {
         s_canvas.setTextDatum(Datum::MidCenter);
         s_canvas.setTextColor(COL_TEXT_MUTED, COL_CARD_BG);
-        s_canvas.drawString("Pluck a string... (HOLD FS: Exit)", 160, 182, 2);
+        s_canvas.drawString(isQuickTuner ? "Pluck a string... (TAP FS: Exit)"
+                                         : "Pluck a string... (A4 Reference)", 160, 182, 2);
     }
 }
 
@@ -823,6 +851,12 @@ static void drawBottomStrip(const PedalState::RuntimeSnapshot& snap, uint32_t no
     if (snap.toastText[0] != '\0' && nowMs < snap.toastUntilMs) {
         drawFitText(snap.toastText, 160, 223, 308, Datum::MidCenter,
                     BoardConfig::rgbTo565(BoardConfig::COLOR_BANK_1), COL_HEADER_BG, 2, 1);
+        return;
+    }
+
+    if (snap.quickTunerActive) {
+        drawFitText("TAP FOOTSWITCH TO EXIT", 160, 223, 310, Datum::MidCenter,
+                    BoardConfig::rgbTo565(BoardConfig::COLOR_BANK_0), COL_HEADER_BG, 2, 1);
         return;
     }
 
@@ -1022,10 +1056,11 @@ static void drawPedalBrowser(const PedalState::RuntimeSnapshot& snap)
                 COL_TEXT_DIM, COL_HEADER_BG, 1, 1);
 }
 
-static void drawSettingsScreen(const PedalState::RuntimeSnapshot& snap)
+static void drawSettingsScreen(const PedalState::RuntimeSnapshot& snap, uint32_t nowMs)
 {
     s_canvas.fillScreen(COL_BG);
 
+    const int totalItems = static_cast<int>(PedalState::SettingItem::Count); // 15
     uint16_t cyan = BoardConfig::rgbTo565(BoardConfig::COLOR_BANK_0);
     s_canvas.fillRect(0, 0, 320, 34, COL_HEADER_BG);
     s_canvas.fillRect(0, 0, 6, 34, cyan);
@@ -1034,16 +1069,28 @@ static void drawSettingsScreen(const PedalState::RuntimeSnapshot& snap)
     s_canvas.setTextDatum(Datum::MidLeft);
     s_canvas.setTextColor(COL_TEXT_MAIN, COL_HEADER_BG);
     s_canvas.drawString("SYSTEM SETTINGS", 14, 17, 4);
+
+    char posBuf[16];
+    snprintf(posBuf, sizeof(posBuf), "%d/%d", snap.settingsIndex + 1, totalItems);
     s_canvas.setTextDatum(Datum::MidRight);
     s_canvas.setTextColor(cyan, COL_HEADER_BG);
-    s_canvas.drawString("STANDALONE", 310, 17, 1);
+    s_canvas.drawString(posBuf, 310, 17, 2);
 
-    static const char* kLabels[6] = {
+    static const char* kLabels[15] = {
         "Input Headroom Pad",
         "Delay/Rev Trails",
+        "Quick Tuner Trig",
+        "FS Hold Time",
+        "FS Double-Tap Win",
+        "Tuner Audio Out",
+        "Tuner Ref A4",
+        "FS Tap Tempo",
+        "Remember Last Set",
         "LCD Brightness",
         "LED Brightness",
-        "Activated LED Color",
+        "Pedal LED Color",
+        "Global LED Overr.",
+        "Save As Default",
         "Reset Active Pedal"
     };
     static const char* kPadNames[5] = {
@@ -1053,6 +1100,9 @@ static void drawSettingsScreen(const PedalState::RuntimeSnapshot& snap)
         "3: VINTAGE LOW",
         "4: MAX GAIN"
     };
+    static const char* kTunerTrigNames[3] = {
+        "HOLD", "2xTAP", "OFF"
+    };
     static const char* kPresetNames[8] = {
         "AUTO", "CYAN", "RED", "EMERALD", "AMBER", "MAGENTA", "VIOLET", "WHITE"
     };
@@ -1060,12 +1110,28 @@ static void drawSettingsScreen(const PedalState::RuntimeSnapshot& snap)
         { 140, 160, 180 }, {   0, 229, 255 }, { 255,  28,  28 }, {  30, 255, 100 },
         { 255, 170,   0 }, { 255,   0, 200 }, { 150,  50, 255 }, { 255, 255, 255 }
     };
+    static const char* kPedalColNames[9] = {
+        "DEFAULT", "CYAN", "RED", "EMERALD", "AMBER", "MAGENTA", "VIOLET", "GOLD", "WHITE"
+    };
+    static const BoardConfig::RgbColor kPedalColRgb[9] = {
+        {   0,   0,   0 }, {   0, 229, 255 }, { 255,  28,  28 }, {  30, 255, 100 },
+        { 255, 170,   0 }, { 255,   0, 200 }, { 150,  50, 255 }, { 255, 215,   0 },
+        { 255, 255, 255 }
+    };
 
-    for (int i = 0; i < static_cast<int>(PedalState::SettingItem::Count); i++) {
-        int x = 8;
-        int y = 40 + i * 28;
-        int w = 304;
-        int h = 24;
+    // Crisp 6-row scrolling viewport with right-edge scrollbar
+    constexpr int kVisible = 6;
+    int scrollStart = snap.settingsIndex - 2;
+    if (scrollStart < 0) scrollStart = 0;
+    if (scrollStart > totalItems - kVisible) scrollStart = totalItems - kVisible;
+
+    const int x = 8;
+    const int w = 296;
+    const int h = 24;
+
+    for (int row = 0; row < kVisible && (scrollStart + row) < totalItems; row++) {
+        int i = scrollStart + row;
+        int y = 40 + row * 28;
         bool sel = (i == snap.settingsIndex);
 
         uint16_t bgCol  = sel ? cyan : COL_CARD_BG;
@@ -1077,7 +1143,7 @@ static void drawSettingsScreen(const PedalState::RuntimeSnapshot& snap)
             s_canvas.drawRoundRect(x, y, w, h, 5, COL_CARD_BORDER);
         }
 
-        drawFitText(kLabels[i], x + 10, y + h / 2, 168, Datum::MidLeft, txtCol, bgCol, 2, 1);
+        drawFitText(kLabels[i], x + 10, y + h / 2, 162, Datum::MidLeft, txtCol, bgCol, 2, 1);
 
         char valBuf[28] = {};
         switch (static_cast<PedalState::SettingItem>(i)) {
@@ -1091,35 +1157,96 @@ static void drawSettingsScreen(const PedalState::RuntimeSnapshot& snap)
             case PedalState::SettingItem::TrailsEnable:
                 snprintf(valBuf, sizeof(valBuf), "%s", snap.globalTrailsEnabled ? "ON" : "OFF");
                 break;
+            case PedalState::SettingItem::TunerTrigger: {
+                uint8_t t = static_cast<uint8_t>(snap.tunerTrigger);
+                if (t > 2) t = 0;
+                snprintf(valBuf, sizeof(valBuf), "%s", kTunerTrigNames[t]);
+                break;
+            }
+            case PedalState::SettingItem::HoldMs:
+                snprintf(valBuf, sizeof(valBuf), "%u ms", static_cast<unsigned>(snap.holdTimeMs));
+                break;
+            case PedalState::SettingItem::DoubleTapMs:
+                snprintf(valBuf, sizeof(valBuf), "%u ms", static_cast<unsigned>(snap.doubleTapWindowMs));
+                break;
+            case PedalState::SettingItem::TunerMute:
+                snprintf(valBuf, sizeof(valBuf), "%s", snap.tunerMuteOutput ? "MUTE" : "THRU");
+                break;
+            case PedalState::SettingItem::TunerRefHz:
+                snprintf(valBuf, sizeof(valBuf), "%u Hz", static_cast<unsigned>(snap.tunerRefHz));
+                break;
+            case PedalState::SettingItem::TapTempoEnable:
+                snprintf(valBuf, sizeof(valBuf), "%s", snap.tapTempoEnabled ? "ON" : "OFF");
+                break;
+            case PedalState::SettingItem::RememberLast:
+                snprintf(valBuf, sizeof(valBuf), "%s", snap.rememberLastParams ? "ON" : "OFF");
+                break;
             case PedalState::SettingItem::LcdBrightness:
                 snprintf(valBuf, sizeof(valBuf), "%u%%", static_cast<unsigned>((snap.lcdBrightness * 100u) / 255u));
                 break;
             case PedalState::SettingItem::LedBrightness:
                 snprintf(valBuf, sizeof(valBuf), "%u%%", static_cast<unsigned>((snap.ledBrightness * 100u) / 255u));
                 break;
-            case PedalState::SettingItem::ActivatedColor: {
-                uint8_t p = (snap.ledColorPreset < 8) ? snap.ledColorPreset : 0;
-                snprintf(valBuf, sizeof(valBuf), "%s", kPresetNames[p]);
-                // Draw color swatch left of text
-                uint16_t sw565 = BoardConfig::rgbTo565(kPresetSwatch[p]);
-                s_canvas.fillRoundRect(x + w - 84, y + 5, 14, 14, 3, sw565);
-                s_canvas.drawRoundRect(x + w - 84, y + 5, 14, 14, 3, sel ? COL_BLACK : COL_WHITE);
+            case PedalState::SettingItem::PedalLedColor: {
+                const PedalLibrary::LibrarySlot* sl = PedalLibrary::getSlot(snap.activeSlotIdx);
+                BoardConfig::RgbColor lc = sl ? sl->recipe.ledColor : BoardConfig::COLOR_BLACK;
+                const char* cname = "CUSTOM";
+                for (int c = 0; c < 9; c++) {
+                    if (lc.r == kPedalColRgb[c].r && lc.g == kPedalColRgb[c].g && lc.b == kPedalColRgb[c].b) {
+                        cname = kPedalColNames[c];
+                        break;
+                    }
+                }
+                snprintf(valBuf, sizeof(valBuf), "%s", cname);
+                BoardConfig::RgbColor sw = lc;
+                if (sw.r == 0 && sw.g == 0 && sw.b == 0 && sl) {
+                    sw = DspEffects::getCategoryInfo(sl->recipe.category).color;
+                }
+                uint16_t sw565 = BoardConfig::rgbTo565(sw);
+                s_canvas.fillRoundRect(x + w - 88, y + 5, 14, 14, 3, sw565);
+                s_canvas.drawRoundRect(x + w - 88, y + 5, 14, 14, 3, sel ? COL_BLACK : COL_WHITE);
                 break;
             }
+            case PedalState::SettingItem::GlobalLedOvr: {
+                uint8_t p = (snap.ledColorPreset < 8) ? snap.ledColorPreset : 0;
+                snprintf(valBuf, sizeof(valBuf), "%s", kPresetNames[p]);
+                uint16_t sw565 = BoardConfig::rgbTo565(kPresetSwatch[p]);
+                s_canvas.fillRoundRect(x + w - 88, y + 5, 14, 14, 3, sw565);
+                s_canvas.drawRoundRect(x + w - 88, y + 5, 14, 14, 3, sel ? COL_BLACK : COL_WHITE);
+                break;
+            }
+            case PedalState::SettingItem::SaveAsDefault:
+                snprintf(valBuf, sizeof(valBuf), "[PRESS MAIN]");
+                break;
             case PedalState::SettingItem::ResetPedal:
                 snprintf(valBuf, sizeof(valBuf), "[PRESS MAIN]");
                 break;
             default:
                 break;
         }
-        drawFitText(valBuf, x + w - 8, y + h / 2, 118, Datum::MidRight, valCol, bgCol, 2, 1);
+        drawFitText(valBuf, x + w - 8, y + h / 2, 114, Datum::MidRight, valCol, bgCol, 2, 1);
     }
 
-    // Bottom hint
+    // Right-edge scrollbar
+    if (totalItems > kVisible) {
+        const int sbX = 310, sbY = 40, sbH = 165;
+        s_canvas.fillRect(sbX, sbY, 4, sbH, COL_TRACK_BG);
+        int thumbH = (sbH * kVisible) / totalItems;
+        if (thumbH < 16) thumbH = 16;
+        int thumbY = sbY + ((sbH - thumbH) * scrollStart) / (totalItems - kVisible);
+        s_canvas.fillRoundRect(sbX, thumbY, 4, thumbH, 2, cyan);
+    }
+
+    // Bottom hint (or toast notification!)
     s_canvas.fillRect(0, 214, 320, 26, COL_HEADER_BG);
     s_canvas.drawFastHLine(0, 214, 320, COL_CARD_BORDER);
-    drawFitText("MAIN: Select/Toggle  P1-4: Adjust  HOLD: Exit", 160, 227, 310, Datum::MidCenter,
-                COL_TEXT_DIM, COL_HEADER_BG, 1, 1);
+    if (snap.toastText[0] != '\0' && nowMs < snap.toastUntilMs) {
+        drawFitText(snap.toastText, 160, 227, 308, Datum::MidCenter,
+                    BoardConfig::rgbTo565(BoardConfig::COLOR_BANK_1), COL_HEADER_BG, 2, 1);
+    } else {
+        drawFitText("MAIN: Scroll/Set  P1-4: Adj  HOLD: Exit", 160, 227, 310, Datum::MidCenter,
+                    COL_TEXT_DIM, COL_HEADER_BG, 1, 1);
+    }
 }
 
 static void renderFullPlayScreen(const PedalState::RuntimeSnapshot& snap, uint32_t nowMs)
@@ -1130,11 +1257,12 @@ static void renderFullPlayScreen(const PedalState::RuntimeSnapshot& snap, uint32
     DspEffects::PedalModel* pedal = PedalState::getActiveEngine();
     DspEffects::TunerData td  = {};
     DspEffects::LooperData ld = {};
-    bool tunerLive  = (pedal && pedal->getTunerData(td));
+    bool tunerLive  = (snap.quickTunerActive && pedal && pedal->getTunerData(td)) ||
+                      (pedal && pedal->getTunerData(td));
     bool looperLive = (!tunerLive && pedal && pedal->getLooperData(ld));
 
     if (tunerLive) {
-        drawTunerView(td);
+        drawTunerView(td, snap.quickTunerActive);
     } else if (looperLive) {
         drawLooperView(snap, ld);
     } else {
@@ -1181,7 +1309,7 @@ void renderFrameNow(uint32_t nowMs)
             drawPedalBrowser(snap);
             break;
         case PedalState::UiMode::Settings:
-            drawSettingsScreen(snap);
+            drawSettingsScreen(snap, nowMs);
             break;
         case PedalState::UiMode::Play:
         default:
@@ -1229,7 +1357,7 @@ static void ui_display_task(void* arg)
         } else if (snap.uiMode == PedalState::UiMode::Play && (nowMs - lastMeterMs) >= 80u) {
             lastMeterMs = nowMs;
             if (tunerLive) {
-                drawTunerView(td);
+                drawTunerView(td, snap.quickTunerActive);
             } else if (looperLive) {
                 drawLooperView(snap, ld);
             }

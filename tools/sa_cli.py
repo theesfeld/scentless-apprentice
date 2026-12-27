@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-Scentless Apprentice V3 — USB-C Pedal Library Manager CLI (115200 baud)
+Scentless Apprentice V3.1 — USB-C Pedal Studio & Library CLI (115200 baud)
 
-Strictly focused on on-board pedal library management over USB-C:
+Supports the complete V3.1 USB-C Serial CLI JSON protocol:
   - Inspect on-board storage & installed models (`info`, `list`)
   - Upload iconic pedal models from the local library or custom JSON (`upload`)
   - Remove models from the pedal's on-board LittleFS memory (`remove`)
   - Export installed recipes to JSON for backup/sharing (`export`)
   - Restore the built-in factory library (`factory-reset`)
-
-All live playing, browsing, parameter shaping, and settings remain 100% standalone
-on the pedal itself (MAIN knob + P1..P4 + Footswitch).
+  - Read & update global device settings (`get-config`, `set-config`)
+  - Inspect per-pedal live defaults, saved last settings & LED (`pedal-state`)
+  - Customize per-pedal LED color, defaults, last settings & labels (`set-custom`)
 
 Usage examples:
   python3 tools/sa_cli.py ports
@@ -22,6 +22,10 @@ Usage examples:
   python3 tools/sa_cli.py upload ./my-custom-fuzz.json
   python3 tools/sa_cli.py remove boss-ds1
   python3 tools/sa_cli.py export klon-centaur -o klon.json
+  python3 tools/sa_cli.py get-config
+  python3 tools/sa_cli.py set-config --tuner-trigger double_tap --tuner-ref-hz 440 --remember-last on
+  python3 tools/sa_cli.py pedal-state ibanez-ts808
+  python3 tools/sa_cli.py set-custom ibanez-ts808 --led #00E5FF --save-last-as-default
   python3 tools/sa_cli.py factory-reset --yes
 """
 
@@ -54,6 +58,25 @@ CATEGORY_NAMES = [
     "Reverb",
     "Pitch & Synth",
     "Utility",
+]
+
+INPUT_PAD_NAMES = [
+    "0: Active / Hot",
+    "1: Humbucker",
+    "2: Single-Coil",
+    "3: Vintage Low",
+    "4: Ultra Boost",
+]
+
+LED_PRESET_NAMES = [
+    "0: Auto (Per-Pedal Color)",
+    "1: Cyan",
+    "2: Red",
+    "3: Emerald",
+    "4: Amber",
+    "5: Magenta",
+    "6: Violet",
+    "7: White",
 ]
 
 # Preferred USB-UART bridge VIDs for ESP32-A1S boards (CP210x, CH340, FTDI, Espressif)
@@ -469,6 +492,377 @@ def cmd_export(args: argparse.Namespace) -> int:
     return 0
 
 
+def _parse_on_off(value: str) -> bool:
+    v = value.strip().lower()
+    if v in ("1", "true", "on", "yes"):
+        return True
+    if v in ("0", "false", "off", "no"):
+        return False
+    raise argparse.ArgumentTypeError(f"Expected on/off (or true/false/1/0), got `{value}`")
+
+
+def _parse_rgb_color(value: str) -> List[int]:
+    s = value.strip()
+    if s.startswith("#"):
+        h = s[1:]
+        if len(h) != 6:
+            raise ValueError(f"Hex color must be #RRGGBB, got `{value}`")
+        return [int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)]
+    parts = [p.strip() for p in s.split(",")]
+    if len(parts) != 3:
+        raise ValueError(f"LED color must be R,G,B or #RRGGBB, got `{value}`")
+    rgb = [int(p) for p in parts]
+    if any(c < 0 or c > 255 for c in rgb):
+        raise ValueError(f"RGB components must be 0..255, got `{rgb}`")
+    return rgb
+
+
+def _parse_float_list12(value: str) -> List[float]:
+    parts = [p.strip() for p in value.split(",") if p.strip() != ""]
+    if len(parts) > 12:
+        raise ValueError("Expected at most 12 float values")
+    out = [round(max(0.0, min(1.0, float(p))), 4) for p in parts]
+    while len(out) < 12:
+        out.append(0.0)
+    return out
+
+
+def _parse_indexed_floats(items: List[str]) -> Dict[int, float]:
+    out: Dict[int, float] = {}
+    for item in items:
+        if "=" not in item:
+            raise ValueError(f"Expected IDX=VAL (0..11=0.0..1.0), got `{item}`")
+        k, v = item.split("=", 1)
+        idx = int(k.strip())
+        if not (0 <= idx < 12):
+            raise ValueError(f"Parameter index must be 0..11, got `{idx}`")
+        val = max(0.0, min(1.0, float(v.strip())))
+        out[idx] = round(val, 4)
+    return out
+
+
+def _parse_indexed_labels(items: List[str]) -> Dict[int, str]:
+    out: Dict[int, str] = {}
+    for item in items:
+        if "=" not in item:
+            raise ValueError(f"Expected IDX=LABEL (0..11=TEXT), got `{item}`")
+        k, v = item.split("=", 1)
+        idx = int(k.strip())
+        if not (0 <= idx < 12):
+            raise ValueError(f"Parameter index must be 0..11, got `{idx}`")
+        out[idx] = v.strip()[:9]
+    return out
+
+
+def _format_param_value(pdef: Dict[str, Any], norm: float) -> str:
+    kind = str(pdef.get("kind", "continuous")).lower()
+    labels = pdef.get("labels") or []
+    if kind == "toggle":
+        idx = 1 if norm >= 0.5 else 0
+        return str(labels[idx]) if idx < len(labels) else ("ON" if idx else "OFF")
+    if kind == "enum3":
+        idx = 0 if norm < 0.25 else (1 if norm < 0.75 else 2)
+        return str(labels[idx]) if idx < len(labels) else str(idx)
+    if kind == "enum4":
+        idx = 0 if norm < 0.167 else (1 if norm < 0.500 else (2 if norm < 0.833 else 3))
+        return str(labels[idx]) if idx < len(labels) else str(idx)
+    dmin = float(pdef.get("min", 0.0))
+    dmax = float(pdef.get("max", 100.0))
+    unit = str(pdef.get("unit", ""))
+    val = dmin + norm * (dmax - dmin)
+    if unit == "%":
+        return f"{val:.0f}%"
+    if unit == "dB":
+        return f"{val:+.1f}dB" if dmin < 0 < dmax else f"{val:.0f}dB"
+    if unit == "st":
+        return f"{val:+.0f}st"
+    if unit == "Hz":
+        if val >= 1000.0:
+            return f"{val * 0.001:.1f}kHz"
+        if dmax <= 20.0:
+            return f"{val:.2f}Hz"
+        return f"{val:.0f}Hz"
+    if unit == "kHz":
+        return f"{val:.1f}kHz"
+    if unit == "ms":
+        if dmax <= 5.0:
+            return f"{val:.2f}ms"
+        if val < 10.0:
+            return f"{val:.1f}ms"
+        return f"{val:.0f}ms"
+    if unit == "bit":
+        return f"{val:.0f}b"
+    span = abs(dmax - dmin)
+    return f"{val:.1f}{unit}" if span <= 20.0 else f"{val:.0f}{unit}"
+
+
+def _print_config(cfg: Dict[str, Any]) -> None:
+    pad = int(cfg.get("input_pad", 1))
+    pad_str = INPUT_PAD_NAMES[pad] if 0 <= pad < len(INPUT_PAD_NAMES) else str(pad)
+    preset = int(cfg.get("led_preset", 0))
+    preset_str = LED_PRESET_NAMES[preset] if 0 <= preset < len(LED_PRESET_NAMES) else str(preset)
+    lcd_b = int(cfg.get("lcd_brightness", 220))
+    led_b = int(cfg.get("led_brightness", 255))
+    print("Scentless Apprentice V3.1 — Global Device Configuration")
+    print("-" * 60)
+    print(f"  Active Pedal       : {cfg.get('active_slug', '-') or '-'} ({'BYPASSED' if cfg.get('bypass') else 'ACTIVE'})")
+    print(f"  Input Headroom Pad : {pad_str}")
+    print(f"  Delay/Rev Trails   : {'ON' if cfg.get('trails') else 'OFF'}")
+    print(f"  Quick Tuner Trigger: {cfg.get('tuner_trigger', 'hold')}")
+    print(f"  Hold Trigger Time  : {cfg.get('hold_ms', 650)} ms")
+    print(f"  Double-Tap Window  : {cfg.get('double_tap_ms', 400)} ms")
+    print(f"  Tuner Output Mode  : {'MUTED (Silent)' if cfg.get('tuner_mute', True) else 'THRU'}")
+    print(f"  Tuner Concert A4   : {cfg.get('tuner_ref_hz', 440)} Hz")
+    print(f"  Tap Tempo          : {'ON' if cfg.get('tap_tempo', True) else 'OFF'}")
+    print(f"  Remember Last Knob : {'ON' if cfg.get('remember_last', True) else 'OFF'}")
+    print(f"  LCD Brightness     : {round(lcd_b * 100 / 255)}% ({lcd_b}/255)")
+    print(f"  RGB LED Brightness : {round(led_b * 100 / 255)}% ({led_b}/255, collar <=68% cap)")
+    print(f"  Global LED Mode    : {preset_str}")
+
+
+def cmd_get_config(args: argparse.Namespace) -> int:
+    port = resolve_port(args.port)
+    with PedalSerialClient(port, args.baud, args.timeout, args.verbose) as cli:
+        res = cli.send_command("GET-CONFIG")
+    if not res.get("ok"):
+        sys.stderr.write(f"Error: {(res.get('err') or res.get('error') or res)}\n")
+        return 1
+    if args.output:
+        out_path = Path(args.output)
+        out_path.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+        print(f"Saved global config -> {out_path}")
+        return 0
+    if args.json:
+        print(json.dumps(res, indent=2))
+        return 0
+    _print_config(res)
+    return 0
+
+
+def cmd_set_config(args: argparse.Namespace) -> int:
+    payload: Dict[str, Any] = {}
+    if args.file:
+        data = json.loads(Path(args.file).read_text(encoding="utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("config"), dict):
+            data = data["config"]
+        allowed = {
+            "input_pad", "trails", "tuner_trigger", "hold_ms", "double_tap_ms",
+            "tuner_mute", "tuner_ref_hz", "tap_tempo", "remember_last",
+            "lcd_brightness", "led_brightness", "led_preset",
+        }
+        for k, v in data.items():
+            if k in allowed:
+                payload[k] = v
+    if args.raw_json:
+        raw = json.loads(args.raw_json)
+        if not isinstance(raw, dict):
+            sys.stderr.write("Error: --raw-json must be a JSON object.\n")
+            return 1
+        payload.update(raw)
+
+    if args.input_pad is not None:
+        if not (0 <= args.input_pad <= 4):
+            sys.stderr.write("Error: --input-pad must be 0..4.\n")
+            return 1
+        payload["input_pad"] = args.input_pad
+    if args.trails is not None:
+        payload["trails"] = args.trails
+    if args.tuner_trigger is not None:
+        payload["tuner_trigger"] = args.tuner_trigger
+    if args.hold_ms is not None:
+        payload["hold_ms"] = args.hold_ms
+    if args.double_tap_ms is not None:
+        payload["double_tap_ms"] = args.double_tap_ms
+    if args.tuner_mute is not None:
+        payload["tuner_mute"] = args.tuner_mute
+    if args.tuner_ref_hz is not None:
+        if not (432 <= args.tuner_ref_hz <= 448):
+            sys.stderr.write("Error: --tuner-ref-hz must be 432..448.\n")
+            return 1
+        payload["tuner_ref_hz"] = args.tuner_ref_hz
+    if args.tap_tempo is not None:
+        payload["tap_tempo"] = args.tap_tempo
+    if args.remember_last is not None:
+        payload["remember_last"] = args.remember_last
+    if args.lcd_brightness is not None:
+        payload["lcd_brightness"] = max(51, min(255, args.lcd_brightness))
+    if args.led_brightness is not None:
+        payload["led_brightness"] = max(51, min(255, args.led_brightness))
+    if args.led_preset is not None:
+        if not (0 <= args.led_preset <= 7):
+            sys.stderr.write("Error: --led-preset must be 0..7.\n")
+            return 1
+        payload["led_preset"] = args.led_preset
+
+    if not payload:
+        sys.stderr.write("Error: Provide at least one config option, --file, or --raw-json.\n")
+        return 1
+
+    wire = json.dumps(payload, separators=(",", ":"), ensure_ascii=True)
+    if args.dry_run:
+        print(f"[dry-run] SET-CONFIG {wire}")
+        return 0
+
+    port = resolve_port(args.port)
+    with PedalSerialClient(port, args.baud, args.timeout, args.verbose) as cli:
+        res = cli.send_command(f"SET-CONFIG {wire}")
+    if not res.get("ok"):
+        sys.stderr.write(f"Error: {(res.get('err') or res.get('error') or res)}\n")
+        return 1
+    if args.json:
+        print(json.dumps(res, indent=2))
+        return 0
+    _print_config(res)
+    return 0
+
+
+def cmd_pedal_state(args: argparse.Namespace) -> int:
+    slug = args.slug.strip()
+    port = resolve_port(args.port)
+    with PedalSerialClient(port, args.baud, args.timeout, args.verbose) as cli:
+        res = cli.send_command(f"GET-PEDAL-STATE {slug}")
+    if not res.get("ok"):
+        sys.stderr.write(f"Error: {(res.get('err') or res.get('error') or res)}\n")
+        return 1
+    if args.output:
+        out_path = Path(args.output)
+        out_path.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+        print(f"Saved pedal state for `{slug}` -> {out_path}")
+        return 0
+    if args.json:
+        print(json.dumps(res, indent=2))
+        return 0
+
+    cat_id = int(res.get("category", 0))
+    cat_name = CATEGORY_NAMES[cat_id] if 0 <= cat_id < len(CATEGORY_NAMES) else str(cat_id)
+    led = res.get("led", [0, 0, 0])
+    led_hex = f"#{int(led[0]):02X}{int(led[1]):02X}{int(led[2]):02X}" if len(led) == 3 else "#000000"
+    print(f"{res.get('name', slug)} ({res.get('brand', '')}, {res.get('year', '')})")
+    print(f"  Slug / Engine : {res.get('slug')} / {res.get('engine')} | Category: {cat_name}")
+    print(f"  Circuit Tag   : {res.get('circuit_tag', '')} | Trails: {'ON' if res.get('trails') else 'OFF'}")
+    print(f"  Activated LED : rgb({led[0]}, {led[1]}, {led[2]}) {led_hex}")
+    defaults = res.get("defaults", [0.0] * 12)
+    last_params = res.get("last_params", defaults)
+    params = res.get("params", [])
+    print("")
+    print(f"  {'BANK':<6} {'KNOB':<5} {'NAME':<14} {'KIND':<11} {'DEFAULT':<16} {'SAVED LAST':<16} {'DIFF'}")
+    print("  " + "-" * 78)
+    for p in params:
+        idx = int(p.get("idx", 0))
+        bank = idx // 4 + 1
+        knob = idx % 4 + 1
+        dval = float(defaults[idx]) if idx < len(defaults) else 0.0
+        lval = float(last_params[idx]) if idx < len(last_params) else dval
+        dfmt = f"{_format_param_value(p, dval)} ({dval:.2f})"
+        lfmt = f"{_format_param_value(p, lval)} ({lval:.2f})"
+        diff = "*" if abs(dval - lval) > 0.015 else ""
+        print(f"  B{bank:<5} P{knob:<4} {str(p.get('name', '')):<14} {str(p.get('kind', '')):<11} {dfmt:<16} {lfmt:<16} {diff}")
+    return 0
+
+
+def cmd_set_custom(args: argparse.Namespace) -> int:
+    slug = args.slug.strip()
+    payload: Dict[str, Any] = {"slug": slug}
+
+    if args.file:
+        data = json.loads(Path(args.file).read_text(encoding="utf-8"))
+        for k in ("led", "defaults", "last_params", "param_labels", "reset_last", "save_last_as_default"):
+            if k in data:
+                payload[k] = data[k]
+
+    if args.led:
+        payload["led"] = _parse_rgb_color(args.led)
+    if args.defaults:
+        payload["defaults"] = _parse_float_list12(args.defaults)
+    if args.last_params:
+        payload["last_params"] = _parse_float_list12(args.last_params)
+    if args.param_labels:
+        parts = [p.strip()[:9] for p in args.param_labels.split(",")][:12]
+        while len(parts) < 12:
+            parts.append("")
+        payload["param_labels"] = parts
+
+    idx_defaults = _parse_indexed_floats(args.default or [])
+    idx_last = _parse_indexed_floats(args.last_param or [])
+    idx_labels = _parse_indexed_labels(args.param_label or [])
+
+    if args.reset_last:
+        payload["reset_last"] = True
+    if args.save_last_as_default:
+        payload["save_last_as_default"] = True
+
+    if len(payload) == 1 and not idx_defaults and not idx_last and not idx_labels:
+        sys.stderr.write("Error: Specify at least one customization flag (e.g. --led, --default, --reset-last, --save-last-as-default).\n")
+        return 1
+
+    if args.dry_run:
+        if idx_defaults:
+            arr = list(payload.get("defaults", [0.0] * 12))
+            for i, v in idx_defaults.items():
+                arr[i] = v
+            payload["defaults"] = arr
+        if idx_last:
+            arr = list(payload.get("last_params", [0.0] * 12))
+            for i, v in idx_last.items():
+                arr[i] = v
+            payload["last_params"] = arr
+        if idx_labels:
+            arr = list(payload.get("param_labels", [""] * 12))
+            for i, v in idx_labels.items():
+                arr[i] = v
+            payload["param_labels"] = arr
+        wire = json.dumps(payload, separators=(",", ":"), ensure_ascii=True)
+        print(f"[dry-run] SET-PEDAL-CUSTOM {wire}")
+        return 0
+
+    port = resolve_port(args.port)
+    with PedalSerialClient(port, args.baud, args.timeout, args.verbose) as cli:
+        # Merge partial index updates into current pedal state so unspecified knobs are preserved
+        if idx_defaults or idx_last or idx_labels:
+            cur = cli.send_command(f"GET-PEDAL-STATE {slug}")
+            if not cur.get("ok"):
+                sys.stderr.write(f"Error fetching current state for `{slug}`: {(cur.get('err') or cur.get('error') or cur)}\n")
+                return 1
+            if idx_defaults:
+                arr = list(payload.get("defaults") or cur.get("defaults") or [0.0] * 12)[:12]
+                while len(arr) < 12:
+                    arr.append(0.0)
+                for i, v in idx_defaults.items():
+                    arr[i] = v
+                payload["defaults"] = [round(float(x), 4) for x in arr]
+            if idx_last:
+                arr = list(payload.get("last_params") or cur.get("last_params") or [0.0] * 12)[:12]
+                while len(arr) < 12:
+                    arr.append(0.0)
+                for i, v in idx_last.items():
+                    arr[i] = v
+                payload["last_params"] = [round(float(x), 4) for x in arr]
+            if idx_labels:
+                existing_labels = [""] * 12
+                for p in cur.get("params", []):
+                    pi = int(p.get("idx", -1))
+                    if 0 <= pi < 12:
+                        existing_labels[pi] = str(p.get("name", ""))[:9]
+                arr = list(payload.get("param_labels") or existing_labels)[:12]
+                while len(arr) < 12:
+                    arr.append("")
+                for i, v in idx_labels.items():
+                    arr[i] = v
+                payload["param_labels"] = arr
+
+        wire = json.dumps(payload, separators=(",", ":"), ensure_ascii=True)
+        res = cli.send_command(f"SET-PEDAL-CUSTOM {wire}")
+
+    if not res.get("ok"):
+        sys.stderr.write(f"Error: {(res.get('err') or res.get('error') or res)}\n")
+        return 1
+    if args.json:
+        print(json.dumps(res, indent=2))
+        return 0
+    print(f"Updated custom settings for `{res.get('slug', slug)}`.")
+    return 0
+
+
 def cmd_factory_reset(args: argparse.Namespace) -> int:
     if not args.yes:
         ans = input("Reset Scentless Apprentice on-board library to factory defaults? [y/N]: ").strip().lower()
@@ -488,7 +882,7 @@ def cmd_factory_reset(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="sa_cli.py",
-        description="Scentless Apprentice V3 — USB-C Pedal Library Uploader & Remover CLI",
+        description="Scentless Apprentice V3.1 — USB-C Pedal Studio, Config & Library CLI",
     )
     parser.add_argument("-p", "--port", help="Serial port (auto-detected if omitted, or $SA_PORT)")
     parser.add_argument("-b", "--baud", type=int, default=115200, help="Baud rate (default: 115200)")
@@ -529,6 +923,52 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp.add_argument("slug", help="Slug of the installed pedal to export")
     p_exp.add_argument("-o", "--output", help="Write JSON to file instead of stdout")
     p_exp.set_defaults(func=cmd_export)
+
+    p_gcfg = sub.add_parser("get-config", help="Read global V3.1 device settings from the pedal (GET-CONFIG)")
+    p_gcfg.add_argument("--json", action="store_true", help="Output raw JSON")
+    p_gcfg.add_argument("-o", "--output", help="Save global config backup JSON to file")
+    p_gcfg.set_defaults(func=cmd_get_config)
+
+    p_scfg = sub.add_parser("set-config", help="Update global V3.1 device settings on the pedal (SET-CONFIG)")
+    p_scfg.add_argument("--input-pad", type=int, choices=[0, 1, 2, 3, 4], help="ES8388 headroom pad (0:Active/Hot .. 4:Ultra Boost)")
+    p_scfg.add_argument("--trails", type=_parse_on_off, help="Delay/Reverb trails (on/off)")
+    p_scfg.add_argument("--tuner-trigger", choices=["hold", "double_tap", "off"], help="Quick Chromatic Tuner footswitch trigger")
+    p_scfg.add_argument("--hold-ms", type=int, choices=[500, 650, 850], help="Footswitch hold trigger time in ms")
+    p_scfg.add_argument("--double-tap-ms", type=int, choices=[300, 400, 500], help="Footswitch double-tap window in ms")
+    p_scfg.add_argument("--tuner-mute", type=_parse_on_off, help="Mute audio output in Quick Tuner (on/off)")
+    p_scfg.add_argument("--tuner-ref-hz", type=int, help="Tuner A4 concert pitch reference (432..448 Hz)")
+    p_scfg.add_argument("--tap-tempo", type=_parse_on_off, help="Delay/Mod tap tempo (on/off)")
+    p_scfg.add_argument("--remember-last", type=_parse_on_off, help="Remember per-pedal last knob settings (on/off)")
+    p_scfg.add_argument("--lcd-brightness", type=int, help="LCD backlight brightness (51..255)")
+    p_scfg.add_argument("--led-brightness", type=int, help="Global RGB LED brightness (51..255)")
+    p_scfg.add_argument("--led-preset", type=int, choices=list(range(8)), help="Global LED override (0=Auto .. 7=White)")
+    p_scfg.add_argument("--file", help="Load global settings from a JSON config backup file")
+    p_scfg.add_argument("--raw-json", help="Raw JSON object of config keys to update")
+    p_scfg.add_argument("--dry-run", action="store_true", help="Print SET-CONFIG command without opening serial port")
+    p_scfg.add_argument("--json", action="store_true", help="Output raw JSON response")
+    p_scfg.set_defaults(func=cmd_set_config)
+
+    p_ps = sub.add_parser("pedal-state", help="Inspect an installed pedal's LED, defaults & saved last settings (GET-PEDAL-STATE)")
+    p_ps.add_argument("slug", help="Slug of the installed pedal")
+    p_ps.add_argument("--json", action="store_true", help="Output raw JSON")
+    p_ps.add_argument("-o", "--output", help="Write pedal state JSON to file")
+    p_ps.set_defaults(func=cmd_pedal_state)
+
+    p_sc = sub.add_parser("set-custom", help="Customize an installed pedal's LED color, defaults, last settings & labels (SET-PEDAL-CUSTOM)")
+    p_sc.add_argument("slug", help="Slug of the installed pedal")
+    p_sc.add_argument("--led", help="Custom activated LED color as R,G,B or #RRGGBB")
+    p_sc.add_argument("--default", action="append", metavar="IDX=VAL", help="Set default for knob index 0..11 (normalized 0.0..1.0); repeatable")
+    p_sc.add_argument("--defaults", help="Comma-separated list of up to 12 default floats (0.0..1.0)")
+    p_sc.add_argument("--last-param", action="append", metavar="IDX=VAL", help="Set saved last param for index 0..11; repeatable")
+    p_sc.add_argument("--last-params", help="Comma-separated list of up to 12 saved last-param floats (0.0..1.0)")
+    p_sc.add_argument("--param-label", action="append", metavar="IDX=LABEL", help="Set custom label (<=9 chars) for index 0..11; repeatable")
+    p_sc.add_argument("--param-labels", help="Comma-separated list of up to 12 parameter labels")
+    p_sc.add_argument("--reset-last", action="store_true", help="Reset the pedal's saved last settings back to its defaults")
+    p_sc.add_argument("--save-last-as-default", action="store_true", help="Promote the pedal's saved last settings to become its new defaults")
+    p_sc.add_argument("--file", help="Load customization fields from a JSON file")
+    p_sc.add_argument("--dry-run", action="store_true", help="Print SET-PEDAL-CUSTOM command without opening serial port")
+    p_sc.add_argument("--json", action="store_true", help="Output raw JSON response")
+    p_sc.set_defaults(func=cmd_set_custom)
 
     p_fr = sub.add_parser("factory-reset", help="Restore the pedal's built-in factory library")
     p_fr.add_argument("-y", "--yes", action="store_true", help="Skip confirmation prompt")

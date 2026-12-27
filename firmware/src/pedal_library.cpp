@@ -19,6 +19,7 @@
     #include <Arduino.h>
     #include <FS.h>
     #include <LittleFS.h>
+    #include <sys/stat.h>
 #endif
 
 namespace PedalLibrary {
@@ -693,6 +694,8 @@ bool exportSlotJson(int slotIdx, char* outBuf, size_t outLen)
 // ============================================================================
 static constexpr const char* kPedalsJsonlPath = "/pedals.jsonl";
 static constexpr const char* kPedalsJsonlTmp  = "/pedals.jsonl.tmp";
+static constexpr const char* kLastParamsPath  = "/last_params.jsonl";
+static constexpr const char* kLastParamsTmp   = "/last_params.jsonl.tmp";
 
 #ifndef SIM_HOST
 static bool saveAllRecipesJsonlToFs()
@@ -773,6 +776,8 @@ static void clearAllFsRecipes()
     for (const auto& p : toRemove) {
         unlink(p.c_str());
     }
+    unlink((s_simDir + "/last_params.jsonl").c_str());
+    unlink((s_simDir + "/last_params.jsonl.tmp").c_str());
 #else
     if (!s_fsMounted) return;
     if (LittleFS.exists(kPedalsJsonlPath)) {
@@ -780,6 +785,12 @@ static void clearAllFsRecipes()
     }
     if (LittleFS.exists(kPedalsJsonlTmp)) {
         LittleFS.remove(kPedalsJsonlTmp);
+    }
+    if (LittleFS.exists(kLastParamsPath)) {
+        LittleFS.remove(kLastParamsPath);
+    }
+    if (LittleFS.exists(kLastParamsTmp)) {
+        LittleFS.remove(kLastParamsTmp);
     }
 #endif
 }
@@ -1091,6 +1102,7 @@ bool init(const char* simStorageDir)
     } else {
         sortSlotsByCategoryAndName();
     }
+    loadAllLastParamsFromFs();
     return s_count > 0;
 }
 
@@ -1140,7 +1152,7 @@ int getCategoryInstalledCount(DspEffects::CategoryId cat)
     return found;
 }
 
-DspEffects::PedalModel* bindSlotToEngine(int slotIdx)
+DspEffects::PedalModel* bindSlotToEngine(int slotIdx, bool useLastParams)
 {
     if (!s_slots || slotIdx < 0 || slotIdx >= s_count || !s_slots[slotIdx].occupied) return nullptr;
     const LibrarySlot& sl = s_slots[slotIdx];
@@ -1150,7 +1162,7 @@ DspEffects::PedalModel* bindSlotToEngine(int slotIdx)
     eng->setCustomParamLabels(sl.recipe.paramLabels);
     for (int i = 0; i < DspEffects::MAX_PARAMS_PER_PEDAL; i++) {
         if (eng->isParamUsed(i)) {
-            eng->setParam(i, sl.currentParams[i]);
+            eng->setParam(i, useLastParams ? sl.currentParams[i] : sl.recipe.defaults[i]);
         }
     }
     return eng;
@@ -1163,13 +1175,255 @@ void updateSlotParam(int slotIdx, int paramIdx, float normVal)
     s_slots[slotIdx].currentParams[paramIdx] = saClampf(normVal, 0.0f, 1.0f);
 }
 
-void resetSlotToDefaults(int slotIdx)
+void resetSlotToDefaults(int slotIdx, bool persistLastParams)
 {
     if (!s_slots || slotIdx < 0 || slotIdx >= s_count || !s_slots[slotIdx].occupied) return;
     LibrarySlot& sl = s_slots[slotIdx];
     for (int i = 0; i < DspEffects::MAX_PARAMS_PER_PEDAL; i++) {
         sl.currentParams[i] = sl.recipe.defaults[i];
     }
+    if (persistLastParams) {
+        saveAllLastParamsToFs();
+    }
+}
+
+bool setSlotLedColor(int slotIdx, BoardConfig::RgbColor color, bool persistRecipe)
+{
+    if (!s_slots || slotIdx < 0 || slotIdx >= s_count || !s_slots[slotIdx].occupied) return false;
+    s_slots[slotIdx].recipe.ledColor = color;
+    if (persistRecipe) {
+        return writeRecipeToFs(slotIdx);
+    }
+    return true;
+}
+
+bool setSlotDefaults(int slotIdx, const float defaults[DspEffects::MAX_PARAMS_PER_PEDAL], bool persistRecipe)
+{
+    if (!s_slots || !defaults || slotIdx < 0 || slotIdx >= s_count || !s_slots[slotIdx].occupied) return false;
+    LibrarySlot& sl = s_slots[slotIdx];
+    for (int i = 0; i < DspEffects::MAX_PARAMS_PER_PEDAL; i++) {
+        sl.recipe.defaults[i] = saClampf(defaults[i], 0.0f, 1.0f);
+    }
+    if (persistRecipe) {
+        return writeRecipeToFs(slotIdx);
+    }
+    return true;
+}
+
+bool setSlotParamLabels(int slotIdx, const char labels[DspEffects::MAX_PARAMS_PER_PEDAL][10], bool persistRecipe)
+{
+    if (!s_slots || !labels || slotIdx < 0 || slotIdx >= s_count || !s_slots[slotIdx].occupied) return false;
+    LibrarySlot& sl = s_slots[slotIdx];
+    for (int i = 0; i < DspEffects::MAX_PARAMS_PER_PEDAL; i++) {
+        copyStrTrunc(sl.recipe.paramLabels[i], sizeof(sl.recipe.paramLabels[i]), labels[i]);
+    }
+    if (persistRecipe) {
+        return writeRecipeToFs(slotIdx);
+    }
+    return true;
+}
+
+bool saveCurrentAsDefault(int slotIdx)
+{
+    if (!s_slots || slotIdx < 0 || slotIdx >= s_count || !s_slots[slotIdx].occupied) return false;
+    LibrarySlot& sl = s_slots[slotIdx];
+    for (int i = 0; i < DspEffects::MAX_PARAMS_PER_PEDAL; i++) {
+        sl.recipe.defaults[i] = saClampf(sl.currentParams[i], 0.0f, 1.0f);
+    }
+    return writeRecipeToFs(slotIdx);
+}
+
+static size_t formatLastParamsLine(const LibrarySlot& sl, char* out, size_t outLen)
+{
+    size_t pos = 0;
+    out[0] = '\0';
+    if (!appendRaw(out, outLen, pos, "{\"s\":")) return 0;
+    if (!appendJsonEscaped(out, outLen, pos, sl.recipe.slug)) return 0;
+    if (!appendRaw(out, outLen, pos, ",\"p\":[")) return 0;
+    char numBuf[24];
+    for (int i = 0; i < DspEffects::MAX_PARAMS_PER_PEDAL; i++) {
+        snprintf(numBuf, sizeof(numBuf), "%s%.4f", (i > 0) ? "," : "", sl.currentParams[i]);
+        if (!appendRaw(out, outLen, pos, numBuf)) return 0;
+    }
+    if (!appendRaw(out, outLen, pos, "]}\n")) return 0;
+    return pos;
+}
+
+static bool parseLastParamsLine(const char* line)
+{
+    if (!line || !s_slots) return false;
+    const char* p = line;
+    JsonParser::skipWs(p);
+    if (*p != '{') return false;
+    p++;
+    JsonParser::skipWs(p);
+    if (*p == '}') return false;
+
+    char slug[32] = {};
+    float vals[DspEffects::MAX_PARAMS_PER_PEDAL] = {};
+    bool hasSlug = false;
+    int valCount = 0;
+
+    while (*p != '\0') {
+        char key[16];
+        if (!JsonParser::parseString(p, key, sizeof(key))) return false;
+        JsonParser::skipWs(p);
+        if (*p != ':') return false;
+        p++;
+        JsonParser::skipWs(p);
+
+        if (strcmp(key, "s") == 0 || strcmp(key, "slug") == 0) {
+            if (!JsonParser::parseString(p, slug, sizeof(slug))) return false;
+            hasSlug = (slug[0] != '\0');
+        } else if (strcmp(key, "p") == 0 || strcmp(key, "params") == 0) {
+            if (*p != '[') return false;
+            p++;
+            JsonParser::skipWs(p);
+            if (*p != ']') {
+                while (*p != '\0') {
+                    double dv = 0.0;
+                    if (!JsonParser::parseNumber(p, dv)) return false;
+                    if (valCount < DspEffects::MAX_PARAMS_PER_PEDAL) {
+                        vals[valCount++] = saClampf(static_cast<float>(dv), 0.0f, 1.0f);
+                    }
+                    JsonParser::skipWs(p);
+                    if (*p == ',') { p++; continue; }
+                    if (*p == ']') break;
+                    return false;
+                }
+            }
+            if (*p != ']') return false;
+            p++;
+        } else {
+            if (!JsonParser::skipValue(p)) return false;
+        }
+
+        JsonParser::skipWs(p);
+        if (*p == ',') { p++; JsonParser::skipWs(p); continue; }
+        if (*p == '}') { p++; break; }
+        return false;
+    }
+
+    if (!hasSlug || valCount <= 0) return false;
+    int slotIdx = findSlotBySlug(slug);
+    if (slotIdx < 0) return false;
+    for (int i = 0; i < valCount; i++) {
+        s_slots[slotIdx].currentParams[i] = vals[i];
+    }
+    return true;
+}
+
+static bool slotDiffersFromDefaults(const LibrarySlot& sl)
+{
+    for (int k = 0; k < DspEffects::MAX_PARAMS_PER_PEDAL; k++) {
+        if (fabsf(sl.currentParams[k] - sl.recipe.defaults[k]) > 1.0e-4f) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool saveAllLastParamsToFs()
+{
+    if (!ensureAllocated()) return false;
+    char lineBuf[256];
+
+    int modifiedCount = 0;
+    for (int i = 0; i < s_count; i++) {
+        if (s_slots[i].occupied && slotDiffersFromDefaults(s_slots[i])) {
+            modifiedCount++;
+        }
+    }
+
+#ifdef SIM_HOST
+    if (s_simMemoryOnly || s_simDir.empty()) return true;
+    std::string tmpPath = s_simDir + "/last_params.jsonl.tmp";
+    std::string dstPath = s_simDir + "/last_params.jsonl";
+    if (modifiedCount == 0) {
+        unlink(dstPath.c_str());
+        return true;
+    }
+    FILE* fp = fopen(tmpPath.c_str(), "wb");
+    if (!fp) return false;
+    for (int i = 0; i < s_count; i++) {
+        if (!s_slots[i].occupied || !slotDiffersFromDefaults(s_slots[i])) continue;
+        size_t len = formatLastParamsLine(s_slots[i], lineBuf, sizeof(lineBuf));
+        if (len == 0 || fwrite(lineBuf, 1, len, fp) != len) {
+            fclose(fp);
+            unlink(tmpPath.c_str());
+            return false;
+        }
+    }
+    fclose(fp);
+    return (rename(tmpPath.c_str(), dstPath.c_str()) == 0);
+#else
+    if (!s_fsMounted) return false;
+    struct stat st = {};
+    bool existsNow = (stat("/littlefs/last_params.jsonl", &st) == 0);
+    if (modifiedCount == 0) {
+        if (existsNow) {
+            LittleFS.remove(kLastParamsPath);
+        }
+        return true;
+    }
+    File f = LittleFS.open(kLastParamsTmp, "w");
+    if (!f) return false;
+    for (int i = 0; i < s_count; i++) {
+        if (!s_slots[i].occupied || !slotDiffersFromDefaults(s_slots[i])) continue;
+        size_t len = formatLastParamsLine(s_slots[i], lineBuf, sizeof(lineBuf));
+        if (len == 0 || f.write(reinterpret_cast<const uint8_t*>(lineBuf), len) != len) {
+            f.close();
+            LittleFS.remove(kLastParamsTmp);
+            return false;
+        }
+    }
+    f.close();
+    if (existsNow) {
+        LittleFS.remove(kLastParamsPath);
+    }
+    return LittleFS.rename(kLastParamsTmp, kLastParamsPath);
+#endif
+}
+
+bool loadAllLastParamsFromFs()
+{
+    if (!ensureAllocated()) return false;
+    char lineBuf[256];
+    int loaded = 0;
+
+#ifdef SIM_HOST
+    if (s_simMemoryOnly || s_simDir.empty()) return false;
+    std::string path = s_simDir + "/last_params.jsonl";
+    FILE* fp = fopen(path.c_str(), "rb");
+    if (!fp) return false;
+    while (fgets(lineBuf, sizeof(lineBuf), fp)) {
+        if (parseLastParamsLine(lineBuf)) {
+            loaded++;
+        }
+    }
+    fclose(fp);
+    return loaded > 0;
+#else
+    if (!s_fsMounted) return false;
+    struct stat st = {};
+    if (stat("/littlefs/last_params.jsonl", &st) != 0 || st.st_size <= 0) {
+        return false;
+    }
+    File f = LittleFS.open(kLastParamsPath, "r");
+    if (!f) return false;
+    while (f.available()) {
+        size_t n = f.readBytesUntil('\n', lineBuf, sizeof(lineBuf) - 1);
+        while (n > 0 && (lineBuf[n - 1] == '\r' || lineBuf[n - 1] == ' ')) n--;
+        lineBuf[n] = '\0';
+        if (n >= 2 && lineBuf[0] == '{') {
+            if (parseLastParamsLine(lineBuf)) {
+                loaded++;
+            }
+        }
+    }
+    f.close();
+    return loaded > 0;
+#endif
 }
 
 int installFromJson(const char* jsonLine, bool persistToFs, char* errOut, size_t errLen)
