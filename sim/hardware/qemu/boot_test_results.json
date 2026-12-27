@@ -1,0 +1,129 @@
+{
+  "qemu_cmd": "/tmp/esp-qemu/qemu/bin/qemu-system-xtensa -nographic -machine esp32 -monitor none -drive file=/dev/shm/sa_v3_qemu_work_4mb.bin,if=mtd,format=raw,cache=writeback -m 4M",
+  "psram_config": "4M",
+  "flash_layout": {
+    "flash_image": "/home/antigravity/theesfeld/scentless-apprentice/sim/hardware/qemu/flash_4mb.bin",
+    "total_bytes": 4194304,
+    "segments": [
+      {
+        "file": "bootloader.bin",
+        "offset": "0x1000",
+        "bytes": 17568
+      },
+      {
+        "file": "partitions.bin",
+        "offset": "0x8000",
+        "bytes": 3072
+      },
+      {
+        "file": "boot_app0.bin",
+        "offset": "0xe000",
+        "bytes": 8192
+      },
+      {
+        "file": "firmware.bin",
+        "offset": "0x10000",
+        "bytes": 758192
+      },
+      {
+        "file": "littlefs.bin",
+        "offset": "0x280000",
+        "bytes": 1572864
+      }
+    ]
+  },
+  "boot_ok": true,
+  "boot_elapsed_s": 6.76,
+  "boot_lines": {
+    "[BOOT]": "[BOOT] Scentless Apprentice v3.0.0 (ESP32-A1S v2.3 ES8388)",
+    "[DSP]": "[DSP]  Initialized 56 white-box engines across 12 categories | Pool=3584 KB (PSRAM)",
+    "[LIB]": "[LIB]  Loaded 137 / 160 pedals (LittleFS 56 / 1536 KB)",
+    "[AUDIO]": "[AUDIO] ES8388=NOT_FOUND | Batch=2974 (Wire 18/23, BCK=5) | I2C=100kHz mutex",
+    "[RGB]": "[RGB]  RMT GPIO2 (21 LEDs) = OK",
+    "[LCD]": "[LCD]  ER-TFT024-3 HSPI ILI9341 320x240 (rot=1) + GPIO4 PWM Backlight READY",
+    "[CTRL]": "[CTRL] Expander 0x20=NOT_FOUND (5 enc) | EXP_INT=GPIO34 | FOOTSW=GPIO19",
+    "[CLI]": "[CLI]  USB-C Pedal Loader Ready @ 115200 baud (HELP/INFO/LIST/INSTALL/UNINSTALL/EXPORT/FACTORY-RESET)"
+  },
+  "cli_tests": {
+    "HELP": {
+      "passed": true,
+      "elapsed_s": 1.01,
+      "commands": [
+        "HELP",
+        "INFO",
+        "LIST",
+        "INSTALL <json>",
+        "UNINSTALL <slug>",
+        "EXPORT <slug>",
+        "FACTORY-RESET"
+      ]
+    },
+    "INFO": {
+      "passed": true,
+      "elapsed_s": 5.01,
+      "fw": "3.0.0",
+      "installed": 137,
+      "max_capacity": 160,
+      "fs_used_bytes": 57344,
+      "fs_total_bytes": 1572864,
+      "engines_count": 56,
+      "categories_count": 12,
+      "active_slug": "boss-tu3"
+    },
+    "LIST": {
+      "passed": true,
+      "elapsed_s": 0.72,
+      "count": 137,
+      "json_bytes": 32670,
+      "sample_slugs": [
+        "analogman-kot",
+        "butler-tube-driver",
+        "boss-bd2",
+        "boss-sd1",
+        "eqd-plumes"
+      ]
+    },
+    "EXPORT": {
+      "passed": true,
+      "elapsed_s": 0.01,
+      "slug": "ibanez-ts808",
+      "name": "Ibanez TS808 Tube Screamer",
+      "engine": "tube_screamer"
+    },
+    "UNINSTALL": {
+      "passed": true,
+      "elapsed_s": 68.62,
+      "slug": "ibanez-ts808",
+      "installed_after": 136
+    },
+    "INSTALL": {
+      "passed": true,
+      "elapsed_s": 77.6,
+      "slug": "qemu-silicon-od",
+      "slot": 136,
+      "installed_after": 137
+    },
+    "EXPORT_CUSTOM": {
+      "passed": true,
+      "elapsed_s": 0.01,
+      "slug": "qemu-silicon-od"
+    },
+    "LIST_AFTER_MUTATION": {
+      "passed": true,
+      "elapsed_s": 0.86,
+      "count": 137,
+      "has_custom": true,
+      "removed_ts808": true
+    }
+  },
+  "flash_persistence_verified": true,
+  "panics_detected": [],
+  "all_passed": true,
+  "reboot_persistence_test": {
+    "passed": true,
+    "reboot_elapsed_s": 20.65,
+    "installed_after_reboot": 137,
+    "custom_pedal_persisted": true,
+    "uninstalled_pedal_stayed_removed": true
+  }
+}

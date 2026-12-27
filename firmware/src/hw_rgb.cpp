@@ -63,16 +63,16 @@ static void fillCollar(int startIdx, BoardConfig::RgbColor color)
 }
 
 #ifndef SIM_HOST
-// ESP32 RMT hardware timing for 800 kHz WS2812B-B-V6 + SK6812-EC20 (GRB order)
+// ESP32 RMT hardware timing for 800 kHz mixed WS2812B-B-V6 + SK6812-EC20 (GRB order)
 // APB clock = 80 MHz, clk_div = 2 -> 40 MHz = 25 ns per RMT tick:
-//   T0H = 14 ticks (350 ns), T0L = 36 ticks (900 ns) -> 1250 ns
-//   T1H = 30 ticks (750 ns), T1L = 20 ticks (500 ns) -> 1250 ns
+//   T0H = 12 ticks (300 ns), T0L = 38 ticks (950 ns) -> 1250 ns (+50..80 ns margin on both!)
+//   T1H = 26 ticks (650 ns), T1L = 26 ticks (650 ns) -> 1300 ns (+50..70 ns margin on both!)
 static constexpr rmt_channel_t kRmtChannel = RMT_CHANNEL_0;
 static constexpr uint8_t       kRmtClkDiv  = 2;
-static constexpr uint16_t      kT0H        = 14;
-static constexpr uint16_t      kT0L        = 36;
-static constexpr uint16_t      kT1H        = 30;
-static constexpr uint16_t      kT1L        = 20;
+static constexpr uint16_t      kT0H        = 12;
+static constexpr uint16_t      kT0L        = 38;
+static constexpr uint16_t      kT1H        = 26;
+static constexpr uint16_t      kT1L        = 26;
 
 static constexpr int kTotalBits = BoardConfig::RGB_LED_COUNT * 24;
 static rmt_item32_t  s_rmtItems[kTotalBits];
@@ -96,7 +96,8 @@ static void encodeAndTransmit()
         }
     }
 
-    rmt_write_items(kRmtChannel, s_rmtItems, kTotalBits, true);
+    rmt_write_items(kRmtChannel, s_rmtItems, kTotalBits, false);
+    rmt_wait_tx_done(kRmtChannel, pdMS_TO_TICKS(10));
     ets_delay_us(320);
 }
 #else

@@ -62,8 +62,8 @@ The pedal electronics partition cleanly into two compact PCBs designed for **100
 ### 2.4 Studio-Grade Analog Guitar Front-End & Fixed Output Stage (Main Block 4)
 - **Input Buffer (`U5A`, `OPA1678IDR`, `4.5 nV/√Hz`, rail-to-rail, `C192421`):**
   - `R18` (`10 MΩ` anti-pop) || `R20` (`1.1 MΩ 1%` to `VREF`) -> **`Z_in = 0.991 MΩ ≈ 1.0 MΩ`** (exact vintage-correct passive guitar pickup loading!).
-  - `R19` (`2.2 kΩ`) + `C25` (`470 pF` C0G) RFI low-pass (`f_c = 154 kHz`) + `D5` (`BAT54S`) ESD clamp to `+9V_ANALOG` / `GND`.
-  - `C26` (`100 nF 50 V` **C0G 1206**, zero microphonics / zero distortion!) -> `f_HP = 1.45 Hz`.
+  - `R19` (`2.2 kΩ`) + `C25` (`470 pF` C0G) RFI low-pass (`f_c = 154 kHz`) -> `C26` (`100 nF 50 V` **C0G 1206**, zero microphonics / zero distortion, `f_HP = 1.45 Hz`).
+  - `D5` (`BAV99`, Nexperia `BAV99,215`, LCSC `C2500` JLCPCB Basic, `I_R < 5 nA`, `C_j ≤ 1.5 pF`) ESD clamp **after `C26`** on the `+4.27 V` `VREF`-biased `U5A+` node (`Pin 1 A -> GND`, `Pin 2 K -> +9V_ANALOG`, `Pin 3 COM -> U5.3/R20.1/C26.2`), providing **`±4.92 V` (`9.84 Vpp`) linear headroom** with zero negative-swing clipping (`0.0004%` THD).
   - Unity buffer `U5A` -> `C27` (`10 µF 25 V`, `+` on `INBUF` @ `+4.28 V`, `-` on `PRE` @ `+1.65 V` ES8388 mid-rail) -> dual matched ADC anti-alias & current-limit filters `R21/R22` (`470 Ω`) + `C28/C29` (`4.7 nF` C0G, `f_c = 72 kHz`) -> `LINEINL` (`U6.22`) & `LINEINR` (`U6.21`).
 - **Fixed VREF-Biased Output Stage (`U5B`, `OPA1678IDR`):**
   - **CRITICAL FIX vs. legacy Blackstomp:** `SPOLN` (`U6.26`) & `SPORN` (`U6.24`) sum cleanly via `R23/R24` (`2.2 kΩ 1%`) with `R25` (`100 kΩ`) to `GND` (anchoring `MIX_NODE` @ `0 V` after ESP32-A1S internal `1 µF` output caps) -> `C30` (`4.7 µF 25 V`, `-` on `MIX_NODE`, `+` on `OUT_AC`) -> **`R26` (`100 kΩ`) biased to `VREF` (`+4.28 V`), NEVER `GND`!**
@@ -72,7 +72,7 @@ The pedal electronics partition cleanly into two compact PCBs designed for **100
 ### 2.5 ESP32-A1S Contract, 21-LED RGB Chain, `ER-TFT024-3` FPC & Unified UI Board (Main Blocks 5–6 + UI Blocks 1–4)
 - **Strict Boot/Codec Safety:** `U6.8 (GPIO12/MTDI)` = **NC**; `U6.29 (GPIO5/I2S_BCK)` = **NC**; `U6.10 (GPIO15/LCD_CS)` has `R38 = 10 kΩ` pull-up to `+3V3_DIG`; `U6.11 (GPIO2/RGB)` has `R29 = 10 kΩ` pull-down to `GND`.
 - **Two-Stage LCD Backlight Control (`Main Q4/Q5` -> `UI Q1` `AO3400A`):**
-  - On Main PCB: `GPIO4 (LCD_BL_CTRL)` has `R31 = 10 kΩ` pull-down (dark at boot, zero white flash!), driving `Q4` (`MMBT3904`) + `Q5` (`AO3401A`) to output clean non-inverted `0–3.3 V` 20 kHz PWM on `J4.8 (LCD_BL_OUT)` -> `UI J2.8`.
+  - On Main PCB: `GPIO4 (LCD_BL_CTRL)` has `R31 = 10 kΩ` pull-down (dark at boot, zero white flash!), driving `Q4` (`MMBT3904`) + `Q5` (`AO3401A`) with fast **`R33/R34 = 2.2 kΩ` (`C4190`)** gate pull-up / output pull-down to output crisp non-inverted `0–3.3 V` PWM (clean up to 20 kHz) on `J4.8 (LCD_BL_OUT)` -> `UI J2.8`.
   - On Unified UI PCB: `LCD_BL_OUT` (with `R21 = 100 kΩ` pulldown) drives `Q1` (`AO3400A`, `C20917` low-side N-MOSFET) sinking all four `ER-TFT024-3` backlight cathode strings (`J3` Pins 2–5) through individual `100 Ω` 0603 ballast resistors (`R17..R20`, `C22775`) from `J3` Pin 1 (`LEDA = +5V_LED`): `(5.0 - 3.2) / 100 = 18 mA/ch` (`72 mA` total, `32.4 mW` per resistor).
 - **Direct 50-Pin `ER-TFT024-3` 4-Wire SPI Mode II ZIF (`UI J3` / `J_FPC`, `Hirose FH12-50S-0.5SH(55)`, `C202116`):**
   - `IM0 (Pin 6) = GND`; `IM1..IM3 (Pins 7–9) = +3V3_DIG`; `RD (Pin 35) = +3V3_DIG`; `VSYNC..DE (Pins 11–14)` & `DB17..DB0 (Pins 15–32) = GND`; `SDO (Pin 33)`, `TE (Pin 39)`, `XR/YD/XL/YU (Pins 44–47)` = `NC`; `SDI (34) = LCD_MOSI`, `WR/DC (36) = LCD_DC`, `SCL (37) = LCD_SCK`, `CSX (38) = LCD_CS`, `RESET (10) = LCD_RST`; `VDDI/VCI (40–42) = +3V3_DIG` with local `C29 (10 µF 0805)` + `C30, C31 (2× 100 nF 0603)`.
@@ -103,7 +103,7 @@ The pedal electronics partition cleanly into two compact PCBs designed for **100
 | D1 (D_TVS1) | 1 | `SMBJ12CA` | `SMBJ12CA` | `C556185` | `Diode_SMD:D_SMB` | SMT |
 | D2 (D_Z1) | 1 | `BZT52C10 (10V)` | `BZT52C10` | `C2103` | `Diode_SMD:D_SOD-123` | SMT |
 | D3 (D_BUCK), D4 (D_USB) | 2 | `SS34` | `SS34` | `C8678` | `Diode_SMD:D_SMA` | SMT |
-| D5 (D_ESD_IN) | 1 | `BAT54S` | `BAT54S` | `C37704` | `Package_TO_SOT_SMD:SOT-23` | SMT |
+| D5 (D_ESD_IN) | 1 | `BAV99` | `BAV99,215` | `C2500` | `Package_TO_SOT_SMD:SOT-23` | SMT |
 | D6 (LED_ACT) | 1 | `WS2812B-B-V6 [0]` | `WS2812B-B-V6` | `C52941391` | `LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm` | SMT |
 | F1 (F1_PPTC) | 1 | `1.5A/24V PPTC` | `MF-MSMF150/24X-2` | `C78695` | `Fuse:Fuse_1812_4532Metric` | SMT |
 | L1 (L_BUCK) | 1 | `10uH 3A Shielded` | `SWPA6045S100MT` | `C79272` | `Inductor_SMD:L_Sunlord_SWPA6045S` | SMT |
@@ -135,10 +135,10 @@ The pedal electronics partition cleanly into two compact PCBs designed for **100
 | R30 (R_RGB_SER) | 1 | `330R` | `0603WAF3300T5E` | `C23138` | `Resistor_SMD:R_0603_1608Metric` | SMT |
 | R21, R22, R28 | 3 | `470R` | `0603WAF4700T5E` | `C23179` | `Resistor_SMD:R_0603_1608Metric` | SMT |
 | R16 (MCLK ISO), R40 | 2 | `1k` | `0603WAF1001T5E` | `C21190` | `Resistor_SMD:R_0603_1608Metric` | SMT |
-| R19, R23, R24 | 3 | `2.2k 1%` | `0603WAF2201T5E` | `C4190` | `Resistor_SMD:R_0603_1608Metric` | SMT |
+| R19, R23, R24, R33, R34 | 5 | `2.2k 1%` | `0603WAF2201T5E` | `C4190` | `Resistor_SMD:R_0603_1608Metric` | SMT |
 | R35, R36 (I2C PU) | 2 | `4.7k` | `0603WAF4701T5E` | `C23162` | `Resistor_SMD:R_0603_1608Metric` | SMT |
 | R9, R10 (USB CC1/CC2) | 2 | `5.1k 1%` | `0603WAF5101T5E` | `C23186` | `Resistor_SMD:R_0603_1608Metric` | SMT |
-| R3, R4, R8, R13–R15, R17, R29, R31–R34, R37–R39 | 15 | `10k 1%` | `0603WAF1002T5E` | `C25804` | `Resistor_SMD:R_0603_1608Metric` | SMT |
+| R3, R4, R8, R13–R15, R17, R29, R31–R32, R37–R39 | 13 | `10k 1%` | `0603WAF1002T5E` | `C25804` | `Resistor_SMD:R_0603_1608Metric` | SMT |
 | R6 (R_EN_B) | 1 | `24.9k 1%` | `0603WAF2492T5E` | `C25962` | `Resistor_SMD:R_0603_1608Metric` | SMT |
 | R7 (R_FB1) | 1 | `78.7k 1%` | `0603WAF7872T5E` | `C23109` | `Resistor_SMD:R_0603_1608Metric` | SMT |
 | R1, R5, R25, R26, R27 | 5 | `100k` | `0603WAF1003T5E` | `C25803` | `Resistor_SMD:R_0603_1608Metric` | SMT |

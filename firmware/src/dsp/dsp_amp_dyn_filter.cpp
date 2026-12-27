@@ -1195,10 +1195,15 @@ public:
 
             // Smooth treadle taper (audio log curve like ICAR wah pot!)
             smoothSweep_ = saFlushDenormal(smoothSweep_ + 0.01f * (pos - smoothSweep_));
-            float fc = fMin * powf(fMax / fMin, smoothSweep_);
-
-            svfL_.setParams(fc, q);
-            svfR_.setParams(fc, q);
+            if ((i & 3) == 0) {
+                float fc = fMin * exp2f(log2f(fMax / fMin) * smoothSweep_);
+                svfL_.setParams(fc, q);
+                svfR_.g  = svfL_.g;
+                svfR_.k  = svfL_.k;
+                svfR_.a1 = svfL_.a1;
+                svfR_.a2 = svfL_.a2;
+                svfR_.a3 = svfL_.a3;
+            }
 
             // Subtle BC109B transistor warmth into resonant inductor filter
             float dL = transL_.process(ClipTopology::TanhSoft, xL * 1.15f);
@@ -1268,6 +1273,7 @@ public:
         const float relC    = timeMsToCoeff(20.0f + decay * 380.0f);
         const float fMin    = hiRange ? 320.0f  : 110.0f;
         const float fMax    = hiRange ? 4400.0f : 2100.0f;
+        const float logSpan = log2f(fMax / fMin);
         const float q       = 1.2f + peak * peak * 11.0f;
         const float outGain = 0.35f + level * 1.15f;
 
@@ -1278,12 +1284,17 @@ public:
             float det = fmaxf(fabsf(xL), fabsf(xR));
             float env = vactrol_.process(det, atkC, relC);
 
-            float mod = saClampf(env * (1.8f + sens * sens * 26.0f), 0.0f, 1.0f);
-            float pos = sweepDn ? (1.0f - mod) : mod;
-            float fc  = fMin * powf(fMax / fMin, pos);
-
-            svfL_.setParams(fc, q);
-            svfR_.setParams(fc, q);
+            if ((i & 3) == 0) {
+                float mod = saClampf(env * (1.8f + sens * sens * 26.0f), 0.0f, 1.0f);
+                float pos = sweepDn ? (1.0f - mod) : mod;
+                float fc  = fMin * exp2f(logSpan * pos);
+                svfL_.setParams(fc, q);
+                svfR_.g  = svfL_.g;
+                svfR_.k  = svfL_.k;
+                svfR_.a1 = svfL_.a1;
+                svfR_.a2 = svfL_.a2;
+                svfR_.a3 = svfL_.a3;
+            }
 
             ZdfSvf::Out oL = svfL_.processAll(xL);
             ZdfSvf::Out oR = svfR_.processAll(xR);

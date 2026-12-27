@@ -1192,7 +1192,7 @@ public:
 
         // Use shared 2 MB workspace strictly for Undo backup layer (up to ~5.9 s stereo!)
         pool.resetWorkspace();
-        size_t wantUndo = (maxFrames_ > 240000u) ? 240000u : maxFrames_;
+        size_t wantUndo = (maxFrames_ > 66150u) ? 66150u : maxFrames_; // 1.5s stereo undo (~529 KB < 700 KB workspace)
         undoL_ = pool.allocWorkspaceFloats(wantUndo);
         undoR_ = pool.allocWorkspaceFloats(wantUndo);
         undoCapFrames_ = (undoL_ && undoR_) ? wantUndo : 0u;
@@ -1210,7 +1210,7 @@ public:
         out.state       = state_;
         out.maxSeconds  = static_cast<float>(maxFrames_) / kFs;
         out.loopSeconds = static_cast<float>(loopLen_) / kFs;
-        out.progress01  = (loopLen_ > 0u) ? saClampf(static_cast<float>(playPos_) / static_cast<float>(loopLen_), 0.0f, 1.0f)
+        out.progress01  = (loopLen_ > 0u) ? saClampf(static_cast<float>(playPosHalf_) / static_cast<float>(loopLen_ * 2u), 0.0f, 1.0f)
                                           : ((state_ == LooperState::Recording && maxFrames_ > 0u)
                                                 ? saClampf(static_cast<float>(recPos_) / static_cast<float>(maxFrames_), 0.0f, 1.0f)
                                                 : 0.0f);
@@ -1234,7 +1234,7 @@ public:
                 case LooperState::Empty:
                     recPos_        = 0u;
                     loopLen_       = 0u;
-                    playPos_       = 0.0;
+                    playPosHalf_   = 0u;
                     canUndo_       = false;
                     undoValidLen_  = 0u;
                     state_         = LooperState::Recording;
@@ -1255,8 +1255,8 @@ public:
                     break;
                 case LooperState::Stopped:
                     if (loopLen_ > 0u) {
-                        playPos_ = 0.0;
-                        state_   = LooperState::Playing;
+                        playPosHalf_ = 0u;
+                        state_       = LooperState::Playing;
                     } else {
                         recPos_  = 0u;
                         state_   = LooperState::Recording;
@@ -1270,8 +1270,8 @@ public:
             } else if (state_ == LooperState::Overdub && undoValidLen_ > 0u) {
                 canUndo_ = true;
             }
-            playPos_ = 0.0;
-            state_   = (loopLen_ > 0u) ? LooperState::Stopped : LooperState::Empty;
+            playPosHalf_ = 0u;
+            state_       = (loopLen_ > 0u) ? LooperState::Stopped : LooperState::Empty;
         } else if (gesture == 2) {
             // Long hold: Undo last overdub (if Playing/Overdub & canUndo), else Clear loop!
             if ((state_ == LooperState::Playing || state_ == LooperState::Overdub) &&
@@ -1286,7 +1286,7 @@ public:
                 state_        = LooperState::Empty;
                 loopLen_      = 0u;
                 recPos_       = 0u;
-                playPos_      = 0.0;
+                playPosHalf_  = 0u;
                 canUndo_      = false;
                 undoValidLen_ = 0u;
             }
@@ -1305,14 +1305,13 @@ public:
         const bool half = (getDiscreteParam(3) == 1);
 
         if (fabsf(tone - lastTone_) > 1e-3f) {
-            float fc = 1200.0f * powf(15.0f, tone); // 1.2 kHz .. 18 kHz
+            float fc = 1200.0f * exp2f(3.90689f * tone); // 1.2 kHz .. 18 kHz
             toneLpfL_.setLowPass(fc, 0.707f);
             toneLpfR_.setLowPass(fc, 0.707f);
             lastTone_ = tone;
         }
 
-        const double step = (half ? 0.5 : 1.0) * (rev ? -1.0 : 1.0);
-        // Overdub feedback: 1.0 at max (infinite), gently fades older layers below 100%
+        const int32_t stepHalf = (half ? 1 : 2) * (rev ? -1 : 1);
         const float fbKeep = 0.55f + overdubF * 0.45f;
 
         lock();
@@ -1325,6 +1324,8 @@ public:
             return;
         }
 
+        const uint32_t maxHalf = static_cast<uint32_t>(loopLen_ * 2u);
+
         for (int i = 0; i < n; ++i) {
             float xL = inL[i];
             float xR = inR[i];
@@ -1336,33 +1337,35 @@ public:
                     bufR_[recPos_] = xR;
                     ++recPos_;
                 }
-                // Auto-transition to Playing when full 10 s PSRAM buffer is reached!
                 if (recPos_ >= maxFrames_) {
                     finishRecordingLocked();
                     state_ = LooperState::Playing;
                 }
-            } else if ((state_ == LooperState::Playing || state_ == LooperState::Overdub) && loopLen_ > 0u) {
-                // Linear-interpolated playback (supports smooth Half-Speed & Reverse!)
-                double p = playPos_;
-                while (p < 0.0) p += static_cast<double>(loopLen_);
-                while (p >= static_cast<double>(loopLen_)) p -= static_cast<double>(loopLen_);
-
-                size_t idx0 = static_cast<size_t>(p);
-                size_t idx1 = (idx0 + 1u < loopLen_) ? (idx0 + 1u) : 0u;
-                float  frac = static_cast<float>(p - static_cast<double>(idx0));
-
-                lpL = bufL_[idx0] + frac * (bufL_[idx1] - bufL_[idx0]);
-                lpR = bufR_[idx0] + frac * (bufR_[idx1] - bufR_[idx0]);
-
-                if (state_ == LooperState::Overdub) {
-                    // Soft-clipping prevents overdub accumulation from ever clipping DAC!
-                    bufL_[idx0] = tanhf(bufL_[idx0] * fbKeep + xL);
-                    bufR_[idx0] = tanhf(bufR_[idx0] * fbKeep + xR);
+            } else if ((state_ == LooperState::Playing || state_ == LooperState::Overdub) && maxHalf > 0u) {
+                // Zero-double integer half-sample index (exact Full-Speed & Half-Speed, Forward & Reverse!)
+                uint32_t ph = playPosHalf_;
+                if (ph >= maxHalf) ph %= maxHalf;
+                size_t idx0 = static_cast<size_t>(ph >> 1);
+                if (ph & 1u) {
+                    size_t idx1 = (idx0 + 1u < loopLen_) ? (idx0 + 1u) : 0u;
+                    lpL = 0.5f * (bufL_[idx0] + bufL_[idx1]);
+                    lpR = 0.5f * (bufR_[idx0] + bufR_[idx1]);
+                } else {
+                    lpL = bufL_[idx0];
+                    lpR = bufR_[idx0];
                 }
 
-                playPos_ = p + step;
-                if (playPos_ < 0.0) playPos_ += static_cast<double>(loopLen_);
-                if (playPos_ >= static_cast<double>(loopLen_)) playPos_ -= static_cast<double>(loopLen_);
+                if (state_ == LooperState::Overdub && ((ph & 1u) == 0u || !half)) {
+                    float mL = bufL_[idx0] * fbKeep + xL;
+                    float mR = bufR_[idx0] * fbKeep + xR;
+                    bufL_[idx0] = mL / sqrtf(1.0f + mL * mL);
+                    bufR_[idx0] = mR / sqrtf(1.0f + mR * mR);
+                }
+
+                int32_t nextPh = static_cast<int32_t>(ph) + stepHalf;
+                if (nextPh < 0) nextPh += static_cast<int32_t>(maxHalf);
+                if (nextPh >= static_cast<int32_t>(maxHalf)) nextPh -= static_cast<int32_t>(maxHalf);
+                playPosHalf_ = static_cast<uint32_t>(nextPh);
             }
 
             if (tone < 0.96f) {
@@ -1387,13 +1390,13 @@ private:
 
     void finishRecordingLocked() {
         if (recPos_ < 256u) {
-            loopLen_ = 0u;
-            recPos_  = 0u;
-            playPos_ = 0.0;
+            loopLen_     = 0u;
+            recPos_      = 0u;
+            playPosHalf_ = 0u;
             return;
         }
-        loopLen_ = recPos_;
-        playPos_ = 0.0;
+        loopLen_     = recPos_;
+        playPosHalf_ = 0u;
         // Apply 64-sample cosine seam de-click at loop start/end
         size_t fade = (loopLen_ > 128u) ? 64u : (loopLen_ / 2u);
         for (size_t k = 0; k < fade; ++k) {
@@ -1430,7 +1433,7 @@ private:
     LooperState state_         = LooperState::Empty;
     size_t      recPos_        = 0u;
     size_t      loopLen_       = 0u;
-    double      playPos_       = 0.0;
+    uint32_t    playPosHalf_   = 0u;
 
     Biquad      toneLpfL_, toneLpfR_;
     DcBlocker   dcL_, dcR_;

@@ -568,15 +568,6 @@
       "dnp": false
     },
     {
-      "ref": "D5",
-      "func": "D_ESD_IN",
-      "value": "BAT54S",
-      "mpn": "BAT54S",
-      "lcsc": "C37704",
-      "footprint": "Package_TO_SOT_SMD:SOT-23",
-      "dnp": false
-    },
-    {
       "ref": "C26",
       "func": "C_IN",
       "value": "100nF C0G",
@@ -592,6 +583,15 @@
       "mpn": "RGC1/16K1104FTP",
       "lcsc": "C5850378",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "dnp": false
+    },
+    {
+      "ref": "D5",
+      "func": "D_ESD_IN",
+      "value": "BAV99",
+      "mpn": "BAV99,215",
+      "lcsc": "C2500",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
       "dnp": false
     },
     {
@@ -849,18 +849,18 @@
     {
       "ref": "R33",
       "func": "R_BL_PU",
-      "value": "10k",
-      "mpn": "0603WAF1002T5E",
-      "lcsc": "C25804",
+      "value": "2.2k",
+      "mpn": "0603WAF2201T5E",
+      "lcsc": "C4190",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "dnp": false
     },
     {
       "ref": "R34",
       "func": "R_BL_OUT_PD",
-      "value": "10k",
-      "mpn": "0603WAF1002T5E",
-      "lcsc": "C25804",
+      "value": "2.2k",
+      "mpn": "0603WAF2201T5E",
+      "lcsc": "C4190",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "dnp": false
     },

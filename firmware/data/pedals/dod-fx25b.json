@@ -1,1 +1,0 @@
-{"slug":"dod-fx25b","name":"DOD FX25B Envelope Filter","brand":"DOD","year":1998,"category":6,"engine":"envelope_filter","trails":false,"led":[110,235,65],"circuit_tag":"Punchy Bass-Ready LP Env","defaults":[0.66,0.68,0.0,0.0,0.0,0.3,0.8,0.68,0.0,0.0,0.0,0.0],"param_labels":["SENS","RANGE","FILTER","DRIVE","BASS/HI","DECAY","BLEND","LEVEL","","","",""]}

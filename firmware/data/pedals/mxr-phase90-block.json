@@ -1,1 +1,0 @@
-{"slug":"mxr-phase90-block","name":"MXR Phase 90 (Block)","brand":"MXR","year":1977,"category":7,"engine":"ota_phaser","trails":false,"led":[255,100,15],"circuit_tag":"4-Stage Chewy Block R28","defaults":[0.42,0.74,0.48,0.0,0.54,0.55,1.0,0.65,0.0,0.0,0.0,0.0],"param_labels":["SPEED","DEPTH","R28 FB","STAGES","CENTER","MIX","BLOCK","STEREO","","","",""]}

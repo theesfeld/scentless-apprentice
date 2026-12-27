@@ -1,1 +1,0 @@
-{"slug":"fender-65-twin","name":"Fender '65 Twin Reverb","brand":"Fender","year":1965,"category":4,"engine":"fender_amp","trails":false,"led":[190,220,255],"circuit_tag":"AB763 Blackface + 2x12 IR","defaults":[0.32,0.54,0.48,0.62,0.68,1.0,0.25,0.667,0.0,0.54,0.0,0.0],"param_labels":["GAIN","BASS","MIDDLE","TREBLE","VOLUME","BRIGHT","SAG","CAB IR","MODEL","PRESENCE","",""]}

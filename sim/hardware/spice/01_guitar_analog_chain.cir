@@ -1,0 +1,297 @@
+* ==============================================================================
+* Scentless Apprentice V2/V3 — Circuit 1: Studio Analog Guitar Chain & Noise
+* Exact schematic transcription from FAB/PCB/main/scentless-apprentice-main.net
+* & docs/SCHEMATIC_NETLIST_SPEC.md
+*
+* Analyses:
+*   1. .op     — Exact DC operating points (INBUF, OUTBUF, OUT_TIP = 0.000 V DC)
+*   2. .ac     — Pickup loading (Strat 1M vs 100k, PAF, EMG81) & full Bode
+*   3. .tran   — 3.5 Vpp hot humbucker @ 1 kHz (As-Built D5 bug vs Fixed + Output)
+*   4. .noise  — Real SPICE spectral density (20 Hz - 20 kHz) & integrated SNR
+* ==============================================================================
+
+.options reltol=1e-4 abstol=1e-12 vntol=1e-7 chgtol=1e-15
+
+* ------------------------------------------------------------------------------
+* Device Models
+* ------------------------------------------------------------------------------
+* BAT54S dual series Schottky ESD diode (LCSC C37704: Vf~0.25-0.35V, Cj~10pF)
+.model DBAT54S D(IS=1.2e-7 N=1.05 RS=2.0 CJO=10p VJ=0.35 M=0.35 BV=30 IBV=100u)
+
+* BAV99,215 low-leakage silicon dual diode (LCSC C2500: 100V, 215mA, Ir<5nA typ, Cd<=1.5pF)
+.model DBAV99 D(IS=2.5e-9 N=1.80 RS=1.5 CJO=1.5p VJ=0.7 M=0.33 BV=100 IBV=1u)
+
+* Ideal soft-clamp diode inside OPA1678 macromodel
+.model DCLAMP D(IS=1e-14 N=1.0 RS=1.0)
+
+* ------------------------------------------------------------------------------
+* TI OPA1678IDR Macromodel (4.5 nV/rtHz, 22 MHz GBW, 114 dB AOL, RRO 50mV)
+* Pins: INP INN OUT VP VN
+*   - Exact 4.50 nV/rtHz input voltage noise via floating R_noise = 1.221k
+*     at T=27C (300.15K): sqrt(4*k*T*1221) = 4.500 nV/rtHz, coupled cleanly
+*     via unity VCVS with infinite input Z (works in .op, .ac, .tran, .noise).
+*   - Dominant pole: AOL = 5.012e5 (114 dB), fp1 = 43.9 Hz -> GBW = 22.0 MHz.
+*   - Soft rail-to-rail output clamp at VP - 50 mV and VN + 50 mV.
+* ------------------------------------------------------------------------------
+.subckt OPA1678 INP INN OUT VP VN
+* Quiescent supply current: 2.0 mA per channel (4.0 mA dual total)
+Iq VP VN 2.0m
+
+* Exact 4.50 nV/sqrt(Hz) white input-referred noise generator (4*k*T*1221)
+R_noise n_ns 0 1221
+E_noise inp_n INP n_ns 0 1.0
+
+* High-Z JFET/CMOS input stage (10 pA bias, 1 TOhm diff, 4 pF C_in)
+R_in_d inp_n INN 1e12
+C_in_d inp_n INN 4p
+R_in_p inp_n 0 1e12
+R_in_m INN 0 1e12
+
+* Single-pole open-loop gain stage (AOL = 501187 = 114 dB, fp1 = 43.9 Hz)
+* gm = 0.501187 A/V into Rp = 1e6 -> AOL = 501187; Cp = 3.625n -> fp1 = 43.9 Hz
+G_aol 0 n_gain inp_n INN 0.501187
+R_pole n_gain 0 1e6
+C_pole n_gain 0 3.625n
+
+* Rail-to-rail output soft clamp (VP - 0.05V, VN + 0.05V; diode drops ~0.65V)
+V_hi_off n_vhi VP -0.60
+V_lo_off VN n_vlo -0.60
+D_clamp_hi n_gain n_vhi DCLAMP
+D_clamp_lo n_vlo n_gain DCLAMP
+
+* Output buffer stage (50 Ohm open-loop Ro -> <0.001 Ohm closed-loop)
+E_out n_out_int 0 n_gain 0 1.0
+R_out n_out_int OUT 50
+.ends OPA1678
+
+* ------------------------------------------------------------------------------
+* Shared Power Rails (+9V_ANALOG & VREF — exact Main PCB Block 1 values)
+* Primary rail feeds ONLY U5A (X_IN_FIX) + U5B (X_OUT_STG) = exact 4.0 mA!
+* ------------------------------------------------------------------------------
+V_9V_IN v9v_in 0 DC 8.98
+R2 v9v_in v9v_ana 100
+C1 v9v_ana 0 220u
+C2 v9v_ana 0 100n
+C33 v9v_ana 0 100n
+C34 v9v_ana 0 10u
+
+* VREF divider (+4.27 V)
+R3 v9v_ana vref 10k
+R4 vref 0 10k
+C3 vref 0 47u
+C4 vref 0 100n
+
+* Buffered mirror rails for parallel comparison test benches (zero extra R2 load)
+E_V9A_TB v9a_tb 0 v9v_ana 0 1.0
+E_VREF_TB vref_tb 0 vref 0 1.0
+
+* ES8388 internal mid-rail VMID (+1.65 V)
+V_VMID vmid 0 DC 1.65
+
+* ------------------------------------------------------------------------------
+* SUBCIRCUIT A: Pre-Fix Legacy Input Stage (D5 BAT54S before C26 — Regression Ref)
+* ------------------------------------------------------------------------------
+.subckt V2_INPUT_ASBUILT IN_TIP LINEINL LINEINR INBUF PRE V9A VREF VMID
+R18 IN_TIP 0 10Meg
+R19 IN_TIP n_rfi 2.2k
+C25 n_rfi 0 470p
+* Legacy pre-fix bug: D5 BAT54S Pin 3 (COM) BEFORE C26 at 0 V DC
+D5_lo 0 n_rfi DBAT54S
+D5_hi n_rfi V9A DBAT54S
+C26 n_rfi n_in_ac 100n
+R20 n_in_ac VREF 1.1Meg
+XU5A n_in_ac INBUF INBUF V9A 0 OPA1678
+C27 INBUF PRE 10u
+R21 PRE LINEINL 470
+C28 LINEINL 0 4.7n
+R22 PRE LINEINR 470
+C29 LINEINR 0 4.7n
+* ES8388 LIN2/RIN2 20 kOhm ADC input impedance to VMID (+1.65V)
+R_adc_l LINEINL VMID 20k
+R_adc_r LINEINR VMID 20k
+.ends V2_INPUT_ASBUILT
+
+* ------------------------------------------------------------------------------
+* SUBCIRCUIT B: Exact Production Main PCB Input Stage (D5 BAV99 AFTER C26!)
+* Verified against FAB/PCB/main/scentless-apprentice-main.net:
+*   Net-(C25-Pad1): R19.2, C25.1, C26.1
+*   Net-(D5-COM):   C26.2, D5.3(COM), R20.1, U5.3(+)
+*   D5 = Nexperia BAV99,215 (C2500): Pin 1(A)=GND, Pin 2(K)=+9V_ANALOG
+* ------------------------------------------------------------------------------
+.subckt V2_INPUT_FIXED IN_TIP LINEINL LINEINR INBUF PRE V9A VREF VMID
+R18 IN_TIP 0 10Meg
+R19 IN_TIP n_rfi 2.2k
+C25 n_rfi 0 470p
+C26 n_rfi n_in_ac 100n
+* Production D5 (BAV99,215) AFTER C26 on +4.27V VREF-biased U5A(+) node!
+D5_lo 0 n_in_ac DBAV99
+D5_hi n_in_ac V9A DBAV99
+R20 n_in_ac VREF 1.1Meg
+XU5A n_in_ac INBUF INBUF V9A 0 OPA1678
+C27 INBUF PRE 10u
+R21 PRE LINEINL 470
+C28 LINEINL 0 4.7n
+R22 PRE LINEINR 470
+C29 LINEINR 0 4.7n
+R_adc_l LINEINL VMID 20k
+R_adc_r LINEINR VMID 20k
+.ends V2_INPUT_FIXED
+
+* ------------------------------------------------------------------------------
+* SUBCIRCUIT C: Exact V2 Main PCB Fixed VREF-Biased Output Stage (U5B)
+* ------------------------------------------------------------------------------
+.subckt V2_OUTPUT_STAGE DAC_L DAC_R OUT_TIP OUTBUF OUT_BLK MIX_NODE OUT_AC V9A VREF
+* ESP32-A1S internal 1 uF output caps (C24/C23) + 50 Ohm ES8388 driver Z
+R_dac_l DAC_L n_dacl_i 50
+C_int_l n_dacl_i n_spoln 1u
+R_dac_r DAC_R n_dacr_i 50
+C_int_r n_dacr_i n_sporn 1u
+* Passive mono summer + DC anchor
+R23 n_spoln MIX_NODE 2.2k
+R24 n_sporn MIX_NODE 2.2k
+R25 MIX_NODE 0 100k
+* AC coupling to VREF (+4.28V) — FIXED vs legacy GND bias!
+C30 MIX_NODE OUT_AC 4.7u
+R26 OUT_AC VREF 100k
+* U5B OPA1678 unity buffer
+XU5B OUT_AC OUTBUF OUTBUF V9A 0 OPA1678
+* DC-blocking cap + anti-pop + cable isolation + RFI cap
+C31 OUTBUF OUT_BLK 22u
+R27 OUT_BLK 0 100k
+R28 OUT_BLK OUT_TIP 470
+C32 OUT_TIP 0 100p
+* Downstream guitar amp / pedal load (100 kOhm || 1 nF cable)
+R_amp OUT_TIP 0 100k
+C_amp OUT_TIP 0 1n
+.ends V2_OUTPUT_STAGE
+
+* ==============================================================================
+* TEST BENCH 1: Guitar Pickup Loading Branches (AC Bode comparison)
+* ==============================================================================
+* Ideal 1 V AC source driving all 4 pickup test branches
+V_PKP_AC v_pkp_src 0 DC 0 AC 1
+
+* (1a) Fender Stratocaster Single-Coil -> Our 0.991 MOhm OPA1678 Input Buffer
+R_strat_1 v_pkp_src n_st1_r 6.2k
+L_strat_1 n_st1_r pkp_strat_buf 2.4
+C_strat_w1 pkp_strat_buf 0 120p
+C_strat_c1 pkp_strat_buf 0 470p
+X_IN_STRAT pkp_strat_buf lin_st_buf rin_st_buf inbuf_st pre_st v9a_tb vref_tb vmid V2_INPUT_FIXED
+
+* (1b) Fender Stratocaster Single-Coil -> Cheap 100 kOhm Unbuffered Input (Tone Suck!)
+R_strat_2 v_pkp_src n_st2_r 6.2k
+L_strat_2 n_st2_r pkp_strat_100k 2.4
+C_strat_w2 pkp_strat_100k 0 120p
+C_strat_c2 pkp_strat_100k 0 470p
+R_cheap_100k pkp_strat_100k 0 100k
+
+* (1c) Gibson PAF Humbucker -> Our 0.991 MOhm OPA1678 Input Buffer
+R_paf v_pkp_src n_paf_r 8.5k
+L_paf n_paf_r pkp_paf_buf 4.2
+C_paf_w pkp_paf_buf 0 150p
+C_paf_c pkp_paf_buf 0 470p
+X_IN_PAF pkp_paf_buf lin_paf_buf rin_paf_buf inbuf_paf pre_paf v9a_tb vref_tb vmid V2_INPUT_FIXED
+
+* (1d) Active EMG 81 (10 kOhm low-Z) -> Our 0.991 MOhm OPA1678 Input Buffer
+R_emg v_pkp_src pkp_emg_buf 10k
+C_emg_c pkp_emg_buf 0 470p
+X_IN_EMG pkp_emg_buf lin_emg_buf rin_emg_buf inbuf_emg pre_emg v9a_tb vref_tb vmid V2_INPUT_FIXED
+
+* ==============================================================================
+* TEST BENCH 2: Direct Input Stage (Fixed & As-Built) + Output Stage + Cascaded
+* ==============================================================================
+* Direct 1 kHz / 3.5 Vpp (1.75 Vpk) hot humbucker source (AC=1 for .ac/.noise)
+V_IN_DIRECT in_direct 0 DC 0 AC 1 SIN(0 1.75 1000)
+
+* (2a) Fixed Input Stage (clean reference for .ac, .tran, .noise — draws 2mA on v9v_ana)
+X_IN_FIX in_direct lineinl_fix lineinr_fix inbuf_fix pre_fix v9v_ana vref vmid V2_INPUT_FIXED
+
+* (2b) As-Built V2 Input Stage (with D5 BAT54S before C26 — exposes negative clipping!)
+X_IN_RAW in_direct lineinl_raw lineinr_raw inbuf_raw pre_raw v9a_tb vref_tb vmid V2_INPUT_ASBUILT
+
+* (2c) Standalone Output Stage (draws 2mA on v9v_ana — U5A+U5B = exact 4.0mA!)
+V_DAC_SRC dac_src 0 DC 0 AC 1 SIN(0 1.75 1000)
+X_OUT_STG dac_src dac_src out_tip outbuf out_blk mix_node out_ac v9v_ana vref V2_OUTPUT_STAGE
+
+* (2d) Full End-to-End Cascaded Analog Path (Input Stage -> unity ideal DSP bridge -> Output Stage)
+E_DSP_L dsp_l 0 lineinl_fix vmid 1.0
+E_DSP_R dsp_r 0 lineinr_fix vmid 1.0
+X_OUT_E2E dsp_l dsp_r out_e2e outbuf_e2e out_blk_e2e mix_e2e out_ac_e2e v9a_tb vref_tb V2_OUTPUT_STAGE
+
+* (2e) Input Stage Noise Test with Strat Pickup Source Impedance (6.2k + 2.4H)
+V_NOISE_STRAT n_ns_src 0 DC 0 AC 1
+R_ns_st n_ns_src n_ns_r 6.2k
+L_ns_st n_ns_r n_ns_in 2.4
+C_ns_w n_ns_in 0 120p
+C_ns_c n_ns_in 0 470p
+X_IN_NS_ST n_ns_in lineinl_ns_st lineinr_ns_st inbuf_ns_st pre_ns_st v9a_tb vref_tb vmid V2_INPUT_FIXED
+
+* ------------------------------------------------------------------------------
+* Control Script — Run .op, .ac, .tran, .noise and export clean data tables
+* ------------------------------------------------------------------------------
+.control
+set filetype=ascii
+set wr_vecnames
+set wr_singlescale
+
+* 1. DC Operating Point (.op)
+op
+echo "=== OP_RESULTS_BEGIN ==="
+print v(v9v_ana) v(vref) v(in_direct) v(inbuf_fix) v(pre_fix) v(lineinl_fix) v(mix_node) v(out_ac) v(outbuf) v(out_blk) v(out_tip) v(inbuf_raw)
+echo "=== OP_RESULTS_END ==="
+
+* 2. AC Frequency Response (.ac dec 80 5 500k)
+ac dec 80 5 500k
+wrdata sim/hardware/spice/out/01_ac_pickups.dat vdb(lin_st_buf) vdb(pkp_strat_100k) vdb(lin_paf_buf) vdb(lin_emg_buf)
+wrdata sim/hardware/spice/out/01_ac_chain.dat vdb(lineinl_fix) vp(lineinl_fix) vdb(out_tip) vp(out_tip) vdb(out_e2e) vp(out_e2e) vdb(inbuf_fix)
+
+* 3. Transient 3.5 Vpp Hot Humbucker @ 1 kHz (50 ms settle + 10 cycles)
+tran 2u 60m 50m 2u
+wrdata sim/hardware/spice/out/01_tran_3v5pp.dat v(in_direct) v(lineinl_raw) v(lineinl_fix) v(inbuf_raw) v(inbuf_fix) v(outbuf) v(out_tip) v(out_e2e)
+
+* Built-in ngspice Fourier THD analysis on last cycle (1 kHz fundamental)
+echo "=== FOURIER_RAW_LINEINL ==="
+fourier 1000 v(lineinl_raw)
+echo "=== FOURIER_FIX_LINEINL ==="
+fourier 1000 v(lineinl_fix)
+echo "=== FOURIER_OUT_TIP ==="
+fourier 1000 v(out_tip)
+echo "=== FOURIER_E2E ==="
+fourier 1000 v(out_e2e)
+
+* 4. Real SPICE Noise Analysis (20 Hz to 20 kHz)
+* (4a) Input Stage (shorted input — pure electronic noise floor)
+noise v(lineinl_fix) v_in_direct dec 80 20 20k
+setplot noise1
+wrdata sim/hardware/spice/out/01_noise_in_short.dat onoise_spectrum inoise_spectrum
+setplot noise2
+echo "=== NOISE_IN_SHORT ==="
+print onoise_total inoise_total
+
+* (4b) Output Stage (DAC shorted — pure output buffer noise floor)
+noise v(out_tip) v_dac_src dec 80 20 20k
+setplot noise3
+wrdata sim/hardware/spice/out/01_noise_out.dat onoise_spectrum inoise_spectrum
+setplot noise4
+echo "=== NOISE_OUT ==="
+print onoise_total inoise_total
+
+* (4c) Full End-to-End Analog Chain (Input + Output, shorted input)
+noise v(out_e2e) v_in_direct dec 80 20 20k
+setplot noise5
+wrdata sim/hardware/spice/out/01_noise_e2e.dat onoise_spectrum inoise_spectrum
+setplot noise6
+echo "=== NOISE_E2E ==="
+print onoise_total inoise_total
+
+* (4d) Input Stage with Fender Strat Pickup Connected (real-world source Z)
+noise v(lineinl_ns_st) v_noise_strat dec 80 20 20k
+setplot noise7
+wrdata sim/hardware/spice/out/01_noise_strat.dat onoise_spectrum inoise_spectrum
+setplot noise8
+echo "=== NOISE_STRAT ==="
+print onoise_total inoise_total
+
+quit
+.endc
+.end

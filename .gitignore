@@ -6,3 +6,5 @@ sim/build/
 sim/output/screens/*.ppm
 sim/output/hil_fs/
 sim/output/hil_nvs.txt
+sim/hardware/qemu/*.bin
+sim/hardware/spice/*.raw

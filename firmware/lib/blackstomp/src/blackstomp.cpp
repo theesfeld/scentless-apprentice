@@ -288,27 +288,27 @@ bool blackstompSetup(effectModule* initialModule)
         SA_ES8388_ADDR, SA_I2C_SDA_ALT, SA_I2C_SCL_ALT, SA_I2C_CLOCK_HZ, &_isAltBatch
     );
 
-    // 3. Configure I2S with auto-detected BCK pin (GPIO5 or GPIO27) + 33.8688 MHz MCLK on GPIO0
-    i2s_setup(_isAltBatch);
-
-    // 4. Initialize ES8388 codec registers over mutex-protected I2C
+    // 3. Configure I2S + ES8388 only when ES8388 responded on I2C (avoids APLL hang on codec-less bringup/QEMU!)
     _acodec->setInputMode(initialModule ? initialModule->inputMode : IM_LR);
     _acodec->muteLeftAdcIn  = &_muteLeftAdcIn;
     _acodec->muteRightAdcIn = &_muteRightAdcIn;
 
     bool initOk = false;
     if (foundCodec) {
+        i2s_setup(_isAltBatch);
         initOk = _acodec->init(SA_ES8388_ADDR);
         _outCorrectionGain = _acodec->outCorrectionGain;
         _acodec->optimizeConversion(_optimizedRange);
     }
     _codecIsReady = initOk;
 
-    // 5. Start dedicated Core 1 Real-Time Audio DSP Task (Priority 10)
-    xTaskCreatePinnedToCore(i2s_task, "i2s_audio_dsp", 8192, nullptr, AUDIO_TASK_PRIO, nullptr, 1);
+    if (foundCodec) {
+        // 4. Start dedicated Core 1 Real-Time Audio DSP Task (Priority 10)
+        xTaskCreatePinnedToCore(i2s_task, "i2s_audio_dsp", 8192, nullptr, AUDIO_TASK_PRIO, nullptr, 1);
 
-    // 6. Lightweight Core 0 audio FPS telemetry counter
-    xTaskCreatePinnedToCore(framecounter_task, "audio_fps", 2048, nullptr, 1, nullptr, 0);
+        // 5. Lightweight Core 0 audio FPS telemetry counter
+        xTaskCreatePinnedToCore(framecounter_task, "audio_fps", 2048, nullptr, 1, nullptr, 0);
+    }
 
     return _codecIsReady;
 }

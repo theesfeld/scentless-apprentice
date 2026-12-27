@@ -92,7 +92,7 @@ LCSC_META: dict[str, dict[str, Any]] = {
     "C8678": {"mfr": "MDD", "desc": "Schottky Barrier Diode 40V 3A (5V Power-OR / USB Isolation)", "tier": "Basic", "price": 0.0347, "date": "2026-12-23", "url": "https://www.lcsc.com/product-detail/C8678.html"},
     "C556185": {"mfr": "Littelfuse / BrightKing", "desc": "Bidirectional TVS Diode 12V 600W (9V Input Surge Protection)", "tier": "Extended", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C556185.html"},
     "C2103": {"mfr": "JSCJ / Panjit", "desc": "Zener Diode 10V 500mW (Q1 Reverse-Polarity Gate Clamp)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C2103.html"},
-    "C37704": {"mfr": "JSCJ / Nexperia", "desc": "Dual Series Schottky Clamp Diode 30V (Audio Input ESD Clamp)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C37704.html"},
+    "C2500": {"mfr": "Nexperia", "desc": "Dual Series Fast Switching Diode 100V 215mA Low-Leakage (Audio Input ESD Clamp, post-C26 VREF node)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C2500.html"},
     "C78695": {"mfr": "Bourns", "desc": "PPTC Resettable Fuse 1.5A Hold / 24V (9V Input Protection)", "tier": "Extended", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C78695.html"},
     "C79272": {"mfr": "Sunlord", "desc": "Shielded SMD Power Inductor 10uH 3A (5V Buck L1)", "tier": "Extended", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C79272.html"},
     "C79382": {"mfr": "Murata Electronics", "desc": "Ferrite Bead 120R@100MHz 3A 0805 (5V Rail Filter)", "tier": "Basic", "price": None, "date": "", "url": "https://www.lcsc.com/product-detail/C79382.html"},

@@ -304,7 +304,7 @@ def audit_board(board_name: str, sch_path: Path, net_path: Path, rpt_path: Path)
     return comps, nets, errors, warnings
 
 
-def assert_domain_invariants(main_nets, ui_nets):
+def assert_domain_invariants(main_nets, ui_nets, main_comps=None):
     errs = []
 
     def net_of(nets, ref, pin):
@@ -326,7 +326,30 @@ def assert_domain_invariants(main_nets, ui_nets):
     if n_batn != "BAT_NEG" or n_ring != "BAT_NEG" or len(main_nets.get("BAT_NEG", [])) != 2:
         errs.append(f"SAFETY FAIL: BAT_NEG must connect ONLY J1.5 <-> J3.2, got {main_nets.get('BAT_NEG')}")
 
-    # 3. Output stage biased to VREF (NOT GND!) & DC-blocked by C31 (22uF)
+    # 3. Analog input ESD clamp D5 (BAV99 C2500) AFTER C26 on VREF-biased U5A+ node (prevents negative-swing clipping!)
+    #    & Output stage biased to VREF (NOT GND!) & DC-blocked by C31 (22uF)
+    n_d5_1 = net_of(main_nets, "D5", "1")
+    n_d5_2 = net_of(main_nets, "D5", "2")
+    n_d5_3 = net_of(main_nets, "D5", "3")
+    n_c26_1 = net_of(main_nets, "C26", "1")
+    n_c26_2 = net_of(main_nets, "C26", "2")
+    n_u5_p3 = net_of(main_nets, "U5", "3")
+    n_r20_1 = net_of(main_nets, "R20", "1")
+    if n_d5_1 != "GND" or n_d5_2 != "+9V_ANALOG":
+        errs.append(f"AUDIO ESD FAIL: D5 rails must be Pin1=GND, Pin2=+9V_ANALOG, got ({n_d5_1}, {n_d5_2})")
+    if not (n_d5_3 == n_c26_2 == n_u5_p3 == n_r20_1) or n_d5_3 == n_c26_1:
+        errs.append(
+            f"AUDIO ESD FAIL: D5.3 (COM) MUST sit AFTER C26 on VREF-biased U5.3/R20.1 node, "
+            f"got D5.3={n_d5_3}, C26.1={n_c26_1}, C26.2={n_c26_2}, U5.3={n_u5_p3}, R20.1={n_r20_1}"
+        )
+    if main_comps is not None:
+        d5_c = main_comps.get("D5", {})
+        if d5_c.get("value") != "BAV99" or d5_c.get("fields", {}).get("LCSC") != "C2500":
+            errs.append(f"AUDIO ESD FAIL: D5 must be BAV99 (LCSC C2500), got {d5_c}")
+        for rref in ("R33", "R34"):
+            rc = main_comps.get(rref, {})
+            if rc.get("value") != "2.2k" or rc.get("fields", {}).get("LCSC") != "C4190":
+                errs.append(f"BL PWM FAIL: {rref} must be 2.2k (LCSC C4190), got {rc}")
     n_u5_p5 = net_of(main_nets, "U5", "5")
     n_r26_1 = net_of(main_nets, "R26", "1")
     n_r26_2 = net_of(main_nets, "R26", "2")
@@ -475,9 +498,9 @@ def main():
     ui_net = REPO_ROOT / "FAB/PCB/ui/scentless-apprentice-ui.net"
     ui_rpt = REPO_ROOT / "FAB/PCB/ui/erc.rpt"
 
-    _, main_nets, m_err, m_warn = audit_board("main", main_sch, main_net, main_rpt)
-    _, ui_nets, u_err, u_warn   = audit_board("ui", ui_sch, ui_net, ui_rpt)
-    inv_errs = assert_domain_invariants(main_nets, ui_nets)
+    main_comps, main_nets, m_err, m_warn = audit_board("main", main_sch, main_net, main_rpt)
+    _, ui_nets, u_err, u_warn            = audit_board("ui", ui_sch, ui_net, ui_rpt)
+    inv_errs = assert_domain_invariants(main_nets, ui_nets, main_comps=main_comps)
 
     print(main_rpt.read_text())
     print(ui_rpt.read_text())

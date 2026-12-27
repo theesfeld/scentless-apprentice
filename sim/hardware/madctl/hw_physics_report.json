@@ -1,0 +1,720 @@
+{
+  "schema": "scentless_apprentice_hw_physics_audit_v1",
+  "madctl_3d_kinematics": {
+    "panel": "BuyDisplay ER-TFT024-3 (2.4in bare-glass ILI9341 COG, 240x320 native portrait)",
+    "physical_glass_rotation_from_portrait": "+90 deg CCW around +Y_cad (FPC exits +Z_cad Right @ +41.28 mm)",
+    "glass_extents_cad_mm": {
+      "X_cad": [
+        -17.86,
+        24.86
+      ],
+      "Z_cad": [
+        -17.98,
+        41.28
+      ],
+      "AA_X_cad": [
+        -14.86,
+        21.86
+      ],
+      "AA_Z_cad": [
+        -15.48,
+        33.48
+      ]
+    },
+    "fpc_180_fold_check": {
+      "pin1_dir_after_fold": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "conductor_normal_after_fold": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "insertion_dir_into_J3": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "j3_mouth_faces_plus_z": true,
+      "j3_pin1_at_heel_top": true,
+      "j3_nets_verified": true,
+      "j3_copper_coords": {
+        "pad1_LEDA_kicad_xy": [
+          60.05,
+          35.75
+        ],
+        "pad1_LEDA_cad_xz": [
+          15.75,
+          19.05
+        ],
+        "pad50_GND_kicad_xy": [
+          60.05,
+          60.25
+        ],
+        "pad50_GND_cad_xz": [
+          -8.75,
+          19.05
+        ],
+        "mp_x_avg_kicad": 63.3
+      }
+    },
+    "viewing_angle_transform": {
+      "native_portrait_cone_deg": {
+        "up_12h": 60,
+        "down_6h": 70,
+        "left_9h": 70,
+        "right_3h": 70
+      },
+      "mounted_landscape_cone_deg": {
+        "player_up_heel": 70,
+        "player_down_toe": 70,
+        "player_left": 60,
+        "player_right": 70
+      },
+      "note": "+90 deg CCW mounting gives guitarist symmetric 70/70 deg vertical standing viewing cone (zero grayscale inversion!)."
+    },
+    "firmware_configured_rotation": 1,
+    "firmware_verdict": "PASS \u2014 UPRIGHT LANDSCAPE (0 deg error, un-mirrored)",
+    "all_rotations": [
+      {
+        "setRotation": 0,
+        "madctl_hex": "0x48",
+        "madctl_bits": "MX|BGR",
+        "logical_res": "240x320",
+        "plus_X_dir": "+X_cad (Heel / UP)",
+        "plus_Y_dir": "+Z_cad (Player RIGHT)",
+        "origin_0_0_cad_xz_mm": [
+          -14.86,
+          -15.48
+        ],
+        "corner_W_0_cad_xz_mm": [
+          21.86,
+          -15.48
+        ],
+        "corner_0_H_cad_xz_mm": [
+          -14.86,
+          33.48
+        ],
+        "corner_W_H_cad_xz_mm": [
+          21.86,
+          33.48
+        ],
+        "handedness_det": 1.0,
+        "verdict": "PORTRAIT (90 deg sideways in landscape window)",
+        "is_upright_landscape": false
+      },
+      {
+        "setRotation": 1,
+        "madctl_hex": "0x28",
+        "madctl_bits": "MV|BGR",
+        "logical_res": "320x240",
+        "plus_X_dir": "+Z_cad (Player RIGHT)",
+        "plus_Y_dir": "-X_cad (Toe / DOWN)",
+        "origin_0_0_cad_xz_mm": [
+          21.86,
+          -15.48
+        ],
+        "corner_W_0_cad_xz_mm": [
+          21.86,
+          33.48
+        ],
+        "corner_0_H_cad_xz_mm": [
+          -14.86,
+          -15.48
+        ],
+        "corner_W_H_cad_xz_mm": [
+          -14.86,
+          33.48
+        ],
+        "handedness_det": 1.0,
+        "verdict": "PASS \u2014 UPRIGHT LANDSCAPE (0 deg error, un-mirrored)",
+        "is_upright_landscape": true
+      },
+      {
+        "setRotation": 2,
+        "madctl_hex": "0x88",
+        "madctl_bits": "MY|BGR",
+        "logical_res": "240x320",
+        "plus_X_dir": "-X_cad (Toe / DOWN)",
+        "plus_Y_dir": "-Z_cad (Player LEFT)",
+        "origin_0_0_cad_xz_mm": [
+          21.86,
+          33.48
+        ],
+        "corner_W_0_cad_xz_mm": [
+          -14.86,
+          33.48
+        ],
+        "corner_0_H_cad_xz_mm": [
+          21.86,
+          -15.48
+        ],
+        "corner_W_H_cad_xz_mm": [
+          -14.86,
+          -15.48
+        ],
+        "handedness_det": 1.0,
+        "verdict": "PORTRAIT (90 deg sideways in landscape window)",
+        "is_upright_landscape": false
+      },
+      {
+        "setRotation": 3,
+        "madctl_hex": "0xE8",
+        "madctl_bits": "MX|MY|MV|BGR",
+        "logical_res": "320x240",
+        "plus_X_dir": "-Z_cad (Player LEFT)",
+        "plus_Y_dir": "+X_cad (Heel / UP)",
+        "origin_0_0_cad_xz_mm": [
+          -14.86,
+          33.48
+        ],
+        "corner_W_0_cad_xz_mm": [
+          -14.86,
+          -15.48
+        ],
+        "corner_0_H_cad_xz_mm": [
+          21.86,
+          33.48
+        ],
+        "corner_W_H_cad_xz_mm": [
+          21.86,
+          -15.48
+        ],
+        "handedness_det": 1.0,
+        "verdict": "FAIL \u2014 180 deg UPSIDE-DOWN LANDSCAPE",
+        "is_upright_landscape": false
+      }
+    ]
+  },
+  "hspi_signal_integrity": {
+    "firmware_spi_frequency_hz": 40000000,
+    "firmware_spi_read_frequency_hz": 16000000,
+    "main_pcb_traces": {
+      "LCD_SCK": {
+        "length_mm": 63.58,
+        "segments": 8,
+        "vias": 2
+      },
+      "LCD_MOSI": {
+        "length_mm": 65.07,
+        "segments": 10,
+        "vias": 2
+      },
+      "LCD_CS": {
+        "length_mm": 57.77,
+        "segments": 19,
+        "vias": 3
+      },
+      "LCD_DC": {
+        "length_mm": 47.93,
+        "segments": 11,
+        "vias": 2
+      },
+      "LCD_RST": {
+        "length_mm": 46.11,
+        "segments": 11,
+        "vias": 2
+      }
+    },
+    "ui_pcb_traces": {
+      "LCD_SCK": {
+        "length_mm": 40.28,
+        "segments": 6,
+        "vias": 1
+      },
+      "LCD_MOSI": {
+        "length_mm": 38.91,
+        "segments": 6,
+        "vias": 1
+      },
+      "LCD_CS": {
+        "length_mm": 39.68,
+        "segments": 4,
+        "vias": 1
+      },
+      "LCD_DC": {
+        "length_mm": 37.49,
+        "segments": 3,
+        "vias": 1
+      },
+      "LCD_RST": {
+        "length_mm": 26.1,
+        "segments": 9,
+        "vias": 1
+      }
+    },
+    "interboard_harness_mm": 85.0,
+    "fpc_and_cog_mm": 32.0,
+    "total_sck_path_mm": 220.86,
+    "total_mosi_path_mm": 220.98,
+    "series_termination_ohm": 0.0,
+    "one_way_prop_delay_ns": 1.28,
+    "round_trip_delay_ns": 2.55,
+    "esp32_rise_time_ns": 2.0,
+    "electrically_long_line": true,
+    "lumped_bus_cap_pf": 32.4,
+    "est_undamped_overshoot_v": 4.52,
+    "ili9341_vddi_abs_max_v": 4.6,
+    "ili9341_datasheet_max_write_mhz": 10.0,
+    "ili9341_tscycw_min_ns": 100.0,
+    "ili9341_tshw_min_ns": 40.0,
+    "ili9341_tsds_min_ns": 10.0,
+    "clock_comparison": [
+      {
+        "requested_mhz": 40.0,
+        "esp32_apb_div": 2,
+        "actual_mhz": 40.0,
+        "t_clk_ns": 25.0,
+        "t_half_ns": 12.5,
+        "datasheet_overclock_ratio": 4.0,
+        "setup_margin_over_10ns_tsds_ns": 2.5,
+        "full_screen_ms": 31.33,
+        "full_screen_fps": 31.9,
+        "partial_knob_widget_ms": 2.0
+      },
+      {
+        "requested_mhz": 27.0,
+        "esp32_apb_div": 3,
+        "actual_mhz": 26.67,
+        "t_clk_ns": 37.5,
+        "t_half_ns": 18.75,
+        "datasheet_overclock_ratio": 2.67,
+        "setup_margin_over_10ns_tsds_ns": 8.75,
+        "full_screen_ms": 47.0,
+        "full_screen_fps": 21.3,
+        "partial_knob_widget_ms": 3.0
+      },
+      {
+        "requested_mhz": 20.0,
+        "esp32_apb_div": 4,
+        "actual_mhz": 20.0,
+        "t_clk_ns": 50.0,
+        "t_half_ns": 25.0,
+        "datasheet_overclock_ratio": 2.0,
+        "setup_margin_over_10ns_tsds_ns": 15.0,
+        "full_screen_ms": 62.67,
+        "full_screen_fps": 16.0,
+        "partial_knob_widget_ms": 3.99
+      },
+      {
+        "requested_mhz": 16.0,
+        "esp32_apb_div": 5,
+        "actual_mhz": 16.0,
+        "t_clk_ns": 62.5,
+        "t_half_ns": 31.25,
+        "datasheet_overclock_ratio": 1.6,
+        "setup_margin_over_10ns_tsds_ns": 21.25,
+        "full_screen_ms": 78.34,
+        "full_screen_fps": 12.8,
+        "partial_knob_widget_ms": 4.99
+      },
+      {
+        "requested_mhz": 10.0,
+        "esp32_apb_div": 8,
+        "actual_mhz": 10.0,
+        "t_clk_ns": 100.0,
+        "t_half_ns": 50.0,
+        "datasheet_overclock_ratio": 1.0,
+        "setup_margin_over_10ns_tsds_ns": 40.0,
+        "full_screen_ms": 125.34,
+        "full_screen_fps": 8.0,
+        "partial_knob_widget_ms": 7.99
+      }
+    ],
+    "finding_severity": "MEDIUM-HIGH",
+    "recommendation": "Lower -DSPI_FREQUENCY=40000000 in firmware/platformio.ini to 27000000 (26.67 MHz APB/3) or 20000000 (20.0 MHz APB/4) for first-power-on stability across the 221 mm unshielded 2-board J4<->J2 PH2.0 + FPC path (partial knob redraw stays <4 ms, >250 updates/s; doubles timing margin over 40 MHz and cuts EMI). For PCB Rev B, add 33 ohm series source resistors on LCD_SCK & LCD_MOSI."
+  },
+  "rmt_led_timing": {
+    "rmt_tick_ns": 25.0,
+    "reset_us": 320,
+    "reset_pass": true,
+    "bit_timings": {
+      "T0H": {
+        "current_ns": 350.0,
+        "ws2812b_v6_range_ns": [
+          220,
+          380
+        ],
+        "sk6812_ec20_range_ns": [
+          150,
+          450
+        ],
+        "intersection_ns": [
+          220,
+          380
+        ],
+        "current_margin_ws_ns": 30.0,
+        "current_margin_sk_ns": 100.0,
+        "current_margin_intersection_ns": 30.0,
+        "recommended_ns": 300.0,
+        "recommended_ticks": 12,
+        "recommended_margin_intersection_ns": 80.0
+      },
+      "T0L": {
+        "current_ns": 900.0,
+        "ws2812b_v6_range_ns": [
+          580,
+          1000
+        ],
+        "sk6812_ec20_range_ns": [
+          750,
+          1050
+        ],
+        "intersection_ns": [
+          750,
+          1000
+        ],
+        "current_margin_ws_ns": 100.0,
+        "current_margin_sk_ns": 150.0,
+        "current_margin_intersection_ns": 100.0,
+        "recommended_ns": 950.0,
+        "recommended_ticks": 38,
+        "recommended_margin_intersection_ns": 50.0
+      },
+      "T1H": {
+        "current_ns": 750.0,
+        "ws2812b_v6_range_ns": [
+          580,
+          1000
+        ],
+        "sk6812_ec20_range_ns": [
+          450,
+          750
+        ],
+        "intersection_ns": [
+          580,
+          750
+        ],
+        "current_margin_ws_ns": 170.0,
+        "current_margin_sk_ns": 0.0,
+        "current_margin_intersection_ns": 0.0,
+        "recommended_ns": 650.0,
+        "recommended_ticks": 26,
+        "recommended_margin_intersection_ns": 70.0
+      },
+      "T1L": {
+        "current_ns": 500.0,
+        "ws2812b_v6_range_ns": [
+          580,
+          1000
+        ],
+        "sk6812_ec20_range_ns": [
+          450,
+          750
+        ],
+        "intersection_ns": [
+          580,
+          750
+        ],
+        "current_margin_ws_ns": -80.0,
+        "current_margin_sk_ns": 50.0,
+        "current_margin_intersection_ns": -80.0,
+        "recommended_ns": 650.0,
+        "recommended_ticks": 26,
+        "recommended_margin_intersection_ns": 70.0
+      }
+    },
+    "finding_severity": "MEDIUM",
+    "finding": "hw_rgb.cpp sets kT1H=30 (750 ns -> 0 ns margin at SK6812-EC20 upper limit 750 ns) and kT1L=20 (500 ns -> -80 ns below WS2812B-B-V6 580 ns minimum). Changing to kT0H=12 (300 ns), kT0L=38 (950 ns), kT1H=26 (650 ns), kT1L=26 (650 ns) gives >= +70 ns margin inside BOTH datasheets."
+  },
+  "power_thermal_battery_budget": {
+    "v2_schematic_rails": {
+      "U1_buck": "LMR51430XFDDCR (500 kHz FPWM, 5.32 V out, 6.15 V UVLO, 3 A max)",
+      "D3_D4_oring": "SS34 (0.34 V drop -> +5V_BUS = 4.98 V from 9V, ~4.40 V from USB 4.75V)",
+      "U2_ldo": "TLV1117LV33DCYR (1 A SOT-223, +3V3_DIG = 129 mA typ, 217 mW loss -> Tj=38.4 C @ 25C, 53.4 C @ 40C!)",
+      "U5_analog": "OPA1678IDR (4.0 mA @ +9V_ANALOG = 8.55 V via R2=100R RC filter)"
+    },
+    "v2_delta_note": "V2 production hardware has 21 RGB LEDs (1x WS2812B-B-V6 + 20x SK6812-EC20) AND moves the ER-TFT024-3 4-LED backlight (71 mA peak @ 4.98V) onto +5V_LED (saving 120 mW on U2 TLV1117LV33!).",
+    "backlight_corners": {
+      "nominal_4v98_100pct": {
+        "v_rail": 4.98,
+        "vf_led": 3.2,
+        "duty": 1.0,
+        "i_ch_peak_ma": 17.78,
+        "i_total_peak_ma": 71.1,
+        "i_total_avg_ma": 71.1,
+        "p_resistor_each_mw": 31.6,
+        "resistor_0603_utilization_pct": 31.6,
+        "p_q1_mw": 0.177
+      },
+      "nominal_4v98_default_220": {
+        "v_rail": 4.98,
+        "vf_led": 3.2,
+        "duty": 0.8627,
+        "i_ch_peak_ma": 17.78,
+        "i_total_peak_ma": 71.1,
+        "i_total_avg_ma": 61.34,
+        "p_resistor_each_mw": 27.26,
+        "resistor_0603_utilization_pct": 27.3,
+        "p_q1_mw": 0.153
+      },
+      "hot_corner_5v1_vf2v9_100pct": {
+        "v_rail": 5.1,
+        "vf_led": 2.9,
+        "duty": 1.0,
+        "i_ch_peak_ma": 21.97,
+        "i_total_peak_ma": 87.88,
+        "i_total_avg_ma": 87.88,
+        "p_resistor_each_mw": 48.26,
+        "resistor_0603_utilization_pct": 48.3,
+        "p_q1_mw": 0.27
+      },
+      "hot_corner_5v1_vf2v9_def220": {
+        "v_rail": 5.1,
+        "vf_led": 2.9,
+        "duty": 0.8627,
+        "i_ch_peak_ma": 21.97,
+        "i_total_peak_ma": 87.88,
+        "i_total_avg_ma": 75.82,
+        "p_resistor_each_mw": 41.64,
+        "resistor_0603_utilization_pct": 41.6,
+        "p_q1_mw": 0.233
+      },
+      "usb_droop_4v4_vf3v2_def220": {
+        "v_rail": 4.4,
+        "vf_led": 3.2,
+        "duty": 0.8627,
+        "i_ch_peak_ma": 11.98,
+        "i_total_peak_ma": 47.93,
+        "i_total_avg_ma": 41.35,
+        "p_resistor_each_mw": 12.39,
+        "resistor_0603_utilization_pct": 12.4,
+        "p_q1_mw": 0.069
+      }
+    },
+    "scenarios": [
+      {
+        "mode": "Bypass Idle",
+        "rgb_ma": 95.3,
+        "backlight_5v_ma": 61.3,
+        "rail_5v_led_ma": 156.6,
+        "rail_3v3_dig_ma": 129.0,
+        "rail_5v_sys_total_ma": 285.6,
+        "lmr51430_load_pct": 9.5,
+        "usb_vbus_total_ma": 276.6,
+        "usb_500ma_compliant": true,
+        "input_9v_fresh_ma": 194.2,
+        "input_9v_mid7v5_ma": 232.2,
+        "alkaline_6lr61_runtime_hr": 1.72,
+        "lithium_9v_1200mah_runtime_hr": 4.65,
+        "hottest_collar_mw": 100.3,
+        "resin_8001_temp_25c_amb_C": 28.0,
+        "resin_8001_temp_35c_stage_C": 38.0,
+        "resin_8001_temp_40c_hot_stage_C": 43.0,
+        "resin_hdt_50c_safe_35c_stage": true,
+        "ic_thermals_C": {
+          "U1_LMR51430XF": {
+            "loss_mw": 187.8,
+            "Tj_25C": 45.6,
+            "Tj_40C": 60.6,
+            "Tj_max": 150.0
+          },
+          "D3_SS34": {
+            "loss_mw": 97.1,
+            "Tj_25C": 30.3,
+            "Tj_40C": 45.3,
+            "Tj_max": 125.0
+          },
+          "U2_TLV1117LV33": {
+            "loss_mw": 216.7,
+            "Tj_25C": 38.4,
+            "Tj_40C": 53.4,
+            "Tj_max": 125.0
+          },
+          "U5_OPA1678IDR": {
+            "loss_mw": 34.2,
+            "Tj_25C": 28.9,
+            "Tj_40C": 43.9,
+            "Tj_max": 150.0
+          }
+        }
+      },
+      {
+        "mode": "Typical Play (Defaults)",
+        "rgb_ma": 293.0,
+        "backlight_5v_ma": 61.3,
+        "rail_5v_led_ma": 354.3,
+        "rail_3v3_dig_ma": 129.0,
+        "rail_5v_sys_total_ma": 483.3,
+        "lmr51430_load_pct": 16.1,
+        "usb_vbus_total_ma": 474.4,
+        "usb_500ma_compliant": true,
+        "input_9v_fresh_ma": 325.5,
+        "input_9v_mid7v5_ma": 389.7,
+        "alkaline_6lr61_runtime_hr": 0.9,
+        "lithium_9v_1200mah_runtime_hr": 2.57,
+        "hottest_collar_mw": 268.1,
+        "resin_8001_temp_25c_amb_C": 33.0,
+        "resin_8001_temp_35c_stage_C": 43.0,
+        "resin_8001_temp_40c_hot_stage_C": 48.0,
+        "resin_hdt_50c_safe_35c_stage": true,
+        "ic_thermals_C": {
+          "U1_LMR51430XF": {
+            "loss_mw": 317.8,
+            "Tj_25C": 59.9,
+            "Tj_40C": 74.9,
+            "Tj_max": 150.0
+          },
+          "D3_SS34": {
+            "loss_mw": 164.3,
+            "Tj_25C": 34.0,
+            "Tj_40C": 49.0,
+            "Tj_max": 125.0
+          },
+          "U2_TLV1117LV33": {
+            "loss_mw": 216.7,
+            "Tj_25C": 38.4,
+            "Tj_40C": 53.4,
+            "Tj_max": 125.0
+          },
+          "U5_OPA1678IDR": {
+            "loss_mw": 34.2,
+            "Tj_25C": 28.9,
+            "Tj_40C": 43.9,
+            "Tj_max": 150.0
+          }
+        }
+      },
+      {
+        "mode": "Bright Bank / Highlight",
+        "rgb_ma": 386.8,
+        "backlight_5v_ma": 71.1,
+        "rail_5v_led_ma": 457.9,
+        "rail_3v3_dig_ma": 129.0,
+        "rail_5v_sys_total_ma": 586.9,
+        "lmr51430_load_pct": 19.6,
+        "usb_vbus_total_ma": 574.7,
+        "usb_500ma_compliant": false,
+        "input_9v_fresh_ma": 394.3,
+        "input_9v_mid7v5_ma": 472.3,
+        "alkaline_6lr61_runtime_hr": 0.74,
+        "lithium_9v_1200mah_runtime_hr": 2.12,
+        "hottest_collar_mw": 448.1,
+        "resin_8001_temp_25c_amb_C": 38.4,
+        "resin_8001_temp_35c_stage_C": 48.4,
+        "resin_8001_temp_40c_hot_stage_C": 53.4,
+        "resin_hdt_50c_safe_35c_stage": false,
+        "ic_thermals_C": {
+          "U1_LMR51430XF": {
+            "loss_mw": 385.9,
+            "Tj_25C": 67.3,
+            "Tj_40C": 82.3,
+            "Tj_max": 150.0
+          },
+          "D3_SS34": {
+            "loss_mw": 199.5,
+            "Tj_25C": 36.0,
+            "Tj_40C": 51.0,
+            "Tj_max": 125.0
+          },
+          "U2_TLV1117LV33": {
+            "loss_mw": 216.7,
+            "Tj_25C": 38.4,
+            "Tj_40C": 53.4,
+            "Tj_max": 125.0
+          },
+          "U5_OPA1678IDR": {
+            "loss_mw": 34.2,
+            "Tj_25C": 28.9,
+            "Tj_40C": 43.9,
+            "Tj_max": 150.0
+          }
+        }
+      },
+      {
+        "mode": "Firmware-Capped All-White",
+        "rgb_ma": 552.9,
+        "backlight_5v_ma": 71.1,
+        "rail_5v_led_ma": 624.0,
+        "rail_3v3_dig_ma": 129.0,
+        "rail_5v_sys_total_ma": 753.0,
+        "lmr51430_load_pct": 25.1,
+        "usb_vbus_total_ma": 740.8,
+        "usb_500ma_compliant": false,
+        "input_9v_fresh_ma": 504.6,
+        "input_9v_mid7v5_ma": 604.6,
+        "alkaline_6lr61_runtime_hr": 0.58,
+        "lithium_9v_1200mah_runtime_hr": 1.65,
+        "hottest_collar_mw": 505.3,
+        "resin_8001_temp_25c_amb_C": 40.2,
+        "resin_8001_temp_35c_stage_C": 50.2,
+        "resin_8001_temp_40c_hot_stage_C": 55.2,
+        "resin_hdt_50c_safe_35c_stage": false,
+        "ic_thermals_C": {
+          "U1_LMR51430XF": {
+            "loss_mw": 495.1,
+            "Tj_25C": 79.3,
+            "Tj_40C": 94.3,
+            "Tj_max": 150.0
+          },
+          "D3_SS34": {
+            "loss_mw": 256.0,
+            "Tj_25C": 39.1,
+            "Tj_40C": 54.1,
+            "Tj_max": 125.0
+          },
+          "U2_TLV1117LV33": {
+            "loss_mw": 216.7,
+            "Tj_25C": 38.4,
+            "Tj_40C": 53.4,
+            "Tj_max": 125.0
+          },
+          "U5_OPA1678IDR": {
+            "loss_mw": 34.2,
+            "Tj_25C": 28.9,
+            "Tj_40C": 43.9,
+            "Tj_max": 150.0
+          }
+        }
+      },
+      {
+        "mode": "USB / Battery Eco Mode",
+        "rgb_ma": 140.0,
+        "backlight_5v_ma": 39.1,
+        "rail_5v_led_ma": 179.1,
+        "rail_3v3_dig_ma": 129.0,
+        "rail_5v_sys_total_ma": 308.1,
+        "lmr51430_load_pct": 10.3,
+        "usb_vbus_total_ma": 306.4,
+        "usb_500ma_compliant": true,
+        "input_9v_fresh_ma": 209.1,
+        "input_9v_mid7v5_ma": 250.1,
+        "alkaline_6lr61_runtime_hr": 1.6,
+        "lithium_9v_1200mah_runtime_hr": 4.0,
+        "hottest_collar_mw": 126.6,
+        "resin_8001_temp_25c_amb_C": 28.8,
+        "resin_8001_temp_35c_stage_C": 38.8,
+        "resin_8001_temp_40c_hot_stage_C": 43.8,
+        "resin_hdt_50c_safe_35c_stage": true,
+        "ic_thermals_C": {
+          "U1_LMR51430XF": {
+            "loss_mw": 202.6,
+            "Tj_25C": 47.2,
+            "Tj_40C": 62.2,
+            "Tj_max": 150.0
+          },
+          "D3_SS34": {
+            "loss_mw": 104.8,
+            "Tj_25C": 30.8,
+            "Tj_40C": 45.8,
+            "Tj_max": 125.0
+          },
+          "U2_TLV1117LV33": {
+            "loss_mw": 216.7,
+            "Tj_25C": 38.4,
+            "Tj_40C": 53.4,
+            "Tj_max": 125.0
+          },
+          "U5_OPA1678IDR": {
+            "loss_mw": 34.2,
+            "Tj_25C": 28.9,
+            "Tj_40C": 43.9,
+            "Tj_max": 150.0
+          }
+        }
+      }
+    ]
+  }
+}

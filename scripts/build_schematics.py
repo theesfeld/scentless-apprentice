@@ -109,7 +109,8 @@ def _deep_copy(node):
 
 
 def extract_lib_symbol(lib_name: str, sym_name: str, out_lib_id: str = None,
-                       pin_type_overrides: dict = None, extra_pins: list = None):
+                       pin_type_overrides: dict = None, extra_pins: list = None,
+                       pin_name_overrides: dict = None):
     """
     Extract a symbol from /usr/share/kicad/symbols/<lib_name>.kicad_sym,
     flattening any (extends ...) inheritance so it is 100% standalone inside
@@ -168,12 +169,15 @@ def extract_lib_symbol(lib_name: str, sym_name: str, out_lib_id: str = None,
             m = re.search(r"(_\d+_\d+)$", old_sub)
             if m:
                 sub[1] = q(short_name + m.group(1))
-            if pin_type_overrides:
+            if pin_type_overrides or pin_name_overrides:
                 for el in sub[2:]:
                     if isinstance(el, list) and el and el[0] == "pin":
                         pnum = [x for x in el if isinstance(x, list) and x[0] == "number"][0][1].strip('"')
-                        if pnum in pin_type_overrides:
+                        if pin_type_overrides and pnum in pin_type_overrides:
                             el[1] = pin_type_overrides[pnum]
+                        if pin_name_overrides and pnum in pin_name_overrides:
+                            name_node = [x for x in el if isinstance(x, list) and x[0] == "name"][0]
+                            name_node[1] = q(pin_name_overrides[pnum])
 
     if extra_pins:
         for sub in sym[2:]:
@@ -343,12 +347,14 @@ class SchematicBuilder:
         self.bom_rows = []
 
     def register_lib(self, lib_name: str, sym_name: str, out_lib_id: str = None,
-                     pin_type_overrides: dict = None, extra_pins: list = None):
+                     pin_type_overrides: dict = None, extra_pins: list = None,
+                     pin_name_overrides: dict = None):
         key = out_lib_id if out_lib_id else f"{lib_name}:{sym_name}"
         if key not in self.lib_symbols:
             node, pins = extract_lib_symbol(lib_name, sym_name, out_lib_id=out_lib_id,
                                             pin_type_overrides=pin_type_overrides,
-                                            extra_pins=extra_pins)
+                                            extra_pins=extra_pins,
+                                            pin_name_overrides=pin_name_overrides)
             self.lib_symbols[key] = node
             self.lib_pins[key] = pins
         return key
@@ -703,7 +709,7 @@ def write_kicad_pro(pro_path: Path):
 #   U5=OPA1678IDR, U6=ESP32-A1S (DNP), U7=SN74AHCT1G125DBVR
 #   J1=J_PWR, J2=J_USB, J3=J_AUDIO, J4=J_LCD, J5=J_UI, J6=J_SW
 #   Q1=AO3401A(RevPol), Q2=MMBT3904(EN), Q3=MMBT3904(IO0), Q4=MMBT3904(BL_N), Q5=AO3401A(BL_P)
-#   D1=SMBJ12CA, D2=BZT52C10, D3=SS34(Buck), D4=SS34(USB), D5=BAT54S(AudioESD)
+#   D1=SMBJ12CA, D2=BZT52C10, D3=SS34(Buck), D4=SS34(USB), D5=BAV99(AudioESD)
 #   F1=1.5A PPTC, L1=10uH, FB1=120R(LED), FB2=600R(A1S)
 # ---------------------------------------------------------------------------
 def build_main_schematic():
@@ -735,7 +741,8 @@ def build_main_schematic():
                                    out_lib_id="Scentless:CH340C_3V3",
                                    pin_type_overrides={"4": "power_in"})
     OPA_SYM     = sch.register_lib("Amplifier_Operational", "OPA1678")
-    BAT54_SYM   = sch.register_lib("Diode", "BAT54S")
+    BAV99_SYM   = sch.register_lib("Diode", "BAV99",
+                                   pin_name_overrides={"1": "A", "2": "K", "3": "COM"})
     LVL_SYM     = sch.register_lib("74xGxx", "74AHCT1G125")
     LED5050_SYM = sch.register_lib("LED", "WS2812B", out_lib_id="Scentless:WS2812B_B_V6")
     CONN2_SYM   = sch.register_lib("Connector_Generic", "Conn_01x02")
@@ -1254,15 +1261,6 @@ def build_main_schematic():
     sch.wire((x_rfi, y_in), sch.pin_pos("C25", "1"))
     sch.tie_gnd(sch.pin_pos("C25", "2"), dy=2.54)
 
-    x_esd = 83.82
-    sch.place(BAT54_SYM, "D5", "BAT54S", x_esd, snap(y_in - 15.24), rot=90,
-              footprint=FP_SOT23, lcsc="C37704", mpn="BAT54S", func="D_ESD_IN",
-              ref_pos=(x_esd - 7.62, y_in - 17.78, 0), val_pos=(x_esd - 7.62, y_in - 15.24, 0))
-    sch.tie_rail(sch.pin_pos("D5", "2"), "+9V_ANALOG", dy=-2.54)
-    sch.tie_gnd(sch.pin_pos("D5", "1"), dy=2.54)
-    p_esd_com = sch.pin_pos("D5", "3")
-    sch.wire(p_esd_com, (p_esd_com[0], y_in))
-
     sch.place(C_SYM, "C26", "100nF C0G", 99.06, y_in, rot=90,
               footprint=FP_C1206, lcsc="C17249425", mpn="GCM31C5C1H104FA16K", func="C_IN",
               ref_pos=(99.06, y_in - 3.81, 0), val_pos=(99.06, y_in + 3.81, 0))
@@ -1275,6 +1273,16 @@ def build_main_schematic():
     sch.wire(sch.pin_pos("C26", "2"), (127.00, y_in))
     sch.wire((x_ib, y_in), sch.pin_pos("R20", "1"))
     sch.tie_rail(sch.pin_pos("R20", "2"), "VREF", dy=2.54)
+
+    # Low-leakage silicon BAV99 ESD clamp AFTER C26 on +4.27V VREF-biased U5A+ node (+/-4.92V linear headroom!)
+    x_esd = 111.76
+    sch.place(BAV99_SYM, "D5", "BAV99", x_esd, snap(y_in - 15.24), rot=90,
+              footprint=FP_SOT23, lcsc="C2500", mpn="BAV99,215", func="D_ESD_IN",
+              ref_pos=(x_esd - 8.89, y_in - 15.24, 0), val_pos=(x_esd - 5.08, y_in - 15.24, 0))
+    sch.tie_rail(sch.pin_pos("D5", "2"), "+9V_ANALOG", dy=-2.54)
+    sch.tie_gnd(sch.pin_pos("D5", "1"), dy=2.54)
+    p_esd_com = sch.pin_pos("D5", "3")
+    sch.wire(p_esd_com, (p_esd_com[0], y_in))
 
     ux_a, uy_a = 134.62, snap(y_in + 2.54)
     sch.place(OPA_SYM, "U5", "OPA1678IDR", ux_a, uy_a, rot=0, unit=1,
@@ -1522,8 +1530,8 @@ def build_main_schematic():
     p_qbln_c = sch.pin_pos("Q4", "3")
     p_qblp_g = sch.pin_pos("Q5", "1")
     sch.wire_path([p_qbln_c, (p_qbln_c[0], p_qblp_g[1]), p_qblp_g])
-    sch.place(R_SYM, "R33", "10k", p_qbln_c[0], snap(p_qblp_g[1] - 7.62), rot=0,
-              footprint=FP_R0603, lcsc="C25804", mpn="0603WAF1002T5E", func="R_BL_PU",
+    sch.place(R_SYM, "R33", "2.2k", p_qbln_c[0], snap(p_qblp_g[1] - 7.62), rot=0,
+              footprint=FP_R0603, lcsc="C4190", mpn="0603WAF2201T5E", func="R_BL_PU",
               ref_pos=(p_qbln_c[0] - 7.62, p_qblp_g[1] - 8.89, 0), val_pos=(p_qbln_c[0] - 7.62, p_qblp_g[1] - 6.35, 0))
     sch.wire((p_qbln_c[0], p_qblp_g[1]), sch.pin_pos("R33", "2"))
     sch.tie_rail(sch.pin_pos("R33", "1"), "+3V3_DIG", dy=-2.54)
@@ -1532,8 +1540,8 @@ def build_main_schematic():
     p_qblp_d = sch.pin_pos("Q5", "3")
     sch.wire(p_qblp_d, (487.68, p_qblp_d[1]))
     sch.label("LCD_BL_OUT", (487.68, p_qblp_d[1]))
-    sch.place(R_SYM, "R34", "10k", 480.06, snap(p_qblp_d[1] + 10.16), rot=0,
-              footprint=FP_R0603, lcsc="C25804", mpn="0603WAF1002T5E", func="R_BL_OUT_PD",
+    sch.place(R_SYM, "R34", "2.2k", 480.06, snap(p_qblp_d[1] + 10.16), rot=0,
+              footprint=FP_R0603, lcsc="C4190", mpn="0603WAF2201T5E", func="R_BL_OUT_PD",
               ref_pos=(482.60, p_qblp_d[1] + 8.89, 0), val_pos=(482.60, p_qblp_d[1] + 11.43, 0))
     sch.wire((480.06, p_qblp_d[1]), sch.pin_pos("R34", "1"))
     sch.tie_gnd(sch.pin_pos("R34", "2"), dy=2.54)

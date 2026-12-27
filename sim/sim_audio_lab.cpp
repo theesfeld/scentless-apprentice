@@ -650,7 +650,7 @@ FreqCurve sweepCabIr(DspPrim::CabModel cab, const std::string& label)
 
 int main(int argc, char** argv)
 {
-    std::string pedalsDir = "firmware/data/pedals";
+    std::string pedalsDir = "library/pedals";
     std::string outDir    = "sim/output";
     if (argc >= 2) pedalsDir = argv[1];
     if (argc >= 3) outDir    = argv[2];

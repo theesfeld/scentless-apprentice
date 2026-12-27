@@ -844,7 +844,7 @@ def build_main_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path]:
     analog_nets = {
         "/IN_TIP", "/IN_AC", "/INBUF", "/PRE", "/LINEINL", "/LINEINR",
         "/SPOLN", "/SPORN", "/OUT_AC", "/OUTBUF", "/OUT_TIP", "VREF",
-        "Net-(D5-COM)", "Net-(U5A-+)", "Net-(U5A--)", "Net-(C30-Pad2)",
+        "Net-(C25-Pad1)", "Net-(D5-COM)", "Net-(U5A-+)", "Net-(U5A--)", "Net-(C30-Pad2)",
         "Net-(U5B-+)", "Net-(U5B--)", "Net-(C31-Pad2)",
     }
     usb_nets = {"Net-(J2-D+-PadA6)", "Net-(J2-D--PadA7)", "/USB_DP", "/USB_DM"}
@@ -945,8 +945,8 @@ def build_main_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path]:
         "R38": (17.80, 27.80,   0, "origin"),  # 10k LCD_CS PU
         "R31": (14.00, 29.40,   0, "origin"),  # 10k BL_CTRL PD
         "R32": (14.00, 31.00,   0, "origin"),  # 10k Q4 base
-        "R33": (14.00, 32.60,   0, "origin"),  # 10k Q5 gate PU
-        "R34": (14.00, 34.20,   0, "origin"),  # 10k BL_OUT PD
+        "R33": (14.00, 32.60,   0, "origin"),  # 2.2k Q5 gate PU (crisp PWM up to 20kHz)
+        "R34": (14.00, 34.20,   0, "origin"),  # 2.2k BL_OUT PD (crisp PWM up to 20kHz)
         "C2":  (17.80, 29.35,   0, "origin"),  # 100nF +9V_ANALOG HF (clears R38 & Q4!)
         "Q4":  (17.80, 32.15,   0, "origin"),  # MMBT3904 Q_BL_N (clears C2 & U6!)
         "Q5":  (17.80, 35.80,   0, "origin"),  # AO3401A Q_BL_P (clears Q4, R2 & U6!)
@@ -1010,7 +1010,7 @@ def build_main_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path]:
         "U5":  (65.70, 77.70,   0, "origin"),  # OPA1678IDR SOIC-8 (X=62.2..69.2, Y=75.2..80.2; clears C27 & D5!)
         "C26": (69.50, 72.20,   0, "origin"),  # 100nF C0G 1206 input coupling (X=67.2..71.8, clears J3!)
         "R20": (71.60, 74.40,   0, "origin"),  # 1.1M 1% input VREF bias
-        "D5":  (71.70, 78.20,  90, "origin"),  # BAT54S input ESD clamp vertical (clears U5 & MH4!)
+        "D5":  (71.70, 78.20,  90, "origin"),  # BAV99 input ESD clamp vertical (post-C26 VREF node; clears U5 & MH4!)
         # Toe-Left VREF & Fixed Output DC-Blocking Stage (X=8.2..22.6, Y=71.2..80.5):
         "C3":  (11.00, 75.80,  90, "origin"),  # 47uF 16V CP_Elec_5x5.4 VREF bulk
         "C31": (17.20, 75.80,  90, "origin"),  # 22uF 25V CP_Elec_5x5.4 output DC-blocking cap

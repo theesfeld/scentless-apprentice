@@ -1,1 +1,0 @@
-{"slug":"mxr-phase90-script","name":"MXR Phase 90 (Script)","brand":"MXR","year":1974,"category":7,"engine":"ota_phaser","trails":false,"led":[255,125,25],"circuit_tag":"4-Stage Warm JFET Script","defaults":[0.38,0.68,0.2,0.0,0.5,0.52,0.0,0.65,0.0,0.0,0.0,0.0],"param_labels":["SPEED","DEPTH","FEEDBACK","STAGES","CENTER","MIX","SCRIPT","STEREO","","","",""]}

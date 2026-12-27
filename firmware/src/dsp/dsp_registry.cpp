@@ -152,9 +152,9 @@ EngineId parseEngineName(const char* name) {
 }
 
 // ----------------------------------------------------------------------------
-// 3. Shared Static 5.5 MB PSRAM DSP ScratchPool
-//    - 2.0+ MB Active-Effect Workspace (reset on engine init() during silent swap)
-//    - 3.36 MB Dedicated Persistent Stereo Looper (10 s @ 44.1 kHz stereo float)
+// 3. Shared Static 3.5 MB PSRAM DSP ScratchPool (fits ESP32 4 MB SPIRAM MMU window!)
+//    - ~700 KB Active-Effect Workspace (>560 KB DigitalDelay; reset on silent swap)
+//    - ~2.82 MB Dedicated Persistent Stereo Looper (8 s @ 44.1 kHz stereo float)
 // ----------------------------------------------------------------------------
 bool ScratchPool::init(size_t bytes) {
     if (base_ != nullptr) {
@@ -164,36 +164,65 @@ bool ScratchPool::init(size_t bytes) {
         bytes = 64 * 1024;
     }
 
-    size_t allocBytes = bytes;
-    void* mem = saPsramAlloc(allocBytes);
-    if (!mem) {
-        // Graceful fallback if PSRAM is absent on a stripped test board
-        allocBytes = 256 * 1024;
-        mem = malloc(allocBytes);
-        if (!mem) {
-            return false;
+    // Tiered PSRAM allocation respects ESP32's 4 MB SPIRAM MMU single-block limit cleanly
+    const size_t tiers[] = {
+        bytes,
+        3072u * 1024u,
+        2048u * 1024u,
+        1024u * 1024u,
+        64u * 1024u
+    };
+
+    void* mem = nullptr;
+    size_t allocBytes = 0;
+    bool gotPsram = false;
+    for (size_t t : tiers) {
+        if (t > bytes) continue;
+        if (saHasPsram() && t >= 1024u * 1024u) {
+            mem = saPsramAlloc(t);
+            if (mem) {
+                allocBytes = t;
+                gotPsram = true;
+                break;
+            }
         }
-        inPsram_ = false;
-    } else {
-        inPsram_ = saHasPsram();
+    }
+    if (!mem) {
+        // Fallback for PSRAM-less bench boards: fit cleanly inside largest contiguous SRAM block
+        const size_t sramTiers[] = { 96u * 1024u, 64u * 1024u, 32u * 1024u };
+        for (size_t t : sramTiers) {
+            mem = malloc(t);
+            if (mem) {
+                allocBytes = t;
+                gotPsram = false;
+                break;
+            }
+        }
+    }
+    if (!mem) {
+        return false;
     }
 
+    inPsram_     = gotPsram;
     base_        = static_cast<float*>(mem);
     totalFloats_ = allocBytes / sizeof(float);
     memset(base_, 0, totalFloats_ * sizeof(float));
 
-    // Target 10 s stereo persistent looper (441,000 frames * 2 ch = 882,000 floats = 3.528 MB)
+    // Target 8 s stereo persistent looper (352,800 frames * 2 ch = 705,600 floats = 2.822 MB)
+    // and >= 640 KB active DSP workspace (160k floats > DigitalDelay's 140k floats!)
     const size_t desiredLooperFrames =
         BoardConfig::LOOPER_MAX_SECONDS * static_cast<size_t>(BoardConfig::AUDIO_SAMPLE_RATE);
     const size_t desiredLooperFloats = desiredLooperFrames * 2;
-    const size_t minWorkspaceFloats  = 512 * 1024; // 2.0 MB workspace minimum when PSRAM present
+    const size_t minWorkspaceFloats  = 160u * 1024u; // 640 KB workspace minimum
 
     if (totalFloats_ >= desiredLooperFloats + minWorkspaceFloats) {
         looperFrames_ = desiredLooperFrames;
         wsCapFloats_  = totalFloats_ - desiredLooperFloats;
+    } else if (totalFloats_ > minWorkspaceFloats) {
+        wsCapFloats_  = minWorkspaceFloats;
+        looperFrames_ = (totalFloats_ - wsCapFloats_) / 2;
     } else {
-        // Scaled fallback for constrained non-PSRAM allocation
-        wsCapFloats_  = totalFloats_ / 2;
+        wsCapFloats_  = (totalFloats_ * 3) / 4;
         looperFrames_ = (totalFloats_ - wsCapFloats_) / 2;
     }
 

@@ -1,1 +1,0 @@
-{"slug":"tc-2290","name":"TC Electronic 2290 Dynamic Delay","brand":"TC Electronic","year":1985,"category":8,"engine":"digital_delay","trails":true,"led":[95,175,255],"circuit_tag":"24-Bit Studio Ducking PP","defaults":[0.48,0.5,0.44,0.5,0.45,0.28,0.78,0.333,0.18,0.0,0.0,0.0],"param_labels":["DELAY","FEEDBACK","MIX","PINGPONG","DUCKING","MOD","HI CUT","SUBDIV","LO CUT","","",""]}

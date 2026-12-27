@@ -76,7 +76,7 @@ constexpr int      PIN_LCD_DC        = 21;  // Data/Command
 constexpr int      PIN_LCD_RST       = 22;  // Active-LOW Reset
 constexpr int      PIN_LCD_BL        = 4;   // Backlight MOSFET Gate (LEDC PWM)
 constexpr int      LCD_BL_LEDC_CH    = 0;
-constexpr uint32_t LCD_BL_PWM_FREQ   = 20000; // 20 kHz (above audible band!)
+constexpr uint32_t LCD_BL_PWM_FREQ   = 2000;  // 2 kHz (linear dimming w/ Q4/Q5/Q1 gate RC, zero audible whine)
 constexpr uint8_t  LCD_BL_PWM_BITS   = 8;
 constexpr uint8_t  LCD_BL_DEFAULT    = 220;
 constexpr int      LCD_WIDTH         = 320;
@@ -109,13 +109,14 @@ constexpr int      PIN_FOOTSWITCH    = 19;  // Matches Blackstomp D1_PIN_ES8388
 constexpr int      PIN_SPARE_VBAT    = 36;  // SENSOR_VP (ADC1_CH0)
 constexpr int      PIN_SPARE_AUX     = 39;  // SENSOR_VN (ADC1_CH3)
 
-// --- Audio & 8 MB PSRAM Scratch Pool Parameters ---
+// --- Audio & 4 MB MMU-Mapped PSRAM Scratch Pool Parameters ---
 constexpr int      AUDIO_SAMPLE_RATE    = 44100;
 constexpr int      AUDIO_FRAME_LEN      = 32;  // Samples per channel per DMA block (~0.725 ms)
 constexpr int      CROSSFADE_SAMPLES    = 662; // ~15 ms click-free cosine swap
-// 5.5 MB PSRAM static pool: 2 MB shared DSP delay/reverb/mod arena + 3.5 MB stereo looper buffer!
-constexpr size_t   DSP_PSRAM_POOL_BYTES = 5632 * 1024;
-constexpr size_t   LOOPER_MAX_SECONDS   = 10;  // 10s stereo float @ 44.1kHz = ~3.53 MB in PSRAM
+// 3.5 MB PSRAM static pool (fits cleanly inside ESP32 4 MB SPIRAM MMU window w/ ~512 KB headroom):
+// ~700 KB active DSP delay/reverb/mod workspace + ~2.82 MB dedicated 8s stereo float looper!
+constexpr size_t   DSP_PSRAM_POOL_BYTES = 3584 * 1024;
+constexpr size_t   LOOPER_MAX_SECONDS   = 8;   // 8s stereo float @ 44.1kHz = ~2.82 MB in PSRAM
 
 // --- Loadable Pedal Library Capacity (RAM + LittleFS) ---
 constexpr int      MAX_LIBRARY_PEDALS   = 160;

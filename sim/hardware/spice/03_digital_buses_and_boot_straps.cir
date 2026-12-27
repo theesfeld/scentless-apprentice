@@ -1,0 +1,209 @@
+* ==============================================================================
+* Scentless Apprentice V2/V3 — Circuit 3: Digital Buses, Boot Straps, BL & Debounce
+* Exact schematic transcription from FAB/PCB/main/scentless-apprentice-main.net
+* & FAB/PCB/ui/scentless-apprentice-ui.net
+*
+* Subsystems verified:
+*   1. I2C 100 kHz Bus (GPIO18/23): R35/R36=4.7k PU to 3.3V + 120pF bus cap
+*   2. GPIO2 RGB Data Line: Boot state (R29=10k PD) & 800 kbps active signal
+*      (SN74AHCT1G125 5V, Rout=20R -> R30=330R -> 15nH/20pF D6 DIN vs undamped)
+*   3. GPIO4 LCD Backlight 2-Stage Driver (Q4 MMBT3904 + Q5 AO3401A -> UI Q1
+*      AO3400A + 4x100R + 4x 3.2V LEDs from +5V_LED=5.0V): Boot, DC ON, 20kHz PWM
+*   4. Encoder (10k + 10nF, tau=100us) & Footswitch (10k + 100nF + 1k, tau=1ms)
+*      hardware debounce rejecting 50 us mechanical switch contact chatter
+* ==============================================================================
+
+.options reltol=1e-4 abstol=1e-12 vntol=1e-7
+
+* ------------------------------------------------------------------------------
+* Shared Digital Power Supplies
+* ------------------------------------------------------------------------------
+V_3V3 v3v3 0 DC 3.30
+V_5V_LED v5v_led 0 DC 5.00
+
+* ------------------------------------------------------------------------------
+* Device Models
+* ------------------------------------------------------------------------------
+* MMBT3904 NPN BJT (LCSC C20526)
+.model QMMBT3904 NPN(IS=6.734f BF=200 NF=1.0 VAF=74.03 IKF=0.06678 ISE=6.734f NE=1.259 BR=0.7371 NR=1.0 VAR=24 RB=10 RC=1 RE=0.5 CJE=4.5p CJC=3.6p TF=0.30n TR=50n)
+
+* AO3401A P-MOSFET (LCSC C15127: Vto=-1.0V, Rds_on~50m, Ciss~645pF)
+.model PMOS_AO3401A PMOS(LEVEL=1 VTO=-1.0 KP=12.0 LAMBDA=0.01 RD=0.022 RS=0.022 CGSO=550p CGDO=100p CBD=120p CBS=120p)
+
+* AO3400A N-MOSFET (LCSC C20917: Vto=1.0V, Rds_on~30m, Ciss~560pF)
+.model NMOS_AO3400A NMOS(LEVEL=1 VTO=1.0 KP=16.0 LAMBDA=0.01 RD=0.015 RS=0.015 CGSO=480p CGDO=80p CBD=100p CBS=100p)
+
+* Open-drain I2C pull-down FET (ESP32 GPIO ~15 Ohm sink)
+.model NMOS_OD NMOS(LEVEL=1 VTO=1.0 KP=0.15 RD=12 RS=3 CGSO=5p CGDO=2p)
+
+* White LCD Backlight LED (ER-TFT024-3: Vf = 3.20 V @ 18 mA)
+* Vf = N*Vt*ln(I/Is) + I*Rs -> 3.07V + 0.018*7 = 3.20V
+.model DWLED D(IS=1e-18 N=3.20 RS=7.0 CJO=15p)
+
+* Mechanical switch contact model (Ron=0.5R, Roff=100Meg)
+.model SW_MECH SW(VT=1.5 VH=0.1 RON=0.5 ROFF=100Meg)
+
+* ==============================================================================
+* SUBSYSTEM 1: I2C 100 kHz Bus (GPIO18/23, R35=4.7k PU to 3.3V, C_bus=120pF)
+* ==============================================================================
+R35_i2c v3v3 i2c_sda 4.7k
+C_i2c_bus i2c_sda 0 120p
+* Open-drain driver toggling at 100 kHz (period 10 us: 5 us LOW, 5 us HIGH)
+V_i2c_drv i2c_gate 0 PULSE(0 3.3 2u 10n 10n 5u 10u)
+M_i2c_od i2c_sda i2c_gate 0 0 NMOS_OD
+
+* ==============================================================================
+* SUBSYSTEM 2: GPIO2 RGB Data Line (Boot State + 800 kbps Active WS2812B)
+* ==============================================================================
+* (2a) Boot state: ESP32 GPIO2 High-Z (50 nA max datasheet leakage = 66M to 3.3V) + R29=10k PD
+R_gpio2_leak v3v3 gpio2_boot 66Meg
+R29_boot gpio2_boot 0 10k
+* SN74AHCT1G125 transfer (threshold 1.4V -> 0V/5V CMOS out)
+B_u7_boot rgb_y_boot 0 V = 5.0 / (1.0 + exp(-20.0*(V(gpio2_boot) - 1.4)))
+R30_boot rgb_y_boot rgb_din_boot 330
+C_din_boot rgb_din_boot 0 20p
+
+* (2b) Active 800 kbps WS2812B data stream (T=1.25us: '0'=400ns H, '1'=800ns H)
+* Driven by SN74AHCT1G125 5.0V output (Rout=20R, 3ns intrinsic edges)
+V_rgb_src rgb_src 0 PWL(
++ 0.00u 0  0.500u 0  0.503u 5.0  0.900u 5.0  0.903u 0
++ 1.750u 0  1.753u 5.0  2.550u 5.0  2.553u 0
++ 3.000u 0  3.003u 5.0  3.400u 5.0  3.403u 0
++ 4.250u 0  4.253u 5.0  5.050u 5.0  5.053u 0  6.0u 0)
+
+* Damped exact V2 path: Rout=20R -> R30=330R -> 15nH PCB trace -> 20pF D6 DIN
+R_u7_out rgb_src rgb_u7_y 20
+R30_rgb rgb_u7_y n_rgb_tr 330
+L_rgb_tr n_rgb_tr rgb_din_damped 15n
+C_rgb_din rgb_din_damped 0 20p
+
+* Undamped comparison (R30=0R) showing why 330R damping prevents ringing!
+R_u7_nod rgb_src n_rgb_nod 20
+L_rgb_nod n_rgb_nod rgb_din_undamped 15n
+C_rgb_nod rgb_din_undamped 0 20p
+
+* ==============================================================================
+* SUBSYSTEM 3: GPIO4 LCD Backlight Two-Stage Driver (Main Q4/Q5 -> UI Q1)
+* ==============================================================================
+.subckt LCD_BL_DRIVER BL_CTRL BL_OUT BL_K I_SENSE_NODE V3V3 V5V_LED params: R33_VAL=10k R34_VAL=10k
+* Main PCB Block 6B
+R31 BL_CTRL 0 10k
+R32 BL_CTRL n_q4_b 10k
+Q4 n_q4_c n_q4_b 0 QMMBT3904
+R33 V3V3 n_q4_c {R33_VAL}
+* Q5 AO3401A: Drain=BL_OUT, Gate=n_q4_c, Source=V3V3 (datasheet Ciss=645pF: Cgs=520p, Cgd=125p)
+M_Q5 BL_OUT n_q4_c V3V3 V3V3 PMOS_AO3401A
+C_q5_gs n_q4_c V3V3 520p
+C_q5_gd n_q4_c BL_OUT 125p
+R34 BL_OUT 0 {R34_VAL}
+* Inter-board JST-PH cable + UI PCB R21 (100k PD) + UI Q1 AO3400A (datasheet Ciss=560pF: Cgs=460p, Cgd=100p)
+R21 BL_OUT 0 100k
+M_UI_Q1 BL_K BL_OUT 0 0 NMOS_AO3400A
+C_q1_gs BL_OUT 0 460p
+C_q1_gd BL_OUT BL_K 100p
+* 4 parallel cathode channels: +5V_LED -> 4x WLED (3.2V) -> 4x 100R (R17..R20) -> BL_K
+V_i_sense V5V_LED I_SENSE_NODE DC 0
+D_bl1 I_SENSE_NODE n_led1k DWLED
+R17 n_led1k BL_K 100
+D_bl2 I_SENSE_NODE n_led2k DWLED
+R18 n_led2k BL_K 100
+D_bl3 I_SENSE_NODE n_led3k DWLED
+R19 n_led3k BL_K 100
+D_bl4 I_SENSE_NODE n_led4k DWLED
+R20 n_led4k BL_K 100
+.ends LCD_BL_DRIVER
+
+* (3a) Boot state: GPIO4 High-Z (50 nA max datasheet leakage = 66M to 3.3V) — Production R33/R34=2.2k
+R_bl_boot_leak v3v3 bl_ctrl_boot 66Meg
+X_BL_BOOT bl_ctrl_boot bl_out_boot bl_k_boot bl_an_boot v3v3 v5v_led LCD_BL_DRIVER R33_VAL=2.2k R34_VAL=2.2k
+
+* (3b) Static 100% ON (GPIO4 = 3.3V) — Production R33/R34=2.2k (verifies ~18 mA/ch / 72 mA total)
+V_bl_on bl_ctrl_on 0 DC 3.3
+X_BL_ON bl_ctrl_on bl_out_on bl_k_on bl_an_on v3v3 v5v_led LCD_BL_DRIVER R33_VAL=2.2k R34_VAL=2.2k
+
+* (3c) Legacy Pre-Fix (R33=10k, R34=10k) @ 20 kHz 50% PWM (regression comparison)
+V_bl_pwm bl_ctrl_pwm 0 PULSE(0 3.3 10u 10n 10n 25u 50u)
+X_BL_PWM bl_ctrl_pwm bl_out_pwm bl_k_pwm bl_an_pwm v3v3 v5v_led LCD_BL_DRIVER R33_VAL=10k R34_VAL=10k
+
+* (3d) Production Main PCB (R33=2.2k, R34=2.2k) @ 20 kHz 50% PWM (high-frequency stress test)
+X_BL_FAST bl_ctrl_pwm bl_out_fast bl_k_fast bl_an_fast v3v3 v5v_led LCD_BL_DRIVER R33_VAL=2.2k R34_VAL=2.2k
+
+* (3e) Production Main PCB (R33=2.2k, R34=2.2k) @ 2 kHz 50% PWM (firmware LEDC rate: T=500us)
+V_bl_pwm2k bl_ctrl_2k 0 PULSE(0 3.3 50u 10n 10n 250u 500u)
+X_BL_2K bl_ctrl_2k bl_out_2k bl_k_2k bl_an_2k v3v3 v5v_led LCD_BL_DRIVER R33_VAL=2.2k R34_VAL=2.2k
+
+* ==============================================================================
+* SUBSYSTEM 4: Encoder (10k+10nF) & Footswitch (10k+100nF+1k) Hardware Debounce
+* ==============================================================================
+* Noisy mechanical switch chatter waveform:
+*   t=0..0.5ms: open (0V)
+*   t=0.50..1.05ms: 6x 50us rapid contact bounces (make chatter!)
+*   t=1.05..4.00ms: solidly closed (3.3V)
+*   t=4.00..4.45ms: 5x 50us rapid release bounces
+*   t=4.45..8.00ms: open (0V)
+V_chatter sw_ctrl 0 PWL(
++ 0.00m 0  0.50m 0  0.501m 3.3  0.55m 3.3  0.551m 0
++ 0.60m 0  0.601m 3.3  0.65m 3.3  0.651m 0
++ 0.70m 0  0.701m 3.3  0.75m 3.3  0.751m 0
++ 0.80m 0  0.801m 3.3  0.85m 3.3  0.851m 0
++ 0.90m 0  0.901m 3.3  0.95m 3.3  0.951m 0
++ 1.00m 0  1.001m 3.3  4.00m 3.3  4.001m 0
++ 4.05m 0  4.051m 3.3  4.10m 3.3  4.101m 0
++ 4.15m 0  4.151m 3.3  4.20m 3.3  4.201m 0
++ 4.25m 0  4.251m 3.3  4.30m 3.3  4.301m 0
++ 4.35m 0  4.351m 3.3  4.40m 3.3  4.401m 0  8.00m 0)
+
+* Reference un-debounced raw switch voltage (10k PU only, no cap)
+R_raw_pu v3v3 sw_raw_node 10k
+S_raw sw_raw_node 0 sw_ctrl 0 SW_MECH
+
+* (4a) UI Encoder Hardware Debounce (R2=10k PU + C4=10nF -> tau = 100 us)
+* Also test realistic 100 us release bounce vs 50 us chatter
+R_enc_pu v3v3 enc_node 10k
+C_enc_deb enc_node 0 10n
+S_enc enc_node 0 sw_ctrl 0 SW_MECH
+
+* (4b) Footswitch Hardware Debounce (R39=10k PU + C36=100nF + R40=1k series)
+* Press tau = (1k || 10k)*100nF = 91 us; Release tau = 10k*100nF = 1.00 ms!
+R39_fs v3v3 fs_sw_node 10k
+C36_fs fs_sw_node 0 100n
+R40_fs fs_sw_node fs_j6_pin1 1k
+S_fs fs_j6_pin1 0 sw_ctrl 0 SW_MECH
+
+* ------------------------------------------------------------------------------
+* Control Script
+* ------------------------------------------------------------------------------
+.control
+set filetype=ascii
+set wr_vecnames
+set wr_singlescale
+
+* 1. DC Operating Point (.op): Boot states & Static LCD BL current
+op
+echo "=== DIG_OP_BEGIN ==="
+print v(gpio2_boot) v(rgb_din_boot) v(bl_ctrl_boot) v(bl_out_boot) i(v.x_bl_boot.v_i_sense) v(bl_out_on) v(bl_k_on) i(v.x_bl_on.v_i_sense)
+echo "=== DIG_OP_END ==="
+
+* 2. Fast Digital Edges: 800 kbps RGB Data Line (0 to 6 us, 1 ns step)
+tran 1n 6u 0 1n
+wrdata sim/hardware/spice/out/03_tran_rgb.dat v(rgb_src) v(rgb_din_damped) v(rgb_din_undamped)
+
+* 3. I2C 100 kHz Bus (0 to 30 us, 10 ns step)
+tran 10n 30u 0 10n
+wrdata sim/hardware/spice/out/03_tran_i2c.dat v(i2c_gate) v(i2c_sda)
+
+* 4. LCD Backlight 20 kHz PWM stress test (0 to 250 us, 200 ns step)
+tran 200n 250u 0 200n
+wrdata sim/hardware/spice/out/03_tran_bl_pwm.dat v(bl_ctrl_pwm) v(bl_out_pwm) i(v.x_bl_pwm.v_i_sense) v(bl_out_fast) i(v.x_bl_fast.v_i_sense)
+
+* 4b. LCD Backlight 2 kHz Production Firmware PWM (0 to 1.6 ms, 1 us step)
+tran 1u 1.6m 0 1u
+wrdata sim/hardware/spice/out/03_tran_bl_2k.dat v(bl_ctrl_2k) v(bl_out_2k) i(v.x_bl_2k.v_i_sense)
+
+* 5. Encoder & Footswitch Hardware Debounce (0 to 8 ms, 2 us step)
+tran 2u 8m 0 2u
+wrdata sim/hardware/spice/out/03_tran_debounce.dat v(sw_raw_node) v(enc_node) v(fs_sw_node)
+
+quit
+.endc
+.end

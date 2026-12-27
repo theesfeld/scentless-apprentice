@@ -1,1 +1,0 @@
-{"slug":"horizon-precision-drive","name":"Horizon Devices Precision Drive","brand":"Horizon Devices","year":2017,"category":1,"engine":"modern_metal","trails":false,"led":[40,210,255],"circuit_tag":"Djent Tight HPF + Gate","defaults":[0.52,0.46,0.62,0.64,0.68,0.86,0.58,1.0,0.0,0.0,0.0,0.0],"param_labels":["DRIVE","BASS","MID","BRIGHT","VOLUME","ATTACK","GATE","MODE","","","",""]}

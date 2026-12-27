@@ -257,7 +257,7 @@ const char* uiModeName(PedalState::UiMode m)
 
 int main(int argc, char** argv)
 {
-    std::string srcPedalsDir = "firmware/data/pedals";
+    std::string srcPedalsDir = "library/pedals";
     std::string outDir       = "sim/output";
     if (argc >= 2) srcPedalsDir = argv[1];
     if (argc >= 3) outDir       = argv[2];

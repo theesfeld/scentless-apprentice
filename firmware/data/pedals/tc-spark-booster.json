@@ -1,1 +1,0 @@
-{"slug":"tc-spark-booster","name":"TC Electronic Spark Booster","brand":"TC Electronic","year":2012,"category":3,"engine":"clean_boost","trails":false,"led":[255,230,95],"circuit_tag":"Active 2-Band Fat Boost","defaults":[0.48,0.56,0.54,0.5,0.68,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["GAIN","BASS","TREBLE","FAT/MID","LEVEL","","","","","","",""]}

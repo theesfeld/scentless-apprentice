@@ -1,1 +1,0 @@
-{"slug":"isp-decimator-ii","name":"ISP Decimator II","brand":"ISP Tech","year":2013,"category":5,"engine":"noise_gate","trails":false,"led":[170,225,255],"circuit_tag":"Adaptive Hysteresis Gate","defaults":[0.36,0.3,0.2,0.9,0.45,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"param_labels":["THRESH","DECAY","HOLD","RANGE","HYST","MODE","","","","","",""]}

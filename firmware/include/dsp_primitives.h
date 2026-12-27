@@ -241,8 +241,9 @@ struct BbdDelayStage {
     DelayLine line;
     Biquad    preLpf;
     Biquad    postLpf;
-    float     compEnv = 0.0f;
-    float     expEnv  = 0.0f;
+    float     compEnv     = 0.0f;
+    float     expEnv      = 0.0f;
+    float     lastClockFc = -1.0f;
 
     void init(float* mem, int numSamples);
     void reset();
@@ -297,7 +298,9 @@ struct DispersiveSpring {
     DelayLine springA;
     DelayLine springB;
     Biquad    tankBp;
-    float     fbA = 0.0f, fbB = 0.0f;
+    float     fbA      = 0.0f;
+    float     fbB      = 0.0f;
+    float     lastBpFc = -1.0f;
 
     static constexpr int kRequiredFloats = 4096 * 2;
     void init(float* mem);
@@ -327,16 +330,19 @@ struct CabIrConvolver {
     static const char* cabName(CabModel cab);
 };
 
-// High-Accuracy YIN Pitch Detector (sub-cent Chromatic Tuner, 60 Hz..1400 Hz)
+// High-Accuracy YIN Pitch Detector (sub-cent Chromatic Tuner, 45 Hz..1200 Hz)
+// Scratch arrays live in struct (never on Core 1 8 KB stack!)
 struct YinPitchTracker {
-    static constexpr int kBufSize = 1024; // ~23 ms window, resolves down to Low B0 / E1 (41 Hz..1200 Hz)
-    float buf[kBufSize] = {};
-    int   wIdx          = 0;
+    static constexpr int kBufSize = 1024;
+    float buf[kBufSize]   = {};
+    float lin[kBufSize]   = {};
+    float cmndf[kBufSize] = {};
+    int   wIdx            = 0;
     int   samplesSinceUpdate = 0;
-    float lastFreqHz    = 0.0f;
-    float lastCents     = 0.0f;
-    bool  lastValid     = false;
-    char  lastNote[4]   = "---";
+    float lastFreqHz      = 0.0f;
+    float lastCents       = 0.0f;
+    bool  lastValid       = false;
+    char  lastNote[4]     = "---";
 
     void reset();
     void pushSample(float x, float refA4Hz = 440.0f);

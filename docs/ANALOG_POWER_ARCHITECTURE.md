@@ -275,12 +275,12 @@ Verified directly against AI-Thinker `ESP32-A1S Specification V2.3` (including i
        [R_RFI: 2.2 kΩ]  (ESD current limit + RF choke; only 6.0 nV/√Hz Johnson noise!)
             │
             ├── [C_RFI: 470 pF C0G] ──► AGND  (fc = 154 kHz RFI low-pass; kills cell/WiFi/AM)
-            ├── [D_ESD_IN: BAT54S Pin 3] (Pin 1 -> AGND, Pin 2 -> +9V_ANALOG; ±ESD clamp)
             │
             ▼
        [C_IN: 100 nF / 50 V C0G/NP0]  (zero piezoelectric microphonics!)
             │
-            ├── [R_IN_BIAS: 1.1 MΩ] ──► VREF (+4.25 V)   [Z_in = 10M || 1.1M = 0.991 MΩ ≈ 1.0 MΩ; fc = 1.45 Hz]
+            ├── [R_IN_BIAS: 1.1 MΩ] ──► VREF (+4.27 V)   [Z_in = 10M || 1.1M = 0.991 MΩ ≈ 1.0 MΩ; fc = 1.45 Hz]
+            ├── [D_ESD_IN: BAV99 Pin 3] (Pin 1 -> AGND, Pin 2 -> +9V_ANALOG; ±4.92 V headroom, <5 nA leakage)
             │
             ▼
    U_ANA_A (OPA1678IDR Ch A, Unity-Gain Buffer: Pin 3=+INA, Pin 2=-INA tied to Pin 1=OUTA)
@@ -453,7 +453,7 @@ For a PCB `< 100 × 100 mm` inside a 1590BB (our board is `~80 × 70 mm` or smal
 | **C_ANA_BP** | Op-Amp Supply Decoupling | `100 nF / 25 V` X7R + `10 µF / 25 V` X5R | 0603 + 0805 | *(Basic)* | `1=+9V_ANALOG`, `2=GND` | Within `< 2 mm` of `U_ANA` Pins 8 & 4 |
 | **R_IN_PD** | Input Anti-Pop Pulldown | `10 MΩ` 5% 0603 | 0603 | *(Basic)* | `1=IN_TIP`, `2=GND` | Holds input jack at `0 V`; negligible loading |
 | **R_RFI, C_RFI** | Input RFI Low-Pass Filter | `2.2 kΩ` 1% + `470 pF / 50 V` **C0G** | 0603 | *(Basic)* | `R:IN_TIP→IN_RFI`, `C:IN_RFI→GND` | `fc = 154 kHz`; `6.0 nV/√Hz` thermal noise |
-| **D_ESD_IN** | Input Audio ESD Clamp | `BAT54S` (Dual Series Schottky) | SOT-23 | `C526430` / `C37704` | `1(A1)=GND`, `2(K2)=+9V_ANALOG`, `3(Mid)=IN_RFI` | `~7 pF` cap; clamps jack ESD to quiet rails |
+| **D_ESD_IN** | Input Audio ESD Clamp | `BAV99,215` (Dual Series Fast Silicon Diode) | SOT-23 | `C2500` (Basic) | `1(A1)=GND`, `2(K2)=+9V_ANALOG`, `3(Mid)=U5A+ (post-C26 VREF)` | `≤1.5 pF`, `<5 nA` leakage; `±4.92 V` linear swing |
 | **C_IN** | Input AC Coupling Cap | `100 nF / 50 V` **C0G / NP0** | 1206 | *(LCSC C0G)* | `1=IN_RFI`, `2=IN_AC` | Zero microphonics; `fc = 1.45 Hz` |
 | **R_IN_BIAS** | Input Op-Amp Bias | `1.1 MΩ` 1% 0603 | 0603 | *(Basic)* | `1=IN_AC`, `2=VREF` | `Z_in = 10M \|\| 1.1M = 0.991 MΩ ≈ 1.0 MΩ` |
 | **C_ADC** | Buffer-to-Codec Coupling | `10 µF / 25 V` Low-Leakage Electrolytic | 4×5.4 mm SMD | *(LCSC)* | `+=INBUF`, `-=PRE` | Always `+2.6 V` forward-biased; `fc = 0.80 Hz` |
