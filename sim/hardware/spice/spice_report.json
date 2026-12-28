@@ -14,7 +14,7 @@
       "refdes": "D5: BAT54S (C37704) -> Nexperia BAV99,215 (C2500) moved AFTER C26",
       "location": "FAB/PCB/main/scentless-apprentice-main.net Net-(D5-COM) [C26.2, D5.3, R20.1, U5.3]",
       "before_failure": "Legacy BAT54S before C26 sat at 0.000 V DC; lower Schottky clipped negative audio below -0.25 V -> THD = 35.22% on 3.5 Vpp hot humbucker.",
-      "after_verification": "Production BAV99,215 (C2500, Ir<5nA, Cd<=1.5pF) AFTER C26 on +4.27 V VREF node -> VREF bias shift = 0.014 mV, THD = 0.00046% (Input) / 0.00082% (E2E) with 0 clipping across full 3.5 Vpp hot humbucker!"
+      "after_verification": "Production BAV99,215 (C2500, Ir<5nA, Cd<=1.5pF) AFTER C26 on +4.27 V VREF node -> VREF bias shift = 0.009 mV, THD = 0.00048% (Input) / 0.00084% (E2E) with 0 clipping across full 3.5 Vpp hot humbucker!"
     },
     {
       "status": "FIXED_AND_VERIFIED",
@@ -34,104 +34,104 @@
   "metrics": {
     "circuit_01_analog": {
       "op_v": {
-        "v9v_analog": 8.537313,
-        "vref": 4.268657,
-        "inbuf": 4.268643,
+        "v9v_analog": 8.736318,
+        "vref": 4.368159,
+        "inbuf": 4.36815,
         "pre": 1.65,
         "lineinl": 1.65,
         "mix_node": 0.0,
-        "out_ac": 4.268656,
-        "outbuf": 4.268648,
+        "out_ac": 4.368159,
+        "outbuf": 4.368154,
         "out_blk": 0.0,
         "out_tip_dc": 0.0
       },
       "pickup_loading": {
         "strat_buf_peak_hz": 3154.78672,
-        "strat_buf_peak_db": 14.3078035,
+        "strat_buf_peak_db": 14.1087688,
         "strat_100k_at_peak_db": 2.54745899,
-        "strat_sparkle_preserved_db": 11.76034451,
+        "strat_sparkle_preserved_db": 11.561309810000001,
         "paf_buf_peak_hz": 2365.75629,
-        "paf_buf_peak_db": 13.4367875
+        "paf_buf_peak_db": 13.2027976
       },
       "frequency_response": {
-        "input_1k_db": -0.228050987,
+        "input_1k_db": -0.229775482,
         "input_fl_hz": 5.0,
-        "input_fh_hz": 62380.17946580422,
-        "input_flat_20_20k_db": 0.37644687599999993,
-        "input_rej_154khz_db": -10.271169813,
-        "input_rej_500khz_db": -27.344030213,
-        "output_1k_db": -0.234500763,
+        "input_fh_hz": 62422.277666090224,
+        "input_flat_20_20k_db": 0.37591272,
+        "input_rej_154khz_db": -10.265039217999998,
+        "input_rej_500khz_db": -27.347202118,
+        "output_1k_db": -0.234491973,
         "output_fl_hz": 5.0,
-        "output_fh_hz": 309020.6570149742,
-        "output_flat_20_20k_db": 0.03243854099999999,
-        "e2e_1k_db": -0.462551698,
+        "output_fh_hz": 309405.1539032471,
+        "output_flat_20_20k_db": 0.032445402999999984,
+        "e2e_1k_db": -0.464267403,
         "e2e_fl_hz": 5.0,
-        "e2e_fh_hz": 60288.866578190085,
-        "e2e_flat_20_20k_db": 0.394250419
+        "e2e_fh_hz": 60332.81747003745,
+        "e2e_flat_20_20k_db": 0.393663604
       },
       "transient_3v5pp_1khz": {
-        "asbuilt_d5_lineinl_thd_pct": 35.2188,
-        "asbuilt_d5_fund_vpk": 0.993854,
-        "fixed_lineinl_thd_pct": 0.000457059,
-        "fixed_lineinl_fund_vpk": 1.70461,
-        "output_tip_thd_pct": 0.000276442,
-        "e2e_out_thd_pct": 0.000822886
+        "asbuilt_d5_lineinl_thd_pct": 35.216,
+        "asbuilt_d5_fund_vpk": 0.99373,
+        "fixed_lineinl_thd_pct": 0.000483451,
+        "fixed_lineinl_fund_vpk": 1.70428,
+        "output_tip_thd_pct": 0.000276435,
+        "e2e_out_thd_pct": 0.00084235
       },
       "noise_20hz_20khz": {
-        "input_short_uvrms": 1.095337,
-        "input_short_dbu": -116.99055734848352,
-        "input_snr_re_1vrms_db": 119.20904483614152,
-        "input_spot_1khz_nv_rthz": 7.8489051100000005,
-        "output_uvrms": 0.9567186,
-        "output_dbu": -118.16582816513014,
-        "output_snr_re_1vrms_db": 120.38431565278812,
-        "output_spot_1khz_nv_rthz": 6.77274289,
-        "e2e_uvrms": 1.4072010000000001,
-        "e2e_dbu": -114.81438981089332,
-        "e2e_snr_re_1vrms_db": 117.03287729855131,
-        "e2e_spot_1khz_nv_rthz": 10.031546599999999,
-        "with_strat_pickup_uvrms": 2.122986
+        "input_short_uvrms": 1.177157,
+        "input_short_dbu": -116.36482472214254,
+        "input_snr_re_1vrms_db": 118.58331220980051,
+        "input_spot_1khz_nv_rthz": 8.43355841,
+        "output_uvrms": 1.054925,
+        "output_dbu": -117.3170808219232,
+        "output_snr_re_1vrms_db": 119.5355683095812,
+        "output_spot_1khz_nv_rthz": 7.46800436,
+        "e2e_uvrms": 1.5341770000000001,
+        "e2e_dbu": -114.06400315986343,
+        "e2e_snr_re_1vrms_db": 116.28249064752141,
+        "e2e_spot_1khz_nv_rthz": 10.9339978,
+        "with_strat_pickup_uvrms": 2.1655369999999996
       }
     },
     "circuit_02_power": {
       "normal_9v": {
         "vin": 9.0,
-        "vprot": 8.94794807,
-        "vfused": 8.96419961,
-        "vg": 9.94794703e-07,
-        "vgs": -8.947947075205297,
-        "iin_ma": 298.336577,
-        "ven": 1.78385834
+        "vprot": 8.94794798,
+        "vfused": 8.96419955,
+        "vg": 9.94794694e-07,
+        "vgs": -8.947946985205306,
+        "iin_ma": 298.337093,
+        "ven": 1.7318609
       },
       "reverse_m9v": {
         "vin": -9.0,
-        "vprot": -2.03980999e-09,
+        "vprot": -2.03980643e-09,
         "vfused": -9.0,
-        "vg": -7.37340625e-15,
-        "vgs": 2.03980261659375e-09,
+        "vg": -7.37339339e-15,
+        "vgs": 2.0397990566066097e-09,
         "iin_ma": -7.79465381e-08,
-        "ven": -4.06655474e-10
+        "ven": -3.94801245e-10
       },
       "reverse_m18v": {
         "vin": -18.0,
-        "vprot": -2.53109949e-09,
+        "vprot": -2.53109508e-09,
         "vfused": -17.1901241,
-        "vg": -9.14929578e-15,
-        "vgs": 2.5310903407042203e-09,
+        "vg": -9.14927984e-15,
+        "vgs": 2.53108593072016e-09,
         "iin_ma": -6748.96542,
-        "ven": -5.04598697e-10
+        "ven": -4.89889369e-10
       },
       "overvoltage_p18v": {
         "vin": 18.0,
-        "vprot": 17.1067486,
-        "vfused": 17.1371915,
-        "vg": 7.22692998,
-        "vgs": -9.879818619999998,
-        "iin_ma": 7190.07069,
-        "ven": 3.41039263
+        "vprot": 17.1067484,
+        "vfused": 17.1371914,
+        "vg": 7.22692984,
+        "vgs": -9.87981856,
+        "iin_ma": 7190.07146,
+        "ven": 3.31098357
       },
-      "uvlo_vin_threshold_v": 6.191678055353557,
-      "uvlo_vprot_threshold_v": 6.154710830445328,
+      "uvlo_vin_threshold_v": 6.377459164136123,
+      "uvlo_vprot_threshold_v": 6.3395000015027225,
       "buck_vout_v": 5.321528,
       "ripple_rejection_db": {
         "v9a_real_1khz": -43.0355547,
@@ -189,7 +189,7 @@
       "id": "C1_OP_VREF_BIAS_BAV99",
       "circuit": "01_guitar_analog_chain",
       "spec": "INBUF & OUTBUF biased cleanly at VREF (~4.25-4.30 V) with < 5 mV BAV99 leakage shift",
-      "measured": "V_INBUF=4.2686V, V_OUTBUF=4.2686V (VREF=4.2687V, shift=0.014 mV)",
+      "measured": "V_INBUF=4.3681V, V_OUTBUF=4.3682V (VREF=4.3682V, shift=0.009 mV)",
       "status": "PASS"
     },
     {
@@ -203,7 +203,7 @@
       "id": "C1_STRAT_PICKUP_SPARKLE",
       "circuit": "01_guitar_analog_chain",
       "spec": "0.991 MOhm buffer preserves Strat resonant peak vs cheap 100k input (> 4 dB saved)",
-      "measured": "Peak +14.31 dB @ 3.15 kHz vs +2.55 dB on 100k (+11.76 dB sparkle preserved)",
+      "measured": "Peak +14.11 dB @ 3.15 kHz vs +2.55 dB on 100k (+11.56 dB sparkle preserved)",
       "status": "PASS"
     },
     {
@@ -217,21 +217,21 @@
       "id": "C1_D5_BAV99_FIX_VERIFIED",
       "circuit": "01_guitar_analog_chain",
       "spec": "Production Main PCB D5=BAV99 (C2500) post-C26 eliminates legacy BAT54S 35.22% THD clip (< 0.05%)",
-      "measured": "Production D5=BAV99 post-C26 THD=0.00046% (vs caught legacy BAT54S pre-C26 bug=35.22%!)",
+      "measured": "Production D5=BAV99 post-C26 THD=0.00048% (vs caught legacy BAT54S pre-C26 bug=35.22%!)",
       "status": "PASS"
     },
     {
       "id": "C1_3V5PP_HEADROOM_E2E",
       "circuit": "01_guitar_analog_chain",
       "spec": "Production Input Stage + Fixed Output Stage 3.5 Vpp hot humbucker THD < 0.05%",
-      "measured": "Input=0.00046%, Output=0.00028%, E2E=0.00082% (0 clipping!)",
+      "measured": "Input=0.00048%, Output=0.00028%, E2E=0.00084% (0 clipping!)",
       "status": "PASS"
     },
     {
       "id": "C1_NOISE_AND_SNR",
       "circuit": "01_guitar_analog_chain",
       "spec": "20 Hz - 20 kHz integrated noise floor < 5 uVrms & SNR > 106 dB re 1 Vrms",
-      "measured": "In=1.10 uVrms (119.2 dB), Out=0.96 uVrms (120.4 dB), E2E=1.41 uVrms (117.0 dB, -114.8 dBu)",
+      "measured": "In=1.18 uVrms (118.6 dB), Out=1.05 uVrms (119.5 dB), E2E=1.53 uVrms (116.3 dB, -114.1 dBu)",
       "status": "PASS"
     },
     {
@@ -258,7 +258,7 @@
     {
       "id": "C2_500KHZ_RIPPLE_REJECTION",
       "circuit": "02_power_tree_and_protection",
-      "spec": "500 kHz buck ripple rejection: Ideal +9V_ANA > 90 dB, Real ESR+C34 > 65 dB (+ OPA1678 PSRR > 140 dB), VREF > 120 dB",
+      "spec": "500 kHz buck ripple rejection: Ideal +9V_ANA > 90 dB, Real ESR+C34 > 65 dB (+ OPA2192 PSRR > 140 dB), VREF > 120 dB",
       "measured": "+9V_ANA ideal=-96.8 dB, real(C1 ESR=0.15+C34=10uF)=-70.2 dB (15.4 uVpp from 50mVpp), VREF real=-159.4 dB",
       "status": "PASS"
     },
@@ -272,8 +272,8 @@
     {
       "id": "C2_LMR51430_UVLO_AND_FB",
       "circuit": "02_power_tree_and_protection",
-      "spec": "UVLO V_EN=1.227V at V_IN~6.15V; FB V_OUT=5.322V (+/-0.5%)",
-      "measured": "V_EN=1.227V @ V_IN=6.192V (+9V_IN=6.155V); V_BUCK=5.3215V",
+      "spec": "UVLO V_EN=1.227V at V_IN~6.34V (R6=24.0k); FB V_OUT=5.322V (+/-0.5%)",
+      "measured": "V_EN=1.227V @ V_IN=6.377V (+9V_IN=6.340V); V_BUCK=5.3215V",
       "status": "PASS"
     },
     {

@@ -15,7 +15,7 @@ Select **1590BB** (Portrait, lid removed). Enter each coordinate **exactly as li
 | Ref | Shape | Tayda `X` (mm) | Tayda `Y` (mm) | Pre-Coat Drill / Cutout (mm) | Post-Coat Target | Function / Hardware |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `H1` | circle | `+0.00` | `-42.00` | **`Ø12.90`** | `Ø12.50` | Momentary Footswitch |
-| `H2` | circle | `+0.00` | `-24.00` | **`Ø4.40`** | `Ø4.00` | Super-Bright Activated RGB LED |
+| `H2` | circle | `+0.00` | `-24.00` | **`Ø4.30`** | `Ø3.90` | Super-Bright Activated RGB LED |
 | `H3` | circle | `-30.00` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC1 (PARAM 1) Bushing |
 | `H4` | circle | `-10.00` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC2 (PARAM 2) Bushing |
 | `H5` | circle | `+10.00` | `+40.00` | **`Ø7.60`** | `Ø7.20` | ENC3 (PARAM 3) Bushing |
@@ -47,8 +47,8 @@ Select **1590BB** (Portrait, lid removed). Enter each coordinate **exactly as li
 
 | Ref | Shape | Tayda `X` (mm) | Tayda `Y` (mm) | Pre-Coat Drill / Cutout (mm) | Post-Coat Target | Function / Hardware |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `J_DC` | circle | `+22.50` | `+4.60` | **`Ø13.10`** | `Ø12.70` | Isolated Switched 9V DC Jack |
-| `W_USB` | oval | `-18.00` | `+4.87` | **`10.6 × 4.8`, `R2.4`** | `10.2 × 4.4` | USB-C Programming / Debug Port |
+| `J_DC` | circle | `+22.50` | `+4.60` | **`Ø13.60`** | `Ø13.20` | Isolated Switched 9V DC Jack (5A) |
+| `W_USB` | oval | `-18.00` | `+4.87` | **`13.4 × 7.9`, `R3.7`** | `13.0 × 7.5` | USB-C Programming / Debug Port |
 
 ### Side C — Left / Output Wall (`30.00 × 119.50 mm` — Audio Out)
 
@@ -76,10 +76,10 @@ Tayda's UV uploader accepts **one single-page PDF per ordered face**. Pre-split 
 | `CAD/1590BB-uv-SideE.pdf` *(Optional)* | **`Side E` (Right Wall)** — `A-5164-CST-UVE` | **`29.00 × 110.00 mm`** | `WHITE`, `CMYK` | `RDG_WHITE` (100% Separation Spot) |
 
 ### Mandatory Pre-Flight Checklist Before Paying
-1. **Upload the single-page file for each face you order** (for Side A only, upload `1590BB-uv-SideA.pdf` directly—no manual PDF splitting needed!).
+1. **Upload the single-page file for each face you order** (for Side A only, upload `1590BB-uv-SideA.pdf` directly—no manual PDF splitting needed!). Side B/C/E labels are pre-rotated (`180°` / `-90°` / `+90°`) to print upright when the pedal sits on the floor.
 2. **Color & Outlines:** 100% CMYK + `RDG_WHITE` spot color, **zero RGB objects**, **zero live fonts** (every character is converted to pure cubic Bezier vector outlines via `fontTools`).
-3. **Run Tayda PDF Analyzer Tool** (credentials from Tayda's UV guide: `pdfman` / `pdfman`) and confirm `WHITE` + `CMYK` layers detect cleanly.
-4. **USB-C Cable Note:** `W_USB` (`10.60 × 4.80 mm`, `R2.40 mm`) fits standard slim-collar USB-C plugs cleanly through the `2.40 mm` wall. If using extra-thick overmolded USB-C cables, use a slim-boot cable or widen the external boot recess slightly.
+3. **Run Tayda's Official PDF Analyzer Tool** (linked directly on the UV Print Dashboard) and confirm `WHITE` + `CMYK` layers detect cleanly.
+4. **USB-C Cable Note:** `W_USB` (`13.40 × 7.90 mm`, `R3.70 mm` pre-coat -> `13.0 × 7.5 mm`, `R3.5 mm` post-coat) clears standard USB-C plug overmolds (`10.5–12.5 × 6.0–7.0 mm`) so plugs seat all `6.2 mm` cleanly into `J2`.
 
 ---
 
@@ -87,8 +87,8 @@ Tayda's UV uploader accepts **one single-page PDF per ordered face**. Pre-split 
 
 | STL File | Qty | Material & Finish (JLC3DP) | Purpose |
 | :--- | :---: | :--- | :--- |
-| `FAB/3D/chassis.stl` | 1 | **`PA12-HP Nylon` (MJF, Dyed Black)** *(or Black PETG)* | Anti-rattle drop-in carrier: 5-encoder light-baffle manifold (4 top Param + 1 left Master), `ER-TFT024-3` bare-glass ceiling cradle, Activated LED chimney, shifted 9 V battery pocket, 4× M2.5 UI PCB bosses, 5× M2.5 Main PCB standoffs, bottom EPDM foam compression rails |
-| `FAB/3D/lcd-clamp.stl` | 1 | **`PA12-HP Nylon` (MJF, Dyed Black)** *(or Black PETG)* | Precision rear C-frame spacer seating `BuyDisplay ER-TFT024-3` gently against the 0.50 mm ceiling gasket against Unified UI PCB `F.Cu` with wide-open 50-pin FPC / Hirose ZIF bay |
-| `FAB/3D/rgb-collector.stl` | 5 | **`8001 Transparent Resin` (SLA) — Sanded + Clear Oil Spray** | High-TIR glossy internal 4-leg optical collector (1 unified size shared across all 5 identical knobs!) |
-| `FAB/3D/rgb-halo.stl` | 5 | **`8001 Transparent Resin` (SLA) — Matte / Sanded ONLY (NO Clear Oil!)** | Velvety frosted 18.2 mm 360° V-prism diffuser halo ring (1 unified size shared across all 5 identical knobs!) |
+| `FAB/3D/chassis.stl` | 1 | **`PA12-HP Nylon` (MJF, Dyed Black)** *(or Black PETG)* | Anti-rattle drop-in carrier: 5-encoder light-baffle manifold (with `1.4 mm` SMD passive reliefs), `ER-TFT024-3` bare-glass ceiling cradle (`0.90 mm` bezel step), Activated LED chimney, shifted 9 V battery pocket w/ `J4` plug bay, 9× CNC Kitchen `TC-M2,5x4` insert bosses (`Ø4.00 × 5.50 mm` / `Ø7.20 mm` OD), lid-recess-trimmed (`|Z|≤41.3 mm`) bottom EPDM foam compression rails |
+| `FAB/3D/lcd-clamp.stl` | 1 | **`PA12-HP Nylon` (MJF, Dyed Black)** *(or Black PETG)* | Precision `4.40 mm` rear C-frame spacer seating `BuyDisplay ER-TFT024-3` gently against the `0.90 mm` ceiling bezel step against Unified UI PCB `F.Cu` with wide-open 50-pin FPC / Hirose ZIF bay |
+| `FAB/3D/rgb-collector.stl` | 5 | **`8001 Transparent Resin` (SLA) — Sanded + Clear Oil Spray** | High-TIR glossy internal 4-leg optical collector w/ compact rectangular tie frame (`±8.25 × ±7.60 mm`, `≥1.05 mm` SLA walls, `0.000 mm³` collision w/ chassis & PEC11R; 1 unified size ×5!) |
+| `FAB/3D/rgb-halo.stl` | 5 | **`8001 Transparent Resin` (SLA) — Matte / Sanded ONLY (NO Clear Oil!)** | Velvety frosted `Ø19.5 × 2.8 mm` (`ID 12.2 mm`) 360° V-prism diffuser halo ring (`≥0.805 mm` radial walls, `1.40 mm` vertical web; 1 unified size ×5!) |
 | `FAB/3D/rgb-optics-plate.stl` | 1 | **`8001 Transparent Resin` (SLA)** *(all-in-one single-plate proto option)* | All 5 collectors + 5 frosted halo rings arranged flat on one build plate (sand halos matte, oil collectors glossy after receipt!) |

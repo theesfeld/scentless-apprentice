@@ -144,204 +144,6 @@
         )
       )
     )
-    (symbol "Amplifier_Operational:OPA1678"
-      (pin_names (offset 0.127))
-      (in_bom yes)
-      (on_board yes)
-      (property "Reference" "U"
-        (at 0 5.08 0)
-        (effects
-          (font (size 1.27 1.27))
-          (justify left)
-        )
-      )
-      (property "Value" "OPA1678"
-        (at 0 -5.08 0)
-        (effects
-          (font (size 1.27 1.27))
-          (justify left)
-        )
-      )
-      (property "Footprint" ""
-        (at 0 0 0)
-        (effects
-          (font (size 1.27 1.27))
-          hide
-        )
-      )
-      (property "Datasheet" "http://www.ti.com/lit/ds/symlink/opa1678.pdf"
-        (at 0 0 0)
-        (effects
-          (font (size 1.27 1.27))
-          hide
-        )
-      )
-      (property "ki_locked" ""
-        (at 0 0 0)
-        (effects
-          (font (size 1.27 1.27))
-        )
-      )
-      (property "ki_keywords" "dual opamp"
-        (at 0 0 0)
-        (effects
-          (font (size 1.27 1.27))
-          hide
-        )
-      )
-      (property "ki_description" "Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8"
-        (at 0 0 0)
-        (effects
-          (font (size 1.27 1.27))
-          hide
-        )
-      )
-      (property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*"
-        (at 0 0 0)
-        (effects
-          (font (size 1.27 1.27))
-          hide
-        )
-      )
-      (symbol "OPA1678_1_1"
-        (polyline
-          (pts
-            (xy -5.08 5.08)
-            (xy 5.08 0)
-            (xy -5.08 -5.08)
-            (xy -5.08 5.08)
-          )
-          (stroke (width 0.254) (type default))
-          (fill (type background))
-        )
-        (pin output line
-          (at 7.62 0 180)
-          (length 2.54)
-          (name "~"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-          (number "1"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-        )
-        (pin input line
-          (at -7.62 -2.54 0)
-          (length 2.54)
-          (name "-"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-          (number "2"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-        )
-        (pin input line
-          (at -7.62 2.54 0)
-          (length 2.54)
-          (name "+"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-          (number "3"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-        )
-      )
-      (symbol "OPA1678_2_1"
-        (polyline
-          (pts
-            (xy -5.08 5.08)
-            (xy 5.08 0)
-            (xy -5.08 -5.08)
-            (xy -5.08 5.08)
-          )
-          (stroke (width 0.254) (type default))
-          (fill (type background))
-        )
-        (pin input line
-          (at -7.62 2.54 0)
-          (length 2.54)
-          (name "+"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-          (number "5"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-        )
-        (pin input line
-          (at -7.62 -2.54 0)
-          (length 2.54)
-          (name "-"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-          (number "6"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-        )
-        (pin output line
-          (at 7.62 0 180)
-          (length 2.54)
-          (name "~"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-          (number "7"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-        )
-      )
-      (symbol "OPA1678_3_1"
-        (pin power_in line
-          (at -2.54 -7.62 90)
-          (length 3.81)
-          (name "V-"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-          (number "4"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-        )
-        (pin power_in line
-          (at -2.54 7.62 270)
-          (length 3.81)
-          (name "V+"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-          (number "8"
-            (effects
-              (font (size 1.27 1.27))
-            )
-          )
-        )
-      )
-    )
     (symbol "Connector:USB_C_Receptacle_USB2.0_16P"
       (pin_names (offset 1.016))
       (in_bom yes)
@@ -3983,7 +3785,7 @@
         (pin output line
           (at 22.86 -2.54 180)
           (length 5.08)
-          (name "HPOUTR/LOUT2"
+          (name "HPOUTR/ROUT2"
             (effects
               (font (size 1.016 1.016))
             )
@@ -3997,7 +3799,7 @@
         (pin output line
           (at 22.86 -5.08 180)
           (length 5.08)
-          (name "HPOUTL/ROUT2"
+          (name "HPOUTL/LOUT2"
             (effects
               (font (size 1.016 1.016))
             )
@@ -4108,7 +3910,205 @@
         )
       )
     )
-    (symbol "Scentless:WS2812B_B_V6"
+    (symbol "Scentless:OPA2192IDR"
+      (pin_names (offset 0.127))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 5.08 0)
+        (effects
+          (font (size 1.27 1.27))
+          (justify left)
+        )
+      )
+      (property "Value" "OPA1678"
+        (at 0 -5.08 0)
+        (effects
+          (font (size 1.27 1.27))
+          (justify left)
+        )
+      )
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          hide
+        )
+      )
+      (property "Datasheet" "http://www.ti.com/lit/ds/symlink/opa1678.pdf"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          hide
+        )
+      )
+      (property "ki_locked" ""
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+        )
+      )
+      (property "ki_keywords" "dual opamp"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          hide
+        )
+      )
+      (property "ki_description" "Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          hide
+        )
+      )
+      (property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*"
+        (at 0 0 0)
+        (effects
+          (font (size 1.27 1.27))
+          hide
+        )
+      )
+      (symbol "OPA2192IDR_1_1"
+        (polyline
+          (pts
+            (xy -5.08 5.08)
+            (xy 5.08 0)
+            (xy -5.08 -5.08)
+            (xy -5.08 5.08)
+          )
+          (stroke (width 0.254) (type default))
+          (fill (type background))
+        )
+        (pin output line
+          (at 7.62 0 180)
+          (length 2.54)
+          (name "~"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "1"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin input line
+          (at -7.62 -2.54 0)
+          (length 2.54)
+          (name "-"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "2"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin input line
+          (at -7.62 2.54 0)
+          (length 2.54)
+          (name "+"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "3"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+      )
+      (symbol "OPA2192IDR_2_1"
+        (polyline
+          (pts
+            (xy -5.08 5.08)
+            (xy 5.08 0)
+            (xy -5.08 -5.08)
+            (xy -5.08 5.08)
+          )
+          (stroke (width 0.254) (type default))
+          (fill (type background))
+        )
+        (pin input line
+          (at -7.62 2.54 0)
+          (length 2.54)
+          (name "+"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "5"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin input line
+          (at -7.62 -2.54 0)
+          (length 2.54)
+          (name "-"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "6"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin output line
+          (at 7.62 0 180)
+          (length 2.54)
+          (name "~"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "7"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+      )
+      (symbol "OPA2192IDR_3_1"
+        (pin power_in line
+          (at -2.54 -7.62 90)
+          (length 3.81)
+          (name "V-"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "4"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+        (pin power_in line
+          (at -2.54 7.62 270)
+          (length 3.81)
+          (name "V+"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+          (number "8"
+            (effects
+              (font (size 1.27 1.27))
+            )
+          )
+        )
+      )
+    )
+    (symbol "Scentless:SK6812_B"
       (pin_names (offset 0.254))
       (in_bom yes)
       (on_board yes)
@@ -4163,7 +4163,7 @@
           hide
         )
       )
-      (symbol "WS2812B_B_V6_0_0"
+      (symbol "SK6812_B_0_0"
         (text "RGB"
           (at 2.286 -4.191 0)
           (effects
@@ -4171,7 +4171,7 @@
           )
         )
       )
-      (symbol "WS2812B_B_V6_0_1"
+      (symbol "SK6812_B_0_1"
         (polyline
           (pts (xy 1.27 -3.556) (xy 1.778 -3.556))
           (stroke (width 0) (type default))
@@ -4231,7 +4231,7 @@
           (fill (type background))
         )
       )
-      (symbol "WS2812B_B_V6_1_1"
+      (symbol "SK6812_B_1_1"
         (pin power_in line
           (at 0 7.62 270)
           (length 2.54)
@@ -5435,18 +5435,18 @@
     (effects (font (size 2.2 2.2) bold) (justify left bottom))
     (uuid "363b0260-8bca-533f-8a90-5b5624bda36b")
   )
-  (text "CH340C 3.3V Mode: V3+VCC on +3V3_DIG.\nR16 (1k) isolates 33.87MHz MCLK!" (at 515.62 165.1 0)
+  (text "CH340C 3.3V Mode: V3+VCC on +3V3_DIG.\nR16 (470R) isolates 33.87MHz MCLK w/ 2x auto-flash margin!" (at 515.62 165.1 0)
     (effects (font (size 1.15 1.15)) (justify left bottom))
     (uuid "b85cf607-1886-5b28-ab4b-37444e24fb6f")
   )
   (rectangle (start 20.32 182.88) (end 254.0 398.78)
     (stroke (width 0.254) (type dash) (color 40 90 160 1))
     (fill (type none))
-    (uuid "f21a03ed-dfd4-506c-b0c9-67107a9ff3f9")
+    (uuid "adfdf1aa-f878-56ab-a9f8-d6edb9923f23")
   )
-  (text "4. STUDIO-GRADE ANALOG GUITAR INPUT & VREF-BIASED OUTPUT (OPA1678IDR)" (at 22.86 186.69 0)
+  (text "4. STUDIO-GRADE ANALOG GUITAR INPUT & VREF-BIASED OUTPUT (OPA2192IDR)" (at 22.86 186.69 0)
     (effects (font (size 2.2 2.2) bold) (justify left bottom))
-    (uuid "f23cb4d4-03ef-540b-b505-a7fce28676e6")
+    (uuid "a7807e06-8b5e-55eb-a6f3-6906115ea5b6")
   )
   (text "FIXED OUTPUT STAGE: U5 Ch B Pin 5 biased to VREF (+4.25V), NOT GND!\nC31 (22uF) blocks DC (OUT_TIP = 0.000V DC). Zin = 10M || 1.1M = 0.991M." (at 25.4 388.62 0)
     (effects (font (size 1.15 1.15)) (justify left bottom))
@@ -6208,15 +6208,16 @@
     (uuid "1ef781ca-b200-503e-9129-abe8acab68a8")
   )
   (symbol (lib_id "Connector_Generic:Conn_01x05") (at 45.72 53.34 180) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
+    (in_bom no) (on_board yes) (dnp yes) (fields_autoplaced)
     (uuid "daa0c966-d292-5441-afeb-74fac0071af8")
     (property "Reference" "J1" (at 45.72 43.18 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "9V_DC_BAT_HDR" (at 45.72 63.5 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical" (at 45.72 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "9V_DC_BAT_XH5 (R/A DNP)" (at 45.72 63.5 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal" (at 45.72 53.34 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 45.72 53.34 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C157991" (at 45.72 53.34 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "B5B-XH-A(LF)(SN)" (at 45.72 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "DNP (JST S5B-XH-A R/A)" (at 45.72 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "S5B-XH-A(LF)(SN)" (at 45.72 53.34 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "J_PWR" (at 45.72 53.34 0) (effects (font (size 1.27 1.27)) hide))
+    (property "DNP" "Yes" (at 45.72 53.34 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "8393741c-3ea4-5f4a-a008-619385caea60"))
     (pin "2" (uuid "35234ed5-06d0-57ba-a280-c91b8dd02e5a"))
     (pin "3" (uuid "b13ca01f-ab08-51cb-b613-d37ce5ee81b8"))
@@ -6414,8 +6415,8 @@
     (property "Value" "220uF 25V" (at 69.85000000000001 130.81 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7" (at 66.04 129.54 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 66.04 129.54 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C2918361" (at 66.04 129.54 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "RVT1E221M0607" (at 66.04 129.54 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C4747974" (at 66.04 129.54 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "RST220UF25V019" (at 66.04 129.54 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "C_ANA1" (at 66.04 129.54 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "95b30a4d-a4ec-5159-a0d1-26c1220abcc9"))
     (pin "2" (uuid "2819af84-23fb-5551-8a34-0fb9f9b46003"))
@@ -6556,8 +6557,8 @@
     (property "Value" "47uF 16V" (at 146.05 134.62 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Capacitor_SMD:CP_Elec_5x5.4" (at 142.24 133.35 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 142.24 133.35 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C72515" (at 142.24 133.35 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "RVT1C470M0505" (at 142.24 133.35 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C47023106" (at 142.24 133.35 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "RVT16V47M5X5" (at 142.24 133.35 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "C_VREF1" (at 142.24 133.35 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "76c0a335-51cb-5946-bff9-0daf5ff00951"))
     (pin "2" (uuid "e315e2c5-c13f-53db-8357-63275de2d093"))
@@ -7047,11 +7048,11 @@
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid "672ed8d7-1e75-5870-b8d6-ed76996047de")
     (property "Reference" "R6" (at 241.29999999999998 74.93 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "24.9k 1%" (at 241.29999999999998 77.47 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "24.0k 1%" (at 241.29999999999998 77.47 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 248.92 76.2 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 248.92 76.2 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C25962" (at 248.92 76.2 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "0603WAF2492T5E" (at 248.92 76.2 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C23352" (at 248.92 76.2 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "0603WAF2402T5E" (at 248.92 76.2 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "R_EN_B" (at 248.92 76.2 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "8a6fe4ed-c504-501d-8791-97b9ba642504"))
     (pin "2" (uuid "0d5b80bd-b761-5361-b451-874cc1ea6e9d"))
@@ -8327,11 +8328,11 @@
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid "6b46357f-a426-5592-8ce6-bd853e84768e")
     (property "Reference" "R16" (at 474.98 138.43 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "1k (MCLK ISO)" (at 474.98 146.05 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "470R (MCLK ISO)" (at 474.98 146.05 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 474.98 142.24 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 474.98 142.24 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C21190" (at 474.98 142.24 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "0603WAF1001T5E" (at 474.98 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C23179" (at 474.98 142.24 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "0603WAF4700T5E" (at 474.98 142.24 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "R_IO0_SER" (at 474.98 142.24 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "21bcf6ee-df32-5248-8719-880b888a65fa"))
     (pin "2" (uuid "b3a9f1d1-2fef-586f-a41f-d95ad3d37177"))
@@ -8374,15 +8375,16 @@
     )
   )
   (symbol (lib_id "Connector_Generic:Conn_01x03") (at 40.64 215.9 180) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
+    (in_bom no) (on_board yes) (dnp yes) (fields_autoplaced)
     (uuid "56d7f540-1488-59d5-a469-6cdaa2961268")
     (property "Reference" "J3" (at 40.64 208.28 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "IN_TRS_XH3" (at 40.64 223.52 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical" (at 40.64 215.9 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "IN_TRS_XH3 (R/A DNP)" (at 40.64 223.52 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Connector_JST:JST_XH_S3B-XH-A-1_1x03_P2.50mm_Horizontal" (at 40.64 215.9 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 40.64 215.9 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C144394" (at 40.64 215.9 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "B3B-XH-A(LF)(SN)" (at 40.64 215.9 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "DNP (JST S3B-XH-A-1 R/A)" (at 40.64 215.9 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "S3B-XH-A-1(LF)(SN)" (at 40.64 215.9 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "J_IN" (at 40.64 215.9 0) (effects (font (size 1.27 1.27)) hide))
+    (property "DNP" "Yes" (at 40.64 215.9 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "303d93f0-e730-5df5-897c-eb46e7078053"))
     (pin "2" (uuid "f08ae8c3-a0b3-5974-b2da-adfd4ef4255f"))
     (pin "3" (uuid "a4cf54b7-8309-5621-b90c-68066563756f"))
@@ -8407,15 +8409,16 @@
     )
   )
   (symbol (lib_id "Connector_Generic:Conn_01x02") (at 96.52 215.9 180) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
+    (in_bom no) (on_board yes) (dnp yes) (fields_autoplaced)
     (uuid "cf51bb6d-b14d-5d02-9f73-50b560140bed")
     (property "Reference" "J7" (at 96.52 208.28 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "OUT_TS_XH2" (at 96.52 223.52 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (at 96.52 215.9 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "OUT_TS_XH2 (R/A DNP)" (at 96.52 223.52 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal" (at 96.52 215.9 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 96.52 215.9 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C158012" (at 96.52 215.9 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "B2B-XH-A(LF)(SN)" (at 96.52 215.9 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "DNP (JST S2B-XH-A R/A)" (at 96.52 215.9 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "S2B-XH-A(LF)(SN)" (at 96.52 215.9 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "J_OUT" (at 96.52 215.9 0) (effects (font (size 1.27 1.27)) hide))
+    (property "DNP" "Yes" (at 96.52 215.9 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "e4a8ac29-7104-54f4-a783-06455753aea7"))
     (pin "2" (uuid "a5547526-4631-5d34-be5d-033853d99ad8"))
     (instances
@@ -8527,8 +8530,8 @@
     (property "Value" "100nF C0G" (at 99.06 262.89 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (at 99.06 259.08 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 99.06 259.08 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C17249425" (at 99.06 259.08 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "GCM31C5C1H104FA16K" (at 99.06 259.08 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C97946" (at 99.06 259.08 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "GRM31C5C1H104JA01L" (at 99.06 259.08 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "C_IN" (at 99.06 259.08 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "6374a2f0-2c18-58ba-9391-0a86878ae332"))
     (pin "2" (uuid "98529112-2b1f-5cd2-ac5a-f14cc07f60a3"))
@@ -8542,11 +8545,11 @@
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid "13adc5be-291b-5be1-8f2a-ee84d3233d07")
     (property "Reference" "R20" (at 118.11 267.96999999999997 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "1.1M 1%" (at 118.11 270.51 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "1.0M 1%" (at 118.11 270.51 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 114.3 269.24 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 114.3 269.24 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C5850378" (at 114.3 269.24 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "RGC1/16K1104FTP" (at 114.3 269.24 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C22935" (at 114.3 269.24 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "0603WAF1004T5E" (at 114.3 269.24 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "R_IN_BIAS" (at 114.3 269.24 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "2fab75c2-05f8-5ce7-8c9c-1dc72840601d"))
     (pin "2" (uuid "1a8a4d6f-349b-5d22-80eb-0eaaa0a11d55"))
@@ -8617,15 +8620,15 @@
       )
     )
   )
-  (symbol (lib_id "Amplifier_Operational:OPA1678") (at 134.62 261.62 0) (unit 1)
+  (symbol (lib_id "Scentless:OPA2192IDR") (at 134.62 261.62 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid "7af662dd-75d2-5857-a20a-678b97b2f43c")
     (property "Reference" "U5" (at 134.62 255.27 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "OPA1678IDR" (at 134.62 252.73000000000002 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "OPA2192IDR" (at 134.62 252.73000000000002 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 134.62 261.62 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 134.62 261.62 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C192421" (at 134.62 261.62 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "OPA1678IDR" (at 134.62 261.62 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C110074" (at 134.62 261.62 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "OPA2192IDR" (at 134.62 261.62 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "U_ANA" (at 134.62 261.62 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "d2b8cc6e-454e-5f56-9a13-4405b71fb16a"))
     (pin "2" (uuid "f32c3003-4c36-55d5-b0e0-b9dc52182c76"))
@@ -8679,8 +8682,8 @@
     (property "Value" "4.7nF C0G" (at 209.55 260.35 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 205.74 259.08 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 205.74 259.08 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C393026" (at 205.74 259.08 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "C1608C0G1H472J" (at 205.74 259.08 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C85980" (at 205.74 259.08 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "GRM1885C1H472JA01D" (at 205.74 259.08 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "C_ADC_L" (at 205.74 259.08 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "9be7ca2f-2adf-54f7-8ac5-b5907e0d3c2f"))
     (pin "2" (uuid "5f296682-f1ae-5cfb-9932-30f77ae21ce2"))
@@ -8729,8 +8732,8 @@
     (property "Value" "4.7nF C0G" (at 209.55 280.66999999999996 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 205.74 279.4 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 205.74 279.4 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C393026" (at 205.74 279.4 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "C1608C0G1H472J" (at 205.74 279.4 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C85980" (at 205.74 279.4 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "GRM1885C1H472JA01D" (at 205.74 279.4 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "C_ADC_R" (at 205.74 279.4 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "cd1bc436-b0e1-5ac4-abb6-c37faa547898"))
     (pin "2" (uuid "4e99f301-8b51-5950-adea-5a31e08abb4c"))
@@ -8872,15 +8875,15 @@
       )
     )
   )
-  (symbol (lib_id "Amplifier_Operational:OPA1678") (at 111.76 337.82 0) (unit 2)
+  (symbol (lib_id "Scentless:OPA2192IDR") (at 111.76 337.82 0) (unit 2)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid "e93811f6-ae3b-52d2-a533-9a35290b5aa9")
     (property "Reference" "U5" (at 111.76 331.46999999999997 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "OPA1678IDR" (at 111.76 328.93 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "OPA2192IDR" (at 111.76 328.93 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 111.76 337.82 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 111.76 337.82 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C192421" (at 111.76 337.82 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "OPA1678IDR" (at 111.76 337.82 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C110074" (at 111.76 337.82 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "OPA2192IDR" (at 111.76 337.82 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "U_ANA" (at 111.76 337.82 0) (effects (font (size 1.27 1.27)) hide))
     (pin "5" (uuid "5aafc976-dcdd-50b2-b101-e6c303cf00d8"))
     (pin "6" (uuid "5956c2c3-30f3-5ca9-b7f6-18671dd8d9e9"))
@@ -8898,8 +8901,8 @@
     (property "Value" "22uF 25V" (at 137.16 341.63 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Capacitor_SMD:CP_Elec_5x5.4" (at 137.16 337.82 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 137.16 337.82 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C72503" (at 137.16 337.82 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "RVT1E220M0505" (at 137.16 337.82 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C47023110" (at 137.16 337.82 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "RVT25V22M5X5" (at 137.16 337.82 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "C_OUT" (at 137.16 337.82 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "f1723b6c-f4ec-5013-aca5-7087f7edb32c"))
     (pin "2" (uuid "e43a64eb-eedb-574d-b980-75c7f725d425"))
@@ -8991,15 +8994,15 @@
       )
     )
   )
-  (symbol (lib_id "Amplifier_Operational:OPA1678") (at 215.9 370.84 0) (unit 3)
+  (symbol (lib_id "Scentless:OPA2192IDR") (at 215.9 370.84 0) (unit 3)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid "f0940a29-3c33-5f06-bd5f-0ef706e1afa0")
     (property "Reference" "U5" (at 218.44 369.57 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "OPA1678IDR" (at 218.44 372.11 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "OPA2192IDR" (at 218.44 372.11 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 215.9 370.84 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 215.9 370.84 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C192421" (at 215.9 370.84 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "OPA1678IDR" (at 215.9 370.84 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C110074" (at 215.9 370.84 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "OPA2192IDR" (at 215.9 370.84 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "U_ANA" (at 215.9 370.84 0) (effects (font (size 1.27 1.27)) hide))
     (pin "4" (uuid "4c76bcd8-802f-5f51-9725-520b56195a0b"))
     (pin "8" (uuid "0d409d46-2c2e-55e3-991d-ee2d506979dd"))
@@ -9413,15 +9416,15 @@
       )
     )
   )
-  (symbol (lib_id "Scentless:WS2812B_B_V6") (at 495.3 210.82 0) (unit 1)
+  (symbol (lib_id "Scentless:SK6812_B") (at 495.3 210.82 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid "77612b6a-8f49-52b7-b0fd-90d6dcef204f")
     (property "Reference" "D6" (at 502.92 204.47 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "WS2812B-B-V6 [0]" (at 502.92 217.17 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SK6812-B [0]" (at 502.92 217.17 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm" (at 495.3 210.82 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 495.3 210.82 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C52941391" (at 495.3 210.82 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "WS2812B-B-V6" (at 495.3 210.82 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C5380881" (at 495.3 210.82 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "SK6812-B" (at 495.3 210.82 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "LED_ACT" (at 495.3 210.82 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "22bf4984-a05e-5eaf-8d11-3a7a32cf8d0a"))
     (pin "2" (uuid "813a8034-6a9b-54a1-90cc-31adae8db6a6"))
@@ -9904,8 +9907,8 @@
     (property "Value" "FOOTSWITCH_PH2" (at 472.44 337.82 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal" (at 464.82 335.28 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 464.82 335.28 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "C295747" (at 464.82 335.28 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "S2B-PH-SM4-TB(LF)(SN)" (at 464.82 335.28 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C225233" (at 464.82 335.28 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "A2001WR-S-2P" (at 464.82 335.28 0) (effects (font (size 1.27 1.27)) hide))
     (property "Function" "J_SW" (at 464.82 335.28 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "2fe78856-9732-5712-9c58-fcedf9967cb7"))
     (pin "2" (uuid "0875371c-9550-52ad-8c94-4f6747d370df"))

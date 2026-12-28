@@ -174,7 +174,7 @@ def audit_board(board_name: str, sch_path: Path, net_path: Path, rpt_path: Path)
         ref_units.setdefault(ref, set()).add(unit)
 
     for ref, (lib, part) in comp_lib.items():
-        if part == "OPA1678" and ref_units.get(ref) != {1, 2, 3}:
+        if part in ("OPA1678", "OPA2192IDR") and ref_units.get(ref) != {1, 2, 3}:
             errors.append(f"[missing_unit] {ref} ({part}) units = {ref_units.get(ref)}, expected {{1,2,3}}")
 
     # 2. Wire graph connectivity for PWR_FLAG & Cross-Rail / Cross-Label short detection
@@ -350,6 +350,24 @@ def assert_domain_invariants(main_nets, ui_nets, main_comps=None):
             rc = main_comps.get(rref, {})
             if rc.get("value") != "2.2k" or rc.get("fields", {}).get("LCSC") != "C4190":
                 errs.append(f"BL PWM FAIL: {rref} must be 2.2k (LCSC C4190), got {rc}")
+        expected_lcsc = {
+            "U5": "C110074",
+            "C28": "C85980",
+            "C29": "C85980",
+            "C26": "C97946",
+            "R20": "C22935",
+            "R6": "C23352",
+            "R16": "C23179",
+            "C31": "C47023110",
+            "C1": "C4747974",
+            "C3": "C47023106",
+            "D6": "C5380881",
+            "J6": "C225233",
+        }
+        for cref, want_lcsc in expected_lcsc.items():
+            got = main_comps.get(cref, {}).get("fields", {}).get("LCSC")
+            if got != want_lcsc:
+                errs.append(f"LCSC FAIL: Main {cref} expected {want_lcsc}, got {got}")
     n_u5_p5 = net_of(main_nets, "U5", "5")
     n_r26_1 = net_of(main_nets, "R26", "1")
     n_r26_2 = net_of(main_nets, "R26", "2")
@@ -372,11 +390,11 @@ def assert_domain_invariants(main_nets, ui_nets, main_comps=None):
     if not n_cc1 or not n_cc2 or n_cc1 == n_cc2:
         errs.append(f"USB FAIL: CC1 ({n_cc1}) and CC2 ({n_cc2}) MUST be separate nets!")
 
-    # 6. IO0 (U6.6) isolated from Q3 collector via R16 (1k)
+    # 6. IO0 (U6.6) isolated from Q3 collector via R16 (470R)
     n_io0 = net_of(main_nets, "U6", "6")
     n_q3c = net_of(main_nets, "Q3", "3")
     if n_io0 == n_q3c:
-        errs.append("MCLK FAIL: U6.6 (IO0/MCLK) shorted directly to Q3 collector without R16 (1k)!")
+        errs.append("MCLK FAIL: U6.6 (IO0/MCLK) shorted directly to Q3 collector without R16 (470R)!")
     if not ({net_of(main_nets, "R16", "1"), net_of(main_nets, "R16", "2")} == {n_io0, n_q3c}):
         errs.append("MCLK FAIL: R16 must sit between Q3 collector and ESP_IO0!")
 

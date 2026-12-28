@@ -1,91 +1,19 @@
-** Drc report for FAB/PCB/ui/scentless-apprentice-ui.kicad_pcb **
-** Created on 2026-12-24 06:49:52 **
+** Drc report for /home/antigravity/theesfeld/scentless-apprentice/FAB/PCB/ui/scentless-apprentice-ui.kicad_pcb **
+** Created on 2026-12-28 00:35:57 **
 
-** Found 324 DRC violations **
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0019 mm)
+** Found 323 DRC violations **
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0025 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(59.8000 mm, 34.9000 mm): Circle on F.Silkscreen
+    @(59.2000 mm, 34.4000 mm): PCB Text '1' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(55.2000 mm, 57.9200 mm): Reference 'C29'
     @(55.3594 mm, 57.5100 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(55.3594 mm, 55.5100 mm): Line on F.Silkscreen
     @(55.5000 mm, 55.5700 mm): Reference 'C31'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(2.4500 mm, 41.3200 mm): Line on F.Silkscreen
-    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(2.4500 mm, 41.3200 mm): Line on F.Silkscreen
-    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(2.4500 mm, 41.3200 mm): Line on F.Silkscreen
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(2.4500 mm, 41.3200 mm): Line on F.Silkscreen
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(2.4500 mm, 41.3200 mm): Line on F.Silkscreen
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(2.4500 mm, 54.6800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(3.7000 mm, 50.1000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(3.7000 mm, 54.6500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(14.0000 mm, 54.6500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(16.3000 mm, 50.1000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(15.4500 mm, 41.3200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(14.0000 mm, 41.3500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(16.3000 mm, 41.3500 mm): Line on F.Silkscreen
+    @(55.3594 mm, 55.5100 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
@@ -97,23 +25,11 @@
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(2.4500 mm, 54.6800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(3.7000 mm, 50.1000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(3.7000 mm, 54.6500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
     @(14.0000 mm, 54.6500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(16.3000 mm, 50.1000 mm): Line on F.Silkscreen
+    @(16.3000 mm, 50.2000 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
@@ -129,551 +45,395 @@
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(2.4500 mm, 54.6800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(3.7000 mm, 50.2000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(3.7000 mm, 54.6500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(2.4500 mm, 41.3200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
     @(15.4500 mm, 54.6800 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(14.0000 mm, 54.6500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(16.3000 mm, 50.2000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(15.4500 mm, 41.3200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(14.0000 mm, 41.3500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(16.3000 mm, 41.3500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(2.4500 mm, 54.6800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(3.7000 mm, 50.2000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(3.7000 mm, 54.6500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(2.4500 mm, 41.3200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(15.4500 mm, 54.6800 mm): Line on F.Silkscreen
+    @(14.0000 mm, 54.6500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(15.4500 mm, 54.6800 mm): Line on F.Silkscreen
+    @(16.3000 mm, 50.2000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(15.4500 mm, 54.6800 mm): Line on F.Silkscreen
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
     @(15.2500 mm, 55.1500 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(2.4500 mm, 54.6800 mm): Line on F.Silkscreen
-    @(3.7000 mm, 50.1000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(2.4500 mm, 54.6800 mm): Line on F.Silkscreen
     @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(2.4500 mm, 54.6800 mm): Line on F.Silkscreen
-    @(3.7000 mm, 54.6500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(3.7000 mm, 50.1000 mm): Line on F.Silkscreen
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(3.7000 mm, 54.6500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
     @(14.0000 mm, 54.6500 mm): Line on F.Silkscreen
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
+    @(16.3000 mm, 50.2000 mm): Line on F.Silkscreen
     @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(16.3000 mm, 50.1000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
     @(15.4500 mm, 41.3200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
     @(14.0000 mm, 41.3500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(15.4500 mm, 41.3200 mm): Line on F.Silkscreen
     @(16.3000 mm, 41.3500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(15.4500 mm, 41.3200 mm): Line on F.Silkscreen
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(14.0000 mm, 41.3500 mm): Line on F.Silkscreen
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(16.3000 mm, 41.3500 mm): Line on F.Silkscreen
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-    @(15.4500 mm, 54.6800 mm): Line on F.Silkscreen
+    @(2.4500 mm, 54.6800 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(14.0000 mm, 54.6500 mm): Line on F.Silkscreen
-    @(15.4500 mm, 54.6800 mm): Line on F.Silkscreen
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(16.3000 mm, 50.1000 mm): Line on F.Silkscreen
-    @(15.4500 mm, 54.6800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0850 mm)
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(3.7000 mm, 50.2000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(3.7000 mm, 54.6500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+    @(2.4500 mm, 41.3200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(2.4500 mm, 54.6800 mm): Line on F.Silkscreen
+    @(3.7000 mm, 50.2000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(2.4500 mm, 54.6800 mm): Line on F.Silkscreen
+    @(3.7000 mm, 54.6500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
+    @(2.4500 mm, 41.3200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(3.7000 mm, 41.3500 mm): Line on F.Silkscreen
+    @(2.4500 mm, 41.3200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(2.7225 mm, 31.8373 mm): Line on F.Silkscreen
+    @(2.9500 mm, 31.6000 mm): Reference 'U1'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0574 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(11.8350 mm, 31.6000 mm): Line on F.Silkscreen
     @(11.7700 mm, 33.8000 mm): Reference 'C3'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0275 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(55.2627 mm, 36.0225 mm): Line on F.Silkscreen
+    @(55.5000 mm, 35.8700 mm): Reference 'R18'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0275 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(55.2627 mm, 37.8225 mm): Line on F.Silkscreen
+    @(55.5000 mm, 37.6700 mm): Reference 'R19'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(55.5000 mm, 39.4700 mm): Reference 'R20'
+    @(55.2627 mm, 39.6225 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(19.5700 mm, 11.5000 mm): Reference 'C8'
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0781 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(19.5700 mm, 11.5000 mm): Reference 'C8'
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0648 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(19.5700 mm, 7.2000 mm): Reference 'R6'
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(19.5700 mm, 7.2000 mm): Reference 'R6'
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(19.5700 mm, 15.8000 mm): Reference 'R7'
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0389 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(19.5700 mm, 15.8000 mm): Reference 'R7'
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(3.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(3.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(4.7000 mm, 13.7000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(3.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(4.7000 mm, 18.1500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(3.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(3.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(11.0000 mm, 19.6700 mm): Reference 'C9'
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0900 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.8594 mm, 20.5900 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(10.8594 mm, 20.5900 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0531 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(11.7700 mm, 29.5000 mm): Reference 'C2'
     @(11.8350 mm, 31.6000 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(15.4500 mm, 41.3200 mm): Line on F.Silkscreen
-    @(14.0000 mm, 41.3500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(15.4500 mm, 41.3200 mm): Line on F.Silkscreen
-    @(16.3000 mm, 41.3500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0900 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(21.5100 mm, 11.6406 mm): Line on F.Silkscreen
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(30.8594 mm, 20.5900 mm): Line on F.Silkscreen
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0900 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(30.8594 mm, 20.5900 mm): Line on F.Silkscreen
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(36.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(36.2500 mm, 18.6500 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(35.0000 mm, 18.1500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(37.3000 mm, 13.6000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(36.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(24.7000 mm, 13.6000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(35.0000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(37.3000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(23.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(24.7000 mm, 18.1500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(23.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0629 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(39.5700 mm, 7.2000 mm): Reference 'R9'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(39.5700 mm, 15.8000 mm): Reference 'R10'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0900 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(40.4900 mm, 11.6406 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(59.5700 mm, 15.8000 mm): Reference 'R13'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(55.0000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(57.3000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(59.5700 mm, 7.2000 mm): Reference 'R12'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(44.7000 mm, 13.6000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(56.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(44.7000 mm, 18.1500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(43.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0719 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(59.5700 mm, 11.5000 mm): Reference 'C14'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(57.3000 mm, 13.6000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(56.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(56.2500 mm, 18.6500 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(55.0000 mm, 18.1500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0900 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(50.8594 mm, 20.5900 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(43.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(44.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(44.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(59.5700 mm, 15.8000 mm): Reference 'R13'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(55.0000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(57.3000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0713 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(59.5700 mm, 7.2000 mm): Reference 'R12'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(44.7000 mm, 13.6000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(56.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(44.7000 mm, 18.1500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(43.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(57.3000 mm, 13.6000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(56.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(56.2500 mm, 18.6500 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(55.0000 mm, 18.1500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(50.8594 mm, 20.5900 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(43.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(44.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(44.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0900 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(41.5100 mm, 11.6406 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0900 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(60.4900 mm, 11.6406 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(36.4500 mm, 18.1800 mm): Line on F.Silkscreen
-    @(35.0000 mm, 18.1500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(36.4500 mm, 18.1800 mm): Line on F.Silkscreen
-    @(37.3000 mm, 13.6000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(36.4500 mm, 18.1800 mm): Line on F.Silkscreen
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(36.4500 mm, 18.1800 mm): Line on F.Silkscreen
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(36.2500 mm, 18.6500 mm): Circle on F.Silkscreen
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(35.0000 mm, 18.1500 mm): Line on F.Silkscreen
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(35.0000 mm, 18.1500 mm): Line on F.Silkscreen
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(37.3000 mm, 13.6000 mm): Line on F.Silkscreen
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(37.3000 mm, 13.6000 mm): Line on F.Silkscreen
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 19.6700 mm): Reference 'C12'
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(36.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(24.7000 mm, 13.6000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(35.0000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(37.3000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(23.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(24.7000 mm, 18.1500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(23.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(39.5700 mm, 15.8000 mm): Reference 'R10'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0648 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(39.5700 mm, 7.2000 mm): Reference 'R9'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(39.5700 mm, 11.5000 mm): Reference 'C11'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(36.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(24.7000 mm, 13.6000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(35.0000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(37.3000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(23.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(24.7000 mm, 18.1500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(23.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0305 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(39.5700 mm, 11.5000 mm): Reference 'C11'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(36.4500 mm, 4.8200 mm): Line on F.Silkscreen
-    @(35.0000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(36.4500 mm, 4.8200 mm): Line on F.Silkscreen
-    @(37.3000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(24.7000 mm, 13.6000 mm): Line on F.Silkscreen
-    @(23.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(23.4500 mm, 18.1800 mm): Line on F.Silkscreen
-    @(24.7000 mm, 18.1500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
-    @(23.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
-    @(23.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0066 mm)
-    Rule: board setup constraints silk; Severity: warning
+    @(16.2500 mm, 18.6500 mm): Circle on F.Silkscreen
     @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(19.5700 mm, 11.5000 mm): Reference 'C8'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(16.2500 mm, 18.6500 mm): Circle on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(16.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(17.3000 mm, 13.7000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(16.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(16.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(15.0000 mm, 18.1500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(16.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(16.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(15.0000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(15.0000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(16.4500 mm, 4.8200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(15.0000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(15.0000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(17.3000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(17.3000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(16.4500 mm, 4.8200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(17.3000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(17.3000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(17.3000 mm, 13.7000 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(17.3000 mm, 13.7000 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(17.3000 mm, 13.7000 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(4.7000 mm, 13.6000 mm): Line on F.Silkscreen
+    @(4.7000 mm, 13.7000 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
     @(4.7000 mm, 18.1500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(3.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(3.4500 mm, 4.8200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
     @(15.0000 mm, 18.1500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(17.3000 mm, 13.6000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(11.0000 mm, 19.6700 mm): Reference 'C9'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(16.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(15.0000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(17.3000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
     Rule: board setup constraints silk; Severity: warning
     @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
     @(16.4500 mm, 4.8200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(10.8594 mm, 20.5900 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(4.7000 mm, 13.6000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(4.7000 mm, 18.1500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(3.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(19.5700 mm, 15.8000 mm): Reference 'R7'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
     @(3.4500 mm, 4.8200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(4.7000 mm, 13.7000 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(4.7000 mm, 13.7000 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(4.7000 mm, 18.1500 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(4.7000 mm, 18.1500 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
     @(15.0000 mm, 18.1500 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(15.0000 mm, 18.1500 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(16.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(16.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(3.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(3.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(3.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(3.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(17.3000 mm, 13.6000 mm): Line on F.Silkscreen
+    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(16.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(16.2500 mm, 18.6500 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0388 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(19.5700 mm, 7.2000 mm): Reference 'R6'
+    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0900 mm)
     Rule: board setup constraints silk; Severity: warning
     @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
@@ -681,180 +441,417 @@
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(15.0000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(17.3000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(16.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0900 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(10.8594 mm, 20.5900 mm): Line on F.Silkscreen
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(21.5100 mm, 11.6406 mm): Line on F.Silkscreen
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(19.5700 mm, 11.5000 mm): Reference 'C8'
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(31.0000 mm, 19.6700 mm): Reference 'C12'
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(36.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
-    @(3.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(36.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(36.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(36.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(35.0000 mm, 4.8500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(4.7000 mm, 4.8500 mm): Line on F.Silkscreen
-    @(3.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(36.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(37.3000 mm, 4.8500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(4.7000 mm, 13.6000 mm): Line on F.Silkscreen
-    @(3.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(23.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(4.7000 mm, 13.6000 mm): Line on F.Silkscreen
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(23.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(23.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(4.7000 mm, 18.1500 mm): Line on F.Silkscreen
-    @(3.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(23.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(24.7000 mm, 13.7000 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(4.7000 mm, 18.1500 mm): Line on F.Silkscreen
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(23.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(24.7000 mm, 18.1500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0900 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(30.8594 mm, 20.5900 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(3.4500 mm, 18.1800 mm): Line on F.Silkscreen
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0389 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(19.5700 mm, 15.8000 mm): Reference 'R7'
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(39.5700 mm, 11.5000 mm): Reference 'C11'
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(3.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(23.4500 mm, 4.8200 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(15.0000 mm, 18.1500 mm): Line on F.Silkscreen
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(17.3000 mm, 13.6000 mm): Line on F.Silkscreen
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(35.0000 mm, 4.8500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(16.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(37.3000 mm, 4.8500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(16.2500 mm, 18.6500 mm): Circle on F.Silkscreen
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(24.7000 mm, 13.7000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(24.7000 mm, 18.1500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(36.4500 mm, 18.1800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(36.2500 mm, 18.6500 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(35.0000 mm, 18.1500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(37.3000 mm, 13.7000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(39.5700 mm, 15.8000 mm): Reference 'R10'
 [silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0648 mm)
     Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(19.5700 mm, 7.2000 mm): Reference 'R6'
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(15.0000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(17.3000 mm, 4.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-    @(16.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(15.0000 mm, 18.1500 mm): Line on F.Silkscreen
-    @(16.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(17.3000 mm, 13.6000 mm): Line on F.Silkscreen
-    @(16.4500 mm, 18.1800 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(15.0000 mm, 4.8500 mm): Line on F.Silkscreen
-    @(16.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(17.3000 mm, 4.8500 mm): Line on F.Silkscreen
-    @(16.4500 mm, 4.8200 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0531 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(11.7700 mm, 29.5000 mm): Reference 'C2'
-    @(11.8350 mm, 31.6000 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(2.9500 mm, 31.6000 mm): Reference 'U1'
-    @(2.7225 mm, 31.8373 mm): Line on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(71.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
     @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
+    @(39.5700 mm, 7.2000 mm): Reference 'R9'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(30.8594 mm, 20.5900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(23.4500 mm, 4.8200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(35.0000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(37.3000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(24.7000 mm, 13.7000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(24.7000 mm, 18.1500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(36.4500 mm, 18.1800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(36.2500 mm, 18.6500 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(35.0000 mm, 18.1500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(37.3000 mm, 13.7000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0900 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(40.4900 mm, 11.6406 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0184 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(39.5700 mm, 15.8000 mm): Reference 'R10'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0388 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(39.5700 mm, 7.2000 mm): Reference 'R9'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(39.5700 mm, 11.5000 mm): Reference 'C11'
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(23.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(23.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(23.4500 mm, 4.8200 mm): Line on F.Silkscreen
+    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(35.0000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(37.3000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(24.7000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(24.7000 mm, 13.7000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(24.7000 mm, 18.1500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(36.4500 mm, 18.1800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(35.0000 mm, 18.1500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(37.3000 mm, 13.7000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(36.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(35.0000 mm, 18.1500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(36.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(37.3000 mm, 13.7000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
     @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(71.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(71.0000 mm, 11.5000 mm): Circle on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(12.0000 mm, 21.9000 mm): PCB Text '1' on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(11.7700 mm, 33.8000 mm): Reference 'C3'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(55.5000 mm, 39.4700 mm): Reference 'R20'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
+    @(44.7000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(44.7000 mm, 13.7000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(44.7000 mm, 18.1500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(43.4500 mm, 18.1800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(44.7000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(55.0000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(57.3000 mm, 4.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(56.4500 mm, 4.8200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(43.4500 mm, 4.8200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0212 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(56.4500 mm, 18.1800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0305 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
     @(59.5700 mm, 11.5000 mm): Reference 'C14'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(55.0000 mm, 18.1500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+    @(57.3000 mm, 13.7000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(44.7000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(43.4500 mm, 4.8200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(44.7000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(44.7000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(44.7000 mm, 13.7000 mm): Line on F.Silkscreen
+    @(43.4500 mm, 18.1800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(44.7000 mm, 13.7000 mm): Line on F.Silkscreen
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(44.7000 mm, 13.7000 mm): Line on F.Silkscreen
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(44.7000 mm, 18.1500 mm): Line on F.Silkscreen
+    @(43.4500 mm, 18.1800 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(44.7000 mm, 18.1500 mm): Line on F.Silkscreen
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(44.7000 mm, 18.1500 mm): Line on F.Silkscreen
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(43.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(43.4500 mm, 18.1800 mm): Line on F.Silkscreen
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(44.7000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(43.4500 mm, 4.8200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(44.7000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(44.7000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(55.0000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(56.4500 mm, 4.8200 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(55.0000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(55.0000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(57.3000 mm, 4.8500 mm): Line on F.Silkscreen
+    @(56.4500 mm, 4.8200 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(71.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(71.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(11.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(71.0000 mm, 11.5000 mm): Circle on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(55.5000 mm, 55.5700 mm): Reference 'C31'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(2.9500 mm, 31.6000 mm): Reference 'U1'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(39.5700 mm, 11.5000 mm): Reference 'C11'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(19.5700 mm, 11.5000 mm): Reference 'C8'
@@ -863,312 +860,296 @@
     @(55.5000 mm, 35.8700 mm): Reference 'R18'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(13.0000 mm, 35.3700 mm): Reference 'R3'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(11.7700 mm, 29.5000 mm): Reference 'C2'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(9.2000 mm, 35.3700 mm): Reference 'C4'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(5.5000 mm, 35.3700 mm): Reference 'R2'
+    @(11.7700 mm, 33.8000 mm): Reference 'C3'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(71.2000 mm, 23.5700 mm): Reference 'C18'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(55.5000 mm, 55.5700 mm): Reference 'C31'
+    @(5.5000 mm, 35.3700 mm): Reference 'R2'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(39.5700 mm, 11.5000 mm): Reference 'C11'
+    @(59.5700 mm, 11.5000 mm): Reference 'C14'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(13.0000 mm, 35.3700 mm): Reference 'R3'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(55.5000 mm, 37.6700 mm): Reference 'R19'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(2.9500 mm, 31.6000 mm): Reference 'U1'
+    @(11.7700 mm, 29.5000 mm): Reference 'C2'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(67.0000 mm, 23.5700 mm): Reference 'R16'
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+[silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(16.5000 mm, 55.8000 mm): Footprint D3
+    @(9.2000 mm, 35.3700 mm): Reference 'C4'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(55.5000 mm, 39.4700 mm): Reference 'R20'
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(41.0000 mm, 15.8000 mm): Footprint R10
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(24.5000 mm, 19.3000 mm): Footprint D12
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(14.5000 mm, 62.0000 mm): Footprint C6
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(13.2000 mm, 33.8000 mm): Footprint C3
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(55.5000 mm, 40.9000 mm): Footprint R20
-[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
-    Local override; Severity: warning
-    @(4.5000 mm, 66.0000 mm): Footprint UH3
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(61.0000 mm, 15.8000 mm): Footprint R13
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(16.8000 mm, 36.8000 mm): Footprint C5
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(8.5000 mm, 24.0000 mm): Footprint C22
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(20.6000 mm, 54.0000 mm): Footprint C20
-[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
-    Local override; Severity: warning
-    @(54.5000 mm, 23.5000 mm): Footprint UH4
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(61.0000 mm, 11.5000 mm): Footprint C14
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(21.0000 mm, 11.5000 mm): Footprint C8
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(55.5000 mm, 37.3000 mm): Footprint R18
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(21.0000 mm, 7.2000 mm): Footprint R6
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(48.8000 mm, 1.6000 mm): Footprint R11
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(71.0000 mm, 11.5000 mm): Footprint SW4
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(28.8000 mm, 1.6000 mm): Footprint R8
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(50.5000 mm, 38.2000 mm): Footprint Q1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(51.0000 mm, 21.1000 mm): Footprint C15
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(13.0000 mm, 36.8000 mm): Footprint R3
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(2.2000 mm, 31.6000 mm): Footprint R1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(13.2000 mm, 29.5000 mm): Footprint C2
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(77.5000 mm, 19.3000 mm): Footprint D19
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(64.5000 mm, 19.3000 mm): Footprint D20
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(3.5000 mm, 40.2000 mm): Footprint D1
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(24.5000 mm, 3.7000 mm): Footprint D9
-[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
-    Local override; Severity: warning
-    @(3.5000 mm, 23.5000 mm): Footprint UH1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(21.0000 mm, 3.2000 mm): Footprint C21
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(41.0000 mm, 3.2000 mm): Footprint C24
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(9.2000 mm, 36.8000 mm): Footprint C4
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(20.6000 mm, 42.0000 mm): Footprint C19
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(41.0000 mm, 7.2000 mm): Footprint R9
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(37.5000 mm, 3.7000 mm): Footprint D10
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(13.2000 mm, 1.6000 mm): Footprint C7
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(11.0000 mm, 11.5000 mm): Footprint SW1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(61.0000 mm, 19.8000 mm): Footprint C27
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(16.5000 mm, 40.2000 mm): Footprint D2
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(17.5000 mm, 3.7000 mm): Footprint D6
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(31.0000 mm, 21.1000 mm): Footprint C12
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(57.5000 mm, 3.7000 mm): Footprint D14
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(3.5000 mm, 55.8000 mm): Footprint D4
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(64.5000 mm, 3.7000 mm): Footprint D17
+    @(61.0000 mm, 3.2000 mm): Footprint C26
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(61.0000 mm, 7.2000 mm): Footprint R12
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(55.5000 mm, 35.5000 mm): Footprint R17
-[lib_footprint_issues]: The current configuration does not include the library ''.
+    @(55.5000 mm, 57.0000 mm): Footprint C31
+[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
     Local override; Severity: warning
-    @(11.0000 mm, 21.1000 mm): Footprint C9
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(8.8000 mm, 1.6000 mm): Footprint R5
+    @(4.5000 mm, 66.0000 mm): Footprint UH3
 [lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
     Local override; Severity: warning
-    @(4.5000 mm, 19.3000 mm): Footprint D8
+    @(16.5000 mm, 40.2000 mm): Footprint D2
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(10.5000 mm, 62.0000 mm): Footprint R4
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(73.2000 mm, 1.6000 mm): Footprint C16
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(62.5000 mm, 24.0000 mm): Footprint C28
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(5.5000 mm, 36.8000 mm): Footprint R2
+    @(2.2000 mm, 31.6000 mm): Footprint R1
 [lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
     Local override; Severity: warning
-    @(10.0000 mm, 48.0000 mm): Footprint SW5
+    @(3.5000 mm, 55.8000 mm): Footprint D4
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(41.0000 mm, 19.8000 mm): Footprint C25
+    @(49.5000 mm, 25.5000 mm): Footprint C15
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(21.0000 mm, 15.8000 mm): Footprint R7
+    @(7.8000 mm, 31.6000 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(41.0000 mm, 11.5000 mm): Footprint C11
 [lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
     Local override; Severity: warning
     @(78.5000 mm, 23.5000 mm): Footprint UH2
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(55.2000 mm, 59.6000 mm): Footprint C29
+    @(67.0000 mm, 22.8000 mm): Footprint R15
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(67.0000 mm, 22.8000 mm): Footprint R15
+    @(28.6000 mm, 1.3500 mm): Footprint R8
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(16.5000 mm, 55.8000 mm): Footprint D3
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(44.5000 mm, 3.7000 mm): Footprint D13
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(55.5000 mm, 55.0000 mm): Footprint C30
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(71.2000 mm, 25.0000 mm): Footprint C18
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(44.5000 mm, 3.7000 mm): Footprint D13
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(37.5000 mm, 19.3000 mm): Footprint D11
+    @(55.5000 mm, 35.5000 mm): Footprint R17
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(68.8000 mm, 1.6000 mm): Footprint R14
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(71.2000 mm, 22.8000 mm): Footprint C17
+    @(21.0000 mm, 11.5000 mm): Footprint C8
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(41.0000 mm, 7.2000 mm): Footprint R9
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(14.5000 mm, 62.0000 mm): Footprint C6
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(55.5000 mm, 37.3000 mm): Footprint R18
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(4.5000 mm, 19.3000 mm): Footprint D8
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(20.6000 mm, 42.0000 mm): Footprint C19
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(24.5000 mm, 3.7000 mm): Footprint D9
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(21.0000 mm, 19.8000 mm): Footprint C23
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(53.2000 mm, 1.6000 mm): Footprint C13
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(17.5000 mm, 19.3000 mm): Footprint D7
+    @(10.5000 mm, 62.0000 mm): Footprint R4
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(33.2000 mm, 1.6000 mm): Footprint C10
+    @(13.2000 mm, 33.8000 mm): Footprint C3
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(61.0000 mm, 3.2000 mm): Footprint C26
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(31.0000 mm, 11.5000 mm): Footprint SW2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(55.5000 mm, 57.0000 mm): Footprint C31
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(41.0000 mm, 11.5000 mm): Footprint C11
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(18.0000 mm, 31.6000 mm): Footprint C1
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(77.5000 mm, 3.7000 mm): Footprint D18
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(55.5000 mm, 39.1000 mm): Footprint R19
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(7.8000 mm, 31.6000 mm): Footprint U1
+    @(11.0000 mm, 21.1000 mm): Footprint C9
 [lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
     Local override; Severity: warning
     @(57.5000 mm, 19.3000 mm): Footprint D15
-[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
-    Local override; Severity: warning
-    @(51.0000 mm, 11.5000 mm): Footprint SW3
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(61.9000 mm, 48.0000 mm): Footprint J3
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(67.0000 mm, 25.0000 mm): Footprint R16
+    @(16.8000 mm, 36.8000 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(8.8000 mm, 1.6000 mm): Footprint R5
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(48.8000 mm, 1.6000 mm): Footprint R11
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(10.0000 mm, 48.0000 mm): Footprint SW5
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(21.0000 mm, 3.2000 mm): Footprint C21
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(37.5000 mm, 19.3000 mm): Footprint D11
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(46.0000 mm, 38.2000 mm): Footprint R21
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(8.5000 mm, 24.0000 mm): Footprint C22
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(17.5000 mm, 19.3000 mm): Footprint D7
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(41.0000 mm, 19.8000 mm): Footprint C25
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(37.5000 mm, 3.7000 mm): Footprint D10
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(77.5000 mm, 3.7000 mm): Footprint D18
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(71.2000 mm, 25.0000 mm): Footprint C18
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(41.0000 mm, 3.2000 mm): Footprint C24
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(61.0000 mm, 15.8000 mm): Footprint R13
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(51.0000 mm, 11.5000 mm): Footprint SW3
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(5.5000 mm, 36.8000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(13.2000 mm, 1.6000 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
+    Local override; Severity: warning
+    @(54.5000 mm, 23.5000 mm): Footprint UH4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(21.0000 mm, 7.2000 mm): Footprint R6
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(71.2000 mm, 22.8000 mm): Footprint C17
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(11.0000 mm, 11.5000 mm): Footprint SW1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(62.5000 mm, 24.0000 mm): Footprint C28
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(77.5000 mm, 19.3000 mm): Footprint D19
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(61.0000 mm, 11.5000 mm): Footprint C14
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(13.0000 mm, 36.8000 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(17.5000 mm, 3.7000 mm): Footprint D6
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(24.5000 mm, 19.3000 mm): Footprint D12
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(18.0000 mm, 31.6000 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(55.5000 mm, 39.1000 mm): Footprint R19
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(55.2000 mm, 59.6000 mm): Footprint C29
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(3.5000 mm, 40.2000 mm): Footprint D1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(20.6000 mm, 54.0000 mm): Footprint C20
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(73.2000 mm, 1.6000 mm): Footprint C16
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(50.5000 mm, 38.2000 mm): Footprint Q1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(31.0000 mm, 21.1000 mm): Footprint C12
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(13.2000 mm, 29.5000 mm): Footprint C2
 [lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
     Local override; Severity: warning
     @(44.5000 mm, 19.3000 mm): Footprint D16
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(61.0000 mm, 19.8000 mm): Footprint C27
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(64.5000 mm, 19.3000 mm): Footprint D20
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(71.0000 mm, 11.5000 mm): Footprint SW4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(33.4000 mm, 1.3500 mm): Footprint C10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(53.2000 mm, 1.6000 mm): Footprint C13
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(31.0000 mm, 11.5000 mm): Footprint SW2
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(57.5000 mm, 3.7000 mm): Footprint D14
 [lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
     Local override; Severity: warning
     @(4.5000 mm, 3.7000 mm): Footprint D5
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(33.0000 mm, 24.0000 mm): Footprint J2
+    @(67.0000 mm, 25.0000 mm): Footprint R16
+[lib_footprint_issues]: The current configuration does not include the library 'MountingHole'.
+    Local override; Severity: warning
+    @(3.5000 mm, 23.5000 mm): Footprint UH1
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(12.0000 mm, 24.0000 mm): Footprint J1
+    @(41.0000 mm, 15.8000 mm): Footprint R10
+[lib_footprint_issues]: The current configuration does not include the library 'Scentless'.
+    Local override; Severity: warning
+    @(64.5000 mm, 3.7000 mm): Footprint D17
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(9.2000 mm, 36.8000 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(21.0000 mm, 15.8000 mm): Footprint R7
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(55.5000 mm, 40.9000 mm): Footprint R20
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(47.0000 mm, 24.0000 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(26.0000 mm, 24.0000 mm): Footprint J1
 [silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(76.5000 mm, 0.0000 mm): Line on Edge.Cuts
-    @(48.8000 mm, 0.1700 mm): Reference 'R11'
-[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(76.5000 mm, 0.0000 mm): Line on Edge.Cuts
-    @(28.8000 mm, 0.1700 mm): Reference 'R8'
-[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(76.5000 mm, 0.0000 mm): Line on Edge.Cuts
-    @(13.2000 mm, 0.1700 mm): Reference 'C7'
-[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(76.5000 mm, 0.0000 mm): Line on Edge.Cuts
-    @(8.8000 mm, 0.1700 mm): Reference 'R5'
-[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
-    Rule: board setup constraints silk; Severity: warning
-    @(76.5000 mm, 0.0000 mm): Line on Edge.Cuts
-    @(73.2000 mm, 0.1700 mm): Reference 'C16'
+    @(28.6000 mm, -0.0800 mm): Reference 'R8'
 [silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(76.5000 mm, 0.0000 mm): Line on Edge.Cuts
@@ -1176,11 +1157,27 @@
 [silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(76.5000 mm, 0.0000 mm): Line on Edge.Cuts
-    @(53.2000 mm, 0.1700 mm): Reference 'C13'
+    @(8.8000 mm, 0.1700 mm): Reference 'R5'
 [silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
     Rule: board setup constraints silk; Severity: warning
     @(76.5000 mm, 0.0000 mm): Line on Edge.Cuts
-    @(33.2000 mm, 0.1700 mm): Reference 'C10'
+    @(48.8000 mm, 0.1700 mm): Reference 'R11'
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(76.5000 mm, 0.0000 mm): Line on Edge.Cuts
+    @(13.2000 mm, 0.1700 mm): Reference 'C7'
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(76.5000 mm, 0.0000 mm): Line on Edge.Cuts
+    @(73.2000 mm, 0.1700 mm): Reference 'C16'
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(76.5000 mm, 0.0000 mm): Line on Edge.Cuts
+    @(33.4000 mm, -0.0800 mm): Reference 'C10'
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(76.5000 mm, 0.0000 mm): Line on Edge.Cuts
+    @(53.2000 mm, 0.1700 mm): Reference 'C13'
 
 ** Found 0 unconnected pads **
 

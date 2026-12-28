@@ -10,29 +10,27 @@
 
 | Subsystem | Recommended Part | Vendor / SKU | Unit Price (Qty 1–5) | Stock Verified | Why This Part |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **Enclosure** | Tayda 1590BB Matte Black Sand Texture | Tayda `A-5164` | `$8.99` | In Stock | Matches Tayda CNC Drill (`A-5164-CST-DR1`, `$4.50`) & UV Print (`A-5865`, `$4.99`) via Box Tool Dashboard |
-| **Main Encoder (Clicky)** | Bourns `PEC11R-4220F-S0024` (24 detent + SW) | DigiKey `PEC11R-4220F-S0024-ND` | `$2.69` | 6,979 | `LB = 7.0 mm` M7 bushing clears 2.3 mm cast lid + RGB collar flange |
-| **3× Param Encoders (Smooth)** | Bourns `PEC11R-4020F-S0024` (0 detent + SW) | DigiKey `PEC11R-4020F-S0024-ND` | `$2.64` (`$2.26` @5+) | 2,393 | Identical footprint/shaft/bushing to Main; buttery detentless feel |
-| **Main Knob (20 mm, No Indicator)** | LMS "The Void" Matte Black Aluminum | Love My Switches | `$2.65` | 1,700 | Solid aluminum, indicator-less for endless 360° encoder |
-| **3× Param Knobs (15 mm)** | LMS "The Pantherkill" Matte Black Aluminum | Love My Switches | `$2.35` | 4,914 | Exact matching sandblasted matte-black finish to "The Void" |
-| **4× Shaft Adapter Sleeves** | LMS Brass 6.0 mm → 1/4" Adapter Sleeve | Love My Switches | `$0.54` | In Stock | Mandatory for wobble-free fit of 1/4" knobs on 6.0 mm PEC11R shafts |
-| **2.4" SPI LCD (Proto / Modular)** | Waveshare `18366` (2.4" ILI9341, PH2.0) | Waveshare `18366` | `$10.99` | In Stock | Compact `70.5 × 43.3 mm`, plug-in 8-pin PH2.0 cable included, no SD bulk |
-| **2.4" SPI LCD (Ultra-Slim Prod)** | BuyDisplay `ER-TFT024-3` (Bare Glass, 50p FPC) | BuyDisplay `ER-TFT024-3` | `$5.31` | In Stock | Ultra-slim `42.72 × 59.26 × 2.60 mm`; mates to LCSC `C2856838` ZIF |
+| **Enclosure** | Tayda 1590BB Matte Black Sand Texture | Tayda `A-5880` | `$8.99` | In Stock | Matches Tayda CNC Drill (`A-5164-CST-DR1`, `$4.50`) & UV Print (`A-5164-CST-UV1`, `$4.99`) via Box Tool Dashboard *(bare unfinished 1590BB is `A-5164`)* |
+| **Main Encoder (Clicky)** | Bourns `PEC11R-4220K-S0024` (18T knurled, 24 detent + SW) | DigiKey `PEC11R-4220K-S0024-ND` | `$3.08` | 4,962 | 18T knurled 6.0 mm shaft (compatible w/ LMS brass sleeve + Pantherkill); `LB = 7.0 mm` M7 bushing |
+| **4× Param Encoders (Smooth)** | Bourns `PEC11R-4020K-S0024` (18T knurled, 0 detent + SW) | DigiKey `PEC11R-4020K-S0024-ND` | `$2.97` | 590 | Identical 18T knurled footprint/shaft/bushing to Main; buttery detentless feel |
+| **5× Matching Knobs (15 mm)** | LMS "The Pantherkill" Matte Black Aluminum | Love My Switches | `$2.35` | 4,914 | Unified sandblasted matte-black aluminum across all 5 knobs (`MAIN` + `P1–P4`) |
+| **5× Shaft Adapter Sleeves** | LMS Brass 6.0 mm Knurled → 1/4" Adapter Sleeve | Love My Switches | `$0.54` | In Stock | Mandatory for zero-wobble concentric fit of 1/4" knobs on 18T knurled 6.0 mm Bourns shafts |
+| **2.4" SPI LCD (Ultra-Slim Prod)** | BuyDisplay `ER-TFT024-3` (Bare Glass, No Touch, 50p FPC) | BuyDisplay `ER-TFT024-3` | `$5.31` | In Stock | Ultra-slim `42.72 × 59.26 × 2.60 mm`; mates to Hirose `FH12-50S-0.5SH(55)` (`C202116`) |
 | **Footswitch (Primary)** | Lehle `SWITCH BTN` (Order `3000`, wire leads) | Thomann US / Amplified Parts | `$13.40` (EU) / `~$19.95` (US) | Active | 1,000,000 cycles, 1,000 N, silent momentary, `Ø12.5 mm` hole |
-| **Footswitch (Budget Drop-In)** | LMS SPST Momentary Soft-Touch (NO) | Love My Switches | `$2.25` | 14,199 | Exact same `Ø12.5 mm` hole & momentary NO wiring as Lehle |
+| **Footswitch (Budget Drop-In)** | LMS SPST Momentary Soft-Touch (NO) | Love My Switches | `$2.70` | In Stock | Exact same `Ø12.5 mm` hole & momentary NO wiring as Lehle |
 | **Audio Jacks (Input / Output)** | Lumberg `KLB 3` (TRS) + `KLBM 3` (TS) | Love My Switches / DigiKey | `$2.05` / `$2.22` | 1,155+ | Compact `29.5 mm` total length saves precious 1590BB cavity space |
-| **9 V DC Jack (Switched)** | Lumberg `NEB/J 21 C` (2.1 mm, isolated) | Love My Switches | `$1.49` | In Stock | Isolated nylon body (`Ø12.7 mm` hole); built-in battery-disconnect lug |
+| **9 V DC Jack (5.0 A Switched)** | Same Sky `PJ-011A` (5.0 A @ 24 V, isolated PBT) | DigiKey `CP-011A-ND` | `$2.49` | 10,154 | 5.0 A rating (replaces 0.5 A Lumberg!), 100% isolated PBT (`Ø13.60 mm` Tayda drill), NC battery switch |
 | **ESP32-A1S (ES8388)** | Ai-Thinker `ESP32-A1S` V2.3 (ES8388 codec) | AliExpress / TinyTronics | `~$10–$15` | External* | **OUT OF STOCK on LCSC (`C277945`)** — must be sourced & hand-reflowed |
-| **5 V Buck Converter** | TI `TPS54302DDCR` (4.5–28 V in, 3 A, 400 kHz) | LCSC `C311983` | `$0.2507` (@5+) | 38,030 | Spread-spectrum 400 kHz (20× above audio band), cool thermal budget |
-| **3.3 V LDO (Digital / Audio)** | `AMS1117-3.3` (Basic) + `RT9013-33GB` (Audio) | LCSC `C6186` / `C47773` | `$0.203` / `~$0.15` | 98,240+ | `C6186` is JLCPCB SMT Basic ($0 fee); `RT9013` gives 75 dB PSRR |
-| **Audio Dual Op-Amp** | TI `OPA1678IDR` (4.5–36 V, 4.5 nV/√Hz, R2R) | LCSC `C192421` | `$0.9911` | 918 | Purpose-built for audio pedals; zero headroom issues at 8.4–9 V |
+| **5 V Buck Converter** | TI `LMR51430XFDDCR` (4.5–36 V in, 3 A, 500 kHz FPWM) | LCSC `C5219260` | Live Quote | In Stock | Forced-PWM 500 kHz eliminates PFM whistle, cool thermal budget |
+| **3.3 V LDO** | TI `TLV1117LV33DCYR` (1 A SOT-223) | LCSC `C15578` | `$0.4037` | In Stock | Low dropout (`0.95 V` USB margin), isolated via `FB2` to codec |
+| **Audio Dual Op-Amp** | TI `OPA2192IDR` (4.5–36 V, 5.5 nV/√Hz, True RRI+RRO) | LCSC `C110074` | `$1.0866` | 8,150 | Economic PCBA OK (replaces OOS `OPA1678IDR`); true RRI+RRO even on weak 7 V battery |
 | **I2C GPIO Expander (16-bit)** | TI `TCA9555PWR` (TSSOP-24, `/INT`, pull-ups) | LCSC `C465732` | `$0.7396` | 18,656 | Cheaper & 5× more stock than `MCP23017`; no GPA7/GPB7 input errata |
-| **RGB Collar LEDs (16×)** | OPSCO `SK6812-EC20` (2020 top) or `SK6812MINI-E` (rev) | LCSC `C2909058` / `C5149201` | `$0.111` / `$0.081` | 32k / 207k | Tiny 2×2 mm (`EC20`) or through-PCB reverse-mount (`MINI-E`) |
-| **Activated LED + Optical Pipe** | Worldsemi `WS2812B-B-V6` + Bivar `PLP5-2-500` | LCSC `C52941391` + DK `492-1305-ND` | `$0.095` + `$0.69` | 61k / 34k | Zero dangling wires; crystal-clear 5 mm rigid press-fit light pipe |
+| **RGB Collar LEDs (20×)** | OPSCO `SK6812-EC20` (2020 top, 4× per knob) | LCSC `C2909058` | `$0.1114` | 32k+ | Tiny 2×2 mm (`EC20`), Economic Top-Only PCBA |
+| **Activated LED + Optical Pipe** | OPSCO `SK6812-B` + Bivar `PLP5-2-750` (`19.05 mm`) | LCSC `C5380881` + DK `492-1308-ND` | `$0.0893` + `$1.33` | 3.6k / 35k | Economic PCBA OK (`SK6812-B`); crystal-clear 5 mm rigid press-fit light pipe |
 
 > **Critical Supply-Chain Alerts Caught During Live Audit:**
-> 1. **`ESP32-A1S` (`C277945`) is "Not available now" on LCSC.** JLCPCB cannot turnkey-populate it today. Design the PCB with a verified SMD-38 castellated landing (plus optional pin-header debug access) for post-PCBA hot-air/hand soldering, and **explicitly verify the vendor ships the ES8388 (V2.3) variant**, not legacy AC101 stock.
-> 2. **`WS2812B-V5/W` (`C2874885`) is OUT OF STOCK on LCSC**, and `WS2812B-B/W` (`C114586`) is flagged **NRND (Not Recommended for New Designs)**. Use **`WS2812B-B-V6` (`C52941391`)** (61,685 in stock, active, 3.3–5.3 V, 2 kHz PWM, reverse-polarity protected) or **`WS2812E-V5` (`C2920042`)** (275,050 in stock).
+> 1. **`ESP32-A1S` (`C277945`) is "Not available now" on LCSC.** JLCPCB cannot turnkey-populate it today. Design the PCB with a verified SMD-38 castellated landing for post-PCBA hot-air/hand soldering, and **explicitly verify the vendor ships the ES8388 (V2.3) variant**, not legacy AC101 stock.
+> 2. **Economic PCBA Migration (2026-12-27):** Production Main PCB uses **`SK6812-B` (`C5380881`)** instead of Standard-only `WS2812B-B-V6` (`C52941391`) and **`OPA2192IDR` (`C110074`)** instead of OOS `OPA1678IDR` (`C192421`), making BOTH boards 100% Economic Top-Only PCBA eligible! See `BOM/scentless-apprentice-bom.csv` for the authoritative production BOM.
 
 ---
 
@@ -41,9 +39,9 @@
 ### 1.1 Primary Enclosure: Tayda 1590BB Die-Cast Aluminum
 | Finish | Tayda SKU | Unit Price | Stock | Direct Product URL |
 | :--- | :--- | :---: | :---: | :--- |
-| **Matte Black Sand Texture (Recommended)** | `A-5164` | `$8.99` | In Stock | https://www.taydaelectronics.com/1590bb-style-aluminum-diecast-enclosure-matte-black-sand-texture.html |
+| **Matte Black Sand Texture (Recommended)** | **`A-5880`** | `$8.99` | In Stock | https://www.taydaelectronics.com/matte-black-sand-texture-1590bb-style-aluminum-diecast-enclosure.html |
 | Matte Black Powder Coat | `A-1317` | `$7.99` | In Stock | https://www.taydaelectronics.com/1590bb-style-aluminum-diecast-enclosure-matte-black.html |
-| Unfinished / Raw Aluminum | `A-1007` | `$5.99` | In Stock | https://www.taydaelectronics.com/1590bb-style-aluminum-diecast-enclosure.html |
+| Unfinished / Raw Aluminum (Base SKU) | `A-5164` / `A-1007` | `$5.99` | In Stock | https://www.taydaelectronics.com/1590bb-style-aluminum-diecast-enclosure.html |
 | *Alternative: Genuine Hammond* | `1590BBBK` (Mouser `546-1590BB-BK`) | `$16.71` | 469 (2026-12-23) | https://www.hammfg.com/files/parts/pdf/1590BB.pdf |
 
 ### 1.2 Mechanical Dimensions & Hammond vs. Tayda Tolerance Comparison
@@ -59,13 +57,13 @@
 ### 1.3 Tayda CNC Custom Drilling & UV Printing Services
 | Service | Tayda SKU | Base Price | Direct URL & Key Design Constraints |
 | :--- | :--- | :---: | :--- |
-| **1590BB Custom Drill Service (Box)** | **`A-5164-CST-DR1`** | **`$4.50`** (`$3.50` @5+) | https://www.taydaelectronics.com/hardware-tools/enclosures/enclosure-custom-drill-service.html |
-| **1590BB UV Printing Service** | `A-5865` / Box Tool | `$4.99` / side | https://www.taydaelectronics.com/hardware-tools/enclosures/enclosure-uv-printing-service.html |
+| **1590BB Custom Drill Service (Box)** | **`A-5164-CST-DR1`** | **`$4.50`** (`$3.50` @5+) | https://www.taydaelectronics.com/1590bb-custom-drill-enclosure-service.html |
+| **1590BB UV Printing Service (Side A)** | **`A-5164-CST-UV1`** | **`$4.99`** / side | https://www.taydaelectronics.com/1590bb-uv-printing-service.html *(NEVER order `A-5865` 125B!)* |
 
 **Mandatory Tayda CNC Drill Tool & UV Rules (Full Spec in `docs/TAYDA_1590BB_SPEC.md`):**
-1. **Round Holes & Powder-Coat Allowance:** Min drill `Ø3.0 mm`, max 40 holes per base service. **Mandatory `+0.4 mm` diameter oversize** on EVERY hole for powder-coated `A-5164` (drilled before coating!). CNC tolerance: **`±0.5 mm`** on Side A (face), **`±1.0 mm`** on Sides B–E (walls).
-2. **Rectangular / Slot Cutouts (LCD Window `W1` & Side USB-C Slot):** Supported with extra milling surcharge; milled with `Ø3.0 mm` end mill → **minimum internal corner radius `≥1.5 mm`** (use `R2.0 mm` on `W1`, and `10.6 × 4.8 mm` oval `R2.4 mm` on USB-C slot to absorb `±1.0 mm` side-wall tolerance).
-3. **UV Printing Rules (`V2 — April 22, 2026`):** Exact portrait artboards (`Side A: 90.00 × 115.50 mm`, `Side B/D: 84 × 29 mm`, `Side C/E: 29 × 110 mm`), CMYK-only vectorized PDF 1.7 with layers `WHITE` (`RDG_WHITE` spot underbase mandatory on matte black `A-5164`), `CMYK` (merged non-overlapping shapes), and optional `GLOSS-V`/`GLOSS-M` (`RDG_GLOSS`).
+1. **Round Holes & Powder-Coat Allowance:** Min drill `Ø3.0 mm`, max 40 holes per base service. **Mandatory `+0.4 mm` diameter oversize** on EVERY hole for powder-coated `A-5880` (drilled before coating!). CNC tolerance: **`±0.5 mm`** on Side A (face), **`±1.0 mm`** on Sides B–E (walls).
+2. **Rectangular / Slot Cutouts (LCD Window `W1` & Side USB-C Slot `W_USB`):** Supported with extra milling surcharge; milled with `Ø3.0 mm` end mill → **minimum internal corner radius `≥1.5 mm`** (use `R2.0 mm` on `W1`, and `13.4 × 7.9 mm` oval `R3.7 mm` on `W_USB` to clear standard USB-C plug overmolds).
+3. **UV Printing Rules (`V2 — April 22, 2026`):** Exact portrait artboards (`Side A: 90.00 × 115.50 mm`, `Side B/D: 84 × 29 mm`, `Side C/E: 29 × 110 mm`), CMYK-only vectorized PDF 1.7 with layers `WHITE` (`RDG_WHITE` spot underbase mandatory on matte black `A-5880`), `CMYK` (merged non-overlapping shapes), and optional `GLOSS-V`/`GLOSS-M` (`RDG_GLOSS`).
 4. **Ordering Workflow:** Create the combined enclosure + drill + UV order directly in the **Tayda Box Tool Dashboard** (`https://drill.taydakits.com/dashboard`).
 
 ---
@@ -236,17 +234,17 @@ Zero flying wires to the lid! Place `1×` (or `2×` tightly paired) **`WS2812B-B
 
 ---
 
-## 10. Estimated Prototype #1 Unit BOM Cost (1 Pedal, Excl. Shipping & Setup Fees)
+## 10. Estimated Prototype #1 Unit BOM Cost (1 Pedal — See `BOM/scentless-apprentice-bom.xlsx` for Live Totals)
 
-| Category | Estimated Cost (1 Pedal) | Notes |
+| Category | Verified 1-Pedal Core | Notes |
 | :--- | :---: | :--- |
-| Tayda 1590BB (`A-5164`) + CNC Drill (`A-5849` + 2 cutouts) + UV Print (`A-5865`) | `~$21.97` | Includes `~$3` est. for 2 rectangular/oval cutouts |
-| 4× Bourns `PEC11R` Encoders (`1× 4220F` + `3× 4020F`) | `$10.61` | DigiKey qty-1 pricing |
-| 4× LMS Solid Aluminum Knobs (`1× Void` + `3× Pantherkill`) + 4× Brass Sleeves | `$11.86` | Love My Switches |
-| 2.4" SPI ILI9341 LCD (Waveshare `18366` / BuyDisplay `ER-TFT024-3`) | `$10.99` (or `$5.31`) | Modular PH2.0 vs Bare Glass FPC |
-| Footswitch (Lehle `SWITCH BTN` / LMS Soft-Touch) | `$13.40` (or `$2.25`) | Same `Ø12.5 mm` hole |
-| Jacks (Lumberg `KLB 3` + `KLBM 3` + `NEB/J 21 C`) + Keystone `233` + 4× 3M Feet | `$7.00` | Plus pack MOQ on feet if buying 56-sheet |
-| ESP32-A1S (ES8388 V2.3, external) | `~$12.50` | Midpoint of `$10–$15` |
-| JLCPCB PCBA Active SMD + 17× RGB LEDs + Passives + Connectors (per board) | `~$6.50` | Plus one-time JLCPCB Extended feeder fees (`~$3 × ~11` = `~$33` spread across 5 boards) + 4-layer PCB fab (`~$7`) |
-| 3D-Printed Chassis (PA12/PETG) + Clear SLA RGB Collars + Fasteners/Pipe | `~$12.00` | Amortized inserts + Bivar `PLP5-2-500` (`$0.69`) |
-| **Total Per-Pedal Parts Cost (Pro Build)** | **`~$106.83`** | Drops to **`~$85–$90`** in 10-unit small-batch production (or **`~$90`** with LMS switch + bare glass LCD) |
+| Tayda 1590BB (`A-5880`) + CNC Drill (`A-5164-CST-DR1`, 32 feat) + UV Print (`A-5164-CST-UV1`) | `$18.48` *(+~$3 cutouts)* | Order together via Tayda Box Tool Dashboard (`drill.taydakits.com/dashboard`) |
+| Digi-Key (`BOM/digikey-upload.csv` — 18 in-stock SKUs: `5×` 18T knurled `PEC11R-4x20K`, `PJ-011A` 5A DC, `PLP5-2-750`, R/A headers, leads, screws, feet) | `$38.40` (`$39.80` order) | Live-verified 2026-12-27 |
+| Mouser (`4× 306-PHR-8` genuine JST 8-pin housings) | `$0.44` | Required if Digi-Key `455-1189-ND` is still OOS |
+| Love My Switches (`5×` Pantherkill + `5×` brass sleeves + Lumberg `KLB 3` / `KLBM 3`) | `$18.72` | DC jack moved to Digi-Key `CP-011A-ND` |
+| 2.4" SPI ILI9341 Bare-Glass LCD (BuyDisplay `ER-TFT024-3`, **No Touch Panel**) | `$5.31` | Direct 50-pin FPC to UI `J3` (`C202116`) |
+| Footswitch (`Lehle SWITCH BTN` / LMS Soft-Touch) | `$13.40` (or `$2.70`) | Same `Ø12.5 mm` hole `H1` |
+| Heat-Set Inserts (`CNC Kitchen TC-M2,5x4`, 9/pedal amortized) | `$1.17` (`$12.99` 100-pk) | `Ø4.00 × 5.50 mm` holes / `Ø7.20 mm` bosses in `chassis.stl` |
+| JLCPCB / LCSC Economic Top-Only SMT (priced actives/LEDs/connectors) | `$8.15` (`$16.30` 2-board) | **BOTH Main (102 SMT) & UI (75 SMT) are 100% Economic Top-Only PCBA!** |
+| External `ESP32-A1S` V2.3 (`ES8388`) + EPDM Foam + JLCPCB Fab / JLC3DP Prints | *Live Quote / External* | `~$10–$15`/module + live JLCPCB/JLC3DP quote |
+| **Verified Priced Core Subtotal (Excl. Quotes, ESP32-A1S, Foam & Shipping)** | **`$104.07`** | Prototype #1 core outlay incl. MOQ/spares = **`$125.44`** (see `BOM/other-vendors-cart.md`) |

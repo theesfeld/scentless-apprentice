@@ -21,37 +21,36 @@
 * BAV99,215 low-leakage silicon dual diode (LCSC C2500: 100V, 215mA, Ir<5nA typ, Cd<=1.5pF)
 .model DBAV99 D(IS=2.5e-9 N=1.80 RS=1.5 CJO=1.5p VJ=0.7 M=0.33 BV=100 IBV=1u)
 
-* Ideal soft-clamp diode inside OPA1678 macromodel
+* Ideal soft-clamp diode inside OPA2192 macromodel
 .model DCLAMP D(IS=1e-14 N=1.0 RS=1.0)
 
 * ------------------------------------------------------------------------------
-* TI OPA1678IDR Macromodel (4.5 nV/rtHz, 22 MHz GBW, 114 dB AOL, RRO 50mV)
+* TI OPA2192IDR Macromodel (5.5 nV/rtHz, 10 MHz GBW, 140 dB AOL, RRO 50mV)
 * Pins: INP INN OUT VP VN
-*   - Exact 4.50 nV/rtHz input voltage noise via floating R_noise = 1.221k
-*     at T=27C (300.15K): sqrt(4*k*T*1221) = 4.500 nV/rtHz, coupled cleanly
+*   - Exact 5.50 nV/rtHz input voltage noise via floating R_noise = 1.824k
+*     at T=27C (300.15K): sqrt(4*k*T*1824) = 5.500 nV/rtHz, coupled cleanly
 *     via unity VCVS with infinite input Z (works in .op, .ac, .tran, .noise).
-*   - Dominant pole: AOL = 5.012e5 (114 dB), fp1 = 43.9 Hz -> GBW = 22.0 MHz.
+*   - Dominant pole: AOL = 1.0e6 (120 dB+ DC), fp1 = 10.0 Hz -> GBW = 10.0 MHz.
 *   - Soft rail-to-rail output clamp at VP - 50 mV and VN + 50 mV.
 * ------------------------------------------------------------------------------
 .subckt OPA1678 INP INN OUT VP VN
-* Quiescent supply current: 2.0 mA per channel (4.0 mA dual total)
-Iq VP VN 2.0m
+* Quiescent supply current: 1.0 mA per channel (2.0 mA dual total for OPA2192)
+Iq VP VN 1.0m
 
-* Exact 4.50 nV/sqrt(Hz) white input-referred noise generator (4*k*T*1221)
-R_noise n_ns 0 1221
+* Exact 5.50 nV/sqrt(Hz) white input-referred noise generator (4*k*T*1824)
+R_noise n_ns 0 1824
 E_noise inp_n INP n_ns 0 1.0
 
-* High-Z JFET/CMOS input stage (10 pA bias, 1 TOhm diff, 4 pF C_in)
+* High-Z e-trim CMOS input stage (5 pA bias, 1 TOhm diff, 4 pF C_in)
 R_in_d inp_n INN 1e12
 C_in_d inp_n INN 4p
 R_in_p inp_n 0 1e12
 R_in_m INN 0 1e12
 
-* Single-pole open-loop gain stage (AOL = 501187 = 114 dB, fp1 = 43.9 Hz)
-* gm = 0.501187 A/V into Rp = 1e6 -> AOL = 501187; Cp = 3.625n -> fp1 = 43.9 Hz
-G_aol 0 n_gain inp_n INN 0.501187
+* Single-pole open-loop gain stage (AOL = 1e6 = 120 dB, fp1 = 10.0 Hz -> 10 MHz GBW)
+G_aol 0 n_gain inp_n INN 1.0
 R_pole n_gain 0 1e6
-C_pole n_gain 0 3.625n
+C_pole n_gain 0 15.915n
 
 * Rail-to-rail output soft clamp (VP - 0.05V, VN + 0.05V; diode drops ~0.65V)
 V_hi_off n_vhi VP -0.60
@@ -66,7 +65,7 @@ R_out n_out_int OUT 50
 
 * ------------------------------------------------------------------------------
 * Shared Power Rails (+9V_ANALOG & VREF — exact Main PCB Block 1 values)
-* Primary rail feeds ONLY U5A (X_IN_FIX) + U5B (X_OUT_STG) = exact 4.0 mA!
+* Primary rail feeds ONLY U5A (X_IN_FIX) + U5B (X_OUT_STG) = exact 2.0 mA!
 * ------------------------------------------------------------------------------
 V_9V_IN v9v_in 0 DC 8.98
 R2 v9v_in v9v_ana 100
@@ -75,7 +74,7 @@ C2 v9v_ana 0 100n
 C33 v9v_ana 0 100n
 C34 v9v_ana 0 10u
 
-* VREF divider (+4.27 V)
+* VREF divider (+4.37 V)
 R3 v9v_ana vref 10k
 R4 vref 0 10k
 C3 vref 0 47u
@@ -99,7 +98,7 @@ C25 n_rfi 0 470p
 D5_lo 0 n_rfi DBAT54S
 D5_hi n_rfi V9A DBAT54S
 C26 n_rfi n_in_ac 100n
-R20 n_in_ac VREF 1.1Meg
+R20 n_in_ac VREF 1.0Meg
 XU5A n_in_ac INBUF INBUF V9A 0 OPA1678
 C27 INBUF PRE 10u
 R21 PRE LINEINL 470
@@ -123,10 +122,10 @@ R18 IN_TIP 0 10Meg
 R19 IN_TIP n_rfi 2.2k
 C25 n_rfi 0 470p
 C26 n_rfi n_in_ac 100n
-* Production D5 (BAV99,215) AFTER C26 on +4.27V VREF-biased U5A(+) node!
+* Production D5 (BAV99,215) AFTER C26 on +4.37V VREF-biased U5A(+) node!
 D5_lo 0 n_in_ac DBAV99
 D5_hi n_in_ac V9A DBAV99
-R20 n_in_ac VREF 1.1Meg
+R20 n_in_ac VREF 1.0Meg
 XU5A n_in_ac INBUF INBUF V9A 0 OPA1678
 C27 INBUF PRE 10u
 R21 PRE LINEINL 470

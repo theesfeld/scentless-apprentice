@@ -1,0 +1,48 @@
+{
+  "main": {
+    "drc_passed": true,
+    "drc": {
+      "drc_errors": 0,
+      "drc_warnings": 237,
+      "unrouted_pads": 0,
+      "tracks": 1144,
+      "vias": 100,
+      "zones": 6,
+      "drc_report": "/home/antigravity/theesfeld/scentless-apprentice/FAB/PCB/main/drc.rpt"
+    },
+    "exports": {
+      "gerber_count": 13,
+      "zip_path": "/home/antigravity/theesfeld/scentless-apprentice/FAB/PCB/main/scentless-apprentice-main-gerbers.zip",
+      "bom_path": "/home/antigravity/theesfeld/scentless-apprentice/FAB/PCB/main/pcba/JLCPCB_BOM_main.csv",
+      "bom_lines": 53,
+      "cpl_path": "/home/antigravity/theesfeld/scentless-apprentice/FAB/PCB/main/pcba/JLCPCB_CPL_main.csv",
+      "cpl_lines": 102,
+      "cpl_top_only": true,
+      "front_png": "/home/antigravity/theesfeld/scentless-apprentice/FAB/RENDERS/pcb-main-front.png",
+      "back_png": "/home/antigravity/theesfeld/scentless-apprentice/FAB/RENDERS/pcb-main-back.png"
+    }
+  },
+  "ui": {
+    "drc_passed": true,
+    "drc": {
+      "drc_errors": 0,
+      "drc_warnings": 323,
+      "unrouted_pads": 0,
+      "tracks": 1076,
+      "vias": 58,
+      "zones": 2,
+      "drc_report": "/home/antigravity/theesfeld/scentless-apprentice/FAB/PCB/ui/drc.rpt"
+    },
+    "exports": {
+      "gerber_count": 11,
+      "zip_path": "/home/antigravity/theesfeld/scentless-apprentice/FAB/PCB/ui/scentless-apprentice-ui-gerbers.zip",
+      "bom_path": "/home/antigravity/theesfeld/scentless-apprentice/FAB/PCB/ui/pcba/JLCPCB_BOM_ui.csv",
+      "bom_lines": 11,
+      "cpl_path": "/home/antigravity/theesfeld/scentless-apprentice/FAB/PCB/ui/pcba/JLCPCB_CPL_ui.csv",
+      "cpl_lines": 75,
+      "cpl_top_only": true,
+      "front_png": "/home/antigravity/theesfeld/scentless-apprentice/FAB/RENDERS/pcb-ui-front.png",
+      "back_png": "/home/antigravity/theesfeld/scentless-apprentice/FAB/RENDERS/pcb-ui-back.png"
+    }
+  }
+}

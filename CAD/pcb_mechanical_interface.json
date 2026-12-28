@@ -1,17 +1,17 @@
 {
-  "schema_version": "3.0",
+  "schema_version": "3.1",
   "project": "Scentless Apprentice",
-  "verified_clearance": "HITS 0 (AABB + 3D Manifold Mesh Verified)",
+  "verified_clearance": "HITS 0 (AABB + 3D Manifold Mesh + 75 UI SMDs + Mated Connectors Verified)",
   "activated_led_location_decision": {
     "board": "main-board",
-    "rationale": "Placing LED_ACT (WS2812B-B-V6, LED[0]) dead-center on the Main PCB toe bridge at (X_cad=-24.00, Z_cad=0.00) directly under a Bivar PLP5-2-750 (19.05 mm) polycarbonate light pipe (0.88 mm optical air gap, enclosed in opaque PA12 chimney) keeps the Main PCB 100% unchanged, leaves 5-second unobstructed bottom-lid 9V battery swaps, and puts LED[0] right next to U_LVL (SN74AHCT1G125DBVR) so LED_ACT DOUT feeds J5 Pin 8 -> UI PCB J1 -> LED[1..20]!",
+    "rationale": "Placing LED_ACT (WS2812B-B-V6, LED[0]) dead-center on the Main PCB toe bridge at (X_cad=-24.00, Z_cad=0.00) directly under a Bivar PLP5-2-750 (19.05 mm) polycarbonate light pipe (0.88 mm optical air gap, enclosed in opaque PA12 chimney) keeps the Main PCB clean, leaves 5-second unobstructed bottom-lid 9V battery swaps, and puts LED[0] right next to U_LVL (SN74AHCT1G125DBVR) so LED_ACT DOUT feeds J5 Pin 8 -> UI PCB J1 -> LED[1..20]!",
     "j_ui_rgb_signal_note": "Main J5 Pin 8 carries RGB_DATA_5V_CHAIN (DOUT of LED_ACT LED[0]) to UI PCB J1 -> LED[1..4] (ENC0/SW5) -> LED[5..20] (ENC1..ENC4/SW1..SW4)!"
   },
   "main_board": {
     "board_name": "scentless-apprentice-main",
     "layers": 4,
     "stackup": "JLC04161H-7628 (1.60 mm FR-4, L2 solid unbroken GND)",
-    "assembly_side": "F.Cu single-sided JLCPCB Economic PCBA (ESP32-A1S DNP hand-reflow)",
+    "assembly_side": "F.Cu single-sided JLCPCB PCBA (ESP32-A1S & right-angle XH headers DNP hand-soldered)",
     "bounding_box_mm": {
       "width_x_kb": 81.0,
       "height_y_kb": 82.5
@@ -153,7 +153,7 @@
         "x": 45.5,
         "z": -35.5,
         "drill_mm": 2.7,
-        "courtyard_d_mm": 6.0,
+        "courtyard_d_mm": 7.2,
         "role": "Heel-Left M2.5",
         "cad_xz_mm": [
           45.5,
@@ -169,7 +169,7 @@
         "x": 36.0,
         "z": 35.5,
         "drill_mm": 2.7,
-        "courtyard_d_mm": 6.0,
+        "courtyard_d_mm": 7.2,
         "role": "Heel-Right M2.5",
         "cad_xz_mm": [
           36.0,
@@ -185,7 +185,7 @@
         "x": -21.5,
         "z": -35.5,
         "drill_mm": 2.7,
-        "courtyard_d_mm": 6.0,
+        "courtyard_d_mm": 7.2,
         "role": "Toe-Left M2.5",
         "cad_xz_mm": [
           -21.5,
@@ -201,7 +201,7 @@
         "x": -21.5,
         "z": 35.5,
         "drill_mm": 2.7,
-        "courtyard_d_mm": 6.0,
+        "courtyard_d_mm": 7.2,
         "role": "Toe-Right M2.5",
         "cad_xz_mm": [
           -21.5,
@@ -217,7 +217,7 @@
         "x": 50.5,
         "z": 8.0,
         "drill_mm": 2.7,
-        "courtyard_d_mm": 6.0,
+        "courtyard_d_mm": 7.2,
         "role": "Heel-USB Brace M2.5",
         "cad_xz_mm": [
           50.5,
@@ -234,12 +234,12 @@
         "mpn": "TYPE-C-31-M-12",
         "lcsc": "C165948",
         "cad_xz_mm": [
-          53.12,
+          52.8,
           -18.0
         ],
         "kicad_xy_mm": [
           22.5,
-          1.88
+          2.2
         ],
         "front_mouth_overhang_mm": 1.8,
         "front_mouth_cad_x": 56.8,
@@ -248,8 +248,8 @@
       },
       "LED_ACT": {
         "led_index": 0,
-        "mpn": "WS2812B-B-V6",
-        "lcsc": "C52941391",
+        "mpn": "SK6812-B",
+        "lcsc": "C5380881",
         "cad_xz_mm": [
           -24.0,
           0.0
@@ -286,79 +286,79 @@
         "mpn": "S8B-PH-SM4-TB",
         "lcsc": "C265121",
         "cad_xz_mm": [
-          34.0,
-          -34.0
+          30.2,
+          -35.55
         ],
         "kicad_xy_mm": [
-          6.5,
-          21.0
+          4.95,
+          24.8
         ],
-        "note": "8-pin JST-PH 2.0 (Main J5) to unified ui-board J1; Pin 8 = RGB_DATA_5V_CHAIN (from LED_ACT DOUT)"
+        "note": "8-pin JST-PH 2.0 (Main J5, rot=90\u00b0, mouth +Z w/ 11.35 mm runway to U6) to UI J1; Pin 8 = RGB_DATA_5V_CHAIN"
       },
       "J_LCD": {
         "mpn": "S8B-PH-SM4-TB",
         "lcsc": "C265121",
         "cad_xz_mm": [
-          3.5,
-          -35.25
+          2.6,
+          -35.55
         ],
         "kicad_xy_mm": [
-          5.25,
-          51.5
+          4.95,
+          52.4
         ],
-        "note": "8-pin JST-PH 2.0 (Main J4) to unified ui-board J2 (LCD SPI + BL_CTRL)"
+        "note": "8-pin JST-PH 2.0 (Main J4, rot=90\u00b0, mouth +Z into open -Z battery cradle window) to UI J2 (LCD SPI + BL_CTRL)"
       },
       "J_PWR": {
-        "mpn": "B4B-XH-A / JST-XH 2.5mm",
+        "mpn": "S5B-XH-A (right-angle JST-XH 2.5mm, 6.1 mm H)",
         "cad_xz_mm": [
-          35.5,
-          24.0
+          31.6,
+          23.0
         ],
         "kicad_xy_mm": [
-          64.5,
-          19.5
+          63.5,
+          23.4
         ],
-        "note": "Right beside Heel-Right DC Jack notch (+X/+Z)"
+        "note": "Main J1 (rot=180\u00b0, mouth +X toward PJ-011A DC jack); clears UI PCB by >=2.50 mm"
       },
       "J_IN": {
-        "mpn": "B3B-XH-A / JST-XH 2.5mm",
+        "mpn": "S3B-XH-A-1 (right-angle JST-XH 2.5mm, 6.1 mm H)",
         "cad_xz_mm": [
-          -18.5,
-          35.5
+          -12.4,
+          35.25
         ],
         "kicad_xy_mm": [
-          76.0,
-          73.5
+          75.75,
+          67.4
         ],
-        "note": "Adjacent to +Z Input TRS Jack (Tip, Ring=BAT_NEG, Sleeve=GND)"
+        "note": "Main J3 (rot=180\u00b0, mouth +X up right corridor); clears battery (+0.80 mm) & UI PCB (+2.50 mm)"
       },
       "J_OUT": {
-        "mpn": "B2B-XH-A / JST-XH 2.5mm",
+        "mpn": "S2B-XH-A (right-angle JST-XH 2.5mm, 6.1 mm H)",
         "cad_xz_mm": [
-          -18.5,
-          -35.5
+          -18.0,
+          -17.95
         ],
         "kicad_xy_mm": [
-          5.0,
-          73.5
+          22.55,
+          73.0
         ],
-        "note": "Adjacent to -Z Output TS Jack (Tip, Sleeve=GND)"
+        "note": "Main J7 (rot=0\u00b0, mouth -X into open toe bay); clears Lumberg/Switchcraft OUT jack, J6, battery & UH3 (+15 mm)"
       },
       "J_SW": {
-        "mpn": "B2B-XH-A / JST-PH 2.0mm",
+        "mpn": "CJT A2001WR-S-2P (LCSC C225233, 2-pin JST-PH 2.0mm SMD right-angle)",
         "cad_xz_mm": [
-          -24.0,
-          -13.0
+          -22.5,
+          -8.95
         ],
         "kicad_xy_mm": [
-          27.5,
-          79.0
+          31.55,
+          77.5
         ],
-        "note": "18 mm from Lehle / LMS Momentary Footswitch"
+        "note": "Main J6 (rot=0\u00b0, mouth -X toward Lehle / LMS Momentary Footswitch); clears J7 & D6 chimney"
       }
     },
     "component_height_caps_mm": {
-      "heel_under_ui_pcb (Y_kb <= 28.50)": 6.2,
+      "heel_under_ui_pcb (Y_kb <= 28.50)": 7.0,
       "mid_corridors_and_toe (Y_kb > 28.50)": 8.5,
       "b_cu_bottom_side": 0.0
     }
@@ -367,7 +367,7 @@
     "board_name": "scentless-apprentice-ui",
     "layers": 2,
     "stackup": "Standard 1.60 mm FR-4 (Matte Black Solder Mask + White Silkscreen Rings around LEDs!)",
-    "assembly_side": "100% F.Cu single-sided JLCPCB Economic PCBA (5x PEC11R + B.Cu J1/J2 TH hand-soldered DNP)",
+    "assembly_side": "100% F.Cu single-sided JLCPCB Economic PCBA (5x PEC11R + B.Cu J1/J2 right-angle S8B-PH-K-S DNP)",
     "bounding_box_mm": {
       "width_x_kb": 82.0,
       "height_y_kb": 69.5
@@ -439,7 +439,7 @@
         "x": 28.0,
         "z": -37.5,
         "drill_mm": 2.7,
-        "courtyard_d_mm": 5.6,
+        "courtyard_d_mm": 7.2,
         "role": "Heel-Left M2.5 UI Mount",
         "cad_xz_mm": [
           28.0,
@@ -455,7 +455,7 @@
         "x": 28.0,
         "z": 37.5,
         "drill_mm": 2.7,
-        "courtyard_d_mm": 5.6,
+        "courtyard_d_mm": 7.2,
         "role": "Heel-Right M2.5 UI Mount",
         "cad_xz_mm": [
           28.0,
@@ -471,7 +471,7 @@
         "x": -14.5,
         "z": -36.5,
         "drill_mm": 2.7,
-        "courtyard_d_mm": 5.6,
+        "courtyard_d_mm": 7.2,
         "role": "Toe-Left M2.5 UI Mount",
         "cad_xz_mm": [
           -14.5,
@@ -487,7 +487,7 @@
         "x": 28.0,
         "z": 13.5,
         "drill_mm": 2.7,
-        "courtyard_d_mm": 5.6,
+        "courtyard_d_mm": 7.2,
         "role": "Heel-Mid-Right M2.5 UI Mount",
         "cad_xz_mm": [
           28.0,
@@ -505,7 +505,7 @@
         "pcb_ref": "SW1",
         "drill_ref": "H3",
         "name": "PARAM 1",
-        "mpn": "PEC11R-4020F-S0024",
+        "mpn": "PEC11R-4020K-S0024",
         "dnp_jlcpcb": true,
         "cad_xz_mm": [
           40.0,
@@ -523,7 +523,7 @@
         "pcb_ref": "SW2",
         "drill_ref": "H4",
         "name": "PARAM 2",
-        "mpn": "PEC11R-4020F-S0024",
+        "mpn": "PEC11R-4020K-S0024",
         "dnp_jlcpcb": true,
         "cad_xz_mm": [
           40.0,
@@ -541,7 +541,7 @@
         "pcb_ref": "SW3",
         "drill_ref": "H5",
         "name": "PARAM 3",
-        "mpn": "PEC11R-4020F-S0024",
+        "mpn": "PEC11R-4020K-S0024",
         "dnp_jlcpcb": true,
         "cad_xz_mm": [
           40.0,
@@ -559,7 +559,7 @@
         "pcb_ref": "SW4",
         "drill_ref": "H6",
         "name": "PARAM 4",
-        "mpn": "PEC11R-4020F-S0024",
+        "mpn": "PEC11R-4020K-S0024",
         "dnp_jlcpcb": true,
         "cad_xz_mm": [
           40.0,
@@ -577,7 +577,7 @@
         "pcb_ref": "SW5",
         "drill_ref": "H7",
         "name": "MAIN",
-        "mpn": "PEC11R-4220F-S0024",
+        "mpn": "PEC11R-4220K-S0024",
         "dnp_jlcpcb": true,
         "cad_xz_mm": [
           3.5,
@@ -956,7 +956,7 @@
       },
       "J1": {
         "role": "8-pin UI Bus (I2C/INT/RGB/5V/3V3/GND) -> Main PCB J5",
-        "mpn": "S8B-PH-K-S (right-angle TH, 4.5 mm H, mouth -X) or B8B-PH-K-S (vertical TH, 6.0 mm H)",
+        "mpn": "S8B-PH-K-S (right-angle TH, 4.8 mm H, mouth -X, mates w/ genuine JST PHR-8)",
         "side": "B.Cu",
         "dnp_jlcpcb": true,
         "cad_xz_mm": [
@@ -969,14 +969,14 @@
         ],
         "size_mm": {
           "x_kb": 17.9,
-          "y_kb": 4.5,
-          "h": 6.0
+          "y_kb": 11.0,
+          "h": 4.8
         },
-        "orientation_note": "Pin row along X_kb (Z_cad, 17.9 mm wide); B.Cu facing down; clears ENC1/ENC2 pins (+2.85mm), LCD glass/clamp (+0.39mm/+0.75mm), 9V battery (+11.7mm), Main C1/J5 & ESP32-A1S (1.90mm mated clearance with S8B-PH-K-S)!"
+        "orientation_note": "Pin row along X_kb (Z_cad, 17.9 mm wide); B.Cu right-angle mouth facing -X; mated height 4.80 mm gives +1.60 mm clearance over ESP32-A1S & +2.30 mm over battery cradle!"
       },
       "J2": {
         "role": "8-pin LCD SPI/BL Bus (SCK/MOSI/CS/DC/RST/BL/3V3/GND) -> Main PCB J4",
-        "mpn": "S8B-PH-K-S (right-angle TH, 4.5 mm H, mouth -X) or B8B-PH-K-S (vertical TH, 6.0 mm H)",
+        "mpn": "S8B-PH-K-S (right-angle TH, 4.8 mm H, mouth -X, mates w/ genuine JST PHR-8)",
         "side": "B.Cu",
         "dnp_jlcpcb": true,
         "cad_xz_mm": [
@@ -989,15 +989,15 @@
         ],
         "size_mm": {
           "x_kb": 17.9,
-          "y_kb": 4.5,
-          "h": 6.0
+          "y_kb": 11.0,
+          "h": 4.8
         },
-        "orientation_note": "Aligned in single X=+27.50 row beside J1 (+3.10mm gap); pin row along X_kb (Z_cad, 17.9 mm wide); clears LCD glass/clamp 100%, clears ENC2/ENC3 pins (+2.85mm), clears battery (+11.7mm) & ESP32-A1S (1.90mm mated clearance with S8B-PH-K-S)!"
+        "orientation_note": "Aligned in single X=+27.50 row beside J1 (+3.10mm gap); B.Cu right-angle mouth facing -X; mated height 4.80 mm gives +1.60 mm clearance over ESP32-A1S & +2.30 mm over battery cradle!"
       }
     },
     "inter_board_connector": {
       "ref": "J1",
-      "mpn": "S8B-PH-K-S / B8B-PH-K-S (TH on B.Cu facing downward toward Main PCB J5)",
+      "mpn": "S8B-PH-K-S (right-angle TH on B.Cu, 4.8 mm H, mouth -X -> Main PCB J5)",
       "cad_xz_mm": [
         27.5,
         -22.0
@@ -1033,7 +1033,7 @@
         ],
         "side": "F.Cu",
         "max_height_f_cu_mm": 3.5,
-        "note": "Backlight MOSFET Q1 + 4x 100R cathode resistors right beside J_FPC inside the open 4.8 mm central cavity of lcd-clamp.stl."
+        "note": "Backlight MOSFET Q1 + 4x 100R cathode resistors right beside J_FPC inside the open 4.4 mm central cavity of lcd-clamp.stl."
       }
     },
     "component_height_caps_mm": {
@@ -1042,7 +1042,7 @@
       "f_cu_open_lcd_bay_and_zif": 3.5,
       "f_cu_open_left_bay_U1": 6.0,
       "b_cu_passives_and_pins": 1.2,
-      "b_cu_J1_J2_headers": 6.0
+      "b_cu_J1_J2_mated_S8B_PH": 4.8
     }
   }
 }

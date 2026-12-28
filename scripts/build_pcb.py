@@ -251,8 +251,9 @@ def make_esp32_a1s_footprint(board) -> pcbnew.FOOTPRINT:
 
 
 def make_pec11r_footprint(board) -> pcbnew.FOOTPRINT:
-    """Bourns PEC11R-4x20F-S0024 centered at shaft (0, 0) per CAD/pcb_mechanical_interface.json.
+    """Bourns PEC11R-4x20K-S0024 centered at shaft (0, 0) per CAD/pcb_mechanical_interface.json.
     Tabs MP at (+-7.00, 0); A/C/B at (-2.5, 0, +2.5), -7.50; S1/S2 at (-2.5, +2.5), +7.00.
+    Mounting slots widened to 2.10 x 2.70 mm (exact Bourns PEC11R datasheet spec, W7).
     """
     fp = pcbnew.FOOTPRINT(board)
     fp.SetFPID(pcbnew.LIB_ID("Scentless", "RotaryEncoder_Bourns_PEC11R_Switch"))
@@ -265,9 +266,9 @@ def make_pec11r_footprint(board) -> pcbnew.FOOTPRINT:
     # Switch pins S1, S2
     _add_pth_pad(fp, "S1", -2.50, +7.00, 1.75, 1.75, 1.00)
     _add_pth_pad(fp, "S2", +2.50, +7.00, 1.75, 1.75, 1.00)
-    # Mounting tabs MP (Bourns PEC11R: +-7.00 mm C-C, 2.0 x 2.6 mm slot)
-    _add_pth_pad(fp, "MP", -7.00, 0.00, 2.60, 3.20, 1.90, 2.50)
-    _add_pth_pad(fp, "MP", +7.00, 0.00, 2.60, 3.20, 1.90, 2.50)
+    # Mounting tabs MP (Bourns PEC11R exact spec: +-7.00 mm C-C, 2.10 x 2.70 mm routed slot)
+    _add_pth_pad(fp, "MP", -7.00, 0.00, 2.80, 3.40, 2.10, 2.70)
+    _add_pth_pad(fp, "MP", +7.00, 0.00, 2.80, 3.40, 2.10, 2.70)
 
     # Body outline 12.5 x 13.2 mm on F.Fab + shaft circle
     _add_fp_rect(fp, -6.25, -6.60, +6.25, +6.60, pcbnew.F_Fab, 0.12)
@@ -277,18 +278,18 @@ def make_pec11r_footprint(board) -> pcbnew.FOOTPRINT:
     _add_fp_line(fp, +4.00, -6.65, +6.30, -6.65, pcbnew.F_SilkS, 0.12)
     _add_fp_line(fp, -6.30, +6.65, -4.00, +6.65, pcbnew.F_SilkS, 0.12)
     _add_fp_line(fp, +4.00, +6.65, +6.30, +6.65, pcbnew.F_SilkS, 0.12)
-    _add_fp_line(fp, -6.30, -6.65, -6.30, -2.10, pcbnew.F_SilkS, 0.12)
-    _add_fp_line(fp, -6.30, +2.10, -6.30, +6.65, pcbnew.F_SilkS, 0.12)
-    _add_fp_line(fp, +6.30, -6.65, +6.30, -2.10, pcbnew.F_SilkS, 0.12)
-    _add_fp_line(fp, +6.30, +2.10, +6.30, +6.65, pcbnew.F_SilkS, 0.12)
-    # True PEC11R courtyard polygon (body 12.7x13.4 + MP tab ears +-8.4x+-1.75 + pin ears +-3.5x-8.5/+8.0)
+    _add_fp_line(fp, -6.30, -6.65, -6.30, -2.20, pcbnew.F_SilkS, 0.12)
+    _add_fp_line(fp, -6.30, +2.20, -6.30, +6.65, pcbnew.F_SilkS, 0.12)
+    _add_fp_line(fp, +6.30, -6.65, +6.30, -2.20, pcbnew.F_SilkS, 0.12)
+    _add_fp_line(fp, +6.30, +2.20, +6.30, +6.65, pcbnew.F_SilkS, 0.12)
+    # True PEC11R courtyard polygon (body 12.7x13.4 + MP tab ears +-8.50x+-1.85 + pin ears +-3.5x-8.5/+8.0)
     # Keeps the 4 diagonal corners completely open for the 4x SK6812-EC20 LEDs!
     crtyd_pts = [
         (-3.50, -8.45), (+3.50, -8.45), (+3.50, -6.55), (+6.20, -6.55),
-        (+6.20, -1.75), (+8.35, -1.75), (+8.35, +1.75), (+6.20, +1.75),
+        (+6.20, -1.85), (+8.50, -1.85), (+8.50, +1.85), (+6.20, +1.85),
         (+6.20, +6.55), (+3.50, +6.55), (+3.50, +7.95), (-3.50, +7.95),
-        (-3.50, +6.55), (-6.20, +6.55), (-6.20, +1.75), (-8.35, +1.75),
-        (-8.35, -1.75), (-6.20, -1.75), (-6.20, -6.55), (-3.50, -6.55),
+        (-3.50, +6.55), (-6.20, +6.55), (-6.20, +1.85), (-8.50, +1.85),
+        (-8.50, -1.85), (-6.20, -1.85), (-6.20, -6.55), (-3.50, -6.55),
     ]
     for i in range(len(crtyd_pts)):
         a = crtyd_pts[i]
@@ -347,9 +348,25 @@ def make_mounting_hole_footprint(board, ref: str, drill_mm: float, courtyard_d_m
     pad.SetLayerSet(pad.UnplatedHoleMask())
     fp.Add(pad)
 
-    # M2.5 pan screw head is Ø4.5mm; use min(courtyard_d_mm, 4.9mm) for accurate courtyard check
-    cd = min(courtyard_d_mm, 4.9)
-    _add_fp_circle(fp, 0, 0, cd / 2.0, pcbnew.F_CrtYd, 0.05)
+    # B3: Full Ø7.4 mm courtyard keepout for enlarged Ø7.2 mm CNC Kitchen TC-M2,5x4 heat-set insert bosses!
+    # On UI UH1/UH2, match chassis.stl's exact local chord flat facing optically locked D8/D19 (-Y_kb side at y=-3.05 mm).
+    cd = max(courtyard_d_mm, 7.4)
+    r = cd / 2.0
+    _add_fp_circle(fp, 0, 0, r, pcbnew.B_CrtYd, 0.05)
+    if ref in ("UH1", "UH2"):
+        n_seg = 36
+        pts = []
+        for i in range(n_seg):
+            ang = 2.0 * math.pi * i / n_seg
+            px = r * math.cos(ang)
+            py = max(-3.05, r * math.sin(ang))
+            pts.append((px, py))
+        for i in range(n_seg):
+            a = pts[i]
+            b = pts[(i + 1) % n_seg]
+            _add_fp_line(fp, a[0], a[1], b[0], b[1], pcbnew.F_CrtYd, 0.05)
+    else:
+        _add_fp_circle(fp, 0, 0, r, pcbnew.F_CrtYd, 0.05)
     _add_fp_circle(fp, 0, 0, drill_mm / 2.0 + 0.35, pcbnew.F_SilkS, 0.12)
     return fp
 
@@ -382,7 +399,10 @@ def load_footprint(board, fp_spec: str, board_type: str) -> pcbnew.FOOTPRINT:
         return make_esp32_a1s_footprint(board)
     if fp_spec.startswith("Rotary_Encoder:RotaryEncoder_Alps_EC11E"):
         return make_pec11r_footprint(board)
-    if board_type == "ui" and fp_spec == "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm":
+    if board_type == "ui" and fp_spec in (
+        "Scentless:LED_SK6812-EC20_2.0x2.0mm",
+        "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+    ):
         return make_sk6812_ec20_footprint(board)
     if board_type == "ui" and fp_spec == "Connector_FFC-FPC:Hirose_FH12-50S-0.5SH_1x50-1MP_P0.50mm_Horizontal":
         return load_hirose_fh12_50_ertft024_footprint(board)
@@ -542,7 +562,7 @@ def configure_design_rules(board, layers: int):
     ds.m_MicroViasMinDrill = MM(0.30)
     ds.m_CopperEdgeClearance = MM(0.25)
     ds.m_HoleClearance = MM(0.25)
-    ds.m_HoleToHoleMin = MM(0.35)
+    ds.m_HoleToHoleMin = MM(0.52)
     ds.m_SilkClearance = MM(0.10)
     ds.m_MinSilkTextHeight = MM(0.55)
     ds.m_MinSilkTextThickness = MM(0.10)
@@ -572,17 +592,18 @@ def configure_design_rules(board, layers: int):
 
 
 def sync_kicad_pro(pcb_path: Path, layers: int, power_nets: set[str], analog_nets: set[str], usb_nets: set[str]):
-    """Synchronize companion .kicad_pro DRC rules & netclasses with JLCPCB 4L/2L specs."""
+    """Synchronize companion .kicad_pro DRC rules & netclasses with JLCPCB 4L/2L specs (W1, W2)."""
     pro_path = pcb_path.with_suffix(".kicad_pro")
-    if not pro_path.exists():
-        return
-    pro = json.loads(pro_path.read_text(encoding="utf-8"))
+    if pro_path.exists():
+        pro = json.loads(pro_path.read_text(encoding="utf-8"))
+    else:
+        pro = {"meta": {"filename": pro_path.name, "version": 1}}
     rules = pro.setdefault("board", {}).setdefault("design_settings", {}).setdefault("rules", {})
     rules["min_clearance"] = 0.127
     rules["min_track_width"] = 0.15
     rules["min_copper_edge_clearance"] = 0.25
     rules["min_hole_clearance"] = 0.25
-    rules["min_hole_to_hole"] = 0.25
+    rules["min_hole_to_hole"] = 0.52
     rules["min_through_hole_diameter"] = 0.30
     rules["min_via_diameter"] = 0.50
     rules["min_via_annular_width"] = 0.10
@@ -879,146 +900,143 @@ def build_main_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path]:
         holes_meta.append((mh["id"], hx, hy, mh["drill_mm"]))
 
     # -------------------------------------------------------------------------
-    # EXPLICIT MIXED-SIGNAL PLACEMENT TABLE (106 COMPONENTS, 100% F.Cu SMT/TH)
+    # EXPLICIT MIXED-SIGNAL PLACEMENT TABLE (106 COMPONENTS, 100% F.Cu; 102 Top SMT + 4 DNP)
     # (ref: (x, y, rot, center_by))
     #
     # Locked coordinates from CAD/pcb_mechanical_interface.json:
-    #   U6 (ESP32-A1S): (36.50, 25.50) rot=-90 [EXACT]
-    #   D6 (LED_ACT):   (40.50, 79.00) rot=0   [EXACT]
-    #   J5 (J_UI):      ( 6.50, 21.00) rot=90  [EXACT]
-    #   J4 (J_LCD):     ( 5.25, 51.50) rot=90  [EXACT]
-    #   J1 (J_PWR):     (64.50, 19.50) rot=0   [EXACT]
-    #   J2 (J_USB):     (22.50,  2.20) rot=180 [X=22.50 exact; Y=+0.32mm inward for 0.35mm copper / 0.55mm slot DFM]
-    #   J6 (J_SW):      (27.50, 76.50) rot=0   [X=27.50 exact; Y=-2.50mm inward so 10.24mm S2B-PH fits inside toe bridge]
-    #   J3 (J_IN):      (75.75, 66.50) rot=90  [Right corridor beside +Z jack, clears MH4(76,76.5) by +2.05mm]
-    #   J7 (J_OUT):     ( 5.25, 67.00) rot=90  [Left corridor beside -Z jack, clears MH3(5,76.5) by +2.30mm]
+    #   U6 (ESP32-A1S): (36.50, 25.50) rot=-90 [EXACT, DNP]
+    #   D6 (LED_ACT):   (40.50, 79.00) rot=0   [EXACT, SK6812-B C5380881]
+    #   J2 (J_USB):     (22.50,  2.20) rot=180 [EXACT, mouth out -Y_kb]
+    # Updated right-angle connector clearances (all 0.000 mm^3 vs chassis.stl & enclosure!):
+    #   J5 (J_UI):      ( 4.95, 24.00) rot=90  [Mouth +X_kb=9.40 -> 11.35mm empty corridor to U6; clears MH1 Ø7.4!]
+    #   J4 (J_LCD):     ( 4.95, 53.00) rot=90  [Mouth +X_kb=9.40 -> chassis -Z battery cradle window, +5.60mm to snap!]
+    #   J1 (J_PWR DNP): (68.50, 23.80) rot=180 [R/A S5B-XH-A, mouth -Y_kb toward PJ-011A DC jack, +8.15mm clear!]
+    #   J3 (J_IN  DNP): (78.25, 68.50) rot=180 [R/A S3B-XH-A-1, mouth -Y_kb up right corridor, +6.75mm clear!]
+    #   J7 (J_OUT DNP): (21.00, 73.00) rot=0   [R/A S2B-XH-A, mouth +Y_kb into open toe bay, +14.5mm clear of UH3!]
+    #   J6 (J_SW):      (31.00, 77.00) rot=0   [A2001WR-S-2P C225233, mouth +Y_kb, +1.20mm clear of D6 hood!]
     # Height caps strictly respected:
-    #   Y <= 28.50: <= 6.20 mm (C1=7.7mm at Y=36.0; C13=7.7mm at Y=57.0!)
+    #   All MH1-MH5 keepouts >= Ø7.4 mm (r=3.70 mm) clear of all pads!
     #   D6 chimney keepout: X=[36.3..44.7], Y=[74.8..82.5] clear of all other parts!
     # -------------------------------------------------------------------------
     P: dict[str, tuple[float, float, float, str]] = {
         # --- LOCKED CONNECTORS, MCU & ACTIVATED LED ---
         "U6":  (36.50, 25.50, -90, "origin"),  # ESP32-A1S SMD-38 (Pins 1-19 top Y=15.9, Pins 20-38 bot Y=35.1)
-        "D6":  (40.50, 79.00,   0, "origin"),  # LED_ACT WS2812B-B-V6 dead-coaxial under Bivar light pipe
+        "D6":  (40.50, 79.00,   0, "origin"),  # LED_ACT SK6812-B (C5380881) dead-coaxial under Bivar light pipe
         "J2":  (22.50,  2.20, 180, "origin"),  # USB-C TYPE-C-31-M-12 (mouth out -Y_kb)
-        "J5":  ( 6.50, 22.80,  90, "bbox"),    # J_UI S8B-PH-SM4-TB (Y=12.18..33.42, clears MH1 Ø4.9 head!)
-        "J4":  ( 5.25, 52.50,  90, "bbox"),    # J_LCD S8B-PH-SM4-TB (Y=41.88..63.12, clears C1 & J7!)
-        "J1":  (64.50, 19.50,   0, "bbox"),    # J_PWR B5B-XH-A
-        "J6":  (27.50, 76.50,   0, "bbox"),    # J_SW S2B-PH-SM4-TB
-        "J3":  (75.75, 66.80,  90, "bbox"),    # J_IN B3B-XH-A (Y=61.8..71.8, clears MH4 & R18/R19/C25!)
-        "J7":  ( 5.25, 67.40,  90, "bbox"),    # J_OUT B2B-XH-A (Y=63.7..71.1, clears J4 & R28/C32!)
+        "J5":  ( 4.95, 24.80,  90, "origin"),  # J_UI S8B-PH-SM4-TB (mouth +X_kb=9.40, 11.35mm empty corridor to U6!)
+        "J4":  ( 4.95, 52.40,  90, "origin"),  # J_LCD S8B-PH-SM4-TB (mouth +X_kb=9.40 into chassis -Z plug bay!)
+        "J1":  (68.50, 23.40, 180, "origin"),  # J_PWR S5B-XH-A R/A DNP (pads X=58.5..68.5 Y=23.4, mouth -Y_kb)
+        "J6":  (31.55, 77.50,   0, "origin"),  # J_SW A2001WR-S-2P (C225233, mouth +Y_kb, clears J7 & D6 hood!)
+        "J3":  (78.25, 67.40, 180, "origin"),  # J_IN S3B-XH-A-1 R/A DNP (pads X=73.25..78.25 Y=67.4, mouth -Y_kb, clears MH4!)
+        "J7":  (21.30, 73.00,   0, "origin"),  # J_OUT S2B-XH-A R/A DNP (pads X=21.30..23.80 Y=73.0, mouth +Y_kb, clears C1!)
 
-        # --- ZONE 1: USB-C ESD, CH340C & AUTO-FLASH (Top Heel X=10..53, Y=2..14.5) ---
-        "D4":  (13.00,  7.00,   0, "origin"),  # SS34 USB ORing
-        "R9":  (18.60,  9.60,  90, "origin"),  # 5.1k CC1 (clears J2 & U2 courtyards)
+        # --- ZONE 1: USB-C ESD, CH340C, AUTO-FLASH & 3.3V LDO (Top Heel, ABOVE J5 plug corridor Y>=14.4!) ---
+        "D4":  (13.20,  1.80,   0, "origin"),  # SS34 USB ORing (clears J2 CrtYd!)
+        "C15": ( 8.00,  4.20,  90, "origin"),  # 10uF LDO in vert (clears MH1 Ø7.4, D4 & U2!)
+        "C16": (14.80,  4.30,   0, "origin"),  # 100nF LDO in (clears D4 & U2!)
+        "U2":  (13.40,  9.60,  90, "origin"),  # TLV1117LV33DCYR SOT-223 (clears J2 & J5 CrtYd!)
+        "R9":  (18.50,  9.50,  90, "origin"),  # 5.1k CC1 (clears J2, U2 & C17 CrtYd!)
+        "C17": (18.50, 13.10,  90, "origin"),  # 10uF LDO out (vertical 0805, clears U2, R9 & U3)
         "U3":  (22.50, 11.20,   0, "origin"),  # USBLC6-2SC6 with generous 4.2mm escape runway behind J2 pads!
         "C21": (26.20, 11.20,  90, "origin"),  # 100nF VBUS ESD bypass
         "R10": (28.60, 10.20,  90, "origin"),  # 5.1k CC2 (clears J2 courtyard)
-        "U4":  (36.00,  4.80,  90, "origin"),  # CH340C SOIC-16 horizontal
-        "C22": (43.20,  3.50,   0, "origin"),  # 10uF UART bypass
-        "C23": (43.20,  6.20,   0, "origin"),  # 100nF UART bypass
+        "U4":  (35.30,  4.80,  90, "origin"),  # CH340C SOIC-16 horizontal (clears C22/C23!)
+        "C22": (43.20,  3.50,  90, "origin"),  # 10uF UART bypass (vert 0805, clears U4 & MH5 Ø7.4!)
+        "C23": (43.20,  6.70,  90, "origin"),  # 100nF UART bypass (clears U4 & MH5 Ø7.4!)
         "R11": (31.20, 10.60,   0, "origin"),  # 220R UART TX
         "R12": (31.20, 12.80,   0, "origin"),  # 220R UART RX
         "R15": (33.80, 10.40,  90, "origin"),  # 10k Q3 base (clears Q3)
         "Q3":  (37.10, 11.80,   0, "origin"),  # MMBT3904 Q_IO0
-        "R16": (39.90, 12.40,  90, "origin"),  # 1k MCLK ISO -> IMMEDIATELY ADJACENT to U6 Pin 6 (38.76, 15.90)!
+        "R16": (39.90, 12.40,  90, "origin"),  # 470R MCLK ISO -> IMMEDIATELY ADJACENT to U6 Pin 6 (38.76, 15.90)!
         "R17": (41.90, 12.40,  90, "origin"),  # 10k IO0 PU
-        "R13": (44.40,  9.20,   0, "origin"),  # 10k Q2 base
+        "R13": (44.40,  9.50,   0, "origin"),  # 10k Q2 base
         "Q2":  (45.20, 12.20,   0, "origin"),  # MMBT3904 Q_EN
         "R14": (48.20, 12.40,  90, "origin"),  # 10k EN PU
         "C24": (50.00, 12.40,  90, "origin"),  # 1uF EN delay
-
-        # --- ZONE 2A: 3.3V LDO & CODEC FILTER (Mid-Left Heel + FB2 near U6 Pin 2) ---
-        "U2":  (16.20, 16.40,  90, "origin"),  # TLV1117LV33DCYR SOT-223 (clears R9!)
-        "C15": (14.50, 22.00,   0, "origin"),  # 10uF LDO in
-        "C16": (18.20, 22.00,   0, "origin"),  # 100nF LDO in
-        "C17": (14.50, 24.00,   0, "origin"),  # 10uF LDO out
-        "C18": (18.20, 24.00,   0, "origin"),  # 100nF LDO out
         "FB2": (52.60,  9.40,  90, "origin"),  # 600R@100MHz codec ferrite (close to U6 Pin 2)
         "C19": (52.60, 12.60,   0, "origin"),  # 22uF codec bulk
         "C20": (49.80,  9.40,   0, "origin"),  # 100nF codec HF
 
-        # --- ZONE 2B: UI PULLUPS & LCD BACKLIGHT HIGH-SIDE SWITCH (Mid-Left X=12.2..19.5, Y=26..37) ---
-        "R35": (14.00, 26.20,   0, "origin"),  # 4.7k I2C SDA PU
-        "R36": (17.80, 26.20,   0, "origin"),  # 4.7k I2C SCL PU
-        "R37": (14.00, 27.80,   0, "origin"),  # 10k EXP_INT PU
-        "R38": (17.80, 27.80,   0, "origin"),  # 10k LCD_CS PU
-        "R31": (14.00, 29.40,   0, "origin"),  # 10k BL_CTRL PD
-        "R32": (14.00, 31.00,   0, "origin"),  # 10k Q4 base
-        "R33": (14.00, 32.60,   0, "origin"),  # 2.2k Q5 gate PU (crisp PWM up to 20kHz)
-        "R34": (14.00, 34.20,   0, "origin"),  # 2.2k BL_OUT PD (crisp PWM up to 20kHz)
-        "C2":  (17.80, 29.35,   0, "origin"),  # 100nF +9V_ANALOG HF (clears R38 & Q4!)
-        "Q4":  (17.80, 32.15,   0, "origin"),  # MMBT3904 Q_BL_N (clears C2 & U6!)
-        "Q5":  (17.80, 35.80,   0, "origin"),  # AO3401A Q_BL_P (clears Q4, R2 & U6!)
+        # --- ZONE 2B: UI PULLUPS & LCD BACKLIGHT SWITCH (Strip Y=37.10 below U6 CrtYd Y=36.30, above cutout Y=38.0!) ---
+        # Keeps X=[9.40..20.75], Y=[14.40..34.40] 100% EMPTY for J5 PHR-8 plug + wire bend!
+        "Q4":  (12.40, 36.10,   0, "origin"),  # MMBT3904 Q_BL_N (clears J5 & cutout!)
+        "Q5":  (17.20, 36.10,   0, "origin"),  # AO3401A Q_BL_P
+        "C18": (21.60, 37.10,   0, "origin"),  # 100nF LDO out HF
+        "R35": (24.80, 37.10,   0, "origin"),  # 4.7k I2C SDA PU
+        "R36": (28.00, 37.10,   0, "origin"),  # 4.7k I2C SCL PU
+        "R37": (31.20, 37.10,   0, "origin"),  # 10k EXP_INT PU
+        "R38": (34.40, 37.10,   0, "origin"),  # 10k LCD_CS PU
+        "R31": (37.60, 37.10,   0, "origin"),  # 10k BL_CTRL PD
+        "R32": (40.80, 37.10,   0, "origin"),  # 10k Q4 base
+        "R33": (44.00, 37.10,   0, "origin"),  # 2.2k Q5 gate PU
+        "R34": (47.20, 37.10,   0, "origin"),  # 2.2k BL_OUT PD
+        "C2":  (50.40, 37.10,   0, "origin"),  # 100nF +9V_ANALOG HF
 
-        # --- ZONE 3: 9V INPUT PROTECTION, 500kHz FPWM BUCK & LED FILTER (Heel-Right + Upper Right Corridor) ---
-        "F1":  (57.20, 25.50,   0, "origin"),  # 1812 1.5A PPTC
-        "D1":  (65.00, 25.50,   0, "origin"),  # SMBJ12CA TVS
-        "Q1":  (72.50, 25.20,   0, "origin"),  # AO3401A rev-pol MOSFET
-        "D2":  (77.50, 25.20,  90, "origin"),  # BZT52C10 10V Zener
-        "R1":  (77.50, 29.00,   0, "origin"),  # 100k Q1 gate PD
-        "C5":  (56.50, 30.80,  90, "origin"),  # 10uF buck in
-        "C6":  (59.30, 30.80,  90, "origin"),  # 10uF buck in
-        "C7":  (61.80, 30.80,  90, "origin"),  # 100nF buck in
-        "U1":  (65.60, 31.60,   0, "origin"),  # LMR51430XFDDCR 500kHz FPWM Buck
-        "R5":  (57.20, 35.20,   0, "origin"),  # 100k UVLO top
-        "R6":  (61.20, 35.20,   0, "origin"),  # 24.9k UVLO bot
-        "C8":  (65.60, 35.40,   0, "origin"),  # 100nF BST
-        "L1":  (74.20, 33.80,   0, "origin"),  # SWPA6045S 10uH 3A shielded (4.5mm H <= 6.2mm!)
-        "C10": (73.50, 39.60,  90, "origin"),  # 22uF buck out
-        "C11": (76.20, 39.60,  90, "origin"),  # 22uF buck out
-        "C12": (78.60, 39.60,  90, "origin"),  # 100nF buck out
-        "R7":  (73.20, 42.80,   0, "origin"),  # 78.7k FB1
-        "C9":  (77.20, 42.80,   0, "origin"),  # 47pF FF
-        "R8":  (73.20, 44.60,   0, "origin"),  # 10k FB2
-        "D3":  (75.80, 47.40,   0, "origin"),  # SS34 buck ORing -> +5V_BUS
-        "FB1": (73.80, 50.20,   0, "origin"),  # 120R@100MHz 3A LED ferrite
-        "C14": (77.80, 50.20,   0, "origin"),  # 100nF LED HF
-        "C13": (75.80, 54.80,   0, "origin"),  # 470uF 10V 6.3x7.7 (Y=51.2..58.4; 7.7mm H <= 8.5mm cap!)
+        # --- ZONE 3: 9V INPUT PROTECTION, 500kHz FPWM BUCK & LED FILTER (Heel-Right below J1 CrtYd Y=26.25) ---
+        "F1":  (56.80, 29.00,   0, "origin"),  # 1812 1.5A PPTC (clears J1 CrtYd!)
+        "D1":  (65.00, 29.00,   0, "origin"),  # SMBJ12CA TVS (clears J1 CrtYd!)
+        "Q1":  (73.40, 27.20,   0, "origin"),  # AO3401A rev-pol MOSFET (clears J1 & MH2 Ø7.4!)
+        "D2":  (78.20, 26.80,  90, "origin"),  # BZT52C10 10V Zener
+        "R1":  (78.20, 30.20,   0, "origin"),  # 100k Q1 gate PD (clears L1!)
+        "C5":  (56.00, 33.40,  90, "origin"),  # 10uF buck in
+        "C6":  (58.80, 33.40,  90, "origin"),  # 10uF buck in
+        "C7":  (61.30, 33.40,  90, "origin"),  # 100nF buck in
+        "U1":  (65.60, 33.80,   0, "origin"),  # LMR51430XFDDCR 500kHz FPWM Buck
+        "R5":  (56.80, 37.00,   0, "origin"),  # 100k UVLO top
+        "R6":  (60.80, 37.00,   0, "origin"),  # 24.0k UVLO bot (C23352 Basic)
+        "C8":  (65.60, 37.00,   0, "origin"),  # 100nF BST
+        "L1":  (74.40, 34.80,   0, "origin"),  # SWPA6045S 10uH 3A shielded (4.5mm H, clears R1!)
+        "C10": (73.00, 39.80,  90, "origin"),  # 22uF buck out
+        "C11": (75.80, 39.80,  90, "origin"),  # 22uF buck out
+        "C12": (78.50, 39.80,  90, "origin"),  # 100nF buck out
+        "R7":  (72.60, 42.40,   0, "origin"),  # 78.7k FB1
+        "C9":  (76.00, 42.40,   0, "origin"),  # 47pF FF
+        "R8":  (79.40, 43.20,  90, "origin"),  # 10k FB2 (clears C12 & D3!)
+        "D3":  (75.00, 45.00,   0, "origin"),  # SS34 buck ORing -> +5V_BUS
+        "FB1": (73.20, 48.00,   0, "origin"),  # 120R@100MHz 3A LED ferrite
+        "C14": (77.80, 48.00,   0, "origin"),  # 100nF LED HF
+        "C13": (75.80, 52.80,   0, "origin"),  # 470uF 10V 6.3x7.7 (clears FB1/C14 CrtYd & J3!)
 
-        # --- ZONE 4: FOOTSWITCH DEBOUNCE & RGB LEVEL SHIFTER (Toe Center, clear of D6 hood [36.3..44.7, 74.8..82.5]) ---
-        "R39": (34.00, 72.00,   0, "origin"),  # 10k FS PU
-        "R40": (34.00, 73.80,   0, "origin"),  # 1k FS series
-        "C36": (34.00, 75.60,   0, "origin"),  # 100nF FS debounce
-        "R23": (34.00, 77.60,   0, "origin"),  # 2.2k SPOLN sum
-        "R24": (34.00, 79.40,   0, "origin"),  # 2.2k SPORN sum
-        "R3":  (34.00, 81.20,   0, "origin"),  # 10k 1% VREF top
-        "U7":  (47.00, 73.00,   0, "origin"),  # SN74AHCT1G125DBVR 3.3->5V level shifter
-        "R30": (46.60, 76.80,  90, "origin"),  # 330R RGB series right into D6.DIN
-        "C37": (46.60, 80.10,  90, "origin"),  # 100nF right beside D6 VDD/GND
-        "C35": (51.00, 72.00,   0, "origin"),  # 100nF U7 bypass
-        "R29": (51.00, 73.80,   0, "origin"),  # 10k GPIO2 boot-strap PD
+        # --- ZONE 4: FOOTSWITCH DEBOUNCE & RGB LEVEL SHIFTER (Clear of D6 hood [36.3..44.7, 74.8..82.5]) ---
+        "R39": (28.50, 71.50,   0, "origin"),  # 10k FS PU (clears J6!)
+        "R40": (32.50, 71.50,   0, "origin"),  # 1k FS series (clears J6!)
+        "C36": (36.80, 71.50,   0, "origin"),  # 100nF FS debounce (clears J6!)
+        "R23": (40.30, 71.50,   0, "origin"),  # 2.2k SPOLN sum
+        "R24": (40.85, 73.30,   0, "origin"),  # 2.2k SPORN sum (clears R3 & C35!)
+        "R3":  (37.75, 73.30,   0, "origin"),  # 10k 1% VREF top (clears J6 & R24!)
+        "U7":  (47.55, 72.80,   0, "origin"),  # SN74AHCT1G125DBVR 3.3->5V level shifter (clears C28 & C35!)
+        "R30": (45.40, 76.80,  90, "origin"),  # 330R RGB series right into D6.DIN (clears C30 & D6 hood!)
+        "C37": (45.40, 80.20,  90, "origin"),  # 100nF right beside D6 VDD/GND (clears C30 & D6 hood!)
+        "C35": (43.85, 73.60,   0, "origin"),  # 100nF U7 bypass (clears U7 & R24!)
+        "R29": (43.60, 71.50,   0, "origin"),  # 10k GPIO2 boot-strap PD (clears U7!)
 
-        # --- ZONE 5: STUDIO ANALOG QUIET ZONE (+9V_ANALOG, VREF, OPA1678 Input & Fixed Output Stages) ---
-        "C1":  ( 5.30, 37.80,   0, "origin"),  # 220uF 25V 6.3x7.7 (Y=34.2..41.4, clears J5 & J4; 7.7mm H <= 8.5mm!)
-        "R2":  (13.20, 36.20,   0, "origin"),  # 100R 1206 analog filter right beside C1 (clears Q5 & cutout!)
-        # Input RFI right above J3_IN (X=71..80, Y=59.2..60.4, clears C13 & J3!):
-        "R18": (72.60, 59.80,   0, "origin"),  # 10M input anti-pop right at J3.1!
-        "R19": (76.00, 59.80,   0, "origin"),  # 2.2k RFI series right at J3.1!
-        "C25": (79.20, 59.80,   0, "origin"),  # 470pF C0G RFI right at J3.1!
-        # Toe-Right Analog Input + OPA1678 + ADC/DAC Coupling (X=48..73.5, Y=71.2..80.5):
-        "C30": (51.00, 78.40,   0, "origin"),  # 4.7uF 25V CP_Elec_4x5.4 DAC coupling (X=47.6..54.4)
-        "R21": (54.40, 72.00,   0, "origin"),  # 470R ADC_L
-        "R22": (54.40, 73.80,   0, "origin"),  # 470R ADC_R
-        "C28": (57.80, 72.00,   0, "origin"),  # 4.7nF C0G ADC_L
-        "C29": (57.80, 73.80,   0, "origin"),  # 4.7nF C0G ADC_R
-        "C27": (58.00, 77.90,   0, "origin"),  # 10uF 25V CP_Elec_4x5.4 horiz (X=54.6..61.4, clears U5!)
-        "C34": (61.60, 72.20,   0, "origin"),  # 10uF 0805 OPA1678 bypass
-        "C33": (65.20, 72.00,   0, "origin"),  # 100nF OPA1678 bypass
-        "R25": (61.60, 74.20,   0, "origin"),  # 100k MIX_NODE anchor
-        "R26": (65.20, 73.80,   0, "origin"),  # 100k VREF output bias (FIXED!)
-        "U5":  (65.70, 77.70,   0, "origin"),  # OPA1678IDR SOIC-8 (X=62.2..69.2, Y=75.2..80.2; clears C27 & D5!)
-        "C26": (69.50, 72.20,   0, "origin"),  # 100nF C0G 1206 input coupling (X=67.2..71.8, clears J3!)
-        "R20": (71.60, 74.40,   0, "origin"),  # 1.1M 1% input VREF bias
-        "D5":  (71.70, 78.20,  90, "origin"),  # BAV99 input ESD clamp vertical (post-C26 VREF node; clears U5 & MH4!)
-        # Toe-Left VREF & Fixed Output DC-Blocking Stage (X=8.2..22.6, Y=71.2..80.5):
-        "C3":  (11.00, 75.80,  90, "origin"),  # 47uF 16V CP_Elec_5x5.4 VREF bulk
-        "C31": (17.20, 75.80,  90, "origin"),  # 22uF 25V CP_Elec_5x5.4 output DC-blocking cap
-        "R4":  (21.70, 72.30,  90, "origin"),  # 10k 1% VREF bot
-        "C4":  (21.70, 75.50,  90, "origin"),  # 100nF VREF HF
-        "R27": (21.70, 78.70,  90, "origin"),  # 100k output anti-pop PD
-        "R28": ( 2.00, 73.00,   0, "origin"),  # 470R output isolation (clears J7 Ymax=71.7 & MH3!)
-        "C32": ( 5.80, 73.00,   0, "origin"),  # 100pF C0G output RFI (clears J7 Ymax=71.7 & MH3!)
+        # --- ZONE 5: STUDIO ANALOG QUIET ZONE (+9V_ANALOG, VREF, OPA2192IDR Input & Output Stages) ---
+        "C3":  ( 5.30, 38.70,   0, "origin"),  # 47uF 16V 5x5.4 VREF bulk (C47023106, fits cleanly between J5 & J4!)
+        "C31": ( 6.30, 66.60,   0, "origin"),  # 22uF 25V 5x5.4 output DC-block (C47023110, 5.4mm H -> +2.5mm clear of UH3!)
+        "C1":  (13.55, 76.90,   0, "origin"),  # 220uF 25V 6.3x7.7 horiz (C4747974, clears MH3 Ø7.4, R27, J7 & edges!)
+        "R2":  ( 2.80, 71.30,   0, "origin"),  # 100R 1206 analog filter (clears C31 & MH3 Ø7.4!)
+        "R21": (51.20, 71.50,   0, "origin"),  # 470R ADC_L
+        "R22": (54.40, 71.50,   0, "origin"),  # 470R ADC_R
+        "C29": (57.60, 71.50,   0, "origin"),  # 4.7nF C0G ADC_R (C85980)
+        "C33": (60.80, 71.50,   0, "origin"),  # 100nF OPA2192 bypass
+        "R18": (64.00, 71.50,   0, "origin"),  # 10M input anti-pop
+        "R19": (67.40, 71.50,   0, "origin"),  # 2.2k RFI (clears J3!)
+        "C28": (51.20, 73.70,   0, "origin"),  # 4.7nF C0G ADC_L (C85980, clears U7!)
+        "C34": (54.60, 73.70,   0, "origin"),  # 10uF 0805 OPA2192 bypass
+        "R25": (57.80, 73.70,   0, "origin"),  # 100k MIX_NODE anchor
+        "R26": (60.90, 73.70,   0, "origin"),  # 100k VREF output bias
+        "C25": (64.00, 73.70,   0, "origin"),  # 470pF C0G RFI (clears C26!)
+        "C26": (68.10, 73.60,   0, "origin"),  # 100nF C0G 1206 horiz (C97946, clears R19, J3, U5, D5 & MH4!)
+        "C30": (50.20, 78.60,   0, "origin"),  # 4.7uF 25V CP_Elec_4x5.4 DAC coupling (clears R30, C37 & C27!)
+        "C27": (57.40, 78.60,   0, "origin"),  # 10uF 25V CP_Elec_4x5.4 (clears C30 & U5!)
+        "U5":  (64.60, 78.40,   0, "origin"),  # OPA2192IDR SOIC-8 (C110074, clears C27, C26, D5!)
+        "D5":  (70.20, 76.70,  90, "origin"),  # BAV99 input ESD clamp vertical (clears C26, U5, R20 & MH4 Ø7.4!)
+        "R20": (70.20, 80.00,   0, "origin"),  # 1.0M 1% input VREF bias (C22935 Basic, clears D5, MH4 & bottom edge!)
+        "R4":  ( 6.90, 71.30,   0, "origin"),  # 10k 1% VREF bot
+        "C4":  (10.10, 71.30,   0, "origin"),  # 100nF VREF HF (clears C1 CrtYd!)
+        "R27": (13.30, 71.30,   0, "origin"),  # 100k output anti-pop PD (clears C1!)
+        "R28": (16.50, 71.30,   0, "origin"),  # 470R output isolation (clears C1 & J7!)
+        "C32": ( 1.40, 66.60,  90, "origin"),  # 100pF C0G output RFI (clears C31, MH3 Ø7.4 & edges!)
     }
 
     # Place all 106 components
@@ -1033,19 +1051,18 @@ def build_main_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path]:
     # 4-LAYER COPPER PLANES / ZONES (JLC04161H-7628)
     # -------------------------------------------------------------------------
     # L2 (In1.Cu) is locked as (type power) in Specctra DSN so ZERO signal traces ever slice L2!
-    # All 9 copper zones (L2 solid unbroken GND + L3 partitioned power islands + L4 stitched GND)
-    # are added & refilled AFTER Freerouting so 100% of nets have continuous routed backbones + solid planes!
+    # L3 (In2.Cu): Non-overlapping partitioned power islands; omit floating +3V3_CODEC pour under U6 (W6:
+    # +3V3_CODEC is already star-routed directly on F.Cu right at U6.2/FB2/C19/C20, eliminating all isolated copper!).
     post_zones = [
         # L2 (In1.Cu): SOLID, UNBROKEN GND PLANE (entire board; battery cutout voided automatically!)
         ("GND",        pcbnew.In1_Cu, outer_pts, 0.20, 0.20, 2),
         # L3 (In2.Cu): Non-overlapping partitioned power islands (never pouring switching/LED under analog!)
-        ("+3V3_CODEC", pcbnew.In2_Cu, [(21.0, 15.5), (52.5, 15.5), (52.5, 36.0), (21.0, 36.0)], 0.22, 0.25, 2),
         ("+3V3_DIG",   pcbnew.In2_Cu, [(8.0, 1.0), (47.0, 1.0), (47.0, 14.5), (20.0, 14.5), (20.0, 37.0),
                                        (10.0, 37.0), (10.0, 63.0), (1.0, 63.0), (1.0, 12.0)], 0.22, 0.25, 1),
         ("+5V_BUS",    pcbnew.In2_Cu, [(53.5, 15.5), (80.0, 15.5), (80.0, 50.0), (71.5, 50.0), (71.5, 37.0), (53.5, 37.0)], 0.22, 0.25, 1),
-        ("+5V_LED",    pcbnew.In2_Cu, [(71.5, 51.0), (80.0, 51.0), (80.0, 61.0), (71.5, 61.0)], 0.22, 0.25, 1),
+        ("+5V_LED",    pcbnew.In2_Cu, [(71.5, 50.5), (80.0, 50.5), (80.0, 57.0), (71.5, 57.0)], 0.22, 0.25, 1),
         ("+5V_LED",    pcbnew.In2_Cu, [(36.0, 71.5), (51.0, 71.5), (51.0, 81.5), (36.0, 81.5)], 0.22, 0.25, 1),
-        ("+9V_ANALOG", pcbnew.In2_Cu, [(52.0, 71.5), (72.5, 71.5), (72.5, 80.2), (52.0, 80.2)], 0.22, 0.25, 1),
+        ("+9V_ANALOG", pcbnew.In2_Cu, [(52.0, 71.5), (72.0, 71.5), (72.0, 80.2), (52.0, 80.2)], 0.22, 0.25, 1),
         ("+9V_ANALOG", pcbnew.In2_Cu, [(9.0, 71.5), (23.0, 71.5), (23.0, 80.2), (9.0, 80.2)], 0.22, 0.25, 1),
         # L4 (B.Cu): Local stitched GND copper fill
         ("GND",        pcbnew.B_Cu,   outer_pts, 0.20, 0.20, 0),
@@ -1061,13 +1078,13 @@ def build_main_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path]:
     add_silk_text(board, "SCENTLESS APPRENTICE", 36.50, 22.80, h=1.40, thick=0.22, layer=pcbnew.B_SilkS)
     add_copyleft_mark(board, 36.50, 27.80, r=1.65, layer=pcbnew.B_SilkS)
 
-    add_silk_text(board, "J1 PWR", 64.50, 15.30, h=0.85, thick=0.14)
+    add_silk_text(board, "J1 PWR R/A", 63.50, 26.80, h=0.75, thick=0.13)
     add_silk_text(board, "J2 USB-C", 22.50, 8.60, h=0.75, thick=0.13)
-    add_silk_text(board, "J3 IN", 75.75, 61.10, h=0.80, thick=0.13)
-    add_silk_text(board, "J4 LCD", 8.20, 41.30, h=0.75, thick=0.13)
-    add_silk_text(board, "J5 UI", 9.60, 10.60, h=0.80, thick=0.13)
-    add_silk_text(board, "J6 SW", 27.50, 71.30, h=0.80, thick=0.13)
-    add_silk_text(board, "J7 OUT", 5.25, 63.00, h=0.80, thick=0.13)
+    add_silk_text(board, "J3 IN R/A", 75.75, 59.50, h=0.75, thick=0.13)
+    add_silk_text(board, "J4 LCD", 8.20, 42.10, h=0.75, thick=0.13)
+    add_silk_text(board, "J5 UI", 9.60, 13.00, h=0.75, thick=0.13)
+    add_silk_text(board, "J6 SW", 31.00, 72.90, h=0.75, thick=0.13)
+    add_silk_text(board, "J7 OUT R/A", 22.25, 71.10, h=0.70, thick=0.12)
     add_silk_text(board, "LED0 ACT", 40.50, 74.60, h=0.75, thick=0.12)
 
     issues = verify_placement(board, board_poly, holes_meta, set(comps.keys()), "MAIN")
@@ -1130,11 +1147,13 @@ def build_ui_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path, lis
         lx, ly = led["kicad_xy_mm"]
         P[ref] = (lx, ly, 0, "origin", "F")
 
-    # 2x 8-Pin JST-PH Inter-Board Headers (DNP TH on B.Cu facing downward toward Main J5 / J4)
+    # 2x 8-Pin Right-Angle JST-PH Inter-Board Headers (DNP TH S8B-PH-K-S on B.Cu, mouth facing -X_cad = +Y_kb!)
+    # rot=180 + B.Cu Flip puts rear shroud at Y_kb=22.60 (+X_cad) and mouth at Y_kb=30.30 (-X_cad),
+    # height 4.80 mm -> +1.60 mm mated clearance over ESP32-A1S!
     j1_xy = ub["locked_components"]["J1"]["kicad_xy_mm"]
     j2_xy = ub["locked_components"]["J2"]["kicad_xy_mm"]
-    P["J1"] = (j1_xy[0], j1_xy[1], 0, "pads", "B")  # (19.00, 24.00) -> Main J5
-    P["J2"] = (j2_xy[0], j2_xy[1], 0, "pads", "B")  # (40.00, 24.00) -> Main J4
+    P["J1"] = (j1_xy[0], j1_xy[1], 180, "pads", "B")  # (19.00, 24.00) -> Main J5
+    P["J2"] = (j2_xy[0], j2_xy[1], 180, "pads", "B")  # (40.00, 24.00) -> Main J4
 
     # J3 (J_FPC): Hirose FH12-50S-0.5SH(55) (LCSC C202116, F.Cu SMT)
     # Physical body centered at (63.50, 48.00) -> footprint origin at (61.90, 48.00), rot=+90 deg!
@@ -1180,8 +1199,8 @@ def build_ui_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path, lis
     P["C9"]  = (11.00, 21.10,   0, "origin", "F")
 
     # ENC2 (SW2 P2 @ 31.0, 11.5): R8/C10 (A), R9/C11 (B), R10/C12 (SW)
-    P["R8"]  = (28.80,  1.60,   0, "origin", "F")
-    P["C10"] = (33.20,  1.60,   0, "origin", "F")
+    P["R8"]  = (28.60,  1.35,   0, "origin", "F")
+    P["C10"] = (33.40,  1.35,   0, "origin", "F")
     P["R9"]  = (41.00,  7.20,  90, "origin", "F")
     P["C11"] = (41.00, 11.50,  90, "origin", "F")
     P["R10"] = (41.00, 15.80,  90, "origin", "F")
@@ -1193,7 +1212,7 @@ def build_ui_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path, lis
     P["R12"] = (61.00,  7.20,  90, "origin", "F")
     P["C14"] = (61.00, 11.50,  90, "origin", "F")
     P["R13"] = (61.00, 15.80,  90, "origin", "F")
-    P["C15"] = (51.00, 21.10,   0, "origin", "F")
+    P["C15"] = (49.50, 25.50,  90, "origin", "F")  # 0.000mm^3 vs chassis/clamp & 4.28mm > 3.70mm from UH4 (B3)!
 
     # ENC4 (SW4 P4 @ 71.0, 11.5): R14/C16 (A), R15/C17 (B), R16/C18 (SW)
     P["R14"] = (68.80,  1.60,   0, "origin", "F")
@@ -1228,6 +1247,18 @@ def build_ui_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path, lis
         elif ref == "J3":
             ref_off = (-6.50, 0.0)
         place_component(board, comp, pin_nets.get(ref, {}), net_map, x, y, rot, "ui", side=side, center_by=cby, ref_offset=ref_off, hide_ref=hide_ref)
+
+    # Verify B.Cu right-angle S8B-PH-K-S mouth orientation (+Y_kb = -X_cad away from ESP32-A1S/encoders!)
+    for jref in ("J1", "J2"):
+        jfp = board.FindFootprintByReference(jref)
+        py_pads = sum(to_mm(p.GetPosition().y) for p in jfp.Pads()) / len(jfp.Pads())
+        fys = []
+        for g in jfp.GraphicalItems():
+            if g.GetLayerName() == "B.Fab":
+                bb = g.GetBoundingBox()
+                fys += [to_mm(bb.GetTop()), to_mm(bb.GetBottom())]
+        assert max(fys) > py_pads + 4.5, f"UI {jref} B.Cu right-angle mouth must face +Y_kb (-X_cad), got FabY=[{min(fys):.2f},{max(fys):.2f}] vs pads Y={py_pads:.2f}"
+        print(f"  [ASSERT PASS] UI {jref} (S8B-PH-K-S B.Cu R/A): pads Y={py_pads:.2f}, B.Fab Y=[{min(fys):.2f},{max(fys):.2f}] (mouth +Y_kb / -X_cad!)", flush=True)
 
     # -------------------------------------------------------------------------
     # CRITICAL PHYSICAL ORIENTATION & PINOUT ASSERTION FOR J3 (J_FPC, Hirose FH12-50S-0.5SH)
@@ -1288,12 +1319,14 @@ def build_ui_board(mech: dict) -> tuple[pcbnew.BOARD, dict[str, dict], Path, lis
     add_copyleft_mark(board, 41.00, 51.50, r=1.40, layer=pcbnew.B_SilkS)
     add_copyleft_mark(board, 41.00, 52.00, r=1.20, layer=pcbnew.F_SilkS)
 
-    # Mark exact Pin 1 location for B.Cu headers J1 & J2 on both sides
-    for jref, jlbl in [("J1", "J1 UI"), ("J2", "J2 LCD")]:
+    # Mark exact Pin 1 & right-angle mouth direction for B.Cu headers J1 & J2 on both sides
+    for jref, jlbl in [("J1", "J1 UI R/A"), ("J2", "J2 LCD R/A")]:
         jfp = board.FindFootprintByReference(jref)
         p1 = [p for p in jfp.Pads() if p.GetNumber() == "1"][0].GetPosition()
         p1x, p1y = to_mm(p1.x), to_mm(p1.y)
-        add_silk_text(board, f"{jlbl} P1", p1x, p1y + 2.80, h=0.75, thick=0.13, layer=pcbnew.B_SilkS)
+        cx_j = sum(to_mm(p.GetPosition().x) for p in jfp.Pads()) / len(jfp.Pads())
+        add_silk_text(board, f"{jlbl} P1", p1x, p1y - 2.30, h=0.70, thick=0.12, layer=pcbnew.B_SilkS)
+        add_silk_text(board, "MOUTH v", cx_j, p1y + 7.20, h=0.70, thick=0.12, layer=pcbnew.B_SilkS)
         add_silk_text(board, "1", p1x, p1y - 2.10, h=0.70, thick=0.12, layer=pcbnew.F_SilkS)
 
     issues = verify_placement(board, board_poly, holes_meta, set(comps.keys()), "UI")
@@ -1510,7 +1543,10 @@ def patch_dsn_for_clean_routing(
         pts_str = "  ".join(f"{x * 1000.0:.0f} {-y * 1000.0:.0f}" for x, y in oct_pts)
         new_ko = (
             f'    (keepout "bat_cutout" (polygon signal 0  {pts_str}))\n'
-            f'    (keepout "left_edge_guard" (polygon signal 0  0 -7500  180 -7500  180 -81000  0 -81000  0 -7500))'
+            f'    (keepout "left_edge_guard" (polygon signal 0  0 -7500  180 -7500  180 -81000  0 -81000  0 -7500))\n'
+            f'    (keepout "right_edge_guard" (polygon signal 0  80820 -14500  81000 -14500  81000 -81000  80820 -81000  80820 -14500))\n'
+            f'    (keepout "bot_right_edge_guard" (polygon signal 0  58500 -80780  81000 -80780  81000 -81000  58500 -81000  58500 -80780))\n'
+            f'    (keepout "bot_left_edge_guard" (polygon signal 0  0 -80780  22500 -80780  22500 -81000  0 -81000  0 -80780))'
         )
         pat = re.compile(r'    \(keepout "" \(polygon signal 0 .*?\)\)', re.S)
         if pat.search(txt):
@@ -1529,6 +1565,20 @@ def patch_dsn_for_clean_routing(
         new_bnd = f"    (boundary\n      (path pcb 0  {bstr})\n    )"
         pat_bnd = re.compile(r"    \(boundary\s+\(path pcb 0 .*?\)\s+\)", re.S)
         txt = pat_bnd.sub(new_bnd, txt, count=1)
+
+    # W2: Enforce >= 0.52 mm different-net hole-to-hole clearance (JLCPCB CAM > 0.50 mm):
+    # With 0.56 mm via OD & 0.30 mm drill, 0.270 mm copper clearance -> 0.830 mm C-C -> 0.530 mm hole-to-hole!
+    txt = re.sub(
+        r"(\(clearance\s+[\d.]+\s+\(type\s+smd_smd\)\))",
+        r"\1\n      (clearance 270 (type via_via))",
+        txt,
+    )
+    # Also enforce via_via inside every netclass (rule (width ...) (clearance ...)) block!
+    txt = re.sub(
+        r"(\(rule\s*\n\s*\(width\s+[\d.]+\)\s*\n\s*\(clearance\s+[\d.]+\))(\s*\n\s*\))",
+        r"\1\n      (clearance 270 (type via_via))\2",
+        txt,
+    )
 
     dsn_path.write_text(txt, encoding="utf-8")
 
@@ -1551,7 +1601,7 @@ def _finish_open_5v_led_trunk(board: pcbnew.BOARD, cutout_spec: tuple):
 
     obs_all, obs_fcu, obs_bcu = [], [], []
     toe_5v_pads = []
-    c13_pad = None
+    upper_5v_pads = []
     for fp in board.GetFootprints():
         ref = fp.GetReference()
         if ref.startswith("MH"):
@@ -1564,8 +1614,8 @@ def _finish_open_5v_led_trunk(board: pcbnew.BOARD, cutout_spec: tuple):
         for p in fp.Pads():
             px, py = to_mm(p.GetPosition().x), to_mm(p.GetPosition().y)
             if p.GetNetname() == "+5V_LED":
-                if ref == "C13" and p.GetNumber() == "1":
-                    c13_pad = (px, py)
+                if ref in ("C13", "C14", "FB1") and py < 60.0:
+                    upper_5v_pads.append((ref, p.GetNumber(), px, py))
                 elif py > 70.0:
                     toe_5v_pads.append((ref, p.GetNumber(), px, py))
                 continue
@@ -1578,8 +1628,8 @@ def _finish_open_5v_led_trunk(board: pcbnew.BOARD, cutout_spec: tuple):
                 obs_bcu.append(g)
     for t in board.GetTracks():
         if isinstance(t, pcbnew.PCB_VIA):
-            # Enforce >= 0.45mm drill-to-drill (> 0.35mm DRC!) against ALL vias (even same-net!)
-            g_via = Point(to_mm(t.GetPosition().x), to_mm(t.GetPosition().y)).buffer(to_mm(t.GetWidth()) / 2.0 + 0.40)
+            # W2: Enforce >= 0.55mm drill-to-drill (> 0.52mm DRC!) against ALL vias
+            g_via = Point(to_mm(t.GetPosition().x), to_mm(t.GetPosition().y)).buffer(to_mm(t.GetWidth()) / 2.0 + 0.55)
             obs_all.append(g_via)
             if t.GetNetname() != "+5V_LED":
                 g_trk = Point(to_mm(t.GetPosition().x), to_mm(t.GetPosition().y)).buffer(to_mm(t.GetWidth()) / 2.0 + 0.20)
@@ -1598,13 +1648,13 @@ def _finish_open_5v_led_trunk(board: pcbnew.BOARD, cutout_spec: tuple):
             if t.GetLayer() == pcbnew.B_Cu:
                 obs_bcu.append(g)
 
-    if c13_pad is None or not toe_5v_pads:
+    if not upper_5v_pads or not toe_5v_pads:
         return
 
     bx0, by0, bx1, by1, _ = cutout_spec
 
     def find_via_near(px, py):
-        for r in (0.8, 1.0, 1.2, 1.5, 1.9, 2.4, 3.0, 3.6):
+        for r in (0.8, 1.0, 1.2, 1.5, 1.9, 2.4, 3.0, 3.6, 4.4):
             for k in range(32):
                 a = k * 2.0 * math.pi / 32.0
                 vx, vy = px + r * math.cos(a), py + r * math.sin(a)
@@ -1621,14 +1671,19 @@ def _finish_open_5v_led_trunk(board: pcbnew.BOARD, cutout_spec: tuple):
                 return vx, vy
         return None
 
-    v1 = find_via_near(*c13_pad)
+    v1 = c13_pad = None
+    for _, _, px, py in upper_5v_pads:
+        cand = find_via_near(px, py)
+        if cand:
+            v1, c13_pad = cand, (px, py)
+            break
     v2 = pad2 = None
     for _, _, px, py in toe_5v_pads:
         cand = find_via_near(px, py)
         if cand:
             v2, pad2 = cand, (px, py)
             break
-    if not (v1 and v2 and pad2):
+    if not (v1 and c13_pad and v2 and pad2):
         return
 
     obs_bcu.append(box(bx0 - 0.5, by0 - 0.5, bx1 + 0.5, by1 + 0.5))
@@ -1735,11 +1790,10 @@ def route_and_drc(
             "-de", str(dsn_path),
             "-do", str(ses_path),
             "-mp", str(max_passes),
-            "-mt", "1",
-            "-oit", "2.0",
+            "-mt", "0",
         ]
-        print(f"  Running Freerouting 1.9.0 ({FREEROUTING_JAR}, mp={max_passes}, mt=1, oit=2.0)...", flush=True)
-        res = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=300)
+        print(f"  Running Freerouting 1.9.0 ({FREEROUTING_JAR}, mp={max_passes}, mt=0)...", flush=True)
+        res = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=240)
         if res.returncode != 0 or not ses_path.exists():
             print("Freerouting stdout:", res.stdout[-1000:])
             print("Freerouting stderr:", res.stderr[-1000:])
@@ -1773,6 +1827,24 @@ def route_and_drc(
     # Run official KiCad 7.0.11 DRC engine (pcbnew.WriteDRCReport)
     pcbnew.WriteDRCReport(board, str(drc_path), pcbnew.EDA_UNITS_MILLIMETRES, True)
     rpt = drc_path.read_text(encoding="utf-8") if drc_path.exists() else ""
+
+    # W6: Prune any floating In2.Cu power island zones that trigger [isolated_copper] warnings
+    # (their nets are already 100% routed with continuous tracks/vias on F.Cu/B.Cu/In2.Cu!)
+    iso_nets = set(re.findall(r"\[isolated_copper\][^\[]*?Zone \[([^\]]+)\] on In2\.Cu", rpt, re.S))
+    if iso_nets:
+        removed = 0
+        for z in list(board.Zones()):
+            if z.GetLayer() == pcbnew.In2_Cu and z.GetNetname() in iso_nets:
+                board.Remove(z)
+                removed += 1
+        if removed:
+            filler = pcbnew.ZONE_FILLER(board)
+            filler.Fill(board.Zones())
+            pcbnew.SaveBoard(str(pcb_path), board)
+            board = pcbnew.LoadBoard(str(pcb_path))
+            pcbnew.WriteDRCReport(board, str(drc_path), pcbnew.EDA_UNITS_MILLIMETRES, True)
+            rpt = drc_path.read_text(encoding="utf-8") if drc_path.exists() else ""
+            print(f"  [W6] Pruned {removed} floating In2.Cu zone(s) ({sorted(iso_nets)}) -> 0 isolated_copper!", flush=True)
 
     # Count Severity: error violations and unconnected pads from official report
     blocks = re.split(r"\n(?=\[)", rpt)
@@ -1808,30 +1880,67 @@ def route_and_drc(
 # 8. PRODUCTION FAB (GERBERS + DRILLS + ZIP), JLCPCB BOM/CPL & PNG RENDERS
 # =============================================================================
 
-# Verified JLCPCB CPL rotation offsets (degrees added to KiCad footprint orientation)
-def jlcpcb_rotation_offset(fp_name: str, lcsc: str) -> float:
-    f = fp_name.lower()
-    if "cp_elec" in f:
-        return 180.0
-    if "sot-223" in f:
-        return 270.0
-    if "soic-" in f or "tssop-" in f:
-        return 270.0
-    if "tsot-23-6" in f or "sot-23-6" in f or "sot-23-5" in f:
-        return 180.0
-    if "sot-23" in f:
-        return 180.0
-    if "jst_ph_s" in f:
-        return 180.0
-    if "ws2812b" in f or "sk6812" in f:
-        return 180.0
-    if "fh12-" in f:
-        return 0.0  # Confirmed 0 deg offset vs EasyEDA C202116!
-    if "d_sma" in f or "d_smb" in f or "d_sod-123" in f:
-        return 0.0
-    if "type-c-31-m-12" in f:
-        return 0.0
-    return 0.0
+# Mathematically verified LCSC-keyed JLCPCB CPL transforms (#97 Table 2, solved directly from EasyEDA Pro 2D footprints)
+# Maps LCSC -> (rot_offset_deg, dx0_mm, dy0_mm) where (dx0, dy0) is body-frame shift in MidX/MidY at ki_rot=0 deg
+# (rotated CCW by ki_rot: dx_board = dx0*cos - dy0*sin, dy_board = dx0*sin + dy0*cos).
+_LCSC_CPL_TABLE: dict[str, tuple[float, float, float]] = {
+    # Main ICs
+    "C5219260": (  0.0,  0.000,  0.000),  # U1  LMR51430XFDDCR TSOT-23-6 (Pin 1 TL both -> 0 deg!)
+    "C15578":   (180.0,  0.000,  0.000),  # U2  TLV1117LV33DCYR SOT-223 (+180 deg -> 270.0 deg!)
+    "C7519":    (270.0,  0.000,  0.000),  # U3  USBLC6-2SC6 SOT-23-6 -BL (+270 deg -> 270.0 deg!)
+    "C84681":   (270.0,  0.000,  0.000),  # U4  CH340C SOIC-16 (+270 deg -> 0.0 deg)
+    "C110074":  (270.0,  0.000,  0.000),  # U5  OPA2192IDR SOIC-8 (+270 deg -> 270.0 deg)
+    "C7484":    (180.0,  0.000,  0.000),  # U7  SN74AHCT1G125DBVR SOT-23-5 (+180 deg -> 180.0 deg)
+    # UI ICs
+    "C465732":  (270.0,  0.000,  0.000),  # UI U1 TCA9555PWR TSSOP-24 (+270 deg -> 0.0 deg)
+    # Transistors & Diodes
+    "C15127":   (180.0,  0.000,  0.000),  # Q1, Q5 AO3401A SOT-23
+    "C20526":   (180.0,  0.000,  0.000),  # Q2..Q4 MMBT3904 SOT-23
+    "C20917":   (180.0,  0.000,  0.000),  # UI Q1 AO3400A SOT-23
+    "C2500":    (180.0,  0.000,  0.000),  # D5 BAV99 SOT-23 (+180 -> 270.0 deg)
+    "C556185":  (  0.0,  0.000,  0.000),  # D1 SMBJ12CA SMB
+    "C2103":    (  0.0,  0.000,  0.000),  # D2 BZT52C10 SOD-123
+    "C8678":    (  0.0,  0.000,  0.000),  # D3, D4 SS34 SMA
+    # Addressable RGB LEDs
+    "C5380881": (  0.0,  0.000,  0.000),  # Main D6 SK6812-B 5050 (Pin 1 VDD TL both -> 0.0 deg!)
+    "C2909058": (180.0,  0.000,  0.000),  # UI D1..D20 SK6812-EC20 (-BR -> +180.0 deg!)
+    # ALL -FD SMD Electrolytics (Pin 1 = + on -X LEFT in BOTH EasyEDA Pro & KiCad 7 -> 0 deg!)
+    "C4747974": (  0.0,  0.000,  0.000),  # Main C1  220uF 25V 6.3x7.7 (-FD)
+    "C47023106":(  0.0,  0.000,  0.000),  # Main C3 & UI C1 47uF 16V 5x5.4 (-FD)
+    "C4747954": (  0.0,  0.000,  0.000),  # Main C13 470uF 10V 6.3x7.7 (-FD)
+    "C970655":  (  0.0,  0.000,  0.000),  # Main C27 10uF 25V 4x5.4 (-FD)
+    "C970600":  (  0.0,  0.000,  0.000),  # Main C30 4.7uF 25V 4x5.4 (-FD)
+    "C47023110":(  0.0,  0.000,  0.000),  # Main C31 22uF 25V 5x5.4 (-FD)
+    # Connectors & Inductors
+    "C265121":  (  0.0,  0.000,  0.000),  # Main J4, J5 S8B-PH-SM4-TB (0 deg!)
+    "C225233":  (  0.0,  0.000,  0.000),  # Main J6 A2001WR-S-2P (0 deg!)
+    "C165948":  (  0.0,  0.000, +1.571),  # Main J2 TYPE-C-31-M-12 (0 deg -> 180.0 deg; at 180 deg MidY += -1.571mm!)
+    "C202116":  (  0.0,  0.000, +0.225),  # UI J3 FH12-50S-0.5SH(55) (0 deg -> 90.0 deg; at 90 deg MidX += -0.225mm!)
+    "C79272":   (  0.0,  0.000,  0.000),  # Main L1 SWPA6045S100MT
+}
+
+
+def jlcpcb_cpl_transform(fp_name: str, lcsc: str, ki_rot: float) -> tuple[float, float, float]:
+    """Return (jlc_rot_deg, dx_mm, dy_mm) for JLCPCB CPL, dispatching by LCSC code first."""
+    code = lcsc.strip().upper()
+    if code in _LCSC_CPL_TABLE:
+        rot_off, dx0, dy0 = _LCSC_CPL_TABLE[code]
+    else:
+        f = fp_name.lower()
+        dx0, dy0 = 0.0, 0.0
+        if "sot-223" in f:
+            rot_off = 180.0
+        elif "soic-" in f or "tssop-" in f:
+            rot_off = 270.0
+        elif "sot-23" in f:
+            rot_off = 180.0
+        else:
+            rot_off = 0.0
+
+    rad = math.radians(ki_rot)
+    dx_b = dx0 * math.cos(rad) - dy0 * math.sin(rad)
+    dy_b = dx0 * math.sin(rad) + dy0 * math.cos(rad)
+    return (ki_rot + rot_off) % 360.0, dx_b, dy_b
 
 
 def export_production_package(board_name: str, pcb_path: Path, comps: dict[str, dict], layers: int) -> dict:
@@ -1898,7 +2007,7 @@ def export_production_package(board_name: str, pcb_path: Path, comps: dict[str, 
             w.writerow([val, ",".join(sorted(refs)), fp_short, lcsc])
             bom_rows += 1
 
-    # 5) Export JLCPCB CPL using kicad-cli pos (exact Gerber-aligned coordinates!) + verified rotation offsets
+    # 5) Export JLCPCB CPL using kicad-cli pos (exact Gerber-aligned coordinates!) + LCSC-keyed transforms (#97 Table 2)
     raw_pos = pcba_dir / f"_kicad_pos_{board_name}.csv"
     subprocess.run([
         KICAD_CLI, "pcb", "export", "pos",
@@ -1928,9 +2037,8 @@ def export_production_package(board_name: str, pcb_path: Path, comps: dict[str, 
             layer = "Top" if side == "top" else "Bottom"
             if layer != "Top":
                 bottom_smt.append(ref)
-            offset = jlcpcb_rotation_offset(c["footprint"], c["lcsc"])
-            jlc_rot = (rot + offset) % 360.0
-            w.writerow([ref, f"{px:.4f}mm", f"{py:.4f}mm", layer, f"{jlc_rot:.1f}"])
+            jlc_rot, dx_b, dy_b = jlcpcb_cpl_transform(c["footprint"], c["lcsc"], rot)
+            w.writerow([ref, f"{px + dx_b:.4f}mm", f"{py + dy_b:.4f}mm", layer, f"{jlc_rot:.1f}"])
             cpl_rows += 1
     raw_pos.unlink(missing_ok=True)
     assert not bottom_smt, f"SINGLE-SIDED PCBA VIOLATION on {board_name}: Bottom SMT refs = {bottom_smt}"

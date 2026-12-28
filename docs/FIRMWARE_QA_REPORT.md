@@ -1,7 +1,7 @@
 # Scentless Apprentice V3.1 — ESP32-A1S Firmware, DSP Audio Lab, Virtual Pedal HIL & QEMU Silicon QA Report
 
 **Audit Date:** 2026-12-27  
-**Target Hardware:** AI-Thinker `ESP32-A1S` V2.3 (`ES8388` 24-bit Stereo Codec, 240 MHz Dual-Core Xtensa LX6, 320 KB Internal DRAM, 8 MB PSRAM [4 MB MMU-mapped], 4 MB Flash) + BuyDisplay `ER-TFT024-3` (320×240 ILI9341 HSPI) + `TCA9555PWR` (5 Push-Encoders) + 21 Addressable RGB LEDs (`WS2812B-B-V6` + 20× `SK6812-EC20`)  
+**Target Hardware:** AI-Thinker `ESP32-A1S` V2.3 (`ES8388` 24-bit Stereo Codec, 240 MHz Dual-Core Xtensa LX6, 320 KB Internal DRAM, 8 MB PSRAM [4 MB MMU-mapped], 4 MB Flash) + BuyDisplay `ER-TFT024-3` (320×240 ILI9341 HSPI) + `TCA9555PWR` (5 Push-Encoders) + 21 Addressable RGB LEDs (`SK6812-B` + 20× `SK6812-EC20`)  
 **Firmware Version:** V3.1 (`56` White-Box Analog-Modeled DSP Engines, `137` Iconic Guitar & Bass Pedals across `12` Categories, `1.50 MB` LittleFS Loadable Library, Built-In Muted Quick Chromatic Tuner [Option 3], 15-Item Standalone Settings Menu, Per-Pedal Last Settings Persistence, 3-Tab Offline USB-C Studio Manager)  
 **Hardware Baseline Preserved:** V2 Production Hardware + SPICE-verified `BAV99,215` ESD Fix (see [`docs/QA_VERIFICATION_REPORT.md`](QA_VERIFICATION_REPORT.md) & [`docs/HARDWARE_SIMULATION_REPORT.md`](HARDWARE_SIMULATION_REPORT.md))  
 **Overall Verdict:** **PASS (9/9 V3.1 Firmware, HIL & ESP32 QEMU Silicon Release Gates Passed — 0 Compiler Errors, 0 Warnings, 0 Audio Lab Failures, 258/258 HIL Assertions Passed, Real ESP32 QEMU Phase 1 + Phase 2 Cold-Reboot Persistence Passed)**

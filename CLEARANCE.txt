@@ -14,46 +14,46 @@ GAP    3.25 mm  corner-boss-2  vs  ui-pcb-core
 GAP    1.00 mm  corner-boss-2  vs  ui-pcb-heel
 GAP    1.75 mm  corner-boss-2  vs  main-pcb-heel-j5
 GAP    3.50 mm  corner-boss-2  vs  main-pcb-heel-usb
-GAP    1.65 mm  corner-boss-3  vs  jack-in
-GAP    1.65 mm  corner-boss-4  vs  jack-out
+GAP    2.75 mm  corner-boss-3  vs  jack-in-lumberg
+GAP    1.65 mm  corner-boss-3  vs  jack-in-switchcraft
+GAP    2.75 mm  corner-boss-4  vs  jack-out-lumberg
+GAP    1.65 mm  corner-boss-4  vs  jack-out-switchcraft
 GAP    1.60 mm  enc1-body  vs  enc1-pins
 GAP    3.90 mm  enc1-body  vs  enc1-halo
-GAP    3.65 mm  enc1-body  vs  ui-j1-hdr
-GAP    2.85 mm  enc1-pins  vs  ui-j1-hdr
+GAP    3.50 mm  enc1-pins  vs  ui-j1-mated
 GAP    3.50 mm  enc1-pins  vs  main-pcb-heel-j5
 GAP    3.80 mm  enc1-pins  vs  main-pcb-heel-usb
+GAP    3.50 mm  enc1-pins  vs  main-j5-ph8-shroud
+GAP    3.80 mm  enc1-pins  vs  main-j5-ph8-plug
 GAP    0.40 mm  enc1-halo  vs  enc1-knob
-GAP    1.80 mm  enc1-halo  vs  enc2-halo
-GAP    3.45 mm  enc1-halo  vs  enc2-knob
-GAP    3.45 mm  enc1-knob  vs  enc2-halo
+GAP    0.50 mm  enc1-halo  vs  enc2-halo
+GAP    2.80 mm  enc1-halo  vs  enc2-knob
+GAP    2.80 mm  enc1-knob  vs  enc2-halo
 GAP    1.60 mm  enc2-body  vs  enc2-pins
 GAP    3.90 mm  enc2-body  vs  enc2-halo
-GAP    3.65 mm  enc2-body  vs  ui-j1-hdr
-GAP    3.65 mm  enc2-body  vs  ui-j2-hdr
-GAP    2.85 mm  enc2-pins  vs  ui-j1-hdr
-GAP    2.85 mm  enc2-pins  vs  ui-j2-hdr
+GAP    3.50 mm  enc2-pins  vs  ui-j1-mated
+GAP    3.50 mm  enc2-pins  vs  ui-j2-mated
 GAP    3.80 mm  enc2-pins  vs  main-pcb-heel-usb
 GAP    0.40 mm  enc2-halo  vs  enc2-knob
-GAP    1.80 mm  enc2-halo  vs  enc3-halo
-GAP    3.45 mm  enc2-halo  vs  enc3-knob
-GAP    3.45 mm  enc2-knob  vs  enc3-halo
+GAP    0.50 mm  enc2-halo  vs  enc3-halo
+GAP    2.80 mm  enc2-halo  vs  enc3-knob
+GAP    2.80 mm  enc2-knob  vs  enc3-halo
 GAP    1.60 mm  enc3-body  vs  enc3-pins
 GAP    3.90 mm  enc3-body  vs  enc3-halo
-GAP    3.65 mm  enc3-body  vs  ui-j2-hdr
-GAP    3.10 mm  enc3-body  vs  dc-jack
-GAP    2.85 mm  enc3-pins  vs  ui-j2-hdr
-GAP    0.30 mm  enc3-pins  vs  dc-jack
+GAP    3.50 mm  enc3-pins  vs  ui-j2-mated
+GAP    1.80 mm  enc3-pins  vs  dc-jack-lugs
 GAP    3.80 mm  enc3-pins  vs  main-pcb-heel-usb
-GAP    2.10 mm  enc3-pins  vs  main-pcb-heel-pwr
+GAP    1.30 mm  enc3-pins  vs  main-pcb-heel-pwr
+GAP    1.80 mm  enc3-pins  vs  main-j1-xh5-mated
 GAP    0.40 mm  enc3-halo  vs  enc3-knob
-GAP    1.80 mm  enc3-halo  vs  enc4-halo
-GAP    3.45 mm  enc3-halo  vs  enc4-knob
-GAP    3.45 mm  enc3-knob  vs  enc4-halo
+GAP    0.50 mm  enc3-halo  vs  enc4-halo
+GAP    2.80 mm  enc3-halo  vs  enc4-knob
+GAP    2.80 mm  enc3-knob  vs  enc4-halo
 GAP    1.60 mm  enc4-body  vs  enc4-pins
 GAP    3.90 mm  enc4-body  vs  enc4-halo
-GAP    3.10 mm  enc4-body  vs  dc-jack
-GAP    0.30 mm  enc4-pins  vs  dc-jack
-GAP    2.10 mm  enc4-pins  vs  main-pcb-heel-pwr
+GAP    1.80 mm  enc4-pins  vs  dc-jack-lugs
+GAP    1.30 mm  enc4-pins  vs  main-pcb-heel-pwr
+GAP    1.80 mm  enc4-pins  vs  main-j1-xh5-mated
 GAP    0.40 mm  enc4-halo  vs  enc4-knob
 GAP    1.60 mm  enc0-body  vs  enc0-pins
 GAP    3.90 mm  enc0-body  vs  enc0-halo
@@ -61,35 +61,48 @@ GAP    3.10 mm  enc0-body  vs  battery-9v
 GAP    3.40 mm  enc0-body  vs  main-pcb-wing-out
 GAP    0.30 mm  enc0-pins  vs  battery-9v
 GAP    0.60 mm  enc0-pins  vs  main-pcb-wing-out
+GAP    3.50 mm  enc0-pins  vs  main-j4-ph8-shroud
+GAP    3.80 mm  enc0-pins  vs  main-j4-ph8-plug
 GAP    0.40 mm  enc0-halo  vs  enc0-knob
-GAP    3.92 mm  enc0-halo  vs  lcd-glass
+GAP    3.30 mm  enc0-halo  vs  lcd-glass
 GAP    0.60 mm  ui-pcb-core  vs  lcd-fpc-bend
 GAP    0.60 mm  ui-pcb-core  vs  lcd-fpc-return
 GAP    0.05 mm  ui-pcb-core  vs  lcd-clamp-env
 GAP    3.50 mm  ui-pcb-core  vs  act-led-pipe
 GAP    2.20 mm  ui-pcb-core  vs  act-led-chimney
-GAP    1.50 mm  ui-pcb-core  vs  dc-jack
+GAP    3.00 mm  ui-pcb-core  vs  dc-jack-lugs
 GAP    1.50 mm  ui-pcb-core  vs  battery-9v
 GAP    1.80 mm  ui-pcb-core  vs  main-pcb-heel-c1
-GAP    3.30 mm  ui-pcb-core  vs  main-pcb-heel-pwr
+GAP    2.50 mm  ui-pcb-core  vs  main-pcb-heel-pwr
 GAP    1.80 mm  ui-pcb-core  vs  main-pcb-wing-out
 GAP    1.80 mm  ui-pcb-core  vs  main-pcb-wing-in
 GAP    1.80 mm  ui-pcb-core  vs  main-pcb-toe-left
 GAP    1.80 mm  ui-pcb-core  vs  main-pcb-toe-right
 GAP    1.80 mm  ui-pcb-core  vs  main-pcb-toe-wings
 GAP    1.80 mm  ui-pcb-core  vs  main-pcb-toe-wings-r
-GAP    1.50 mm  ui-pcb-heel  vs  dc-jack
-GAP    3.10 mm  ui-j1-hdr  vs  ui-j2-hdr
-GAP    1.65 mm  ui-j1-hdr  vs  lcd-clamp-env
-GAP    0.55 mm  ui-j1-hdr  vs  main-pcb-heel-j5
-GAP    0.40 mm  ui-j1-hdr  vs  main-pcb-heel-mcu
-GAP    0.40 mm  ui-j1-hdr  vs  esp32-a1s
-GAP    1.65 mm  ui-j2-hdr  vs  lcd-clamp-env
-GAP    0.40 mm  ui-j2-hdr  vs  main-pcb-heel-mcu
-GAP    0.40 mm  ui-j2-hdr  vs  esp32-a1s
-GAP    2.90 mm  lcd-fpc-zif  vs  lcd-glass
+GAP    3.00 mm  ui-pcb-core  vs  main-j1-xh5-mated
+GAP    3.00 mm  ui-pcb-core  vs  main-j3-xh3-mated
+GAP    3.00 mm  ui-pcb-core  vs  main-j7-xh2-mated
+GAP    2.85 mm  ui-pcb-heel  vs  dc-jack-flange
+GAP    1.60 mm  ui-pcb-heel  vs  dc-jack-shoulder
+GAP    3.00 mm  ui-pcb-heel  vs  dc-jack-lugs
+GAP    3.00 mm  ui-pcb-heel  vs  main-j1-xh5-mated
+GAP    3.10 mm  ui-j1-mated  vs  ui-j2-mated
+GAP    1.65 mm  ui-j1-mated  vs  lcd-clamp-env
+GAP    0.55 mm  ui-j1-mated  vs  main-pcb-heel-j5
+GAP    0.55 mm  ui-j1-mated  vs  main-pcb-heel-c1
+GAP    1.60 mm  ui-j1-mated  vs  main-pcb-heel-mcu
+GAP    1.10 mm  ui-j1-mated  vs  main-pcb-wing-out
+GAP    0.15 mm  ui-j1-mated  vs  main-j5-ph8-shroud
+GAP    0.20 mm  ui-j1-mated  vs  main-j5-ph8-plug
+GAP    1.60 mm  ui-j1-mated  vs  esp32-a1s
+GAP    1.65 mm  ui-j2-mated  vs  lcd-clamp-env
+GAP    1.60 mm  ui-j2-mated  vs  main-pcb-heel-mcu
+GAP    1.60 mm  ui-j2-mated  vs  esp32-a1s
+GAP    0.20 mm  ui-uh3-screw  vs  main-pcb-wing-out
+GAP    2.50 mm  lcd-fpc-zif  vs  lcd-glass
 GAP    3.10 mm  lcd-fpc-zif  vs  battery-9v
-GAP    3.70 mm  lcd-glass  vs  lcd-fpc-return
+GAP    3.30 mm  lcd-glass  vs  lcd-fpc-return
 GAP    0.05 mm  lcd-glass  vs  lcd-clamp-env
 GAP    3.64 mm  lcd-glass  vs  act-led-pipe
 GAP    2.34 mm  lcd-glass  vs  act-led-chimney
@@ -106,19 +119,33 @@ GAP    0.88 mm  act-led-pipe  vs  act-led-5050
 GAP    0.85 mm  act-led-pipe  vs  main-pcb-toe-led
 GAP    1.70 mm  act-led-pipe  vs  main-pcb-toe-left
 GAP    1.70 mm  act-led-pipe  vs  main-pcb-toe-right
+GAP    2.50 mm  act-led-pipe  vs  main-j6-ph2-mated
 GAP    0.43 mm  act-led-chimney  vs  act-led-5050
 GAP    0.40 mm  act-led-chimney  vs  main-pcb-toe-led
 GAP    0.40 mm  act-led-chimney  vs  main-pcb-toe-left
 GAP    0.40 mm  act-led-chimney  vs  main-pcb-toe-right
-GAP    2.40 mm  jack-out  vs  main-pcb-wing-out
-GAP    3.10 mm  jack-out  vs  main-pcb-toe-left
-GAP    2.40 mm  jack-out  vs  main-pcb-toe-wings
-GAP    2.40 mm  jack-in  vs  main-pcb-wing-in
-GAP    3.10 mm  jack-in  vs  main-pcb-toe-right
-GAP    2.40 mm  jack-in  vs  main-pcb-toe-wings-r
-GAP    1.90 mm  dc-jack  vs  main-pcb-heel-mcu
-GAP    1.90 mm  dc-jack  vs  main-pcb-heel-usb
-GAP    1.84 mm  dc-jack  vs  main-pcb-heel-pwr
+GAP    1.20 mm  act-led-chimney  vs  main-j6-ph2-mated
+GAP    2.50 mm  act-led-5050  vs  main-j6-ph2-mated
+GAP    2.70 mm  footswitch  vs  main-j6-ph2-mated
+GAP    3.50 mm  jack-out-lumberg  vs  main-pcb-wing-out
+GAP    3.65 mm  jack-out-lumberg  vs  main-pcb-toe-left
+GAP    3.50 mm  jack-out-lumberg  vs  main-pcb-toe-wings
+GAP    0.50 mm  jack-out-lumberg  vs  main-j7-xh2-mated
+GAP    2.40 mm  jack-out-switchcraft  vs  main-pcb-wing-out
+GAP    2.40 mm  jack-out-switchcraft  vs  main-pcb-toe-wings
+GAP    2.95 mm  jack-out-switchcraft  vs  main-j7-xh2-mated
+GAP    3.50 mm  jack-in-lumberg  vs  main-pcb-wing-in
+GAP    3.65 mm  jack-in-lumberg  vs  main-pcb-toe-right
+GAP    3.50 mm  jack-in-lumberg  vs  main-pcb-toe-wings-r
+GAP    2.40 mm  jack-in-switchcraft  vs  main-pcb-wing-in
+GAP    2.40 mm  jack-in-switchcraft  vs  main-pcb-toe-wings-r
+GAP    2.00 mm  dc-jack-flange  vs  dc-jack-lugs
+GAP    0.00 mm  dc-jack-flange  vs  main-pcb-heel-usb
+GAP    2.00 mm  dc-jack-shoulder  vs  main-pcb-heel-usb
+GAP    3.40 mm  dc-jack-lugs  vs  main-pcb-heel-mcu
+GAP    3.40 mm  dc-jack-lugs  vs  main-pcb-heel-usb
+GAP    3.05 mm  dc-jack-lugs  vs  main-pcb-heel-pwr
+GAP    0.45 mm  dc-jack-lugs  vs  main-j1-xh5-mated
 GAP    3.00 mm  battery-9v  vs  main-pcb-heel-mcu
 GAP    3.00 mm  battery-9v  vs  main-pcb-heel-pwr
 GAP    0.50 mm  battery-9v  vs  main-pcb-wing-in
@@ -127,6 +154,11 @@ GAP    3.00 mm  battery-9v  vs  main-pcb-toe-left
 GAP    3.00 mm  battery-9v  vs  main-pcb-toe-right
 GAP    3.00 mm  battery-9v  vs  main-pcb-toe-wings
 GAP    3.00 mm  battery-9v  vs  main-pcb-toe-wings-r
+GAP    0.80 mm  battery-9v  vs  main-j3-xh3-mated
+GAP    2.20 mm  battery-9v  vs  main-j4-ph8-plug
+GAP    3.15 mm  battery-9v  vs  main-j7-xh2-mated
+GAP    3.80 mm  main-j1-xh5-mated  vs  esp32-a1s
+GAP    1.35 mm  main-j6-ph2-mated  vs  main-j7-xh2-mated
 
 --- 3D MANIFOLD MESH INTERSECTION AUDIT (exact boolean volume) ---
 OK   MESH      chassis vs box-shell: 0.000 mm^3 overlap
@@ -139,16 +171,35 @@ OK   MESH      chassis vs lcd-fpc-return: 0.000 mm^3 overlap
 OK   MESH      chassis vs lcd-fpc-zif: 0.000 mm^3 overlap
 OK   MESH      chassis vs enc-bodies-all5: 0.000 mm^3 overlap
 OK   MESH      chassis vs enc-pins-all5: 0.000 mm^3 overlap
-OK   MESH      chassis vs ui-j1-hdr: 0.000 mm^3 overlap
-OK   MESH      chassis vs ui-j2-hdr: 0.000 mm^3 overlap
+OK   MESH      chassis vs ui-j1-mated (S8B-PH): 0.000 mm^3 overlap
+OK   MESH      chassis vs ui-j2-mated (S8B-PH): 0.000 mm^3 overlap
+OK   MESH      chassis vs main-j1-mated (S5B-XH): 0.000 mm^3 overlap
+OK   MESH      chassis vs main-j3-mated (S3B-XH): 0.000 mm^3 overlap
+OK   MESH      chassis vs main-j4-mated (S8B-PH): 0.000 mm^3 overlap
+OK   MESH      chassis vs main-j5-mated (S8B-PH): 0.000 mm^3 overlap
+OK   MESH      chassis vs main-j6-mated (A2001): 0.000 mm^3 overlap
+OK   MESH      chassis vs main-j7-mated (S2B-XH): 0.000 mm^3 overlap
 OK   MESH      chassis vs battery-9v: 0.000 mm^3 overlap
 OK   MESH      chassis vs footswitch: 0.000 mm^3 overlap
-OK   MESH      chassis vs jack-out: 0.000 mm^3 overlap
-OK   MESH      chassis vs jack-in: 0.000 mm^3 overlap
-OK   MESH      chassis vs dc-jack: 0.000 mm^3 overlap
+OK   MESH      chassis vs jack-out (Lumberg+SC): 0.000 mm^3 overlap
+OK   MESH      chassis vs jack-in (Lumberg+SC): 0.000 mm^3 overlap
+OK   MESH      chassis vs dc-jack (PJ-011A): 0.000 mm^3 overlap
 OK   MESH      chassis vs usb-c: 0.000 mm^3 overlap
 OK   MESH      chassis vs esp32-a1s: 0.000 mm^3 overlap
 OK   MESH      chassis vs act-led-5050: 0.000 mm^3 overlap
+OK   MESH      rgb-collectors-all5 vs chassis: 0.000 mm^3 overlap
+OK   MESH      rgb-collectors-all5 vs box-shell: 0.000 mm^3 overlap
+OK   MESH      rgb-collectors-all5 vs enc-bodies-all5: 0.000 mm^3 overlap
+OK   MESH      rgb-collectors-all5 vs ui-pcb-solid: 0.000 mm^3 overlap
+OK   MESH      rgb-collectors-all5 vs rgb-halos-all5: 0.000 mm^3 overlap
+OK   MESH      rgb-collector ENC1 vs ENC2: 0.000 mm^3 overlap
+OK   MESH      rgb-collector ENC2 vs ENC3: 0.000 mm^3 overlap
+OK   MESH      rgb-collector ENC3 vs ENC4: 0.000 mm^3 overlap
+OK   MESH      rgb-halos-all5 vs box-shell: 0.000 mm^3 overlap
+OK   MESH      rgb-halos-all5 vs knobs-all5 (pushed): 0.000 mm^3 overlap
+OK   MESH      rgb-halo ENC1 vs ENC2: 0.000 mm^3 overlap
+OK   MESH      rgb-halo ENC2 vs ENC3: 0.000 mm^3 overlap
+OK   MESH      rgb-halo ENC3 vs ENC4: 0.000 mm^3 overlap
 OK   MESH      lcd-clamp vs box-shell: 0.000 mm^3 overlap
 OK   MESH      lcd-clamp vs chassis: 0.000 mm^3 overlap
 OK   MESH      lcd-clamp vs ui-pcb-solid: 0.000 mm^3 overlap
@@ -159,8 +210,35 @@ OK   MESH      lcd-clamp vs lcd-fpc-zif: 0.000 mm^3 overlap
 OK   MESH      ui-pcb-solid vs box-shell: 0.000 mm^3 overlap
 OK   MESH      lcd-fpc-bend vs box-shell: 0.000 mm^3 overlap
 OK   MESH      enc-pins-all5 vs battery-9v: 0.000 mm^3 overlap
-OK   MESH      enc-pins-all5 vs dc-jack: 0.000 mm^3 overlap
-OK   MESH      ui-j1-hdr vs esp32-a1s: 0.000 mm^3 overlap
-OK   MESH      ui-j2-hdr vs esp32-a1s: 0.000 mm^3 overlap
+OK   MESH      enc-pins-all5 vs dc-jack (PJ-011A): 0.000 mm^3 overlap
+OK   MESH      ui-j1-mated (S8B-PH) vs esp32-a1s: 0.000 mm^3 overlap
+OK   MESH      ui-j2-mated (S8B-PH) vs esp32-a1s: 0.000 mm^3 overlap
+OK   MESH      ui-j1-mated (S8B-PH) vs battery-9v: 0.000 mm^3 overlap
+OK   MESH      ui-j2-mated (S8B-PH) vs battery-9v: 0.000 mm^3 overlap
+OK   MESH      ui-j1-mated (S8B-PH) vs main-j5-mated: 0.000 mm^3 overlap
+OK   MESH      main-j1-mated (S5B-XH) vs ui-pcb: 0.000 mm^3 overlap
+OK   MESH      main-j1-mated (S5B-XH) vs dc-jack: 0.000 mm^3 overlap
+OK   MESH      main-j3-mated (S3B-XH) vs ui-pcb: 0.000 mm^3 overlap
+OK   MESH      main-j3-mated (S3B-XH) vs battery-9v: 0.000 mm^3 overlap
+OK   MESH      main-j4-mated (S8B-PH) vs battery-9v: 0.000 mm^3 overlap
+OK   MESH      main-j5-mated (S8B-PH) vs esp32-a1s: 0.000 mm^3 overlap
+OK   MESH      main-j6-mated (A2001) vs footswitch: 0.000 mm^3 overlap
+OK   MESH      main-j7-mated (S2B-XH) vs ui-pcb: 0.000 mm^3 overlap
+OK   MESH      main-j7-mated (S2B-XH) vs uh3-screw: 0.000 mm^3 overlap
+OK   MESH      main-j7-mated (S2B-XH) vs jack-out: 0.000 mm^3 overlap
+OK   MESH      main-j7-mated (S2B-XH) vs battery-9v: 0.000 mm^3 overlap
+OK   MESH      main-j7-mated (S2B-XH) vs main-j6-mated: 0.000 mm^3 overlap
+OK   MESH      main-j1-mated (S5B-XH) vs enc-pins: 0.000 mm^3 overlap
+OK   MESH      main-j3-mated (S3B-XH) vs enc-pins: 0.000 mm^3 overlap
+OK   MESH      main-j7-mated (S2B-XH) vs enc-pins: 0.000 mm^3 overlap
+
+--- KICAD UI PCB F.Cu SMD 3D COLLISION AUDIT (B7) ---
+OK   UI-SMD    ALL 75/75 UI PCB F.Cu SMDs: 0.000 mm^3 overlap with chassis & lcd-clamp
+
+--- DFM, SLA MIN-WALL, HEAT-SET INSERT & LID LAP-JOINT AUDIT ---
+OK   HALO-SLA  in=0.805 mm, out=0.845 mm, web=1.400 mm (all >= 0.80 mm)
+OK   LID-LAP   chassis (Y<-29.80) max |Z|=41.300 mm (<=41.30), max |X|=54.100 mm (<=54.50)
+OK   LCD-BEZEL ceiling step 0.90 mm (>= 0.80 mm PA12-HP MJF min)
+OK   INSERTS   9/9 CNC Kitchen TC-M2,5x4 bosses (UH1-UH4, MH1-MH5): Ø4.00 x 5.50 mm hole, Ø7.20 mm boss OD
 
 HITS 0

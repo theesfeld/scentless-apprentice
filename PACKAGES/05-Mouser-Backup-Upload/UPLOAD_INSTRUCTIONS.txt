@@ -1,24 +1,39 @@
 ================================================================================
-STOP 5 — MOUSER BACKUP / ALTERNATE BOM UPLOAD (OPTIONAL)
+STOP 4B — MOUSER (LINE 1 REQUIRED: 4x GENUINE JST PHR-8 + BACKUP SKUs)
 ================================================================================
 Portal: https://www.mouser.com/en/bomtool/  (Mouser FORTE BOM Tool)
+        OR direct product link for Line 1:
+        https://www.mouser.com/en/ProductDetail/JST-Commercial/PHR-8?qs=QpmGXVUTftFo25EHhNEN2w%3D%3D
 
-FILE IN THIS FOLDER TO UPLOAD:
-  - mouser-upload.csv  (11 verified Mouser SKUs, updated for V2 quantities)
+FILE IN THIS FOLDER:
+  - mouser-upload.csv  (18 verified Mouser SKUs — clearly labeled REQUIRED / BACKUP / OPT!)
 
 EXACT CSV HEADERS (AUTO-MAP 1:1 IN MOUSER BOM TOOL):
   Mouser Part Number,Manufacturer Part Number,Quantity,Customer Part Number
 
-WHEN TO USE THIS FILE:
-  Upload mouser-upload.csv ONLY if you want to:
-    1. Substitute Mouser for Digi-Key on the 5 encoders (1x clicky + 4x smooth),
-       Bivar PLP5-2-750 light pipe, 9V battery snap, and pre-crimped JST harnesses; OR
-    2. Order 4x genuine JST 306-PHR-8 housings (in stock at Mouser if you prefer
-       JST brand over Digi-Key's in-stock TE 1735447-8 sub); OR
-    3. Upgrade to Switchcraft 502-12B (TRS) / 502-11 (TS) jacks (note: verify
-       enclosure wall clearance vs compact Lumberg KLB 3 / KLBM 3); OR
-    4. Add 4x spare black stainless #6-32 x 1/2" cover screws with O-rings
-       (546-1590WMS100BK-EA, $0.63 ea = $2.52).
+================================================================================
+WHICH LINES TO ORDER (DO NOT DOUBLE-ORDER!)
+================================================================================
+  [REQUIRED — LINE 1 ONLY] (Skip ONLY if Digi-Key 455-1189-ND is back in stock!):
+    - Line 1 : 4x 306-PHR-8  (Genuine JST PHR-8 8-pin 2.0mm housing, $0.11 ea = $0.44,
+                              31,972 in stock!)
+      WHY: Genuine JST PHR-8 is required to mate with JST S8B-PH-SM4-TB (Main J4/J5),
+           JST S8B-PH-K-S (UI J1/J2), and JST ASPHSPH24K102 pre-crimped contacts.
+           NEVER substitute TE 1735447-8 — incompatible locking latch!
 
-NOTE: mouser-upload.csv is an alternate/supplement cart — do NOT order both
-      Stop 4 (Digi-Key) and Stop 5 (Mouser) in full unless you want spares!
+  [BACKUP — LINES 2-15] (ONLY use if Digi-Key Stop 4A is out of stock on a part!):
+    - Mouser backup equivalents for 14 of the 18 Digi-Key lines: 490-PJ-011A (5A DC jack),
+      306-S8B-PH-K-SLFSN (UI J1/J2 R/A), 306-S5B-XH-ALFSN / 306-S3BXHA1LFSN /
+      306-S2B-XH-ALFSN (Main J1/J3/J7 R/A), 652-PEC11R-4220K-S24 & 652-PEC11R-4020K-S24
+      (18T knurled encoders), 749-PLP5-2-750 (light pipe), 534-233 (9V snap),
+      306-ASPHSPH24K102, 306-XHP-5 / 306-XHP-3 / 306-XHP-2, and 306-ASXHSXH22K152.
+    - NOTE: If you try to replace Stop 4A completely with Mouser, you still need to
+      add PHR-2 (footswitch housing), 10x M2.5 x 6 mm screws, 4x rubber feet, and
+      an optional 9V battery separately (those 4 items are on Digi-Key Stop 4A only).
+    - If you already uploaded Stop 4A on Digi-Key, UNCHECK/DELETE Lines 2-15 on Mouser!
+
+  [OPTIONAL UPGRADES — LINES 16-18] (Completely optional!):
+    - Line 16: 502-12B ($4.80) — Heavy-duty Switchcraft 12B TRS alt to Lumberg KLB 3
+    - Line 17: 502-11  ($4.10) — Heavy-duty Switchcraft 11 TS alt to Lumberg KLBM 3
+    - Line 18: 546-1590WMS100BK-EA (Qty 4, $0.63 ea = $2.52) — Spare black stainless
+               #6-32 x 1/2" cover screws with O-rings (Tayda A-5880 already includes 4 screws)

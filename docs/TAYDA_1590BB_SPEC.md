@@ -2,7 +2,7 @@
 
 > **Verification Date:** 2026-12-23 / 2026-12-24  
 > **Primary Sources:** Official Tayda Custom Drill Service Guide (`taydaelectronics.com/hardware-tools/enclosures/enclosure-custom-drill-service.html`), Official Tayda UV Printing File Preparation Guide V2 (`April 22, 2026`), Official Hammond `1590BB.pdf` drawing, and `stompboxlayout.com` measured enclosure specs.  
-> **Purpose:** Single source of truth for CAD engineers, PCB designers, and artwork generators targeting a **Tayda 1590BB** enclosure (`SKU: A-5164`) so CNC drill coordinates and UV print PDFs are copy-paste ready for `https://drill.taydakits.com/dashboard`.
+> **Purpose:** Single source of truth for CAD engineers, PCB designers, and artwork generators targeting a **Tayda 1590BB** enclosure (`SKU: A-5880` Matte Black Sand Texture; service prefix `A-5164-CST-*`) so CNC drill coordinates and UV print PDFs are copy-paste ready for `https://drill.taydakits.com/dashboard`.
 
 ---
 
@@ -11,11 +11,11 @@
 ### 1.1 Ordering SKUs (Tayda Electronics)
 | Item | Tayda SKU | Unit Price (Qty 1) | Bulk / Notes | Direct URL |
 | :--- | :--- | :---: | :--- | :--- |
-| **1590BB Matte Black Sand Texture (Primary)** | **`A-5164`** | `$8.99` | Textured matte black powder coat, die-cast aluminum + lid + 4× 6-32 screws | https://www.taydaelectronics.com/1590bb-style-aluminum-diecast-enclosure-matte-black-sand-texture.html |
+| **1590BB Matte Black Sand Texture (Primary)** | **`A-5880`** | `$8.99` | Textured matte black powder coat, die-cast aluminum + lid + 4× 6-32 screws *(bare unfinished 1590BB is `A-5164`)* | https://www.taydaelectronics.com/matte-black-sand-texture-1590bb-style-aluminum-diecast-enclosure.html |
 | 1590BB Matte Black Smooth Powder Coat | `A-1317` | `$7.99` | Smooth matte black alternative | https://www.taydaelectronics.com/1590bb-style-aluminum-diecast-enclosure-matte-black.html |
 | 1590BB Raw / Unfinished Aluminum | `A-1007` | `$5.99` | No powder coat (`+0.0 mm` hole allowance) | https://www.taydaelectronics.com/1590bb-style-aluminum-diecast-enclosure.html |
-| **1590BB Custom CNC Drill Service (Box)** | **`A-5164-CST-DR1`** | `$4.50` | `$3.50` @ 5+, `$3.00` @ 10+; up to 40 holes (order via Box Tool Dashboard!) | https://www.taydaelectronics.com/hardware-tools/enclosures/enclosure-custom-drill-service.html |
-| 1590BB UV Printing Service (Side A / Face) | `A-5865` (or Box Tool) | `$4.99` / side | Side B SKU `A-5164-CST-UVB`; create order directly in Tayda Box Tool Dashboard | https://www.taydaelectronics.com/hardware-tools/enclosures/enclosure-uv-printing-service.html |
+| **1590BB Custom CNC Drill Service (Box)** | **`A-5164-CST-DR1`** | `$4.50` | `$3.50` @ 5+, `$3.00` @ 10+; up to 40 holes (order via Box Tool Dashboard!) | https://www.taydaelectronics.com/1590bb-custom-drill-enclosure-service.html |
+| **1590BB UV Printing Service (Side A / Face)** | **`A-5164-CST-UV1`** | `$4.99` / side | Side B `A-5164-CST-UVB`, Side C `UVC`, Side E `UVE`; create order directly in Tayda Box Tool Dashboard *(NEVER order `A-5865` 125B!)* | https://www.taydaelectronics.com/1590bb-uv-printing-service.html |
 | Additional Holes (>40 holes) | `A-99999-CST-DR-H1` | `$0.10` / hole | Only needed if >40 drill/cutout points | — |
 
 > **Ordering Workflow (2026 Tayda System):** Tayda now recommends creating the entire enclosure + powder coat + custom drill + UV print order directly inside the **Tayda Manufacturing Center / Box Tool Dashboard** (`https://drill.taydakits.com/dashboard`) rather than manually pairing cart SKUs.
@@ -92,23 +92,23 @@ Tayda's Box Tool **always defines the 1590BB in PORTRAIT orientation** (`94.0 mm
 | :--- | :--- | :--- |
 | **Minimum Round Hole Diameter** | **`Ø3.0 mm`** (smaller is rejected) | Do not specify `< 3.0 mm` holes (use `≥3.2 mm` raw / `3.6 mm` coated if ever needed) |
 | **Maximum Holes per Base Order** | **40 holes** (`$4.50` base) | Scentless Apprentice uses `< 15` holes/cutouts → well under limit |
-| **Powder-Coat Oversize Rule** | **`+0.4 mm` to EVERY hole diameter** (mandatory for powder-coated `A-5164`, no exceptions!) | Tayda drills BEFORE powder coating! Apply `+0.4 mm` to all finished clearance diameters (see table below) |
-| **CNC Position Tolerance** | **`±0.50 mm`** on `Side A` (top face); **`±1.00 mm`** on `Sides B–E` (side walls) | Never hard-mount rigid PCB-to-wall parts without `≥0.8–1.0 mm` radial clearance; keep USB-C slot oversized by `+1.0 mm` per side! |
-| **Rectangular & Oval Cutouts** | Supported in Tayda Box Tool (LCD window + USB-C slot) with **extra milling surcharge**; milled with `Ø3.0 mm` end mill | **Internal corner radius MUST be `≥1.5 mm`** (specify **`R1.6–R2.0 mm`** for LCD window `W1`, and **`10.5 × 4.6 mm` with `R2.3 mm` stadium/oval ends** for the USB-C slot to absorb `±1.0 mm` side-wall tolerance + powder coat + overmold boot clearance!) |
+| **Powder-Coat Oversize Rule** | **`+0.4 mm` to EVERY hole diameter** (mandatory for powder-coated `A-5880`, no exceptions!) | Tayda drills BEFORE powder coating! Apply `+0.4 mm` to all finished clearance diameters (see table below) |
+| **CNC Position Tolerance** | **`±0.50 mm`** on `Side A` (top face); **`±1.00 mm`** on `Sides B–E` (side walls) | Never hard-mount rigid PCB-to-wall parts without `≥0.8–1.0 mm` radial clearance; keep USB-C slot oversized for standard plug overmolds! |
+| **Rectangular & Oval Cutouts** | Supported in Tayda Box Tool (LCD window + USB-C slot) with **extra milling surcharge**; milled with `Ø3.0 mm` end mill | **Internal corner radius MUST be `≥1.5 mm`** (specify **`R2.0 mm`** for LCD window `W1`, and **`13.4 × 7.9 mm` with `R3.7 mm` stadium/oval ends** for `W_USB` to clear standard USB-C plug overmolds cleanly!) |
 | **Edge & Hole-to-Hole Clearance** | Keep `≥3.0 mm` solid aluminum web between adjacent holes and `≥5.0 mm` from outer edges (avoid corner bosses) | Verify every hole clears corner bosses (`±47 mm × ±35 mm` safe zone near corners) |
 
-### 2.4 Recommended Tayda CNC Drill Diameters for Scentless Apprentice (`A-5164` Powder-Coated)
+### 2.4 Recommended Tayda CNC Drill Diameters for Scentless Apprentice (`A-5880` Powder-Coated)
 *(Formula: `Tayda Drill Spec = Finished Clearance Diameter + 0.4 mm Powder Coat Allowance`)*
 
-| Feature | Component | Hardware Thread / Body | Raw Finished Hole | **Tayda `A-5164` Drill Entry** | Notes |
+| Feature | Component | Hardware Thread / Body | Raw Finished Hole | **Tayda `A-5880` Drill Entry** | Notes |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **Footswitch (`H1`)** | Lehle `SWITCH BTN` or LMS Soft-Touch | `M12 × 0.75` (`Ø12.0 mm`) | `Ø12.5 mm` | **`Ø12.9 mm` (or `13.0 mm`)** | Fits both Lehle & LMS identically |
-| **4× Rotary Encoders (Standard)** | Bourns `PEC11R-4x20F-S0024` (if nut-mounted only) | `M7 × 0.75` (`Ø7.0 mm`) | `Ø7.2 mm` | **`Ø7.6 mm` (or `7.8 mm`)** | *If concentric RGB light-pipe collar passes through lid, use collar OD + `0.4 mm` per `docs/RGB_OPTICS_SPEC.md`!* |
-| **Activated LED (`H2`)** | Bivar `PLP5-2-500` light pipe (or `SSH-LX5091` bezel) | `Ø5.0 mm` press-fit / `Ø6.35 mm` bezel | Per `RGB_OPTICS_SPEC.md` | **Target ID `+ 0.4 mm`** | Press-fit light pipes are sensitive — test `+0.4 mm` or ream gently |
-| **2.4" LCD Window (`W1`)** | Waveshare `18366` / `ER-TFT024-3` (`36.72 × 48.96` AA) | Rectangular milled cutout | `47.0 × 35.0 mm` | **`47.4 × 35.4 mm`, `R2.0 mm`** | `~0.8 mm` bezel mask around active area; `R2.0 mm` clears 3 mm mill cleanly |
-| **1/4" Audio Jacks (In & Out)** | Lumberg `KLB 3` / `KLBM 3` (or Switchcraft `12B`/`11`) | `3/8-32` (`Ø9.53 mm`) | `Ø9.6 mm` | **`Ø10.0 mm`** | Side wall (`±1.0 mm` pos. tolerance) |
-| **9 V DC Jack** | Lumberg `NEB/J 21 C` (or Cliff `FC681473`) | `M12.7` (`1/2"`) isolated | `Ø12.7 mm` | **`Ø13.1 mm` (or `13.2 mm`)** | Side wall; isolated nylon body |
-| **USB-C Port Slot** | Hroparts `TYPE-C-31-M-12` (`8.94 × 3.26 mm` tongue) | Oval / stadium slot | `10.0 × 4.2 mm` | **`10.6 × 4.8 mm` oval (`R2.4`)** | Absorbs `±1.0 mm` side-wall tolerance + `+0.4 mm` coat + USB-C plug housing |
+| **Footswitch (`H1`)** | Lehle `SWITCH BTN` or LMS Soft-Touch | `M12 × 0.75` (`Ø12.0 mm`) | `Ø12.5 mm` | **`Ø12.90 mm`** | Fits both Lehle & LMS identically |
+| **5× Rotary Encoders** | Bourns `PEC11R-4x20K-S0024` (18T knurled) | `M7 × 0.75` (`Ø7.0 mm`) | `Ø7.2 mm` | **`Ø7.60 mm`** | Paired with 4× `Ø3.20 mm` optical leg holes per knob (`20×` total) |
+| **Activated LED (`H2`)** | Bivar `PLP5-2-750` (`19.05 mm`) light pipe | PCN-1081 `3.86–3.94 mm` press-fit | `Ø3.9 mm` | **`Ø4.30 mm`** | Dead-center on Bivar PCN-1081 post-coat spec |
+| **2.4" LCD Window (`W1`)** | BuyDisplay `ER-TFT024-3` (`36.72 × 48.96` AA) | Rectangular milled cutout | `47.0 × 35.0 mm` | **`47.4 × 35.4 mm`, `R2.0 mm`** | `~0.8 mm` bezel mask around active area; `R2.0 mm` clears 3 mm mill cleanly |
+| **1/4" Audio Jacks (In & Out)** | Lumberg `KLB 3` / `KLBM 3` (or Switchcraft `12B`/`11`) | `3/8-32` (`Ø9.53 mm`) | `Ø9.6 mm` | **`Ø10.00 mm`** | Side wall (`±1.0 mm` pos. tolerance) |
+| **9 V DC Jack (`J_DC`)** | Same Sky `PJ-011A` (5.0 A @ 24 V isolated PBT) | `M13 × 1.0` isolated | `Ø13.2 mm` | **`Ø13.60 mm`** | Side B wall; isolated PBT body w/ NC battery switch |
+| **USB-C Port Slot (`W_USB`)** | Hroparts `TYPE-C-31-M-12` (`C165948`) | Oval / stadium slot | `13.0 × 7.5 mm` | **`13.4 × 7.9 mm` oval (`R3.7`)** | Clears standard USB-C plug overmolds (`10.5–12.5 × 6.0–7.0 mm`) cleanly |
 
 ---
 
@@ -134,7 +134,7 @@ Tayda prints files **as-is with zero manual pre-press edits**. Every submitted P
 1. **Color Mode:** **CMYK ONLY** (`CMYK/8`, 300 ppi raster effects if used). **ZERO RGB objects** anywhere in the file.
 2. **Vector Only:** Convert **all text to outlines/curves** and expand all strokes before export. Keep all artwork strictly inside the artboard boundary (crop/delete any bleed extending past the edges).
 3. **Layer Order & Exact Names (Bottom → Top, matching default `White → CMYK → Gloss` pass order):**
-   - **Layer 1 (Bottom): `WHITE`** — Uses Roland VersaWorks spot color swatch **`RDG_WHITE`** (100% tint, Spot Color). **MANDATORY on matte black `A-5164`** under all white AND colored graphics/text! Without `RDG_WHITE`, CMYK ink is translucent and disappears into the black powder coat.
+   - **Layer 1 (Bottom): `WHITE`** — Uses Roland VersaWorks spot color swatch **`RDG_WHITE`** (100% tint, Spot Color). **MANDATORY on matte black `A-5880`** under all white AND colored graphics/text! Without `RDG_WHITE`, CMYK ink is translucent and disappears into the black powder coat.
    - **Layer 2 (Middle): `CMYK`** (legacy guides also cite `COLOR`; Tayda's April 2026 V2 guide specifies **`CMYK`**) — All process-color artwork in CMYK. For pure white elements, put them on `WHITE` (`RDG_WHITE`) only (do not cover them with white CMYK fill).
    - **Layer 3 (Top, Optional): `GLOSS-V` (Glossy) or `GLOSS-M` (Matte Varnish)** — Uses Roland VersaWorks spot color swatch **`RDG_GLOSS`** (100% tint, Spot Color). Only include if ordering Gloss/Matte varnish service; omit layer otherwise.
 4. **No Overlapping Shapes Within a Layer:** Flatten/merge overlapping colored vector objects (`Pathfinder → Merge` in Illustrator / `Geometry → Divide` in Affinity) so two CMYK objects never double-print ink on top of each other.

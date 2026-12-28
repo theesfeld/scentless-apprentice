@@ -149,11 +149,11 @@ C_mlcc_ui v5v_led_ui 0 2u
 I_LED_STEP v5v_led_ui 0 PULSE(20m 250m 1m 1u 1u 4m 10m)
 
 * ------------------------------------------------------------------------------
-* BLOCK 4: LMR51430XF UVLO Divider (R5=100k/R6=24.9k) & FB Divider (78.7k/10k)
+* BLOCK 4: LMR51430XF UVLO Divider (R5=100k/R6=24.0k) & FB Divider (78.7k/10k)
 * ------------------------------------------------------------------------------
 * UVLO divider driven by +9V_IN (vprot_swp — exact Main PCB net!)
 R5_uvlo vprot_swp v_en 100k
-R6_uvlo v_en 0 24.9k
+R6_uvlo v_en 0 24.0k
 
 * Closed-loop LMR51430XF feedback error amp check (Vref_fb = 0.600 V)
 V_FB_REF v_fb_ref 0 DC 0.600

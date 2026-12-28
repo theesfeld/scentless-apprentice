@@ -1,38 +1,62 @@
 ================================================================================
-STOP 1A — JLCPCB MAIN BOARD (4-LAYER + SINGLE-SIDED TOP PCBA)
+STOP 1A — JLCPCB MAIN BOARD (4-LAYER + ECONOMIC TOP-ONLY PCBA!)
 ================================================================================
 Portal: https://jlcpcb.com/
-Combine in ONE JLCPCB cart with:
-  - Stop 1B (01B-UI-PCB-2Layer-Top-PCBA)
-  - Stop 2  (02-JLC3DP-3D-Prints)
-to save ~$15-$20 on international freight!
+MONEY-SAVING TIP: Put Stop 1A (Main PCB), Stop 1B (UI PCB), AND Stop 2 (JLC3DP
+3D prints) into ONE combined JLCPCB cart before paying — saves ~$15-$20 shipping!
 
 FILES IN THIS FOLDER TO UPLOAD:
   1. Gerber ZIP : scentless-apprentice-main-gerbers.zip  (13 files, 4-layer)
-  2. BOM CSV    : JLCPCB_BOM_main.csv                    (56 rows / 52 unique LCSC parts)
-  3. CPL CSV    : JLCPCB_CPL_main.csv                    (105 Top placements, 0 Bottom)
+  2. BOM CSV    : JLCPCB_BOM_main.csv                    (53 rows / 49 unique LCSC parts)
+  3. CPL CSV    : JLCPCB_CPL_main.csv                    (102 Top placements, 0 Bottom)
 
-EXACT JLCPCB FABRICATION SETTINGS:
+================================================================================
+BABY STEPS — EXACT CLICKS ON JLCPCB.COM
+================================================================================
+Step 1: Go to https://jlcpcb.com/ and click "Order Now" -> "Add Gerber File".
+        Upload: scentless-apprentice-main-gerbers.zip
+
+Step 2: Set these EXACT PCB Fabrication options:
+  - Base Material       : FR-4
   - Layers              : 4
-  - Layer Stackup       : JLC04161H-7628   (MANDATORY for solid L2 GND & USB-C 90 ohm)
-  - Dimensions          : 81.0 x 82.5 mm   (auto-detected with 9V battery cutout)
+  - Layer Stackup       : JLC04161H-7628   (MANDATORY for solid L2 GND plane)
+  - Dimensions          : 81.0 x 82.5 mm   (auto-detected w/ 9V battery cutout)
+  - PCB Qty             : 5                (standard minimum)
   - PCB Thickness       : 1.6 mm
-  - PCB Qty             : 5                (standard MOQ)
   - PCB Color           : Matte Black      (or Black)
-  - Surface Finish      : ENIG-RoHS        (recommended for flat hand-reflow of ESP32-A1S)
-                          (LeadFree HASL is an acceptable budget alternative)
+  - Surface Finish      : ENIG-RoHS        (recommended for flat hand-reflow of ESP32-A1S;
+                                            LeadFree HASL is an acceptable budget option)
 
-EXACT JLCPCB SMT ASSEMBLY SETTINGS:
-  - PCB Assembly        : ON
-  - Assembly Side       : Assemble top side  (100% Single-Sided Top PCBA: 105 Top / 0 Bottom)
-  - PCBA Qty            : 2                  (minimum; gives 1 build + 1 spare)
-  - Confirm Parts Place : YES
+Step 3: Scroll down and toggle "PCB Assembly" = ON, then select:
+  - PCBA Type           : ECONOMIC         <-- 100% ECONOMIC ELIGIBLE! (Saves ~$25+!)
+  - Assembly Side       : Assemble top side (102 Top SMT parts, 0 Bottom!)
+  - PCBA Qty            : 2                (minimum: gives 1 build + 1 spare board)
+  - Tooling Holes       : Added by JLCPCB
+  - Confirm Parts Place : YES (recommended — free engineer double-check)
 
-CRITICAL PRE-CHECKOUT DFM CHECKS:
-  1. U6 (ESP32-A1S V2.3 ES8388) is INTENTIONALLY EXCLUDED (DNP) because LCSC
-     C277945 is out of stock. You will reflow U6 externally after receipt.
-  2. Verify pin-1 orientation dots on U1 (LMR51430XFDDCR), U2 (TLV1117LV33DCYR),
-     U3 (USBLC6-2SC6), U4 (CH340C), U5 (OPA1678IDR), U7 (SN74AHCT1G125DBVR),
-     electrolytic capacitors (C1, C3, C13, C27, C30, C31), and the corner notch
-     on D6 (WS2812B-B-V6) inside JLCPCB's 3D DFM preview.
-  3. Click "Save to Cart" — DO NOT check out yet! Add Stop 1B and Stop 2 first.
+Step 4: Click "Next" -> upload BOM & CPL:
+  - BOM File            : JLCPCB_BOM_main.csv
+  - CPL File            : JLCPCB_CPL_main.csv
+  - Click "Process BOM & CPL".
+  - Every single one of the 49 LCSC parts is live in-stock & Economic-eligible!
+    (4 parts are INTENTIONALLY EXCLUDED / DNP so you hand-solder them later:
+     U6 ESP32-A1S V2.3 ES8388 + right-angle XH headers J1, J3, J7.)
+
+Step 5: VISUAL 3D PCBA PREVIEW CHECKLIST (DO NOT SKIP BEFORE CLICKING SAVE!):
+  Click "Next" to open JLCPCB's interactive 3D Board Preview and visually check:
+  [ ] ELECTROLYTIC CAPS (C1, C3, C13, C27, C30, C31):
+      The DARK CATHODE BAND / stripe on the silver aluminum can MUST sit on the
+      "-" / GND pad (opposite the "+" silkscreen mark).
+  [ ] USB-C PORT (J2, TYPE-C-31-M-12):
+      The open metal USB-C mouth MUST point OUTWARD flush with the top board edge,
+      with all 4 metal shell tabs centered inside their 4 routed board slots.
+  [ ] JST-PH SMD HEADERS (J4, J5, J6):
+      Cable mouths face INWARD cleanly over the open PCB runways (NOT off the edge).
+  [ ] ICs (U1 LMR51430, U2 TLV1117, U3 USBLC6, U4 CH340C, U5 OPA2192, U7 74AHCT1G125):
+      Each chip's pin-1 dot/bevel MUST match the white pin-1 dot on the PCB silkscreen.
+  [ ] ACTIVATED RGB LED (D6, SK6812-B C5380881) — CRITICAL NOTCH WARNING!
+      On SK6812-B (5050), the CORNER CHAMFER / NOTCH on the plastic corner is
+      PIN 3 (GND), which sits DIAGONALLY OPPOSITE the Pin 1 (VDD) silkscreen dot!
+      Do NOT rotate D6 to make the notch touch the Pin 1 dot — that reverses power!
+
+Step 6: Click "SAVE TO CART" — DO NOT check out yet! Add Stop 1B & Stop 2 first.

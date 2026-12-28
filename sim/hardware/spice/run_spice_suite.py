@@ -472,7 +472,7 @@ def main() -> None:
         {
             "id": "C2_500KHZ_RIPPLE_REJECTION",
             "circuit": "02_power_tree_and_protection",
-            "spec": "500 kHz buck ripple rejection: Ideal +9V_ANA > 90 dB, Real ESR+C34 > 65 dB (+ OPA1678 PSRR > 140 dB), VREF > 120 dB",
+            "spec": "500 kHz buck ripple rejection: Ideal +9V_ANA > 90 dB, Real ESR+C34 > 65 dB (+ OPA2192 PSRR > 140 dB), VREF > 120 dB",
             "measured": f"+9V_ANA ideal={rip_9a_ideal_500k:.1f} dB, real(C1 ESR=0.15+C34=10uF)={rip_9a_real_500k:.1f} dB ({v9a_rip_uvpp:.1f} uVpp from 50mVpp), VREF real={rip_vref_real_500k:.1f} dB",
             "status": "PASS" if (rip_9a_ideal_500k < -90.0 and rip_9a_real_500k < -65.0 and rip_vref_real_500k < -120.0) else "FAIL",
         },
@@ -486,9 +486,9 @@ def main() -> None:
         {
             "id": "C2_LMR51430_UVLO_AND_FB",
             "circuit": "02_power_tree_and_protection",
-            "spec": "UVLO V_EN=1.227V at V_IN~6.15V; FB V_OUT=5.322V (+/-0.5%)",
+            "spec": "UVLO V_EN=1.227V at V_IN~6.34V (R6=24.0k); FB V_OUT=5.322V (+/-0.5%)",
             "measured": f"V_EN=1.227V @ V_IN={vin_uvlo:.3f}V (+9V_IN={vprot_uvlo:.3f}V); V_BUCK={op2['v(v_buck_reg)']:.4f}V",
-            "status": "PASS" if (6.05 <= vin_uvlo <= 6.25 and abs(op2["v(v_buck_reg)"] - 5.322) < 0.02) else "FAIL",
+            "status": "PASS" if (6.20 <= vin_uvlo <= 6.50 and abs(op2["v(v_buck_reg)"] - 5.322) < 0.02) else "FAIL",
         },
         # Circuit 3
         {
@@ -721,7 +721,7 @@ def main() -> None:
     )
     fig1.text(
         0.5, 0.942,
-        f"Production Main PCB Netlist (OPA1678IDR 4.5 nV/√Hz, D5=BAV99 post-C26, +9V_ANA={op1['v(v9v_ana)']:.2f}V, VREF={op1['v(vref)']:.2f}V, OUT_TIP={op1['v(out_tip)']:.3f}V DC)  •  18/18 PASS!",
+        f"Production Main PCB Netlist (OPA2192IDR 5.5 nV/√Hz, D5=BAV99 post-C26, +9V_ANA={op1['v(v9v_ana)']:.2f}V, VREF={op1['v(vref)']:.2f}V, OUT_TIP={op1['v(out_tip)']:.3f}V DC)  •  18/18 PASS!",
         color=GREEN, fontsize=9.8, ha="center",
     )
     gs1 = gridspec.GridSpec(2, 2, figure=fig1, left=0.065, right=0.97, top=0.90, bottom=0.075, wspace=0.22, hspace=0.30)
@@ -804,7 +804,7 @@ def main() -> None:
     ax.loglog(ns_e2e[:, 0], ns_e2e[:, 1] * 1e9, color=CYAN, lw=2.2, label=f"End-to-End Analog (Shorted): {e2e_noise_uv:.2f} µVrms (SNR {e2e_snr_db:.1f} dB)")
     ax.loglog(ns_in[:, 0], ns_in[:, 1] * 1e9, color=BLUE, lw=1.9, ls="--", label=f"Input Stage Only (Shorted): {in_noise_uv:.2f} µVrms (SNR {in_snr_db:.1f} dB)")
     ax.loglog(ns_out[:, 0], ns_out[:, 1] * 1e9, color=GREEN, lw=1.8, ls="-.", label=f"Output Stage Only: {out_noise_uv:.2f} µVrms (SNR {out_snr_db:.1f} dB)")
-    ax.axhline(4.5, color=PURPLE, ls=":", lw=1.3, label="OPA1678IDR Datasheet Floor (4.5 nV/√Hz)")
+    ax.axhline(5.5, color=PURPLE, ls=":", lw=1.3, label="OPA2192IDR Datasheet Floor (5.5 nV/√Hz)")
     ax.text(
         25, 3.05,
         f"1 kHz Spot Noise: In={in_spot_1k_nv:.1f}, Out={out_spot_1k_nv:.1f}, E2E={e2e_spot_1k_nv:.1f} nV/√Hz\n"

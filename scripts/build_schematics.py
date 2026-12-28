@@ -273,8 +273,8 @@ def make_esp32_a1s_symbol():
         ("31", "IO23/I2C_SCL",   "bidirectional"),
         ("30", "IO18/I2C_SDA",   "bidirectional"),
         ("29", "IO5/I2S_BCK_NC", "no_connect"),
-        ("28", "HPOUTR/LOUT2",   "output"),
-        ("27", "HPOUTL/ROUT2",   "output"),
+        ("28", "HPOUTR/ROUT2",   "output"),
+        ("27", "HPOUTL/LOUT2",   "output"),
         ("26", "SPOLN/LOUT1",    "output"),
         ("25", "NC25",           "no_connect"),
         ("24", "SPORN/ROUT1",    "output"),
@@ -677,28 +677,34 @@ class SchematicBuilder:
 
 
 def write_kicad_pro(pro_path: Path):
-    pro_data = {
-        "board": {"design_settings": {"defaults": {"board_outline_line_width": 0.1}}},
-        "erc": {
-            "erc_exclusions": [],
-            "meta": {"version": 0},
-            "rule_severities": {
-                "bus_definition_conflict": "error",
-                "conflicting_netclasses": "error",
-                "duplicate_reference": "error",
-                "label_dangling": "error",
-                "missing_power_pin": "error",
-                "pin_not_connected": "error",
-                "pin_not_driven": "error",
-                "power_pin_not_driven": "error",
-                "unannotated": "error",
-                "wire_dangling": "error",
-            },
+    if pro_path.exists():
+        try:
+            pro_data = json.loads(pro_path.read_text(encoding="utf-8"))
+        except Exception:
+            pro_data = {}
+    else:
+        pro_data = {}
+
+    pro_data.setdefault("board", {}).setdefault("design_settings", {}).setdefault("defaults", {})["board_outline_line_width"] = 0.1
+    pro_data["erc"] = {
+        "erc_exclusions": [],
+        "meta": {"version": 0},
+        "rule_severities": {
+            "bus_definition_conflict": "error",
+            "conflicting_netclasses": "error",
+            "duplicate_reference": "error",
+            "label_dangling": "error",
+            "missing_power_pin": "error",
+            "pin_not_connected": "error",
+            "pin_not_driven": "error",
+            "power_pin_not_driven": "error",
+            "unannotated": "error",
+            "wire_dangling": "error",
         },
-        "meta": {"filename": pro_path.name, "version": 1},
-        "schematic": {"legacy_lib_dir": "", "legacy_lib_list": []},
-        "sheets": [],
     }
+    pro_data["meta"] = {"filename": pro_path.name, "version": 1}
+    pro_data.setdefault("schematic", {"legacy_lib_dir": "", "legacy_lib_list": []})
+    pro_data.setdefault("sheets", [])
     pro_path.write_text(json.dumps(pro_data, indent=2) + "\n", encoding="utf-8")
 
 
@@ -706,10 +712,10 @@ def write_kicad_pro(pro_path: Path):
 # BOARD 1: Main Audio / DSP / Power / USB-C PCB
 # Standard KiCad Numeric References:
 #   U1=LMR51430XF, U2=TLV1117LV33, U3=USBLC6-2SC6, U4=CH340C,
-#   U5=OPA1678IDR, U6=ESP32-A1S (DNP), U7=SN74AHCT1G125DBVR
-#   J1=J_PWR, J2=J_USB, J3=J_AUDIO, J4=J_LCD, J5=J_UI, J6=J_SW
+#   U5=OPA2192IDR, U6=ESP32-A1S (DNP), U7=SN74AHCT1G125DBVR
+#   J1=J_PWR (DNP R/A XH5), J2=J_USB, J3=J_IN (DNP R/A XH3), J4=J_LCD, J5=J_UI, J6=J_SW, J7=J_OUT (DNP R/A XH2)
 #   Q1=AO3401A(RevPol), Q2=MMBT3904(EN), Q3=MMBT3904(IO0), Q4=MMBT3904(BL_N), Q5=AO3401A(BL_P)
-#   D1=SMBJ12CA, D2=BZT52C10, D3=SS34(Buck), D4=SS34(USB), D5=BAV99(AudioESD)
+#   D1=SMBJ12CA, D2=BZT52C10, D3=SS34(Buck), D4=SS34(USB), D5=BAV99(AudioESD), D6=SK6812-B(LED_ACT)
 #   F1=1.5A PPTC, L1=10uH, FB1=120R(LED), FB2=600R(A1S)
 # ---------------------------------------------------------------------------
 def build_main_schematic():
@@ -740,11 +746,11 @@ def build_main_schematic():
     CH340_SYM   = sch.register_lib("Interface_USB", "CH340C",
                                    out_lib_id="Scentless:CH340C_3V3",
                                    pin_type_overrides={"4": "power_in"})
-    OPA_SYM     = sch.register_lib("Amplifier_Operational", "OPA1678")
+    OPA_SYM     = sch.register_lib("Amplifier_Operational", "OPA1678", out_lib_id="Scentless:OPA2192IDR")
     BAV99_SYM   = sch.register_lib("Diode", "BAV99",
                                    pin_name_overrides={"1": "A", "2": "K", "3": "COM"})
     LVL_SYM     = sch.register_lib("74xGxx", "74AHCT1G125")
-    LED5050_SYM = sch.register_lib("LED", "WS2812B", out_lib_id="Scentless:WS2812B_B_V6")
+    LED5050_SYM = sch.register_lib("LED", "WS2812B", out_lib_id="Scentless:SK6812_B")
     CONN2_SYM   = sch.register_lib("Connector_Generic", "Conn_01x02")
     CONN3_SYM   = sch.register_lib("Connector_Generic", "Conn_01x03")
     CONN5_SYM   = sch.register_lib("Connector_Generic", "Conn_01x05")
@@ -775,9 +781,9 @@ def build_main_schematic():
     FP_SOIC8    = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
     FP_SOIC16   = "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
     FP_USBC     = "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
-    FP_XH2      = "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
-    FP_XH3      = "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
-    FP_XH5      = "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"
+    FP_XH2      = "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal"
+    FP_XH3      = "Connector_JST:JST_XH_S3B-XH-A-1_1x03_P2.50mm_Horizontal"
+    FP_XH5      = "Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal"
     FP_PH8      = "Connector_JST:JST_PH_S8B-PH-SM4-TB_1x08-1MP_P2.00mm_Horizontal"
     FP_PH2      = "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal"
     FP_LED5050  = "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
@@ -788,9 +794,9 @@ def build_main_schematic():
     # =========================================================================
     sch.section_box("1. POWER INPUT, PROTECTION, AUTO-PRIORITY & ANALOG RAILS", 20.32, 20.32, 195.58, 175.26)
 
-    sch.place(CONN5_SYM, "J1", "9V_DC_BAT_HDR", 45.72, 53.34, rot=180,
-              footprint=FP_XH5, lcsc="C157991", mpn="B5B-XH-A(LF)(SN)", func="J_PWR",
-              ref_pos=(45.72, 43.18, 0), val_pos=(45.72, 63.50, 0))
+    sch.place(CONN5_SYM, "J1", "9V_DC_BAT_XH5 (R/A DNP)", 45.72, 53.34, rot=180,
+              footprint=FP_XH5, lcsc="DNP (JST S5B-XH-A R/A)", mpn="S5B-XH-A(LF)(SN)", func="J_PWR",
+              dnp=True, ref_pos=(45.72, 43.18, 0), val_pos=(45.72, 63.50, 0))
     p_jpwr1 = sch.pin_pos("J1", "1")
     p_jpwr2 = sch.pin_pos("J1", "2")
     p_jpwr3 = sch.pin_pos("J1", "3")
@@ -857,7 +863,7 @@ def build_main_schematic():
 
     x_ca1, x_ca2 = 66.04, 81.28
     sch.place(CP_SYM, "C1", "220uF 25V", x_ca1, snap(y_ana + 10.16), rot=0,
-              footprint=FP_E6x7, lcsc="C2918361", mpn="RVT1E221M0607", func="C_ANA1",
+              footprint=FP_E6x7, lcsc="C4747974", mpn="RST220UF25V019", func="C_ANA1",
               ref_pos=(x_ca1 + 3.81, y_ana + 8.89, 0), val_pos=(x_ca1 + 3.81, y_ana + 11.43, 0))
     sch.place(C_SYM, "C2", "100nF", x_ca2, snap(y_ana + 10.16), rot=0,
               footprint=FP_C0603, lcsc="C14663", mpn="CC0603KRX7R9BB104", func="C_ANA2",
@@ -884,7 +890,7 @@ def build_main_schematic():
 
     x_cv1, x_cv2 = 142.24, 157.48
     sch.place(CP_SYM, "C3", "47uF 16V", x_cv1, snap(y_vref + 10.16), rot=0,
-              footprint=FP_E5x5, lcsc="C72515", mpn="RVT1C470M0505", func="C_VREF1",
+              footprint=FP_E5x5, lcsc="C47023106", mpn="RVT16V47M5X5", func="C_VREF1",
               ref_pos=(x_cv1 + 3.81, y_vref + 8.89, 0), val_pos=(x_cv1 + 3.81, y_vref + 11.43, 0))
     sch.place(C_SYM, "C4", "100nF", x_cv2, snap(y_vref + 10.16), rot=0,
               footprint=FP_C0603, lcsc="C14663", mpn="CC0603KRX7R9BB104", func="C_VREF2",
@@ -938,8 +944,8 @@ def build_main_schematic():
     sch.place(R_SYM, "R5", "100k", x_en, snap(p_b_en[1] - 5.08), rot=0,
               footprint=FP_R0603, lcsc="C25803", mpn="0603WAF1003T5E", func="R_EN_T",
               ref_pos=(x_en - 6.35, p_b_en[1] - 6.35, 0), val_pos=(x_en - 6.35, p_b_en[1] - 3.81, 0))
-    sch.place(R_SYM, "R6", "24.9k 1%", x_en, snap(p_b_en[1] + 10.16), rot=0,
-              footprint=FP_R0603, lcsc="C25962", mpn="0603WAF2492T5E", func="R_EN_B",
+    sch.place(R_SYM, "R6", "24.0k 1%", x_en, snap(p_b_en[1] + 10.16), rot=0,
+              footprint=FP_R0603, lcsc="C23352", mpn="0603WAF2402T5E", func="R_EN_B",
               ref_pos=(x_en - 7.62, p_b_en[1] + 8.89, 0), val_pos=(x_en - 7.62, p_b_en[1] + 11.43, 0))
     sch.tie_rail(sch.pin_pos("R5", "1"), "+9V_IN", dy=-5.08)
     sch.wire(sch.pin_pos("R5", "2"), sch.pin_pos("R6", "1"))
@@ -1207,8 +1213,8 @@ def build_main_schematic():
     sch.stub_label(sch.pin_pos("Q3", "2"), "CH_RTS", dx=-10.16, dy=2.54, justify="right")
 
     y_io0 = snap(y_ar2 - 7.62)
-    sch.place(R_SYM, "R16", "1k (MCLK ISO)", 474.98, y_io0, rot=90,
-              footprint=FP_R0603, lcsc="C21190", mpn="0603WAF1001T5E", func="R_IO0_SER",
+    sch.place(R_SYM, "R16", "470R (MCLK ISO)", 474.98, y_io0, rot=90,
+              footprint=FP_R0603, lcsc="C23179", mpn="0603WAF4700T5E", func="R_IO0_SER",
               ref_pos=(474.98, y_io0 - 3.81, 0), val_pos=(474.98, y_io0 + 3.81, 0))
     sch.wire_path([sch.pin_pos("Q3", "3"), (sch.pin_pos("Q3", "3")[0], y_io0), sch.pin_pos("R16", "1")])
     sch.place(R_SYM, "R17", "10k", 495.30, snap(y_io0 - 7.62), rot=0,
@@ -1218,23 +1224,23 @@ def build_main_schematic():
     sch.wire(sch.pin_pos("R16", "2"), (510.54, y_io0))
     sch.wire(sch.pin_pos("R17", "2"), (495.30, y_io0))
     sch.label("ESP_IO0", (510.54, y_io0))
-    sch.note("CH340C 3.3V Mode: V3+VCC on +3V3_DIG.\nR16 (1k) isolates 33.87MHz MCLK!", 515.62, 165.10, 1.15)
+    sch.note("CH340C 3.3V Mode: V3+VCC on +3V3_DIG.\nR16 (470R) isolates 33.87MHz MCLK w/ 2x auto-flash margin!", 515.62, 165.10, 1.15)
 
     # =========================================================================
     # BLOCK 4: Studio-Grade Analog Guitar Input & VREF-Biased Output (U5)
     # =========================================================================
-    sch.section_box("4. STUDIO-GRADE ANALOG GUITAR INPUT & VREF-BIASED OUTPUT (OPA1678IDR)", 20.32, 182.88, 254.00, 398.78)
+    sch.section_box("4. STUDIO-GRADE ANALOG GUITAR INPUT & VREF-BIASED OUTPUT (OPA2192IDR)", 20.32, 182.88, 254.00, 398.78)
 
-    sch.place(CONN3_SYM, "J3", "IN_TRS_XH3", 40.64, 215.90, rot=180,
-              footprint=FP_XH3, lcsc="C144394", mpn="B3B-XH-A(LF)(SN)", func="J_IN",
-              ref_pos=(40.64, 208.28, 0), val_pos=(40.64, 223.52, 0))
+    sch.place(CONN3_SYM, "J3", "IN_TRS_XH3 (R/A DNP)", 40.64, 215.90, rot=180,
+              footprint=FP_XH3, lcsc="DNP (JST S3B-XH-A-1 R/A)", mpn="S3B-XH-A-1(LF)(SN)", func="J_IN",
+              dnp=True, ref_pos=(40.64, 208.28, 0), val_pos=(40.64, 223.52, 0))
     sch.stub_label(sch.pin_pos("J3", "1"), "IN_TIP", dx=10.16)
     sch.stub_label(sch.pin_pos("J3", "2"), "BAT_NEG", dx=10.16)
     sch.tie_gnd(sch.pin_pos("J3", "3"), dy=0.0, dx=5.08, rot=90)
 
-    sch.place(CONN2_SYM, "J7", "OUT_TS_XH2", 96.52, 215.90, rot=180,
-              footprint=FP_XH2, lcsc="C158012", mpn="B2B-XH-A(LF)(SN)", func="J_OUT",
-              ref_pos=(96.52, 208.28, 0), val_pos=(96.52, 223.52, 0))
+    sch.place(CONN2_SYM, "J7", "OUT_TS_XH2 (R/A DNP)", 96.52, 215.90, rot=180,
+              footprint=FP_XH2, lcsc="DNP (JST S2B-XH-A R/A)", mpn="S2B-XH-A(LF)(SN)", func="J_OUT",
+              dnp=True, ref_pos=(96.52, 208.28, 0), val_pos=(96.52, 223.52, 0))
     sch.stub_label(sch.pin_pos("J7", "1"), "OUT_TIP", dx=10.16)
     sch.tie_gnd(sch.pin_pos("J7", "2"), dy=0.0, dx=5.08, rot=90)
 
@@ -1262,13 +1268,13 @@ def build_main_schematic():
     sch.tie_gnd(sch.pin_pos("C25", "2"), dy=2.54)
 
     sch.place(C_SYM, "C26", "100nF C0G", 99.06, y_in, rot=90,
-              footprint=FP_C1206, lcsc="C17249425", mpn="GCM31C5C1H104FA16K", func="C_IN",
+              footprint=FP_C1206, lcsc="C97946", mpn="GRM31C5C1H104JA01L", func="C_IN",
               ref_pos=(99.06, y_in - 3.81, 0), val_pos=(99.06, y_in + 3.81, 0))
     sch.wire((88.90, y_in), sch.pin_pos("C26", "1"))
 
     x_ib = 114.30
-    sch.place(R_SYM, "R20", "1.1M 1%", x_ib, snap(y_in + 10.16), rot=0,
-              footprint=FP_R0603, lcsc="C5850378", mpn="RGC1/16K1104FTP", func="R_IN_BIAS",
+    sch.place(R_SYM, "R20", "1.0M 1%", x_ib, snap(y_in + 10.16), rot=0,
+              footprint=FP_R0603, lcsc="C22935", mpn="0603WAF1004T5E", func="R_IN_BIAS",
               ref_pos=(x_ib + 3.81, y_in + 8.89, 0), val_pos=(x_ib + 3.81, y_in + 11.43, 0))
     sch.wire(sch.pin_pos("C26", "2"), (127.00, y_in))
     sch.wire((x_ib, y_in), sch.pin_pos("R20", "1"))
@@ -1285,8 +1291,8 @@ def build_main_schematic():
     sch.wire(p_esd_com, (p_esd_com[0], y_in))
 
     ux_a, uy_a = 134.62, snap(y_in + 2.54)
-    sch.place(OPA_SYM, "U5", "OPA1678IDR", ux_a, uy_a, rot=0, unit=1,
-              footprint=FP_SOIC8, lcsc="C192421", mpn="OPA1678IDR", func="U_ANA",
+    sch.place(OPA_SYM, "U5", "OPA2192IDR", ux_a, uy_a, rot=0, unit=1,
+              footprint=FP_SOIC8, lcsc="C110074", mpn="OPA2192IDR", func="U_ANA",
               ref_pos=(ux_a, uy_a - 6.35, 0), val_pos=(ux_a, uy_a - 8.89, 0))
     sch.wire((127.00, y_in), sch.pin_pos("U5", "3", unit=1))
     p_ua_m = sch.pin_pos("U5", "2", unit=1)
@@ -1313,7 +1319,7 @@ def build_main_schematic():
         sch.wire((x_pre, y_ch), sch.pin_pos(rref, "1"))
         x_cf = 205.74
         sch.place(C_SYM, cref, "4.7nF C0G", x_cf, snap(y_ch + 7.62), rot=0,
-                  footprint=FP_C0603, lcsc="C393026", mpn="C1608C0G1H472J", func=cfunc,
+                  footprint=FP_C0603, lcsc="C85980", mpn="GRM1885C1H472JA01D", func=cfunc,
                   ref_pos=(x_cf + 3.81, y_ch + 6.35, 0), val_pos=(x_cf + 3.81, y_ch + 8.89, 0))
         sch.wire(sch.pin_pos(rref, "2"), (223.52, y_ch))
         sch.wire((x_cf, y_ch), sch.pin_pos(cref, "1"))
@@ -1353,8 +1359,8 @@ def build_main_schematic():
     sch.tie_rail(sch.pin_pos("R26", "2"), "VREF", dy=2.54)
 
     ux_b, uy_b = 111.76, snap(y_out + 2.54)
-    sch.place(OPA_SYM, "U5", "OPA1678IDR", ux_b, uy_b, rot=0, unit=2,
-              footprint=FP_SOIC8, lcsc="C192421", mpn="OPA1678IDR", func="U_ANA",
+    sch.place(OPA_SYM, "U5", "OPA2192IDR", ux_b, uy_b, rot=0, unit=2,
+              footprint=FP_SOIC8, lcsc="C110074", mpn="OPA2192IDR", func="U_ANA",
               ref_pos=(ux_b, uy_b - 6.35, 0), val_pos=(ux_b, uy_b - 8.89, 0))
     sch.wire((104.14, y_out), sch.pin_pos("U5", "5", unit=2))
     p_ub_m = sch.pin_pos("U5", "6", unit=2)
@@ -1362,7 +1368,7 @@ def build_main_schematic():
     sch.wire_path([p_ub_m, (p_ub_m[0], snap(uy_b + 10.16)), (p_ub_o[0], snap(uy_b + 10.16)), p_ub_o])
 
     sch.place(CP_SYM, "C31", "22uF 25V", 137.16, p_ub_o[1], rot=90,
-              footprint=FP_E5x5, lcsc="C72503", mpn="RVT1E220M0505", func="C_OUT",
+              footprint=FP_E5x5, lcsc="C47023110", mpn="RVT25V22M5X5", func="C_OUT",
               ref_pos=(137.16, p_ub_o[1] - 3.81, 0), val_pos=(137.16, p_ub_o[1] + 3.81, 0))
     sch.wire(p_ub_o, sch.pin_pos("C31", "1"))
 
@@ -1388,8 +1394,8 @@ def build_main_schematic():
     sch.label("OUT_TIP", (198.12, p_ub_o[1]))
 
     # U5 Unit 3 Power + Decoupling
-    sch.place(OPA_SYM, "U5", "OPA1678IDR", 215.90, 370.84, rot=0, unit=3,
-              footprint=FP_SOIC8, lcsc="C192421", mpn="OPA1678IDR", func="U_ANA",
+    sch.place(OPA_SYM, "U5", "OPA2192IDR", 215.90, 370.84, rot=0, unit=3,
+              footprint=FP_SOIC8, lcsc="C110074", mpn="OPA2192IDR", func="U_ANA",
               ref_pos=(218.44, 369.57, 0), val_pos=(218.44, 372.11, 0))
     sch.tie_rail(sch.pin_pos("U5", "8", unit=3), "+9V_ANALOG", dy=-2.54)
     sch.tie_gnd(sch.pin_pos("U5", "4", unit=3), dy=2.54)
@@ -1489,9 +1495,9 @@ def build_main_schematic():
               ref_pos=(472.44, p_lvl_y[1] - 3.81, 0), val_pos=(472.44, p_lvl_y[1] + 3.81, 0))
     sch.wire(p_lvl_y, sch.pin_pos("R30", "1"))
 
-    # D6 (LED_ACT [0], WS2812B-B-V6 on Main PCB Toe Bridge under Bivar PLP5-2-750 light pipe!)
-    sch.place(LED5050_SYM, "D6", "WS2812B-B-V6 [0]", 495.30, p_lvl_y[1], rot=0,
-              footprint=FP_LED5050, lcsc="C52941391", mpn="WS2812B-B-V6", func="LED_ACT",
+    # D6 (LED_ACT [0], SK6812-B on Main PCB Toe Bridge under Bivar PLP5-2-750 light pipe!)
+    sch.place(LED5050_SYM, "D6", "SK6812-B [0]", 495.30, p_lvl_y[1], rot=0,
+              footprint=FP_LED5050, lcsc="C5380881", mpn="SK6812-B", func="LED_ACT",
               ref_pos=(502.92, p_lvl_y[1] - 6.35, 0), val_pos=(502.92, p_lvl_y[1] + 6.35, 0))
     sch.wire(sch.pin_pos("R30", "2"), sch.pin_pos("D6", "4"))
     sch.tie_rail(sch.pin_pos("D6", "1"), "+5V_LED", dy=-2.54)
@@ -1582,7 +1588,7 @@ def build_main_schematic():
     sch.wire((434.34, y_fs), sch.pin_pos("R40", "1"))
 
     sch.place(CONN2M_SYM, "J6", "FOOTSWITCH_PH2", 464.82, y_fs, rot=0,
-              footprint=FP_PH2, lcsc="C295747", mpn="S2B-PH-SM4-TB(LF)(SN)", func="J_SW",
+              footprint=FP_PH2, lcsc="C225233", mpn="A2001WR-S-2P", func="J_SW",
               ref_pos=(464.82, y_fs - 6.35, 0), val_pos=(472.44, y_fs + 2.54, 0))
     sch.wire(sch.pin_pos("R40", "2"), sch.pin_pos("J6", "1"))
     sch.tie_gnd(sch.pin_pos("J6", "2"), dy=2.54, dx=-2.54)
@@ -1651,8 +1657,8 @@ def build_main_schematic():
 # BOARD 2: Unified Front-Panel UI / RGB / Encoder / LCD FPC PCB (82.0 x 69.5 mm)
 # 100% Single-Sided F.Cu JLCPCB Economic PCBA (SW1..SW5, J1, J2 hand-soldered DNP)
 # Standard KiCad Numeric References:
-#   J1=J_MAIN (B8B-PH-K-S TH on B.Cu, DNP) <-> Main J5
-#   J2=J_LCD  (B8B-PH-K-S TH on B.Cu, DNP) <-> Main J4
+#   J1=J_MAIN (S8B-PH-K-S R/A TH on B.Cu, DNP) <-> Main J5
+#   J2=J_LCD  (S8B-PH-K-S R/A TH on B.Cu, DNP) <-> Main J4
 #   J3=J_FPC  (Hirose FH12-50S-0.5SH(55) C202116 on F.Cu) <-> ER-TFT024-3 4-wire SPI II
 #   U1=TCA9555PWR (C465732, 0x20, F.Cu), Q1=AO3400A (C20917, F.Cu LCD BL low-side FET)
 #   SW1..SW4=ENC1..ENC4 (Param 1..4 Smooth, DNP), SW5=ENC0 (MAIN Clicky, DNP)
@@ -1693,11 +1699,11 @@ def build_ui_schematic():
     FP_C0805   = "Capacitor_SMD:C_0805_2012Metric"
     FP_E5x5    = "Capacitor_SMD:CP_Elec_5x5.4"
     FP_SOT23   = "Package_TO_SOT_SMD:SOT-23"
-    FP_PH8_TH  = "Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical"
+    FP_PH8_TH  = "Connector_JST:JST_PH_S8B-PH-K_1x08_P2.00mm_Horizontal"
     FP_FPC50   = "Connector_FFC-FPC:Hirose_FH12-50S-0.5SH_1x50-1MP_P0.50mm_Horizontal"
     FP_TSSOP24 = "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm"
     FP_ENC     = "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
-    FP_LED2020 = "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm"
+    FP_LED2020 = "Scentless:LED_SK6812-EC20_2.0x2.0mm"
 
     # =========================================================================
     # BLOCK 1: J1 (J_MAIN), J2 (J_LCD) & U1 (TCA9555PWR @ 0x20, 15 Active Bits)
@@ -1705,8 +1711,8 @@ def build_ui_schematic():
     sch.section_box("1. INTER-BOARD HEADERS (J1/J2) & TCA9555PWR EXPANDER (0x20)", 15.24, 15.24, 165.10, 398.78)
 
     # J1: 8-pin UI Bus <-> Main PCB J5
-    sch.place(CONN8_SYM, "J1", "B8B-PH-K-S (UI Bus B.Cu)", 38.10, 50.80, rot=180,
-              footprint=FP_PH8_TH, lcsc="DNP (JST B8B-PH-K-S B.Cu)", mpn="B8B-PH-K-S(LF)(SN)",
+    sch.place(CONN8_SYM, "J1", "S8B-PH-K-S (UI Bus B.Cu R/A)", 38.10, 50.80, rot=180,
+              footprint=FP_PH8_TH, lcsc="DNP (JST S8B-PH-K-S B.Cu)", mpn="S8B-PH-K-S(LF)(SN)",
               func="J_MAIN", dnp=True,
               ref_pos=(38.10, 35.56, 0), val_pos=(38.10, 68.58, 0))
     for pnum, sig, kind in [
@@ -1733,8 +1739,8 @@ def build_ui_schematic():
             sch.stub_label(pp, sig, dx=10.16)
 
     # J2: 8-pin LCD SPI/BL Bus <-> Main PCB J4
-    sch.place(CONN8_SYM, "J2", "B8B-PH-K-S (LCD SPI B.Cu)", 38.10, 114.30, rot=180,
-              footprint=FP_PH8_TH, lcsc="DNP (JST B8B-PH-K-S B.Cu)", mpn="B8B-PH-K-S(LF)(SN)",
+    sch.place(CONN8_SYM, "J2", "S8B-PH-K-S (LCD SPI B.Cu R/A)", 38.10, 114.30, rot=180,
+              footprint=FP_PH8_TH, lcsc="DNP (JST S8B-PH-K-S B.Cu)", mpn="S8B-PH-K-S(LF)(SN)",
               func="J_LCD", dnp=True,
               ref_pos=(38.10, 99.06, 0), val_pos=(38.10, 132.08, 0))
     for pnum, sig, kind in [
@@ -1757,7 +1763,7 @@ def build_ui_schematic():
 
     # Bulk + Local Decoupling for UI Power Rails (all on F.Cu!)
     for idx, (ref, func, val, fp, lcsc, mpn, rail) in enumerate([
-        ("C1", "C_UI_5V_BLK", "47uF 16V", FP_E5x5,  "C72515", "RVT1C470M0505",     "+5V_LED"),
+        ("C1", "C_UI_5V_BLK", "47uF 16V", FP_E5x5,  "C47023106", "RVT16V47M5X5",      "+5V_LED"),
         ("C2", "C_UI_5V_HF",  "100nF",    FP_C0603, "C14663", "CC0603KRX7R9BB104", "+5V_LED"),
         ("C3", "C_UI_3V3",    "100nF",    FP_C0603, "C14663", "CC0603KRX7R9BB104", "+3V3_DIG"),
     ]):
@@ -1836,11 +1842,11 @@ def build_ui_schematic():
     #   SW1..SW4 = ENC1..ENC4 (Param 1..4 Smooth, top row)
     #   SW5      = ENC0       (MAIN Clicky, left of LCD)
     enc_defs = [
-        ("SW5", 0, "ENC_MAIN", "PEC11R-4220F-S0024 (Clicky)", "PEC11R-4220F-S0024",  53.34),
-        ("SW1", 1, "ENC_P1",   "PEC11R-4020F-S0024 (Smooth)", "PEC11R-4020F-S0024", 129.54),
-        ("SW2", 2, "ENC_P2",   "PEC11R-4020F-S0024 (Smooth)", "PEC11R-4020F-S0024", 205.74),
-        ("SW3", 3, "ENC_P3",   "PEC11R-4020F-S0024 (Smooth)", "PEC11R-4020F-S0024", 281.94),
-        ("SW4", 4, "ENC_P4",   "PEC11R-4020F-S0024 (Smooth)", "PEC11R-4020F-S0024", 358.14),
+        ("SW5", 0, "ENC_MAIN", "PEC11R-4220K-S0024 (Clicky)", "PEC11R-4220K-S0024",  53.34),
+        ("SW1", 1, "ENC_P1",   "PEC11R-4020K-S0024 (Smooth)", "PEC11R-4020K-S0024", 129.54),
+        ("SW2", 2, "ENC_P2",   "PEC11R-4020K-S0024 (Smooth)", "PEC11R-4020K-S0024", 205.74),
+        ("SW3", 3, "ENC_P3",   "PEC11R-4020K-S0024 (Smooth)", "PEC11R-4020K-S0024", 281.94),
+        ("SW4", 4, "ENC_P4",   "PEC11R-4020K-S0024 (Smooth)", "PEC11R-4020K-S0024", 358.14),
     ]
     r_idx = 2
     c_idx = 4
@@ -1869,7 +1875,7 @@ def build_ui_schematic():
                       footprint=FP_R0603, lcsc="C25804", mpn="0603WAF1002T5E", func=f"R_E{eidx}_{sfx}",
                       ref_pos=(fx + 2.54, fy - 11.43, 0), val_pos=(fx + 2.54, fy - 8.89, 0), hide_val=True)
             sch.place(C_SYM, cref, "10nF", fx, snap(fy + 10.16), rot=0,
-                      footprint=FP_C0603, lcsc="C1589", mpn="CL10B103KB8NNNC", func=f"C_E{eidx}_{sfx}",
+                      footprint=FP_C0603, lcsc="C57112", mpn="0603B103K500NT", func=f"C_E{eidx}_{sfx}",
                       ref_pos=(fx + 2.54, fy + 8.89, 0), val_pos=(fx + 2.54, fy + 11.43, 0), hide_val=True)
             sch.tie_rail(sch.pin_pos(rref, "1"), "+3V3_DIG", dy=-2.54)
             sch.wire(sch.pin_pos(rref, "2"), sch.pin_pos(cref, "1"))
@@ -1929,7 +1935,7 @@ def build_ui_schematic():
             sch.tie_rail(sch.pin_pos(cref, "1"), "+5V_LED", dy=-2.54)
             sch.tie_gnd(sch.pin_pos(cref, "2"), dy=2.54)
 
-    sch.note("D1..D20 = 20x SK6812-EC20 (C2909058), Pin 1=VDD, 2=DOUT, 3=GND, 4=DIN.\nLED[0] (LED_ACT WS2812B-B-V6) sits on Main PCB toe bridge and drives J1.8!", 314.96, 386.08, 1.10)
+    sch.note("D1..D20 = 20x SK6812-EC20 (C2909058), Pin 1=VDD, 2=DOUT, 3=GND, 4=DIN.\nLED[0] (LED_ACT SK6812-B C5380881) sits on Main PCB toe bridge and drives J1.8!", 314.96, 386.08, 1.10)
 
     # =========================================================================
     # BLOCK 4: BuyDisplay ER-TFT024-3 50-Pin ZIF (J3 / J_FPC) & BL Driver (Q1)

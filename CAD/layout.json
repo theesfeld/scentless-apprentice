@@ -60,7 +60,7 @@
       "name": "PARAM 1",
       "uv_label": "P1",
       "role": "Parameter 1 Smooth Push-Encoder (Live Parameter Row)",
-      "mpn": "PEC11R-4020F-S0024",
+      "mpn": "PEC11R-4020K-S0024",
       "x": 40.0,
       "z": -30.0,
       "led_indices": [
@@ -75,11 +75,12 @@
       "opt_radius": 7.9,
       "opt_xy_offset": 5.59,
       "opt_drill_precoat": 3.2,
-      "opt_post_d": 2.6,
+      "opt_post_d": 2.0,
+      "opt_tip_d": 1.8,
       "led_dx": 7.8,
       "led_dz": 6.5,
-      "halo_od": 18.2,
-      "halo_id": 12.8,
+      "halo_od": 19.5,
+      "halo_id": 12.2,
       "knob_od": 14.9,
       "knob_h": 12.7,
       "baffle_r": 9.7
@@ -91,7 +92,7 @@
       "name": "PARAM 2",
       "uv_label": "P2",
       "role": "Parameter 2 Smooth Push-Encoder (Live Parameter Row)",
-      "mpn": "PEC11R-4020F-S0024",
+      "mpn": "PEC11R-4020K-S0024",
       "x": 40.0,
       "z": -10.0,
       "led_indices": [
@@ -106,11 +107,12 @@
       "opt_radius": 7.9,
       "opt_xy_offset": 5.59,
       "opt_drill_precoat": 3.2,
-      "opt_post_d": 2.6,
+      "opt_post_d": 2.0,
+      "opt_tip_d": 1.8,
       "led_dx": 7.8,
       "led_dz": 6.5,
-      "halo_od": 18.2,
-      "halo_id": 12.8,
+      "halo_od": 19.5,
+      "halo_id": 12.2,
       "knob_od": 14.9,
       "knob_h": 12.7,
       "baffle_r": 9.7
@@ -122,7 +124,7 @@
       "name": "PARAM 3",
       "uv_label": "P3",
       "role": "Parameter 3 Smooth Push-Encoder (Live Parameter Row)",
-      "mpn": "PEC11R-4020F-S0024",
+      "mpn": "PEC11R-4020K-S0024",
       "x": 40.0,
       "z": 10.0,
       "led_indices": [
@@ -137,11 +139,12 @@
       "opt_radius": 7.9,
       "opt_xy_offset": 5.59,
       "opt_drill_precoat": 3.2,
-      "opt_post_d": 2.6,
+      "opt_post_d": 2.0,
+      "opt_tip_d": 1.8,
       "led_dx": 7.8,
       "led_dz": 6.5,
-      "halo_od": 18.2,
-      "halo_id": 12.8,
+      "halo_od": 19.5,
+      "halo_id": 12.2,
       "knob_od": 14.9,
       "knob_h": 12.7,
       "baffle_r": 9.7
@@ -153,7 +156,7 @@
       "name": "PARAM 4",
       "uv_label": "P4",
       "role": "Parameter 4 Smooth Push-Encoder (Live Parameter Row)",
-      "mpn": "PEC11R-4020F-S0024",
+      "mpn": "PEC11R-4020K-S0024",
       "x": 40.0,
       "z": 30.0,
       "led_indices": [
@@ -168,11 +171,12 @@
       "opt_radius": 7.9,
       "opt_xy_offset": 5.59,
       "opt_drill_precoat": 3.2,
-      "opt_post_d": 2.6,
+      "opt_post_d": 2.0,
+      "opt_tip_d": 1.8,
       "led_dx": 7.8,
       "led_dz": 6.5,
-      "halo_od": 18.2,
-      "halo_id": 12.8,
+      "halo_od": 19.5,
+      "halo_id": 12.2,
       "knob_od": 14.9,
       "knob_h": 12.7,
       "baffle_r": 9.7
@@ -184,7 +188,7 @@
       "name": "MAIN",
       "uv_label": "MAIN",
       "role": "Main Menu / Category & Pedal Selector (24-Detent Clicky + Push)",
-      "mpn": "PEC11R-4220F-S0024",
+      "mpn": "PEC11R-4220K-S0024",
       "x": 3.5,
       "z": -31.0,
       "led_indices": [
@@ -199,11 +203,12 @@
       "opt_radius": 7.9,
       "opt_xy_offset": 5.59,
       "opt_drill_precoat": 3.2,
-      "opt_post_d": 2.6,
+      "opt_post_d": 2.0,
+      "opt_tip_d": 1.8,
       "led_dx": 7.8,
       "led_dz": 6.5,
-      "halo_od": 18.2,
-      "halo_id": 12.8,
+      "halo_od": 19.5,
+      "halo_id": 12.2,
       "knob_od": 14.9,
       "knob_h": 12.7,
       "baffle_r": 9.7
@@ -246,7 +251,7 @@
         -17.98,
         41.28
       ],
-      "fpc_side": "+Z (Right / Input wall, 180 deg U-bend R=2.0 mm)"
+      "fpc_side": "+Z (Right / Input wall, 180 deg U-bend R=1.80 mm)"
     },
     "fpc_zif": {
       "ref": "J_FPC",
@@ -260,15 +265,15 @@
       "mouth_facing": "+Z (Right)"
     },
     "y_gasket_top": -2.4,
-    "y_glass_top": -2.9,
-    "y_glass_bot": -5.5,
-    "y_clamp_top": -5.55,
+    "y_glass_top": -3.3,
+    "y_glass_bot": -5.9,
+    "y_clamp_top": -5.95,
     "y_clamp_bot": -10.35
   },
   "activated_led": {
     "x": -24.0,
     "z": 0.0,
-    "drill_precoat_mm": 4.4,
+    "drill_precoat_mm": 4.3,
     "light_pipe": "Bivar PLP5-2-750 (19.05 mm)",
     "led_board": "main-board",
     "led_mpn": "WS2812B-B-V6 (LCSC C52941391)",
@@ -301,17 +306,17 @@
     "x": 59.75,
     "y": -19.6,
     "z": 22.5,
-    "drill_precoat_mm": 13.1,
-    "part": "Lumberg NEB/J 21 C / Cliff FC681473"
+    "drill_precoat_mm": 13.6,
+    "part": "Same Sky (CUI) PJ-011A (5A 24V, M13x1.0 isolated switched)"
   },
   "usb_c": {
     "x": 59.75,
     "y": -19.87,
     "z": -18.0,
     "slot_precoat_mm": {
-      "w_z": 10.6,
-      "h_y": 4.8,
-      "r": 2.4
+      "w_z": 13.4,
+      "h_y": 7.9,
+      "r": 3.7
     },
     "receptacle": "TYPE-C-31-M-12 (LCSC C165948)",
     "front_face_x_cad": 56.8
@@ -398,7 +403,7 @@
           "x": 45.5,
           "z": -35.5,
           "drill_mm": 2.7,
-          "courtyard_d_mm": 6.0,
+          "courtyard_d_mm": 7.2,
           "role": "Heel-Left M2.5"
         },
         {
@@ -406,7 +411,7 @@
           "x": 36.0,
           "z": 35.5,
           "drill_mm": 2.7,
-          "courtyard_d_mm": 6.0,
+          "courtyard_d_mm": 7.2,
           "role": "Heel-Right M2.5"
         },
         {
@@ -414,7 +419,7 @@
           "x": -21.5,
           "z": -35.5,
           "drill_mm": 2.7,
-          "courtyard_d_mm": 6.0,
+          "courtyard_d_mm": 7.2,
           "role": "Toe-Left M2.5"
         },
         {
@@ -422,7 +427,7 @@
           "x": -21.5,
           "z": 35.5,
           "drill_mm": 2.7,
-          "courtyard_d_mm": 6.0,
+          "courtyard_d_mm": 7.2,
           "role": "Toe-Right M2.5"
         },
         {
@@ -430,7 +435,7 @@
           "x": 50.5,
           "z": 8.0,
           "drill_mm": 2.7,
-          "courtyard_d_mm": 6.0,
+          "courtyard_d_mm": 7.2,
           "role": "Heel-USB Brace M2.5"
         }
       ]
@@ -472,7 +477,7 @@
           "x": 28.0,
           "z": -37.5,
           "drill_mm": 2.7,
-          "courtyard_d_mm": 5.6,
+          "courtyard_d_mm": 7.2,
           "role": "Heel-Left M2.5 UI Mount"
         },
         {
@@ -480,7 +485,7 @@
           "x": 28.0,
           "z": 37.5,
           "drill_mm": 2.7,
-          "courtyard_d_mm": 5.6,
+          "courtyard_d_mm": 7.2,
           "role": "Heel-Right M2.5 UI Mount"
         },
         {
@@ -488,7 +493,7 @@
           "x": -14.5,
           "z": -36.5,
           "drill_mm": 2.7,
-          "courtyard_d_mm": 5.6,
+          "courtyard_d_mm": 7.2,
           "role": "Toe-Left M2.5 UI Mount"
         },
         {
@@ -496,7 +501,7 @@
           "x": 28.0,
           "z": 13.5,
           "drill_mm": 2.7,
-          "courtyard_d_mm": 5.6,
+          "courtyard_d_mm": 7.2,
           "role": "Heel-Mid-Right M2.5 UI Mount"
         }
       ]

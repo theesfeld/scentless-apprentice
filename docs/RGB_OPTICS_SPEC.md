@@ -1,7 +1,7 @@
 # Scentless Apprentice — RGB Collar & Activated LED Optical/Mechanical Specification
 
 **Document Owner:** Industrial Design & Optical Light-Pipe Specialist (`rgb-optics-expert`)  
-**Target Enclosure:** Standard Tayda 1590BB Matte Black (`A-5164`, `119.50 × 94.00 × 34.00 mm` external; `2.25 mm` raw / `2.35–2.55 mm` powder-coated top wall; `29.75 mm` internal cavity height; see `docs/TAYDA_1590BB_SPEC.md`)  
+**Target Enclosure:** Standard Tayda 1590BB Matte Black Sand Texture (`A-5880`, `119.50 × 94.00 × 34.00 mm` external; `2.25 mm` raw / `2.35–2.55 mm` powder-coated top wall; `29.75 mm` internal cavity height; see `docs/TAYDA_1590BB_SPEC.md`)  
 **Synced References:** `docs/PARTS_RESEARCH.md`, `docs/TAYDA_1590BB_SPEC.md`, `docs/BLACKSTOMP_PIN_CONTRACT.md`  
 **Target Manufacturing:** Prototype #1 via JLCPCB PCBA + JLC3DP SLA/MJF + Tayda CNC Custom Drill (`A-5164-CST-DR1`); 100% scalable to commercial injection-molded polycarbonate/acrylic optics with identical CAD geometry.  
 **Date Verified:** 2026-12-23

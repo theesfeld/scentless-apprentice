@@ -260,8 +260,8 @@ def generate_top_uv_texture(path: Path, layout: dict) -> Path:
         for deg in tick_angles:
             rad = math.radians(deg)
             ca, sa = math.cos(rad), math.sin(rad)
-            r_in = 9.55
-            r_out = 10.30 + (0.25 if abs(deg - 90.0) < 1e-3 else 0.0)
+            r_in = 10.15
+            r_out = 10.85 + (0.20 if abs(deg - 90.0) < 1e-3 else 0.0)
             p0 = pt(cx_mm + r_in * ca, cy_mm + r_in * sa)
             p1 = pt(cx_mm + r_out * ca, cy_mm + r_out * sa)
             draw.line([p0, p1], fill=tcol, width=max(1, int(round(0.36 * S))))
@@ -288,7 +288,7 @@ def generate_top_uv_texture(path: Path, layout: dict) -> Path:
     ar = 4.3 * S
     draw.ellipse([ax - ar, ay - ar, ax + ar, ay + ar], outline=amber, width=max(1, int(round(0.48 * S))))
 
-    # 7) OUT (Left -Z) & IN (Right +Z) labels + outward arrows DIRECTLY OVER J_OUT & J_IN (JACK_X = -38.00 mm!)
+    # 7) OUT (Left -Z) & IN (Right +Z) labels + signal-flow arrows (BOTH point right-to-left: OUT <--- & <--- IN!)
     jy = float(layout["jacks"]["input"]["x"])  # -38.00 mm
     _draw_centered_text(draw, *pt(-29.5, jy + 3.4), "OUT", f_io, silver, tracking=0.24 * S)
     _draw_centered_text(draw, *pt(+29.5, jy + 3.4), "IN",  f_io, silver, tracking=0.24 * S)
@@ -296,10 +296,10 @@ def generate_top_uv_texture(path: Path, layout: dict) -> Path:
     ls0, ls1 = pt(-37.0, jy + 0.24), pt(-20.0, jy - 0.24)
     draw.rectangle([ls0[0], ls0[1], ls1[0], ls1[1]], fill=cyan)
     draw.polygon([pt(-39.2, jy), pt(-37.0, jy + 1.25), pt(-37.0, jy - 1.25)], fill=cyan)
-    # Right-pointing IN arrow along exact jack centerline (jy = -38.00 mm)
-    rs0, rs1 = pt(+20.0, jy + 0.24), pt(+37.0, jy - 0.24)
+    # Left-pointing IN arrow along exact jack centerline (jy = -38.00 mm, <--- IN signal flow!)
+    rs0, rs1 = pt(+22.2, jy + 0.24), pt(+39.2, jy - 0.24)
     draw.rectangle([rs0[0], rs0[1], rs1[0], rs1[1]], fill=cyan)
-    draw.polygon([pt(+39.2, jy), pt(+37.0, jy + 1.25), pt(+37.0, jy - 1.25)], fill=cyan)
+    draw.polygon([pt(+20.0, jy), pt(+22.2, jy + 1.25), pt(+22.2, jy - 1.25)], fill=cyan)
 
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path)
@@ -330,11 +330,11 @@ def generate_back_uv_texture(path: Path, layout: dict) -> Path:
     dc_z = layout["dc_jack"]["z"]
     usb_z = layout["usb_c"]["z"]
 
-    _draw_centered_text(draw, *pt(dc_z, -6.4), "9V DC (-)", f_main, white, tracking=0.25 * S)
-    _draw_centered_text(draw, *pt(dc_z, -10.0), "300mA MIN", f_sub, gold, tracking=0.2 * S)
+    _draw_centered_text(draw, *pt(dc_z, -4.7), "9V DC (-)", f_main, white, tracking=0.25 * S)
+    _draw_centered_text(draw, *pt(dc_z, -7.9), "500mA MIN", f_sub, gold, tracking=0.2 * S)
 
-    _draw_centered_text(draw, *pt(usb_z, -7.2), "USB-C", f_main, cyan, tracking=0.35 * S)
-    _draw_centered_text(draw, *pt(usb_z, -10.8), "FLASH / CLI", f_sub, white, tracking=0.2 * S)
+    _draw_centered_text(draw, *pt(usb_z, -4.7), "USB-C", f_main, cyan, tracking=0.35 * S)
+    _draw_centered_text(draw, *pt(usb_z, -7.9), "FLASH / CLI", f_sub, white, tracking=0.2 * S)
 
     # Subtle alignment ticks around USB-C oval
     ux, uy = pt(usb_z, layout["usb_c"]["y"])
