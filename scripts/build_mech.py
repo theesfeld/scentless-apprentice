@@ -358,14 +358,14 @@ UI_ALIGN_HOLES = [
     {"id": "UH3", "x": -14.50, "z": -36.50, "drill_mm": 2.70, "courtyard_d_mm": INSERT_BOSS_D, "role": "Toe-Left M2.5 UI Mount"},
     {"id": "UH4", "x": +28.00, "z": +13.50, "drill_mm": 2.70, "courtyard_d_mm": INSERT_BOSS_D, "role": "Heel-Mid-Right M2.5 UI Mount"},
 ]
-# UI PCB B.Cu inter-board 8-pin right-angle JST-PH headers: S8B-PH-K-S + mated PHR-8 plug (4.80 mm H, mouth facing -X!).
-# Pins at X=+27.50; header rear +1.60 (+29.10), mated PHR-8 plug extends 9.40 mm toward -X (+18.10);
+# UI PCB B.Cu inter-board 8-pin right-angle JST-PH headers: S8B-PH-K-S + mated 08KR-6S-P (A08KR08KR26E102A) / PHR-8 plug (4.80 mm H, mouth facing -X!).
+# Pins at X=+27.50; header rear +1.60 (+29.10), mated plug extends 7.50 mm (08KR) / 9.40 mm (PHR-8 conservative) toward -X (+18.10);
 # clears ESP32-A1S top (-18.40) by +1.60 mm, clears battery cradle (+15.80) by +2.30 mm, clears ENC pins (+32.60) by +3.50 mm!
 UI_J1_CX, UI_J1_CZ = +27.50, -22.00   # J1: 8-pin UI bus (I2C/INT/RGB/5V/3V3/GND) -> Main PCB J5
 UI_J2_CX, UI_J2_CZ = +27.50, -1.00    # J2: 8-pin LCD SPI/BL bus -> Main PCB J4
 UI_J_X_BACK = 1.60                    # Rear shroud behind pin row (+X side)
-UI_J_X_MATED_FWD = 9.40               # Mated S8B-PH-K-S + PHR-8 protrusion forward of pin row (-X mouth side)
-UI_J_SX, UI_J_SZ, UI_J_H = 11.00, 17.90, 4.80
+UI_J_X_MATED_FWD = 9.40               # Conservative envelope covering both 08KR-6S-P (7.50 mm) & PHR-8 (9.40 mm) forward of pin row
+UI_J_SX, UI_J_SZ, UI_J_H = 11.00, 18.00, 4.80
 UI_U1_CX, UI_U1_CZ = +22.00, -34.00   # U1: TCA9555PWR (TSSOP-24, F.Cu, open ceiling 8.0 mm!)
 UI_Q1_CX, UI_Q1_CZ = +3.50, +14.00    # Q1 + 4x 100R LCD backlight driver (F.Cu, inside open lcd-clamp cavity!)
 

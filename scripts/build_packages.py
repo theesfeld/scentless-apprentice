@@ -332,13 +332,14 @@ ALSO IN THIS FOLDER (for local CNC / hand-drilling):
 
 STOP_04_INSTRUCTIONS = """
 ================================================================================
-STOP 4A — DIGI-KEY BOM UPLOAD (18 LIVE IN-STOCK SKUs — $39.80 CORE SUBTOTAL)
+STOP 4 — DIGI-KEY BOM UPLOAD (18 LIVE IN-STOCK SKUs — $36.33 CORE SUBTOTAL)
 ================================================================================
 Portal: https://www.digikey.com/en/mylists  (Digi-Key myLists / BOM Manager)
 
 FILE IN THIS FOLDER TO UPLOAD:
-  - digikey-upload.csv  (18 live-verified in-stock -ND SKUs, $39.80 subtotal,
-                         zero overlap with Stop 5 Love My Switches!)
+  - digikey-upload.csv  (18 live-verified in-stock -ND SKUs, $36.33 subtotal,
+                         covers ALL cables — NO Mouser order needed! Zero overlap
+                         with Stop 5 Love My Switches!)
 
 EXACT CSV HEADERS (AUTO-MAP 1:1 IN DIGI-KEY MYLISTS):
   Digi-Key Part Number,Manufacturer Part Number,Quantity,Customer Reference
@@ -361,8 +362,12 @@ Step 3: Confirm all 18 lines resolve to exact Digi-Key SKUs & quantities:
       * 1x 455-S5B-XH-A-ND ($0.26 — JST S5B-XH-A for Main J1 Power)
       * 1x 455-S3B-XH-A-1-ND ($0.18 — JST S3B-XH-A-1 for Main J3 Input TRS)
       * 1x 455-S2B-XH-A-ND ($0.14 — JST S2B-XH-A for Main J7 Output TS)
-  - Zero-Crimp Cable Housings & Pre-Crimped Leads:
-      * 1x 455-1165-ND (PHR-2 footswitch) + 18x 455-3358-ND (4" PH leads, $0.40 ea)
+  - FACTORY PLUG-AND-PLAY JST-PH/KR CABLES (ZERO PIN SNAPPING! ZERO MOUSER ORDER!):
+      * 2x 455-3480-ND ($1.41 ea = $2.82 — JST A08KR08KR26E102A 4" 8-pin 1:1 Straight!
+        Plug straight into Main J5 <-> UI J1 and Main J4 <-> UI J2! Suffix 'A' = Pin 1->1!)
+      * 1x 455-3444-ND ($1.01 — JST A02KR02KR26E102A 4" 2-pin cable: cut in half
+        to get TWO factory-terminated 2" footswitch pigtails for Main J6 — 1 + 1 spare!)
+  - Off-Board Jack Harnesses (2.5mm JST-XH — Zero Crimping!):
       * 1x 455-2268-ND (XHP-5), 1x 455-2219-ND (XHP-3), 1x 455-2266-ND (XHP-2)
       * 6x 455-3240-ND (6" XH leads, $0.77 ea — cut in half for 12 single leads!)
   - Power, Screws & Feet:
@@ -371,77 +376,48 @@ Step 3: Confirm all 18 lines resolve to exact Digi-Key SKUs & quantities:
       * 10x 36-29301-ND (Keystone 29301 M2.5 x 6 mm SLOTTED screws, $2.32/10)
       * 4x RP968-ND (Essentra RBS-1BK rubber feet, $0.92; NOTE: low stock ~22 pcs —
         if out of stock, substitute 3M SJ5012-0-ND [441k+ in stock, $0.14 ea]!)
-Step 4: OPTIONAL CHECK — Search Digi-Key for "455-1189-ND" (genuine JST PHR-8).
-        * If 455-1189-ND IS back in stock: add Qty 4 to your Digi-Key cart and
-          you can SKIP Stop 4B (Mouser) completely! (Still order Stop 5 Love My Switches!)
-        * If 455-1189-ND is still 0 in stock: order 4x genuine JST 306-PHR-8
-          ($0.44 total) from Stop 4B (Mouser) — NEVER substitute TE 1735447-8!
-Step 5: Click "Add List to Cart" and check out.
+Step 4: Click "Add List to Cart" and check out! (You can SKIP Stop 5 Mouser completely!)
 
 ================================================================================
-CRITICAL BENCH WARNING — PIN-1-TO-PIN-1 STRAIGHT HARNESS CONTINUITY CHECK!
+BENCH NOTE — FACTORY 1:1 CABLES (SUFFIX 'A') & UI HEADER ORIENTATION
 ================================================================================
-When snapping the 16 pre-crimped PH leads (455-3358-ND, all black wires) into
-your 4 genuine JST PHR-8 housings to build the two inter-board cables
-(Main J5 <-> UI J1 and Main J4 <-> UI J2):
-  1. TIP: Wrap a tiny strip of colored tape or mark Wire 1 with a silver Sharpie
-     BEFORE snapping pins in so Pin 1 is unmistakably visible at both ends!
-  2. Both cables MUST be wired STRAIGHT 1-to-1:
-       Pin 1 -> Pin 1, Pin 2 -> Pin 2, ..., Pin 8 -> Pin 8!
-  3. BEFORE plugging into power, lay each assembled cable flat and beep EVERY
-     pin (1 through 8) with a multimeter in continuity mode to prove Pin 1 on
-     Main J5 connects to Pin 1 on UI J1 (and same for J4 <-> J2)!
-  4. Remember UI J1 & J2 mount on the BOTTOM (B.Cu) of the UI PCB — follow the
-     numbered "1" silkscreen mark on BOTH boards! A reversed 1-to-8 cable WILL
-     short +5V_LED -> RGB_DATA and +3V3 -> LCD_BL_OUT!
+  1. Both 455-3480-ND cables (JST A08KR08KR26E102A, Drawing GAM-525) are factory-wired
+     1-to-1 straight (Pin 1 -> Pin 1 ... Pin 8 -> Pin 8) and officially mate directly
+     with S8B-PH-SM4-TB (Main J4/J5) and S8B-PH-K-S (UI J1/J2).
+  2. NEVER substitute the 'B' suffix (A08KR08KR26E102B is 1-to-8 reversed!).
+  3. Remember UI J1 & J2 mount on the BOTTOM (B.Cu) of the UI PCB with cable mouths
+     facing toward the toe (-X_cad) as marked on B.SilkS!
 """
 
 STOP_05_INSTRUCTIONS = """
 ================================================================================
-STOP 4B — MOUSER (LINE 1 REQUIRED: 4x GENUINE JST PHR-8 + BACKUP SKUs)
+STOP 5 — MOUSER (100% OPTIONAL BACKUP ONLY — SKIP IF YOU ORDERED FROM DIGI-KEY!)
 ================================================================================
 Portal: https://www.mouser.com/en/bomtool/  (Mouser FORTE BOM Tool)
-        OR direct product link for Line 1:
-        https://www.mouser.com/en/ProductDetail/JST-Commercial/PHR-8?qs=QpmGXVUTftFo25EHhNEN2w%3D%3D
+
+YOU DO NOT NEED TO PLACE A MOUSER ORDER!
+Digi-Key Stop 4 already includes ALL 18 in-stock parts, including the factory-assembled
+1:1 JST-KR/PH cables (2x 455-3480-ND + 1x 455-3444-ND).
+
+Keep this folder ONLY if:
+  (A) Digi-Key happens to go out of stock on a specific part later (Lines 1-15), OR
+  (B) You explicitly want optional upgrades in Lines 16-18:
+        - Line 16: 502-12B ($4.80) — Heavy-duty Switchcraft 12B TRS alt to Lumberg KLB 3
+        - Line 17: 502-11  ($4.10) — Heavy-duty Switchcraft 11 TS alt to Lumberg KLBM 3
+        - Line 18: 546-1590WMS100BK-EA (Qty 4, $0.63 ea = $2.52) — Spare black stainless
+                   #6-32 x 1/2" cover screws with O-rings (Tayda A-5880 already includes 4 screws)
 
 FILE IN THIS FOLDER:
-  - mouser-upload.csv  (18 verified Mouser SKUs — clearly labeled REQUIRED / BACKUP / OPT!)
+  - mouser-upload.csv  (18 verified Mouser backup/optional SKUs)
 
 EXACT CSV HEADERS (AUTO-MAP 1:1 IN MOUSER BOM TOOL):
   Mouser Part Number,Manufacturer Part Number,Quantity,Customer Part Number
-
-================================================================================
-WHICH LINES TO ORDER (DO NOT DOUBLE-ORDER!)
-================================================================================
-  [REQUIRED — LINE 1 ONLY] (Skip ONLY if Digi-Key 455-1189-ND is back in stock!):
-    - Line 1 : 4x 306-PHR-8  (Genuine JST PHR-8 8-pin 2.0mm housing, $0.11 ea = $0.44,
-                              31,972 in stock!)
-      WHY: Genuine JST PHR-8 is required to mate with JST S8B-PH-SM4-TB (Main J4/J5),
-           JST S8B-PH-K-S (UI J1/J2), and JST ASPHSPH24K102 pre-crimped contacts.
-           NEVER substitute TE 1735447-8 — incompatible locking latch!
-
-  [BACKUP — LINES 2-15] (ONLY use if Digi-Key Stop 4A is out of stock on a part!):
-    - Mouser backup equivalents for 14 of the 18 Digi-Key lines: 490-PJ-011A (5A DC jack),
-      306-S8B-PH-K-SLFSN (UI J1/J2 R/A), 306-S5B-XH-ALFSN / 306-S3BXHA1LFSN /
-      306-S2B-XH-ALFSN (Main J1/J3/J7 R/A), 652-PEC11R-4220K-S24 & 652-PEC11R-4020K-S24
-      (18T knurled encoders), 749-PLP5-2-750 (light pipe), 534-233 (9V snap),
-      306-ASPHSPH24K102, 306-XHP-5 / 306-XHP-3 / 306-XHP-2, and 306-ASXHSXH22K152.
-    - NOTE: If you try to replace Stop 4A completely with Mouser, you still need to
-      add PHR-2 (footswitch housing), 10x M2.5 x 6 mm screws, 4x rubber feet, and
-      an optional 9V battery separately (those 4 items are on Digi-Key Stop 4A only).
-    - If you already uploaded Stop 4A on Digi-Key, UNCHECK/DELETE Lines 2-15 on Mouser!
-
-  [OPTIONAL UPGRADES — LINES 16-18] (Completely optional!):
-    - Line 16: 502-12B ($4.80) — Heavy-duty Switchcraft 12B TRS alt to Lumberg KLB 3
-    - Line 17: 502-11  ($4.10) — Heavy-duty Switchcraft 11 TS alt to Lumberg KLBM 3
-    - Line 18: 546-1590WMS100BK-EA (Qty 4, $0.63 ea = $2.52) — Spare black stainless
-               #6-32 x 1/2" cover screws with O-rings (Tayda A-5880 already includes 4 screws)
 """
 
 STOP_06_CHECKLIST = """# Scentless Apprentice V3.1 — Beginner Baby-Steps Direct Order Links Checklist
 
-> **Verified:** 2026-12-27 (Every vendor SKU, price, and URL below was live-verified — zero OOS order-killers, zero incompatible substitutions, **100% Economic Top-Only PCBA on BOTH boards!**)  
-> **Lead-Time Tip:** Place **Stop 3 Tayda (10–15 business days)**, **Stop 6 BuyDisplay `ER-TFT024-3` (7–14 days)**, and **Stop 6 `ESP32-A1S` V2.3 (`ES8388`) (7–14 days)** first, then **Stops 1 + 2 JLCPCB + JLC3DP together in one cart (5–8 days)**, then **Stops 4A/4B Digi-Key + Mouser (`306-PHR-8`), Stop 5 Love My Switches, and remaining Stop 6 items (2–5 days)**.
+> **Verified:** 2026-12-27 (Every vendor SKU, price, and URL below was live-verified — zero OOS order-killers, **factory plug-and-play JST cables**, **NO Mouser order required**, and **100% Economic Top-Only PCBA on BOTH boards!**)  
+> **Lead-Time Tip:** Place **Stop 3 Tayda (10–15 business days)**, **Stop 6 BuyDisplay `ER-TFT024-3` (7–14 days)**, and **Stop 6 `ESP32-A1S` V2.3 (`ES8388`) (7–14 days)** first, then **Stops 1 + 2 JLCPCB + JLC3DP together in one cart (5–8 days)**, then **Stop 4 Digi-Key (1-click CSV), Stop 5 Love My Switches, and remaining Stop 6 items (2–5 days)**.
 
 ---
 
@@ -479,9 +455,9 @@ STOP_06_CHECKLIST = """# Scentless Apprentice V3.1 — Beginner Baby-Steps Direc
 
 ---
 
-## Stop 4A & Stop 4B — Digi-Key Primary (`$39.80`) + Mouser Required `PHR-8` (`$0.44`)
+## Stop 4 — Digi-Key Primary (`$36.33` — ALL Cables Included, NO Mouser Order Needed!)
 
-- [ ] **Stop 4A — Digi-Key myLists *(Upload `PACKAGES/04-DigiKey-Upload/digikey-upload.csv` — 18 In-Stock SKUs, `$39.80`)*:**  
+- [ ] **Digi-Key myLists *(Upload `PACKAGES/04-DigiKey-Upload/digikey-upload.csv` — 18 In-Stock SKUs, `$36.33`)*:**  
   https://www.digikey.com/en/mylists
   - `1×` `PEC11R-4220K-S0024-ND` (`$3.08`, `SW5` Clicky MAIN, **18T knurled**) — https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4220K-S0024/6164059
   - `4×` `PEC11R-4020K-S0024-ND` (`$2.97` ea = `$11.88`, `SW1–SW4` Smooth P1–P4, **18T knurled**) — https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4020K-S0024/4499637
@@ -493,23 +469,19 @@ STOP_06_CHECKLIST = """# Scentless Apprentice V3.1 — Beginner Baby-Steps Direc
   - `1×` **`455-S5B-XH-A-ND`** (`JST S5B-XH-A` right-angle Main `J1`, `$0.26`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/S5B-XH-A/1651040
   - `1×` **`455-S3B-XH-A-1-ND`** (`JST S3B-XH-A-1` right-angle Main `J3`, `$0.18`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/S3B-XH-A-1/1556255
   - `1×` **`455-S2B-XH-A-ND`** (`JST S2B-XH-A` right-angle Main `J7`, `$0.14`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/S2B-XH-A/1651055
-  - `1×` `455-1165-ND` (`JST PHR-2` footswitch housing, `$0.10`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/PHR-2/608607
-  - `18×` `455-3358-ND` (`JST ASPHSPH24K102` 4" double-ended PH leads, `$0.40` ea = `$7.20`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASPHSPH24K102/9918854
+  - `2×` **`455-3480-ND`** (**Factory-Assembled JST `A08KR08KR26E102A`** 4" 8-pin **1:1 Straight** cables, `$1.41` ea = `$2.82`, 3,884 in stock!) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/A08KR08KR26E102A/9920958
+  - `1×` **`455-3444-ND`** (**Factory-Assembled JST `A02KR02KR26E102A`** 4" 2-pin cable, `$1.01`, 355 in stock — cut in half = 2× footswitch pigtails!) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/A02KR02KR26E102A/9920922
   - `1×` `455-2268-ND` (`JST XHP-5`, `$0.20`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-5/1125486
   - `1×` `455-2219-ND` (`JST XHP-3`, `$0.10`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-3/1651017
   - `1×` `455-2266-ND` (`JST XHP-2`, `$0.10`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-2/555485
   - `6×` `455-3240-ND` (`JST ASXHSXH22K152` 6" XH pre-crimped leads, `$0.77` ea = `$4.62`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASXHSXH22K152/6684931
   - `10×` `36-29301-ND` (`Keystone 29301` `M2.5 × 6 mm` **slotted** screws, `$2.32/10`) — https://www.digikey.com/en/products/detail/keystone-electronics/29301/1532984
   - `4×` `RP968-ND` (`Essentra RBS-1BK` rubber feet, `$0.92`; backup: 3M `SJ5012-0-ND`) — https://www.digikey.com/en/products/detail/essentra-components/RBS-1BK/1539581
-- [ ] **Stop 4B — Mouser REQUIRED Line 1 *(Skip ONLY if Digi-Key `455-1189-ND` has restocked!)*:**
-  - `4×` **`306-PHR-8`** — Genuine **JST `PHR-8`** (`31,972` in stock, **`$0.11` ea = `$0.44`**)  
-    https://www.mouser.com/en/ProductDetail/JST-Commercial/PHR-8?qs=QpmGXVUTftFo25EHhNEN2w%3D%3D  
-    *(Backup cart in `PACKAGES/05-Mouser-Backup-Upload/mouser-upload.csv` at https://www.mouser.com/en/bomtool/ — **NEVER** substitute TE `1735447-8`!)*
-- **CRITICAL HARNESS CHECK:** Mark Wire 1 with silver Sharpie/tape on the all-black `455-3358-ND` leads, assemble both `PHR-8` cables **STRAIGHT 1-to-1** (`Pin 1→1 .. Pin 8→8`), and beep EVERY pin with a multimeter before applying power!
+- *(Mouser `PACKAGES/05-Mouser-Backup-Upload/mouser-upload.csv` is **100% optional backup only** — skip it completely!)*
 
 ---
 
-## Stop 5 — Love My Switches *(`$18.72` Core — DC Jack Moved to Digi-Key Stop 4A!)*
+## Stop 5 — Love My Switches *(`$18.72` Core — DC Jack Moved to Digi-Key Stop 4!)*
 
 - [ ] **`5×`** **Sandblasted Black Aluminum Knob — "The Pantherkill" (`14.9 mm` OD, `1/4"` Smooth)** — **`$2.35` ea (`$11.75`)**  
   https://lovemyswitches.com/sandblasted-black-aluminum-knob-the-pantherkill-1-4-smooth-shaft-15mm-od/
@@ -550,12 +522,12 @@ STOP_06_CHECKLIST = """# Scentless Apprentice V3.1 — Beginner Baby-Steps Direc
 ## Tools & Bench Consumables Checklist (Have Ready Before Assembly!)
 
 - [ ] **`9 V` Center-Negative Guitar Pedal Power Supply (`1 A` recommended / `500 mA` min)** — e.g., Truetone 1 SPOT (`1.7 A`) or Cioks (`660 mA`) for full headroom above the `~505 mA` all-white peak; a `500 mA` Boss PSA-120S works fine for typical `325–394 mA` playing modes!
-- [ ] **`2–3 mm` Heat-Shrink Tubing** (insulates inline solder splices from Keystone `233` 9V snap → `J1` XH leads and Lehle footswitch → `J6` PH leads)
+- [ ] **`2–3 mm` Heat-Shrink Tubing** (insulates inline solder splices from Keystone `233` 9V snap → `J1` XH leads and Lehle footswitch → `J6` KR pigtail)
 - [ ] **`1.5 mm` Hex Allen Key** (tightens Pantherkill knob set screws)
-- [ ] **Flush Wire Cutters** (mandatory: flush-trim Bourns encoder TH pins on UI `B.Cu` to **`<= 0.8 mm`**!)
+- [ ] **Flush Wire Cutters** (standard flush-cut on through-hole leads; snip `SW5`'s single right-side mounting tab cleanly above its solder fillet so it clears the plastic 9 V battery snap)
 - [ ] **Kapton Tape** (insulates `PJ-011A` rear lugs & top of 9V battery)
 - [ ] **Soldering Iron + M2.5 Heat-Set Insert Tip + Rosin Solder + Flux** (presses 9× `TC-M2,5x4` inserts, reflows `U6`, solders DNP headers & encoders)
-- [ ] **Digital Multimeter (Continuity Mode)** (mandatory for Pin-1-to-Pin-1 straight `PHR-8` harness check + quick lug-ID beep test on `PJ-011A` [center pin vs sleeve vs NC battery switch] and `KLB 3` [tip/ring/sleeve] before soldering!)
+- [ ] **Digital Multimeter (Continuity Mode)** (5-second `3V3`/`GND` bridge check after hand-soldering `U6` + quick lug-ID beep test on `PJ-011A` [center pin vs sleeve vs NC battery switch] and `KLB 3` [tip/ring/sleeve] before soldering!)
 - [ ] **Flathead Screwdriver + `10 mm` Wrench + `14–15 mm` Wrench** (slotted `M2.5 × 6 mm` screws, `M7` encoder nuts — tighten BEFORE placing halos! — and `PJ-011A` nut)
 - [ ] **USB-C Data Cable** (flashing `PACKAGES/06_FIRMWARE/` & serial CLI)
 - [ ] *(Optional)* **Rotary Cutter / Dremel** (trim encoder shaft tips `~1.8 mm` for flush knob skirt height above halos)
@@ -771,7 +743,7 @@ def build_packages() -> None:
     ))
     write_text(d_4 / "UPLOAD_INSTRUCTIONS.txt", STOP_04_INSTRUCTIONS)
 
-    # --- Stop 5: Mouser Required PHR-8 + Backup Upload ---
+    # --- Stop 5: Mouser Optional Backup Upload ---
     d_5 = PACKAGES_DIR / "05-Mouser-Backup-Upload"
     copied_pairs.append(copy_verified(
         REPO_ROOT / "BOM/mouser-upload.csv",
@@ -842,7 +814,7 @@ def build_packages() -> None:
         ["Mouser Part Number", "Manufacturer Part Number", "Quantity", "Customer Part Number"],
         expected_rows=18,
     )
-    print("  [PASS] Stop 5:  Mouser upload CSV (18 SKUs: Line 1 REQUIRED 306-PHR-8 + 17 backup/opt, exact headers)")
+    print("  [PASS] Stop 5:  Mouser upload CSV (18 SKUs: 100% optional backup/alt only, exact headers)")
 
     print(f"  [PASS] Stop 6:  ORDER_LINKS_CHECKLIST.md ({(d_6 / 'ORDER_LINKS_CHECKLIST.md').stat().st_size} bytes)")
     assert (PACKAGES_DIR / "06_FIRMWARE" / "firmware.bin").is_file(), "PACKAGES/06_FIRMWARE/firmware.bin missing!"

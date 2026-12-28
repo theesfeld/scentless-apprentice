@@ -403,7 +403,7 @@ def build_section_e_offboard() -> list[dict[str, Any]]:
             "Unit_Price_USD": 3.08,
             "Price_Date": "2026-12-27",
             "URL": "https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4220K-S0024/6164059",
-            "Notes": "18T knurled shaft — 100% compatible with LMS brass adapter sleeve + Pantherkill knob (replaces incompatible D-shaft 4220F!). Mouser alt: 652-PEC11R-4220K-S24. Hand-solder onto UI F.Cu (SW5) & flush-trim TH pins <=0.8mm.",
+            "Notes": "18T knurled shaft — 100% compatible with LMS brass adapter sleeve + Pantherkill knob (replaces incompatible D-shaft 4220F!). Mouser alt: 652-PEC11R-4220K-S24. Hand-solder onto UI F.Cu (SW5) & flush-cut the single right-side mounting tab above the 9V battery snap.",
         },
         {
             "Section": sec,
@@ -419,7 +419,7 @@ def build_section_e_offboard() -> list[dict[str, Any]]:
             "Unit_Price_USD": 2.97,
             "Price_Date": "2026-12-27",
             "URL": "https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4020K-S0024/4499637",
-            "Notes": "18T knurled shaft — 100% compatible with LMS brass adapter sleeve + Pantherkill knobs (replaces incompatible D-shaft 4020F!). Mouser alt: 652-PEC11R-4020K-S24. Hand-solder onto UI F.Cu (SW1-SW4) & flush-trim TH pins <=0.8mm.",
+            "Notes": "18T knurled shaft — 100% compatible with LMS brass adapter sleeve + Pantherkill knobs (replaces incompatible D-shaft 4020F!). Mouser alt: 652-PEC11R-4020K-S24. Hand-solder onto UI F.Cu (SW1-SW4); normal flush-cut (3.1-9.5mm open air below).",
         },
         {
             "Section": sec,
@@ -695,51 +695,35 @@ def build_section_e_offboard() -> list[dict[str, Any]]:
         },
         {
             "Section": sec,
-            "Item": "JST-PH 8-Pin Genuine Cable Housings (Main J5<->UI J1 & J4<->UI J2)",
-            "Designators": "CBL_UI_1..2, CBL_LCD_1..2",
-            "Qty_Per_Pedal": 4,
-            "Order_Qty": 4,
+            "Item": "Factory-Assembled 8-Pin JST-PH/KR 1:1 Cables (4\" / 102mm)",
+            "Designators": "CBL_UI (J5<->J1), CBL_LCD (J4<->J2)",
+            "Qty_Per_Pedal": 2,
+            "Order_Qty": 2,
             "Manufacturer": "JST Sales America Inc.",
-            "MPN": "PHR-8",
-            "Description": "Genuine JST-PH 8-Pos 2.00mm Receptacle Housing (2x for UI Bus J5<->J1 + 2x for LCD SPI J4<->J2; REQUIRED on Mouser if DK 455-1189-ND is OOS)",
-            "Primary_Vendor": "Mouser",
-            "Vendor_SKU": "306-PHR-8",
-            "Unit_Price_USD": 0.11,
+            "MPN": "A08KR08KR26E102A",
+            "Description": "Factory-Assembled 8-Pos 2.00mm JST-KR (08KR-6S-P) 4\" (101.6mm) 26AWG Blue Jumper Cable, Pin Out 1-to-1 Straight (GAM-525, 1A/100V) — Plug-and-Play into S8B-PH-SM4-TB & S8B-PH-K-S!",
+            "Primary_Vendor": "DigiKey",
+            "Vendor_SKU": "455-3480-ND",
+            "Unit_Price_USD": 1.41,
             "Price_Date": "2026-12-27",
-            "URL": "https://www.mouser.com/en/ProductDetail/JST-Commercial/PHR-8?qs=QpmGXVUTftFo25EHhNEN2w%3D%3D",
-            "Notes": "31,972 in stock at Mouser! DigiKey 455-1189-ND is 0 in stock (restocking ~Dec 30). WARNING: NEVER substitute TE 1735447-8 (A100025-ND) — incompatible locking latch & crimp contacts will NOT mate!",
+            "URL": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/A08KR08KR26E102A/9920958",
+            "Notes": "ZERO pin snapping & ZERO Pin-1-to-8 reversal risk! 3,884 in stock at DigiKey! Official JST KR mates directly with PH headers (eKR-F datasheet) & is 1.6-1.9mm shorter than PHR-8. Eliminates Mouser order completely! Suffix 'A' = 1:1 straight (NEVER order 'B'!).",
         },
         {
             "Section": sec,
-            "Item": "JST-PH 2-Pin Cable Housing (Main J6 Footswitch)",
-            "Designators": "CBL_FS",
+            "Item": "Factory-Assembled 2-Pin JST-PH/KR Cable (4\" — Cut in Half for J6 FS)",
+            "Designators": "CBL_FS (Main J6)",
             "Qty_Per_Pedal": 1,
             "Order_Qty": 1,
             "Manufacturer": "JST Sales America Inc.",
-            "MPN": "PHR-2",
-            "Description": "JST-PH 2-Pos 2.00mm Receptacle Housing (Mates Main PCB J6 Footswitch Header)",
+            "MPN": "A02KR02KR26E102A",
+            "Description": "Factory-Assembled 2-Pos 2.00mm JST-KR (02KR-6S-P) 4\" (101.6mm) 26AWG Blue Cable — Cut in half for 2x factory-terminated footswitch pigtails (1 build + 1 spare)",
             "Primary_Vendor": "DigiKey",
-            "Vendor_SKU": "455-1165-ND",
-            "Unit_Price_USD": 0.10,
-            "Price_Date": "2026-12-24",
-            "URL": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/PHR-2/608607",
-            "Notes": "Mates to Main PCB J6 (A2001WR-S-2P / JST-PH 2-pin).",
-        },
-        {
-            "Section": sec,
-            "Item": "JST-PH Pre-Crimped 24AWG Jumper Leads (4\" / 102mm)",
-            "Designators": "W_PH1..W_PH18",
-            "Qty_Per_Pedal": 17,
-            "Order_Qty": 18,
-            "Manufacturer": "JST Sales America Inc.",
-            "MPN": "ASPHSPH24K102",
-            "Description": "Double-Ended JST-PH Pre-Crimped 24AWG UL1007 Black Leads 4\" (8x J5<->UI J1 + 8x J4<->UI J2 + 1x cut for J6 FS + 1 spare = 36 contacts)",
-            "Primary_Vendor": "DigiKey",
-            "Vendor_SKU": "455-3358-ND",
-            "Unit_Price_USD": 0.40,
-            "Price_Date": "2026-12-24",
-            "URL": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASPHSPH24K102/9918854",
-            "Notes": "Zero crimping! Snap into genuine JST PHR-8 (306-PHR-8) STRAIGHT 1-to-1 (Pin 1->Pin 1 .. Pin 8->Pin 8; verify continuity before power-up!). Mouser alt: 306-ASPHSPH24K102 ($0.40).",
+            "Vendor_SKU": "455-3444-ND",
+            "Unit_Price_USD": 1.01,
+            "Price_Date": "2026-12-27",
+            "URL": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/A02KR02KR26E102A/9920922",
+            "Notes": "355 in stock at DigiKey! Cut in middle -> strip & solder 1 half directly to Lehle SWITCH BTN leads w/ heat-shrink (other half is a spare!). Mates directly to Main PCB J6 (A2001WR-S-2P / JST-PH 2-pin).",
         },
         {
             "Section": sec,
@@ -813,13 +797,13 @@ def build_section_e_offboard() -> list[dict[str, Any]]:
             "Order_Qty": 1,
             "Manufacturer": "Remington Industries",
             "MPN": "24UL1007STRRED25",
-            "Description": "24 AWG Stranded (7/32) UL1007 300V Red Hook-Up Wire, 25 ft Spool (Optional — pre-crimped JST leads cover all main harnesses)",
+            "Description": "24 AWG Stranded (7/32) UL1007 300V Red Hook-Up Wire, 25 ft Spool (Optional — factory KR & pre-crimped XH leads cover all harnesses)",
             "Primary_Vendor": "DigiKey",
             "Vendor_SKU": "2328-24UL1007STRRED25-ND",
             "Unit_Price_USD": 15.01,
             "Price_Date": "2026-12-24",
             "URL": "https://www.digikey.com/en/products/detail/remington-industries/24UL1007STRRED25/11613788",
-            "Notes": "Optional workshop supply (skip if you already have 22-24 AWG wire; pre-crimped PH/XH leads already wire J1, J3, J4, J5, J6, J7). Black spool: 2328-24UL1007STRBLA25-ND.",
+            "Notes": "Optional workshop supply (skip if you already have 22-24 AWG wire; factory KR cables + pre-crimped XH leads already wire J1, J3, J4, J5, J6, J7). Black spool: 2328-24UL1007STRBLA25-ND.",
         },
     ]
 
@@ -838,8 +822,8 @@ DIGIKEY_CART: list[dict[str, Any]] = [
     {"dk_pn": "455-S5B-XH-A-ND", "mpn": "S5B-XH-A", "qty": 1, "ref": "MAIN_J1_PWR_XH5_RA_HEADER", "desc": "JST-XH 5-Pin 2.5mm Right-Angle TH Header (Main PCB J1 DNP, 6.1mm H clears UI PCB)", "price": 0.26, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/S5B-XH-A/1651040"},
     {"dk_pn": "455-S3B-XH-A-1-ND", "mpn": "S3B-XH-A-1", "qty": 1, "ref": "MAIN_J3_IN_TRS_XH3_RA_HEADER", "desc": "JST-XH 3-Pin 2.5mm Right-Angle TH Header Flush Base (Main PCB J3 DNP, 6.1mm H clears UI PCB)", "price": 0.18, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/S3B-XH-A-1/1556255"},
     {"dk_pn": "455-S2B-XH-A-ND", "mpn": "S2B-XH-A", "qty": 1, "ref": "MAIN_J7_OUT_TS_XH2_RA_HEADER", "desc": "JST-XH 2-Pin 2.5mm Right-Angle TH Header (Main PCB J7 DNP, 6.1mm H clears UI PCB)", "price": 0.14, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/S2B-XH-A/1651055"},
-    {"dk_pn": "455-1165-ND", "mpn": "PHR-2", "qty": 1, "ref": "CBL_MAIN_J6_FOOTSWITCH_PH2_HSG", "desc": "JST-PH 2-Pin 2.0mm Receptacle Housing (Footswitch)", "price": 0.10, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/PHR-2/608607"},
-    {"dk_pn": "455-3358-ND", "mpn": "ASPHSPH24K102", "qty": 18, "ref": "CBL_PH_PRECRIMP_4IN_16UILCD_1FS_1SPARE", "desc": "JST-PH Pre-Crimped 24AWG Double-Ended Leads 4in (8 UI + 8 LCD + 1 FS cut + 1 spare)", "price": 0.40, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASPHSPH24K102/9918854"},
+    {"dk_pn": "455-3480-ND", "mpn": "A08KR08KR26E102A", "qty": 2, "ref": "CBL_MAIN_J4J5_TO_UI_J1J2_1TO1_4IN", "desc": "JST Factory-Assembled 8-Pos 2.0mm KR/PH Cable 4in (101.6mm), 1:1 Straight Pin 1->1 (plug-and-play!)", "price": 1.41, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/A08KR08KR26E102A/9920958"},
+    {"dk_pn": "455-3444-ND", "mpn": "A02KR02KR26E102A", "qty": 1, "ref": "CBL_MAIN_J6_FOOTSWITCH_CUT_HALF_4IN", "desc": "JST Factory-Assembled 2-Pos 2.0mm KR/PH Cable 4in (cut in half = 2x footswitch pigtails: 1 + 1 spare)", "price": 1.01, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/A02KR02KR26E102A/9920922"},
     {"dk_pn": "455-2268-ND", "mpn": "XHP-5", "qty": 1, "ref": "CBL_MAIN_J1_PWR_XH5_HSG", "desc": "JST-XH 5-Pin 2.5mm Receptacle Housing (9V DC & Battery)", "price": 0.20, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-5/1125486"},
     {"dk_pn": "455-2219-ND", "mpn": "XHP-3", "qty": 1, "ref": "CBL_MAIN_J3_IN_TRS_XH3_HSG", "desc": "JST-XH 3-Pin 2.5mm Receptacle Housing (Input TRS Jack)", "price": 0.10, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-3/1651017"},
     {"dk_pn": "455-2266-ND", "mpn": "XHP-2", "qty": 1, "ref": "CBL_MAIN_J7_OUT_TS_XH2_HSG", "desc": "JST-XH 2-Pin 2.5mm Receptacle Housing (Output TS Jack)", "price": 0.10, "url": "https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-2/555485"},
@@ -849,7 +833,7 @@ DIGIKEY_CART: list[dict[str, Any]] = [
 ]
 
 MOUSER_CART: list[dict[str, Any]] = [
-    {"mouser_pn": "306-PHR-8", "mpn": "PHR-8", "qty": 4, "ref": "REQUIRED_CBL_MAIN_J4J5_TO_UI_J1J2_PH8_HSG", "desc": "REQUIRED (if DK 455-1189-ND is OOS): Genuine JST-PH 8-Pin 2.0mm Receptacle Housing (31,972 in stock; 4x for 2 cables)", "price": 0.11, "url": "https://www.mouser.com/en/ProductDetail/JST-Commercial/PHR-8?qs=QpmGXVUTftFo25EHhNEN2w%3D%3D"},
+    {"mouser_pn": "306-PHR-8", "mpn": "PHR-8", "qty": 4, "ref": "BACKUP_CBL_MAIN_J4J5_TO_UI_J1J2_PH8_HSG", "desc": "OPTIONAL BACKUP ONLY (DIY alt if DK 455-3480-ND ever goes OOS): Genuine JST-PH 8-Pin Housing", "price": 0.11, "url": "https://www.mouser.com/en/ProductDetail/JST-Commercial/PHR-8?qs=QpmGXVUTftFo25EHhNEN2w%3D%3D"},
     {"mouser_pn": "490-PJ-011A", "mpn": "PJ-011A", "qty": 1, "ref": "BACKUP_J_DC_SAME_SKY_5A_ISOLATED", "desc": "BACKUP: Same Sky 5.0A @ 24VDC Isolated PBT 2.1x5.5mm Switched DC Jack (4,381 in stock)", "price": 2.49, "url": "https://www.mouser.com/en/ProductDetail/Same-Sky/PJ-011A?qs=WyjlAZoYn51XHL%252BCmu%2FMcg%3D%3D"},
     {"mouser_pn": "306-S8B-PH-K-SLFSN", "mpn": "S8B-PH-K-S(LF)(SN)", "qty": 2, "ref": "BACKUP_UI_J1_J2_PH8_RA_BCU_HEADERS", "desc": "BACKUP: JST-PH 8-Pin 2.0mm Right-Angle TH Header (6,454 in stock)", "price": 0.33, "url": "https://www.mouser.com/ProductDetail/JST-Commercial/S8B-PH-K-SLFSN?qs=QpmGXVUTftFnYhnPf%252Bz1wg%3D%3D"},
     {"mouser_pn": "306-S5B-XH-ALFSN", "mpn": "S5B-XH-A(LF)(SN)", "qty": 1, "ref": "BACKUP_MAIN_J1_PWR_XH5_RA_HEADER", "desc": "BACKUP: JST-XH 5-Pin 2.5mm Right-Angle TH Header (Main J1)", "price": None, "url": "https://www.mouser.com/ProductDetail/JST-Commercial/S5B-XH-ALFSN?qs=QpmGXVUTftFJm7Okp%252B2lFg%3D%3D"},
@@ -859,7 +843,7 @@ MOUSER_CART: list[dict[str, Any]] = [
     {"mouser_pn": "652-PEC11R-4020K-S24", "mpn": "PEC11R-4020K-S0024", "qty": 4, "ref": "BACKUP_UI_SW1-SW4_ENC1-4_PARAMS_KNURLED", "desc": "BACKUP: Bourns 0-Detent Smooth Rotary Encoder + SW (20mm 18T knurled 6.0mm shaft)", "price": None, "url": "https://www.mouser.com/ProductDetail/Bourns/PEC11R-4020K-S0024?qs=Zq5ylnUbLm7F7TcQMKQAfQ%3D%3D"},
     {"mouser_pn": "749-PLP5-2-750", "mpn": "PLP5-2-750", "qty": 1, "ref": "BACKUP_LP1_ACT_LED_LIGHTPIPE_19MM", "desc": "BACKUP: Bivar Clear Rigid Light Pipe 19.05mm (0.750in), 5mm Lens", "price": None, "url": "https://www.mouser.com/ProductDetail/Bivar/PLP5-2-750?qs=6qR8IwHvvodJcjz2YNlc0A%3D%3D"},
     {"mouser_pn": "534-233", "mpn": "233", "qty": 1, "ref": "BACKUP_BAT_SNAP_9V_KEYSTONE_233", "desc": "BACKUP: Keystone 9V Battery Snap Strap w/ 6in Leads", "price": None, "url": "https://www.mouser.com/ProductDetail/Keystone-Electronics/233?qs=jLI%2FJnmL0oAUrX2AwUR7sw%3D%3D"},
-    {"mouser_pn": "306-ASPHSPH24K102", "mpn": "ASPHSPH24K102", "qty": 18, "ref": "BACKUP_CBL_PH_PRECRIMP_4IN", "desc": "BACKUP: JST-PH Pre-Crimped 24AWG Double-Ended Leads 4in", "price": 0.40, "url": "https://www.mouser.com/ProductDetail/JST-Commercial/ASPHSPH24K102?qs=QpmGXVUTftEPACXqWOB9ig%3D%3D"},
+    {"mouser_pn": "306-ASPHSPH24K102", "mpn": "ASPHSPH24K102", "qty": 18, "ref": "BACKUP_CBL_PH_PRECRIMP_4IN", "desc": "BACKUP (only w/ 306-PHR-8): JST-PH Pre-Crimped 24AWG Double-Ended Leads 4in", "price": 0.40, "url": "https://www.mouser.com/ProductDetail/JST-Commercial/ASPHSPH24K102?qs=QpmGXVUTftEPACXqWOB9ig%3D%3D"},
     {"mouser_pn": "306-XHP-5", "mpn": "XHP-5", "qty": 1, "ref": "BACKUP_CBL_MAIN_J1_PWR_XH5_HSG", "desc": "BACKUP: JST-XH 5-Pin 2.5mm Receptacle Housing (9V DC & Battery)", "price": None, "url": "https://www.mouser.com/en/ProductDetail/JST-Commercial/XHP-5?qs=QpmGXVUTftFWFYWMIpK8uw%3D%3D"},
     {"mouser_pn": "306-XHP-3", "mpn": "XHP-3", "qty": 1, "ref": "BACKUP_CBL_MAIN_J3_IN_TRS_XH3_HSG", "desc": "BACKUP: JST-XH 3-Pin 2.5mm Receptacle Housing (Input TRS Jack)", "price": None, "url": "https://www.mouser.com/en/ProductDetail/JST-Commercial/XHP-3?qs=QpmGXVUTftE%252BdE9WcWZI0w%3D%3D"},
     {"mouser_pn": "306-XHP-2", "mpn": "XHP-2", "qty": 1, "ref": "BACKUP_CBL_MAIN_J7_OUT_TS_XH2_HSG", "desc": "BACKUP: JST-XH 2-Pin 2.5mm Receptacle Housing (Output TS Jack)", "price": None, "url": "https://www.mouser.com/en/ProductDetail/JST-Commercial/XHP-2?qs=QpmGXVUTftGT4osVcj8ZRw%3D%3D"},
@@ -1257,7 +1241,7 @@ def write_excel_workbook(
             v_cache[f"H{rn}"] = ""
         ws_vsplit.append(
             [
-                "Mouser (Line 1 REQUIRED PHR-8 + Backup — mouser-upload.csv)",
+                "Mouser (100% OPTIONAL Backup / Alt — mouser-upload.csv)",
                 item["mouser_pn"],
                 item["mpn"],
                 item["qty"],
@@ -1270,7 +1254,7 @@ def write_excel_workbook(
         )
     mou_end = rn
     rn += 1
-    ws_vsplit.append(["SUBTOTAL: Mouser Cart (Order Line 1 Only w/ DigiKey)", "", "", f"=SUM(D{mou_start}:D{mou_end})", "Line 1 (4x 306-PHR-8 = $0.44) REQUIRED if DK 455-1189-ND is OOS; rest backup", "", "", f"=SUM(H{mou_start}:H{mou_end})", ""])
+    ws_vsplit.append(["SUBTOTAL: Mouser Optional Backup Cart (SKIP w/ DigiKey!)", "", "", f"=SUM(D{mou_start}:D{mou_end})", "100% optional backup/alt SKUs — DigiKey Stop 4 covers ALL cables!", "", "", f"=SUM(H{mou_start}:H{mou_end})", ""])
     v_cache[f"D{rn}"] = mou_qty_sum
     v_cache[f"H{rn}"] = round(mou_ext_sum, 4)
     mou_sub_row = rn
@@ -1416,8 +1400,8 @@ def write_excel_workbook(
 
     dk_sub = sum(i["price"] * i["qty"] for i in DIGIKEY_CART)
     vendor_rows = [
-        ("DigiKey", f"Upload BOM/digikey-upload.csv (18 in-stock SKUs = ${dk_sub:.2f} core + optional $15.01 24AWG wire spool)"),
-        ("Mouser", "REQUIRED 4x genuine JST 306-PHR-8 ($0.44 if DK 455-1189-ND is OOS) + optional $2.52 spare lid screws & backups"),
+        ("DigiKey", f"Upload BOM/digikey-upload.csv (18 in-stock SKUs = ${dk_sub:.2f} core incl. factory 1:1 JST KR cables + optional $15.01 24AWG wire spool)"),
+        ("Mouser", "100% OPTIONAL BACKUP ONLY (skip completely w/ DigiKey!) — $2.52 optional spare lid screws & backup SKUs"),
         ("Love My Switches", "5x 'The Pantherkill' knobs ($2.35 ea), 5x brass sleeves ($0.54 ea), Lumberg KLB 3 & KLBM 3 jacks (DC jack moved to DK!)"),
         ("Tayda Electronics", "Box Tool Dashboard (A-5880 + A-5164-CST-DR1 [32 features: J_DC Ø13.6, W_USB 13.4x7.9, H2 Ø4.3] + UV1; +~$3 cutout fee)"),
         ("BuyDisplay", "ER-TFT024-3 2.4in Bare-Glass SPI TFT LCD — SELECT: No Touch Panel ($5.31)"),
@@ -1462,7 +1446,7 @@ def write_excel_workbook(
     alerts = [
         "CRITICAL SOURCING & ASSEMBLY ALERTS (READ BEFORE ORDERING):",
         "1. BOTH PCBs Qualify for Cheap ECONOMIC Top-Only PCBA! Select 'Economic' + 'Assemble top side' for BOTH Main (102 Top / 0 Bottom; U6 & J1/J3/J7 DNP) & UI (75 Top / 0 Bottom; SW1-5 & J1/J2 DNP).",
-        "2. Genuine JST PHR-8 (4x Mouser 306-PHR-8, $0.44): REQUIRED if DigiKey 455-1189-ND is still OOS. NEVER use TE 1735447-8 (A100025-ND) — incompatible latch & contacts!",
+        "2. Plug-and-Play Factory JST Cables (ZERO Mouser Order!): Uses 2x DigiKey 455-3480-ND (JST A08KR08KR26E102A 4\" 1:1 Straight, 3,884 in stock) + 1x 455-3444-ND (2-pos FS pigtail) — zero tiny PH pin snapping & zero Pin 1->8 reversal risk! Suffix 'A' = 1:1 straight (NEVER 'B'!).",
         "3. Knurled Encoders & 5A DC Jack: Uses 18T knurled Bourns PEC11R-4x20K-S0024 (compatible w/ LMS brass sleeves + Pantherkill) and Same Sky PJ-011A 5A isolated DC jack (DK CP-011A-ND, Ø13.60mm Tayda drill).",
         "4. ESP32-A1S (U6) & BuyDisplay LCD: Source ESP32-A1S V2.3 (ES8388 codec — NEVER AC101!) externally; order BuyDisplay ER-TFT024-3 with 'No Touch Panel' ($5.31).",
         "5. JLC3DP Clear SLA Finishes: Order rgb-collector.stl (Qty 5) with 'Sanded + Clear Oil Spray' (glossy TIR); order rgb-halo.stl (Qty 5, Ø19.5x2.8mm) with 'Sanded Matte ONLY (NO Oil!)'.",
@@ -1537,7 +1521,7 @@ def main() -> None:
     lcsc_unpriced = sum(1 for r in all_rows if r["Primary_Vendor"] == "JLCPCB / LCSC" and r["Unit_Price_USD"] is None)
     print(f"Master BOM: {len(all_rows)} lines (A={len(sec_a)}, B={len(sec_b)}, C={len(sec_c)} [{len(sec_c)-1} LCSC / 102 SMT], D={len(sec_d)} [{len(sec_d)-1} LCSC / 75 SMT], E={len(sec_e)})")
     print(f"DigiKey upload CSV: {len(DIGIKEY_CART)} lines, 1-pedal = ${dk_1pedal:.2f}, order subtotal = ${dk_total:.2f}")
-    print(f"Mouser upload CSV:  {len(MOUSER_CART)} lines (Line 1 REQUIRED 4x 306-PHR-8 = ${mouser_req:.2f} + 17 backup/optional lines)")
+    print(f"Mouser upload CSV:  {len(MOUSER_CART)} lines (100% OPTIONAL BACKUP ONLY — required=${mouser_req:.2f}!)")
     print(f"Love My Switches:   ${lms_total:.2f} | Tayda Base: ${tayda_total:.2f} | BuyDisplay: ${bd_total:.2f}")
     print(f"JLCPCB/LCSC priced: ${lcsc_1pedal:.2f} (1-pedal) / ${lcsc_2board:.2f} (2-board min) | unpriced passive lines: {lcsc_unpriced}")
     print(f"Verified 1-pedal core cost (excl. optional wire/spare lid screws & quotes): ${per_pedal_verified:.2f}")

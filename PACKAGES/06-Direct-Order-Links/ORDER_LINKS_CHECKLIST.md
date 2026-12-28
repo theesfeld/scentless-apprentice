@@ -1,7 +1,7 @@
 # Scentless Apprentice V3.1 — Beginner Baby-Steps Direct Order Links Checklist
 
-> **Verified:** 2026-12-27 (Every vendor SKU, price, and URL below was live-verified — zero OOS order-killers, zero incompatible substitutions, **100% Economic Top-Only PCBA on BOTH boards!**)  
-> **Lead-Time Tip:** Place **Stop 3 Tayda (10–15 business days)**, **Stop 6 BuyDisplay `ER-TFT024-3` (7–14 days)**, and **Stop 6 `ESP32-A1S` V2.3 (`ES8388`) (7–14 days)** first, then **Stops 1 + 2 JLCPCB + JLC3DP together in one cart (5–8 days)**, then **Stops 4A/4B Digi-Key + Mouser (`306-PHR-8`), Stop 5 Love My Switches, and remaining Stop 6 items (2–5 days)**.
+> **Verified:** 2026-12-27 (Every vendor SKU, price, and URL below was live-verified — zero OOS order-killers, **factory plug-and-play JST cables**, **NO Mouser order required**, and **100% Economic Top-Only PCBA on BOTH boards!**)  
+> **Lead-Time Tip:** Place **Stop 3 Tayda (10–15 business days)**, **Stop 6 BuyDisplay `ER-TFT024-3` (7–14 days)**, and **Stop 6 `ESP32-A1S` V2.3 (`ES8388`) (7–14 days)** first, then **Stops 1 + 2 JLCPCB + JLC3DP together in one cart (5–8 days)**, then **Stop 4 Digi-Key (1-click CSV), Stop 5 Love My Switches, and remaining Stop 6 items (2–5 days)**.
 
 ---
 
@@ -39,9 +39,9 @@
 
 ---
 
-## Stop 4A & Stop 4B — Digi-Key Primary (`$39.80`) + Mouser Required `PHR-8` (`$0.44`)
+## Stop 4 — Digi-Key Primary (`$36.33` — ALL Cables Included, NO Mouser Order Needed!)
 
-- [ ] **Stop 4A — Digi-Key myLists *(Upload `PACKAGES/04-DigiKey-Upload/digikey-upload.csv` — 18 In-Stock SKUs, `$39.80`)*:**  
+- [ ] **Digi-Key myLists *(Upload `PACKAGES/04-DigiKey-Upload/digikey-upload.csv` — 18 In-Stock SKUs, `$36.33`)*:**  
   https://www.digikey.com/en/mylists
   - `1×` `PEC11R-4220K-S0024-ND` (`$3.08`, `SW5` Clicky MAIN, **18T knurled**) — https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4220K-S0024/6164059
   - `4×` `PEC11R-4020K-S0024-ND` (`$2.97` ea = `$11.88`, `SW1–SW4` Smooth P1–P4, **18T knurled**) — https://www.digikey.com/en/products/detail/bourns-inc/PEC11R-4020K-S0024/4499637
@@ -53,23 +53,19 @@
   - `1×` **`455-S5B-XH-A-ND`** (`JST S5B-XH-A` right-angle Main `J1`, `$0.26`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/S5B-XH-A/1651040
   - `1×` **`455-S3B-XH-A-1-ND`** (`JST S3B-XH-A-1` right-angle Main `J3`, `$0.18`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/S3B-XH-A-1/1556255
   - `1×` **`455-S2B-XH-A-ND`** (`JST S2B-XH-A` right-angle Main `J7`, `$0.14`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/S2B-XH-A/1651055
-  - `1×` `455-1165-ND` (`JST PHR-2` footswitch housing, `$0.10`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/PHR-2/608607
-  - `18×` `455-3358-ND` (`JST ASPHSPH24K102` 4" double-ended PH leads, `$0.40` ea = `$7.20`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASPHSPH24K102/9918854
+  - `2×` **`455-3480-ND`** (**Factory-Assembled JST `A08KR08KR26E102A`** 4" 8-pin **1:1 Straight** cables, `$1.41` ea = `$2.82`, 3,884 in stock!) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/A08KR08KR26E102A/9920958
+  - `1×` **`455-3444-ND`** (**Factory-Assembled JST `A02KR02KR26E102A`** 4" 2-pin cable, `$1.01`, 355 in stock — cut in half = 2× footswitch pigtails!) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/A02KR02KR26E102A/9920922
   - `1×` `455-2268-ND` (`JST XHP-5`, `$0.20`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-5/1125486
   - `1×` `455-2219-ND` (`JST XHP-3`, `$0.10`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-3/1651017
   - `1×` `455-2266-ND` (`JST XHP-2`, `$0.10`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-2/555485
   - `6×` `455-3240-ND` (`JST ASXHSXH22K152` 6" XH pre-crimped leads, `$0.77` ea = `$4.62`) — https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASXHSXH22K152/6684931
   - `10×` `36-29301-ND` (`Keystone 29301` `M2.5 × 6 mm` **slotted** screws, `$2.32/10`) — https://www.digikey.com/en/products/detail/keystone-electronics/29301/1532984
   - `4×` `RP968-ND` (`Essentra RBS-1BK` rubber feet, `$0.92`; backup: 3M `SJ5012-0-ND`) — https://www.digikey.com/en/products/detail/essentra-components/RBS-1BK/1539581
-- [ ] **Stop 4B — Mouser REQUIRED Line 1 *(Skip ONLY if Digi-Key `455-1189-ND` has restocked!)*:**
-  - `4×` **`306-PHR-8`** — Genuine **JST `PHR-8`** (`31,972` in stock, **`$0.11` ea = `$0.44`**)  
-    https://www.mouser.com/en/ProductDetail/JST-Commercial/PHR-8?qs=QpmGXVUTftFo25EHhNEN2w%3D%3D  
-    *(Backup cart in `PACKAGES/05-Mouser-Backup-Upload/mouser-upload.csv` at https://www.mouser.com/en/bomtool/ — **NEVER** substitute TE `1735447-8`!)*
-- **CRITICAL HARNESS CHECK:** Mark Wire 1 with silver Sharpie/tape on the all-black `455-3358-ND` leads, assemble both `PHR-8` cables **STRAIGHT 1-to-1** (`Pin 1→1 .. Pin 8→8`), and beep EVERY pin with a multimeter before applying power!
+- *(Mouser `PACKAGES/05-Mouser-Backup-Upload/mouser-upload.csv` is **100% optional backup only** — skip it completely!)*
 
 ---
 
-## Stop 5 — Love My Switches *(`$18.72` Core — DC Jack Moved to Digi-Key Stop 4A!)*
+## Stop 5 — Love My Switches *(`$18.72` Core — DC Jack Moved to Digi-Key Stop 4!)*
 
 - [ ] **`5×`** **Sandblasted Black Aluminum Knob — "The Pantherkill" (`14.9 mm` OD, `1/4"` Smooth)** — **`$2.35` ea (`$11.75`)**  
   https://lovemyswitches.com/sandblasted-black-aluminum-knob-the-pantherkill-1-4-smooth-shaft-15mm-od/
@@ -110,12 +106,12 @@
 ## Tools & Bench Consumables Checklist (Have Ready Before Assembly!)
 
 - [ ] **`9 V` Center-Negative Guitar Pedal Power Supply (`1 A` recommended / `500 mA` min)** — e.g., Truetone 1 SPOT (`1.7 A`) or Cioks (`660 mA`) for full headroom above the `~505 mA` all-white peak; a `500 mA` Boss PSA-120S works fine for typical `325–394 mA` playing modes!
-- [ ] **`2–3 mm` Heat-Shrink Tubing** (insulates inline solder splices from Keystone `233` 9V snap → `J1` XH leads and Lehle footswitch → `J6` PH leads)
+- [ ] **`2–3 mm` Heat-Shrink Tubing** (insulates inline solder splices from Keystone `233` 9V snap → `J1` XH leads and Lehle footswitch → `J6` KR pigtail)
 - [ ] **`1.5 mm` Hex Allen Key** (tightens Pantherkill knob set screws)
-- [ ] **Flush Wire Cutters** (mandatory: flush-trim Bourns encoder TH pins on UI `B.Cu` to **`<= 0.8 mm`**!)
+- [ ] **Flush Wire Cutters** (standard flush-cut on through-hole leads; snip `SW5`'s single right-side mounting tab cleanly above its solder fillet so it clears the plastic 9 V battery snap)
 - [ ] **Kapton Tape** (insulates `PJ-011A` rear lugs & top of 9V battery)
 - [ ] **Soldering Iron + M2.5 Heat-Set Insert Tip + Rosin Solder + Flux** (presses 9× `TC-M2,5x4` inserts, reflows `U6`, solders DNP headers & encoders)
-- [ ] **Digital Multimeter (Continuity Mode)** (mandatory for Pin-1-to-Pin-1 straight `PHR-8` harness check + quick lug-ID beep test on `PJ-011A` [center pin vs sleeve vs NC battery switch] and `KLB 3` [tip/ring/sleeve] before soldering!)
+- [ ] **Digital Multimeter (Continuity Mode)** (5-second `3V3`/`GND` bridge check after hand-soldering `U6` + quick lug-ID beep test on `PJ-011A` [center pin vs sleeve vs NC battery switch] and `KLB 3` [tip/ring/sleeve] before soldering!)
 - [ ] **Flathead Screwdriver + `10 mm` Wrench + `14–15 mm` Wrench** (slotted `M2.5 × 6 mm` screws, `M7` encoder nuts — tighten BEFORE placing halos! — and `PJ-011A` nut)
 - [ ] **USB-C Data Cable** (flashing `PACKAGES/06_FIRMWARE/` & serial CLI)
 - [ ] *(Optional)* **Rotary Cutter / Dremel** (trim encoder shaft tips `~1.8 mm` for flush knob skirt height above halos)

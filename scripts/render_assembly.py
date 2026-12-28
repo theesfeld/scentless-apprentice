@@ -1107,18 +1107,30 @@ def make_audio_jack(name: str, cx: float, wall_y: float, cz: float, sign_out: fl
 
 
 def make_dc_jack(layout: dict, mats: dict) -> list[bpy.types.Object]:
-    """Isolated switched 9V DC barrel jack on back wall (+X)."""
+    """Same Sky PJ-011A 5.0 A isolated switched 9V DC barrel jack on back wall (+X)."""
     dc = layout["dc_jack"]
     cx, cy, cz = cad_to_bl(dc["x"], dc["y"], dc["z"])
-    flange = make_cyl("DC_Flange", cx + 0.6, cy, cz, 6.8, 2.2, axis="X", bevel=0.3)
-    barrel_hole = make_cyl("DC_Bore", cx + 1.4, cy, cz, 3.1, 1.2, axis="X")
-    pin = make_cyl("DC_CenterPin", cx + 0.5, cy, cz, 1.05, 3.0, axis="X")
-    body = make_cyl("DC_Body", cx - 8.2, cy, cz, 6.0, 14.5, axis="X", bevel=0.4)
+    # 14.6 mm AF hex nut seated flush against outside wall (X = cx .. cx + 2.5)
+    hex_nut = make_hex_nut("DC_PJ011A_Nut", cx + 1.25, cy, cz, 14.6, 2.5, axis="X")
+    # Cylindrical PBT barrel bezel protruding cleanly past nut face (X = cx + 1.0 .. cx + 3.2)
+    flange = make_cyl("DC_PJ011A_Bezel", cx + 2.1, cy, cz, 5.6, 2.2, axis="X", bevel=0.25)
+    # Open 5.5 mm barrel cavity & 2.1 mm gold center pin clearly visible in front of nut!
+    barrel_hole = make_cyl("DC_PJ011A_Bore", cx + 2.75, cy, cz, 2.85, 1.15, axis="X")
+    pin = make_cyl("DC_PJ011A_CenterPin", cx + 2.15, cy, cz, 1.05, 2.5, axis="X")
+    # Isolated PBT rectangular-cylindrical body extending inward to X = 44.0 mm
+    body = make_box("DC_PJ011A_Body", cx - 7.8, cy, cz, 14.2, 12.2, 12.2, bevel=0.8)
+    # 3 brass solder lugs (Center GND, NC BAT+, Sleeve +9V)
+    lug1 = make_box("DC_PJ011A_Lug1_GND", cx - 15.8, cy, cz, 2.6, 2.2, 0.7)
+    lug2 = make_box("DC_PJ011A_Lug2_BAT", cx - 12.5, cy + 5.8, cz - 3.6, 2.2, 1.8, 0.7)
+    lug3 = make_box("DC_PJ011A_Lug3_9V", cx - 12.5, cy - 5.8, cz - 3.6, 2.2, 1.8, 0.7)
     assign_mat(flange, mats["black_plastic"])
+    assign_mat(hex_nut, mats["black_plastic"])
     assign_mat(barrel_hole, mats["dark_cavity"])
     assign_mat(pin, mats["gold"])
     assign_mat(body, mats["black_plastic"])
-    return [flange, barrel_hole, pin, body]
+    for lug in (lug1, lug2, lug3):
+        assign_mat(lug, mats["gold"])
+    return [flange, hex_nut, barrel_hole, pin, body, lug1, lug2, lug3]
 
 
 def make_usbc_receptacle(iface: dict, mats: dict) -> list[bpy.types.Object]:
@@ -1139,6 +1151,113 @@ def make_usbc_receptacle(iface: dict, mats: dict) -> list[bpy.types.Object]:
     assign_mat(cavity, mats["dark_cavity"])
     assign_mat(tongue, mats["black_plastic"])
     return [shell, cavity, tongue]
+
+
+def make_pcb_components_3d(board_name: str, comps_list: list[dict], mats: dict) -> list[bpy.types.Object]:
+    """Populate real 3D SMD & connector bodies directly from CAD/pcb_components_3d.json."""
+    objs: list[bpy.types.Object] = []
+    skip_kinds = {"mcu_esp32", "encoder", "usbc", "zif50", "led_act", "led_ring"}
+    for c in comps_list:
+        kind = c["kind"]
+        if kind in skip_kinds:
+            continue
+        bx, by, bz = cad_to_bl(c["cx"], c["cy"], c["cz"])
+        sx, sy, sz = float(c["sx"]), float(c["sz"]), float(c["sy"])
+        ref = f"{board_name.upper()}_{c['ref']}"
+
+        if kind == "elec_cap":
+            r = 0.5 * min(sx, sy)
+            base = make_box(f"{ref}_Base", bx, by, bz - sz / 2.0 + 0.4, sx + 0.3, sy + 0.3, 0.8, bevel=0.1)
+            can = make_cyl(f"{ref}_Can", bx, by, bz + 0.3, r, sz - 0.6, axis="Z", bevel=0.25)
+            band = make_box(f"{ref}_Cath", bx, by - r * 0.45, bz + sz / 2.0 - 0.05, r * 1.1, r * 0.75, 0.14)
+            assign_mat(base, mats["black_plastic"])
+            assign_mat(can, mats["brushed_steel"])
+            assign_mat(band, mats["ic_black"])
+            objs += [base, can, band]
+        elif kind == "inductor":
+            ind = make_box(ref, bx, by, bz, sx, sy, sz, bevel=0.35)
+            assign_mat(ind, mats["ferrite"])
+            objs.append(ind)
+        elif kind in ("jst_ph8_smd", "jst_ph2_smd", "jst_ph8_ra", "jst_xh5_ra", "jst_xh3_ra", "jst_xh2_ra"):
+            ho = make_box(ref, bx, by, bz, sx, sy, sz, bevel=0.22)
+            assign_mat(ho, mats["jst_white"])
+            objs.append(ho)
+        elif kind in ("ic", "ic_reg", "ic_small", "sot23", "diode"):
+            ic = make_box(ref, bx, by, bz, sx, sy, sz, bevel=0.10)
+            assign_mat(ic, mats["ic_black"])
+            objs.append(ic)
+        elif kind == "fuse":
+            fu = make_box(ref, bx, by, bz, sx, sy, sz, bevel=0.12)
+            assign_mat(fu, mats["gold"])
+            objs.append(fu)
+        elif kind == "ferrite":
+            fb = make_box(ref, bx, by, bz, sx, sy, sz, bevel=0.06)
+            assign_mat(fb, mats["ferrite"])
+            objs.append(fb)
+        elif kind == "cap_smd":
+            cm = make_box(ref, bx, by, bz, sx, sy, sz, bevel=0.05)
+            assign_mat(cm, mats["mlcc_tan"])
+            objs.append(cm)
+        else:
+            rm = make_box(ref, bx, by, bz, sx, sy, sz, bevel=0.04)
+            assign_mat(rm, mats["ic_black"])
+            objs.append(rm)
+    return objs
+
+
+def make_jst_kr_cables(mats: dict) -> list[bpy.types.Object]:
+    """Model the two factory-assembled blue 8-pin JST A08KR08KR26E102A inter-board cables (0.000 mm^3 collision)!"""
+    objs: list[bpy.types.Object] = []
+    # Verified collision-free routing outside 9V battery AABB & PA12 cradle wall:
+    cable_specs = [
+        (
+            "Cable_A08KR_UI_Bus",
+            [
+                (30.2, -19.1, -31.0),
+                (28.5, -18.5, -24.5),
+                (20.0, -16.8, -22.5),
+                (17.5, -14.8, -22.0),
+                (22.5, -14.4, -22.0),
+            ],
+            [(30.2, -19.1, -31.8, 18.0, 5.2, 4.8), (23.2, -14.4, -22.0, 5.2, 18.0, 4.8)],
+        ),
+        (
+            "Cable_A08KR_LCD_Bus",
+            [
+                (2.6,  -19.1, -31.0),
+                (17.5, -19.1, -30.5),
+                (19.0, -16.8, -16.0),
+                (18.0, -14.6,  -3.5),
+                (22.5, -14.4,  -1.0),
+            ],
+            [(2.6, -19.1, -31.8, 18.0, 5.2, 4.8), (23.2, -14.4, -1.0, 5.2, 18.0, 4.8)],
+        ),
+    ]
+    for name, pts_cad, plugs in cable_specs:
+        # White 08KR-6S-P plug housings on both ends
+        for pi, (px, py, pz, sx, sy, sz) in enumerate(plugs):
+            bx, by, bz = cad_to_bl(px, py, pz)
+            plug = make_box(f"{name}_Plug{pi}", bx, by, bz, sx, sy, sz, bevel=0.25)
+            assign_mat(plug, mats["jst_white"])
+            objs.append(plug)
+
+        # 8-conductor blue UL1061 26 AWG ribbon cable curve
+        curve_data = bpy.data.curves.new(name, type="CURVE")
+        curve_data.dimensions = "3D"
+        curve_data.bevel_depth = 0.65
+        curve_data.bevel_resolution = 3
+        curve_data.extrude = 5.2
+        spline = curve_data.splines.new("BEZIER")
+        spline.bezier_points.add(len(pts_cad) - 1)
+        for i, p in enumerate(pts_cad):
+            bp = spline.bezier_points[i]
+            bp.co = Vector(cad_to_bl(*p))
+            bp.handle_left_type = "AUTO"
+            bp.handle_right_type = "AUTO"
+        cobj = link_obj(bpy.data.objects.new(name, curve_data))
+        assign_mat(cobj, mats["kr_blue"])
+        objs.append(cobj)
+    return objs
 
 
 # =============================================================================
@@ -1227,6 +1346,7 @@ def main():
     args = parse_args()
     layout = json.loads((CAD_DIR / "layout.json").read_text())
     iface = json.loads((CAD_DIR / "pcb_mechanical_interface.json").read_text())
+    pcb3d = json.loads((CAD_DIR / "pcb_components_3d.json").read_text())
 
     clean_scene()
     RENDERS_DIR.mkdir(parents=True, exist_ok=True)
@@ -1238,7 +1358,7 @@ def main():
     back_uv_tex = generate_back_uv_texture(TEX_DIR / "uv_back_artwork.png", layout)
     bat_tex = generate_battery_texture(TEX_DIR / "battery_label.png")
 
-    # 2) Build physically-based Blender 4.0.2 materials
+    # 2) Build physically-based Blender Cycles materials
     mats = {
         "enclosure": make_enclosure_material(top_uv_tex, back_uv_tex),
         "lid": make_pbr_mat("Tayda_Lid_MatteBlack", (0.016, 0.017, 0.020), metallic=0.18, roughness=0.46, bump_scale=3.2, bump_strength=0.22),
@@ -1251,12 +1371,14 @@ def main():
         "pa12_showcase": make_pbr_mat("PA12_Showcase_Dark", (0.055, 0.060, 0.070), metallic=0.0, roughness=0.52, bump_scale=4.5, bump_strength=0.15),
         "clamp_showcase": make_pbr_mat("Clamp_Showcase_BlueGrey", (0.14, 0.19, 0.26), metallic=0.0, roughness=0.45, bump_scale=4.5, bump_strength=0.12),
         "sla_plate": make_pbr_mat("SLA_8001_ClearFrosted", (0.78, 0.90, 0.98), metallic=0.0, roughness=0.18, transmission=0.72, ior=1.52, coat=0.5),
-        "pcb_main": make_pbr_mat("PCB_Main_DarkEmerald", (0.012, 0.085, 0.042), metallic=0.08, roughness=0.38, coat=0.25),
+        "pcb_main": make_pbr_mat("PCB_Main_MatteBlack", (0.015, 0.018, 0.022), metallic=0.06, roughness=0.42, coat=0.15),
         "pcb_ui": make_pbr_mat("PCB_UI_MatteBlack", (0.018, 0.020, 0.024), metallic=0.06, roughness=0.44),
         "fpc_kapton": make_pbr_mat("FPC_Polyimide_Kapton", (0.86, 0.32, 0.03), metallic=0.18, roughness=0.26, coat=0.45),
         "zif_latch": make_pbr_mat("Hirose_ZIF_Latch", (0.06, 0.036, 0.025), metallic=0.05, roughness=0.36),
         "lcd_metal": make_pbr_mat("LCD_Rear_Metal", (0.68, 0.71, 0.75), metallic=0.92, roughness=0.30),
         "ic_black": make_pbr_mat("IC_Epoxy_Black", (0.022, 0.022, 0.025), metallic=0.02, roughness=0.42),
+        "mlcc_tan": make_pbr_mat("MLCC_Ceramic_Tan", (0.58, 0.38, 0.20), metallic=0.05, roughness=0.34),
+        "kr_blue": make_pbr_mat("JST_KR_UL1061_Blue", (0.04, 0.32, 0.88), metallic=0.0, roughness=0.38, coat=0.25),
         "ferrite": make_pbr_mat("Inductor_Ferrite", (0.045, 0.045, 0.048), metallic=0.15, roughness=0.52),
         "jst_white": make_pbr_mat("JST_Nylon_White", (0.82, 0.81, 0.77), metallic=0.0, roughness=0.42),
         "switch_blue": make_pbr_mat("Encoder_Blue", (0.05, 0.22, 0.48), metallic=0.05, roughness=0.40),
@@ -1280,8 +1402,7 @@ def main():
         "floor_light": make_pbr_mat("Studio_Floor_Light", (0.58, 0.60, 0.64), metallic=0.0, roughness=0.62),
     }
 
-    # Vivid per-knob RGB Bank/Category materials (5x identical 18.2 mm frosted halos + clear TIR collectors)
-    # MAIN (ENC0) = Warm Distortion Amber/Orange; P1-P3 = Bank 1 Electric Cyan; P4 = Bank 2 Amber Accent!
+    # Vivid per-knob RGB Bank/Category materials (5x identical Ø19.5 mm frosted halos + clear TIR collectors)
     knob_rgb_specs = [
         ("ENC0", (1.00, 0.36, 0.01), 8.2, 2.0),   # MAIN: Warm Amber/Orange (Category color)
         ("ENC1", (0.00, 0.88, 1.00), 7.8, 1.8),   # P1: Bank 1 Cyan (DRIVE)
@@ -1321,29 +1442,28 @@ def main():
     for o in (box_o, lid_o, chassis_o, clamp_o, optics_plate_o):
         print_bounds(o)
 
-    # Sanity-check exact 119.5 x 94.0 x 30.0 mm enclosure box bounds
     assert abs(box_o.dimensions.x - 119.5) < 0.2, f"Unexpected box X: {box_o.dimensions.x}"
     assert abs(box_o.dimensions.y - 94.0) < 0.2, f"Unexpected box Y: {box_o.dimensions.y}"
     assert abs(box_o.dimensions.z - 30.0) < 0.2, f"Unexpected box Z: {box_o.dimensions.z}"
 
-    # 4) Build Layer Groups (for clean closed, exploded, cutaway & open-bottom views)
+    # 4) Build Layer Groups (for clean closed, exploded, cutaway, stack-fit & open-bottom views)
     grp_knobs_top = []
     grp_rgb_collars = []
     grp_box_and_walls = [box_o]
     grp_ui_and_lcd = []
     grp_chassis = [chassis_o, clamp_o]
+    grp_cables = []
     grp_main_pcb = []
     grp_battery = []
     grp_lid_bottom = [lid_o]
 
-    # --- 4a. 5x Identical Encoders, Knobs (14.9 mm Pantherkill), M7 Nuts & Real Split RGB Optics STLs ---
+    # --- 4a. 5x Identical Encoders, Knobs (14.9 mm Pantherkill), Brass Sleeves, M7 Nuts & Split RGB Optics ---
     collector_stl = FAB3_DIR / "rgb-collector.stl"
     halo_stl = FAB3_DIR / "rgb-halo.stl"
     for enc in layout["encoders"]:
         enc_id = enc["id"]
         cx, cy, _ = cad_to_bl(enc["x"], 0.0, enc["z"])
 
-        # Real unified SLA optical collector (glossy clear TIR) + frosted halo (18.2 mm glowing diffuser)
         collector = import_stl(collector_stl, f"RGB_Collector_{enc_id}", y_up_to_z_up=True)
         collector.location = (cx, cy, 0.0)
         assign_mat(collector, collector_mats[enc_id])
@@ -1353,19 +1473,20 @@ def main():
         assign_mat(halo, halo_mats[enc_id])
         grp_rgb_collars += [collector, halo]
 
-        # 5x Identical Machined Matte-Black Aluminum Knob ("The Pantherkill" 14.9 x 12.7 mm)
         knob = make_machined_knob(f"Knob_{enc_id}", cx, cy, 3.4, enc["knob_od"], enc["knob_h"], is_main=False)
         assign_mat(knob, mats["knob_black"])
-        # M7 washer + hex nut seated metal-to-metal inside halo bore
+        # Brass 6.0mm-knurled -> 1/4" potentiometer adapter sleeve inside knob skirt
+        sleeve = make_cyl(f"Brass_Sleeve_{enc_id}", cx, cy, 5.2, 3.175, 8.0)
         m7_wash = make_cyl(f"M7_Washer_{enc_id}", cx, cy, 0.25, 6.0, 0.5)
         m7_nut = make_hex_nut(f"M7_Nut_{enc_id}", cx, cy, 1.5, 10.0, 2.0)
         shaft = make_cyl(f"Shaft_{enc_id}", cx, cy, 2.5, 3.0, 12.0)
+        assign_mat(sleeve, mats["gold"])
         assign_mat(m7_wash, mats["nickel"])
         assign_mat(m7_nut, mats["nickel"])
         assign_mat(shaft, mats["nickel"])
-        grp_knobs_top += [knob, m7_wash, m7_nut, shaft]
+        grp_knobs_top += [knob, sleeve, m7_wash, m7_nut, shaft]
 
-        # PEC11R Encoder body on Unified Front-Panel UI PCB (Z = -10.4 .. -3.9)
+        # PEC11R-4x20K-S0024 Encoder body on Unified Front-Panel UI PCB (Z = -10.4 .. -3.9)
         ebody = make_box(f"PEC11R_Body_{enc_id}", cx, cy, -7.15, 13.2, 12.5, 6.5, bevel=0.35)
         etop = make_box(f"PEC11R_Shield_{enc_id}", cx, cy, -3.7, 12.6, 12.0, 0.6)
         ebush = make_cyl(f"PEC11R_Bushing_{enc_id}", cx, cy, -1.0, 3.45, 6.5)
@@ -1387,7 +1508,6 @@ def main():
     act_pipe = make_dome_led_pipe("Activated_LED_Pipe", ax, ay, 0.0, 19.05)
     assign_mat(act_pipe, mats["act_led"])
     grp_chassis.append(act_pipe)
-    # Subtle localized emerald-cyan point glow right above the Bivar dome for real surface bounce
     act_light_data = bpy.data.lights.new("Activated_LED_Glow", "POINT")
     act_light_data.energy = 135.0
     act_light_data.color = (0.04, 1.0, 0.64)
@@ -1405,23 +1525,18 @@ def main():
     y_g_top = float(lcd["y_glass_top"])  # -2.90
     y_g_bot = float(lcd["y_glass_bot"])  # -5.50
 
-    # Compact ER-TFT024-3 glass module (42.72 x 59.26 x 2.60 mm, Z = -5.50 .. -2.90)
     lcd_glass = make_box("ER_TFT024_Glass", lgx, lgy, 0.5 * (y_g_top + y_g_bot), lg["sx"], lg["sz"], lg["t"], bevel=0.22)
     assign_mat(lcd_glass, mats["lcd_glass"])
-    # Thin metallic backlight housing plate on rear of bare-glass module
     lcd_back = make_box("ER_TFT024_BacklightMetal", lgx, lgy, y_g_bot + 0.14, lg["sx"] - 1.2, lg["sz"] - 1.2, 0.28, bevel=0.08)
     assign_mat(lcd_back, mats["lcd_metal"])
-    # Active glowing 4-column Stage UI surface inset cleanly inside W1 (35.4 x 47.4 mm precoat cutout)
-    # Slight +X UI viewport padding (still well within 36.72 mm AA) keeps < MAIN: FX MENU footer 100% visible at 3/4 angles
     ui_sx = lw["sx"] - 2.6
     ui_sy = lw["sz"] - 1.4
     lcd_screen = make_textured_quad("LCD_Stage_Screen", lwx + 0.7 - ui_sx / 2.0, lwx + 0.7 + ui_sx / 2.0, lwy - ui_sy / 2.0, lwy + ui_sy / 2.0, y_g_top + 0.06)
     assign_mat(lcd_screen, mats["lcd_ui"])
     grp_ui_and_lcd += [lcd_glass, lcd_back, lcd_screen]
-    # 50-pin orange polyimide FPC looping 180 deg around +Z into Hirose FH12-50S-0.5SH ZIF on UI PCB
     grp_ui_and_lcd += make_er_tft_fpc(layout, mats)
 
-    # --- 4e. Unified Front-Panel UI PCB (82.0 x 69.5 mm, Matte Black) + 20x SK6812-EC20 + U1/Q1/J1/J2 ---
+    # --- 4e. Unified Front-Panel UI PCB (82.0 x 69.5 mm) + ALL 82 Real KiCad Parts + 4x Brass Inserts ---
     ui_spec = layout["pcbs"]["ui_board"]
     ui_pts = [(x_c, -z_c) for x_c, z_c in ui_spec["outer_polygon_xz"]]
     ui_pcb = make_extruded_polygon("Unified_UI_PCB", ui_pts, ui_spec["y_bot_mm"], ui_spec["y_top_mm"])
@@ -1431,64 +1546,51 @@ def main():
     ui_top = float(ui_spec["y_top_mm"])  # -10.40
     ui_bot = float(ui_spec["y_bot_mm"])  # -12.00
 
-    # 4x ENIG gold mounting pads + M2.5 screws on Unified UI PCB (UH1..UH4)
+    # 4x ENIG gold mounting pads + M2.5 screws on UI PCB + 4x gold TC-M2,5x4 brass heat-set inserts in chassis
     for uh in ui_spec["align_holes"]:
         ux, uy, _ = cad_to_bl(uh["x"], 0.0, uh["z"])
         upad = make_cyl(f"UI_Pad_{uh['id']}", ux, uy, ui_top + 0.05, 2.5, 0.12)
         uscr = make_cyl(f"UI_Screw_{uh['id']}", ux, uy, ui_bot - 0.65, 2.1, 1.3, bevel=0.18)
+        uins = make_cyl(f"UI_Insert_{uh['id']}", ux, uy, ui_top + 2.0, 2.3, 4.0, bevel=0.12)
         assign_mat(upad, mats["gold"])
         assign_mat(uscr, mats["brushed_steel"])
+        assign_mat(uins, mats["gold"])
         grp_ui_and_lcd += [upad, uscr]
+        grp_chassis.append(uins)
 
-    # 20 glowing SK6812-EC20 2020 SMD LEDs on Unified UI PCB (4 per knob x 5 knobs!)
+    # 20 glowing SK6812-EC20 2020 SMD LEDs on Unified UI PCB
     for led in iface["ui_board"]["collar_rgb_leds"]:
         lx, ly, _ = cad_to_bl(led["cad_xz_mm"][0], 0.0, led["cad_xz_mm"][1])
-        led_obj = make_box(f"LED_{led['ref_hint']}", lx, ly, ui_top + 0.38, 2.0, 2.0, 0.75)
+        led_obj = make_box(f"LED_{led['ref_hint']}", lx, ly, ui_top + 0.45, 2.0, 2.0, 0.90)
         assign_mat(led_obj, smd_led_mats[led["encoder"]])
         grp_ui_and_lcd.append(led_obj)
 
-    # U1 TCA9555PWR I2C GPIO expander + Q1 backlight MOSFET on F.Cu of Unified UI PCB
-    ic_u1_xz = iface["ui_board"]["ic_placement_guidance"]["U1_TCA9555PWR"]["recommended_cad_xz"]
-    u1x, u1y, _ = cad_to_bl(ic_u1_xz[0], 0.0, ic_u1_xz[1])
-    ic_u1 = make_box("UI_U1_TCA9555", u1x, u1y, ui_top + 0.6, 7.8, 6.4, 1.15, bevel=0.12)
-    assign_mat(ic_u1, mats["ic_black"])
-    q1_xz = iface["ui_board"]["ic_placement_guidance"]["Q1_BL_DRIVER"]["recommended_cad_xz"]
-    q1x, q1y, _ = cad_to_bl(q1_xz[0], 0.0, q1_xz[1])
-    ic_q1 = make_box("UI_Q1_BL_MOSFET", q1x, q1y, ui_top + 0.55, 3.0, 2.5, 1.1, bevel=0.1)
-    assign_mat(ic_q1, mats["ic_black"])
-    grp_ui_and_lcd += [ic_u1, ic_q1]
+    # All remaining real UI PCB components (U1 TCA9555PWR, Q1 AO3400A, C1 47uF, J1/J2 B.Cu R/A S8B-PH-K-S, 48 passives)
+    grp_ui_and_lcd += make_pcb_components_3d("ui", pcb3d["ui"], mats)
 
-    # J1 (UI Bus) & J2 (LCD SPI/BL Bus) 8-pin JST-PH downward headers on B.Cu of Unified UI PCB
-    for jref in ("J1", "J2"):
-        jc = iface["ui_board"]["locked_components"][jref]
-        jx, jy, _ = cad_to_bl(jc["cad_xz_mm"][0], 0.0, jc["cad_xz_mm"][1])
-        jsz = jc["size_mm"]  # x_kb=17.9 (along Z_cad -> Y_bl), y_kb=4.5 (along X_cad -> X_bl)
-        jh = 4.5
-        jobj = make_box(f"UI_{jref}_JST", jx, jy, ui_bot - jh / 2.0, jsz["y_kb"], jsz["x_kb"], jh, bevel=0.2)
-        assign_mat(jobj, mats["jst_white"])
-        grp_ui_and_lcd.append(jobj)
-
-    # --- 4f. 4-Layer Main PCB (81 x 82.5 mm w/ Battery Cutout) + Components ---
+    # --- 4f. 4-Layer Main PCB (81 x 82.5 mm w/ Battery Cutout) + ALL 106 Real KiCad Parts + 5x Brass Inserts ---
     mb = layout["pcbs"]["main_board"]
     mb_pts = [(x_c, -z_c) for x_c, z_c in mb["outer_polygon_xz"]]
     bc = mb["battery_cutout_xz"]
-    # CAD z0..z1 -> Blender -z1..-z0
     hole_rect = (bc["x0"], bc["x1"], -bc["z1"], -bc["z0"])
     main_pcb = make_extruded_polygon("Main_PCB_4L", mb_pts, mb["y_bot_mm"], mb["y_top_mm"], hole_rect_xy=hole_rect)
     assign_mat(main_pcb, mats["pcb_main"])
     grp_main_pcb.append(main_pcb)
 
     mb_top = mb["y_top_mm"]  # -21.5
-    # 5x ENIG gold mounting pads + M2.5 screws on Main PCB
+    mb_bot = mb["y_bot_mm"]  # -23.1
     for mh in mb["mount_holes"]:
         hx, hy, _ = cad_to_bl(mh["x"], 0.0, mh["z"])
         pad = make_cyl(f"Main_Pad_{mh['id']}", hx, hy, mb_top + 0.06, 2.8, 0.14)
-        scr = make_cyl(f"Main_Screw_{mh['id']}", hx, hy, mb["y_bot_mm"] - 0.8, 2.2, 1.6, bevel=0.2)
+        scr = make_cyl(f"Main_Screw_{mh['id']}", hx, hy, mb_top + 0.70, 2.2, 1.4, bevel=0.2)
+        mins = make_cyl(f"Main_Insert_{mh['id']}", hx, hy, mb_bot - 2.0, 2.3, 4.0, bevel=0.12)
         assign_mat(pad, mats["gold"])
         assign_mat(scr, mats["brushed_steel"])
+        assign_mat(mins, mats["gold"])
         grp_main_pcb += [pad, scr]
+        grp_chassis.append(mins)
 
-    # ESP32-A1S Shielded Audio DSP Module
+    # ESP32-A1S V2.3 Shielded Audio DSP Module
     mcu = iface["main_board"]["locked_components"]["U_MCU_ESP32_A1S"]
     mcx, mcy, _ = cad_to_bl(mcu["cad_xz_mm"][0], 0.0, mcu["cad_xz_mm"][1])
     mcu_pcb = make_box("ESP32_A1S_Substrate", mcx, mcy, mb_top + 0.45, 19.0, 31.5, 0.9)
@@ -1500,44 +1602,21 @@ def main():
     # USB-C Receptacle TYPE-C-31-M-12
     grp_main_pcb += make_usbc_receptacle(iface, mats)
 
-    # Buck Inductor (TPS54302 power stage) + electrolytic caps + CH340C + TL072 op-amp
-    ind = make_box("Buck_Inductor_L1", 46.5, -2.5, mb_top + 1.6, 5.2, 5.2, 3.2, bevel=0.3)
-    assign_mat(ind, mats["ferrite"])
-    ecap1 = make_cyl("Bulk_Cap_C1", 39.5, -27.0, mb_top + 2.8, 3.2, 5.6, bevel=0.3)
-    ecap2 = make_cyl("Bulk_Cap_C2", 31.5, -33.0, mb_top + 2.6, 2.6, 5.2, bevel=0.3)
-    assign_mat(ecap1, mats["brushed_steel"])
-    assign_mat(ecap2, mats["brushed_steel"])
-    ic_ch340 = make_box("IC_CH340C", 45.5, 18.0, mb_top + 0.85, 6.0, 10.0, 1.6, bevel=0.15)
-    ic_opamp = make_box("IC_TL072_Analog", -21.5, -18.5, mb_top + 0.85, 5.0, 6.0, 1.5, bevel=0.15)
-    ic_codec_reg = make_box("IC_LDO_Reg", 18.5, 34.5, mb_top + 0.85, 4.5, 5.0, 1.4, bevel=0.15)
-    for ic in (ic_ch340, ic_opamp, ic_codec_reg):
-        assign_mat(ic, mats["ic_black"])
-    grp_main_pcb += [ind, ecap1, ecap2, ic_ch340, ic_opamp, ic_codec_reg]
-
-    # WS2812B-B-V6 Activated LED SMD5050 on Main PCB toe bridge (-24.0, 0.0)
-    led_act_smd = make_box("LED_ACT_WS2812B", ax, ay, mb_top + 0.78, 5.0, 5.0, 1.56, bevel=0.15)
+    # SK6812-B Activated LED SMD5050 (D6) on Main PCB toe bridge (-24.0, 0.0)
+    led_act_smd = make_box("LED_ACT_SK6812B_D6", ax, ay, mb_top + 0.80, 5.0, 5.0, 1.60, bevel=0.15)
     assign_mat(led_act_smd, mats["act_smd"])
     grp_main_pcb.append(led_act_smd)
 
-    # White JST connectors on Main PCB
-    for ref, dims in (
-        ("J_UI",  (5.0, 18.0, 4.8)),
-        ("J_LCD", (18.0, 5.0, 4.8)),
-        ("J_PWR", (5.8, 12.5, 5.2)),
-        ("J_IN",  (10.0, 5.8, 5.2)),
-        ("J_OUT", (7.5, 5.8, 5.2)),
-        ("J_SW",  (5.0, 6.5, 4.6)),
-    ):
-        jc = iface["main_board"]["locked_components"][ref]["cad_xz_mm"]
-        jx, jy, _ = cad_to_bl(jc[0], 0.0, jc[1])
-        jo = make_box(f"Main_{ref}", jx, jy, mb_top + dims[2] / 2.0, dims[0], dims[1], dims[2], bevel=0.2)
-        assign_mat(jo, mats["jst_white"])
-        grp_main_pcb.append(jo)
+    # ALL remaining real Main PCB SMT & right-angle TH components from KiCad (U1-U5, U7, L1, 6x elec caps, J1/J3-J7, passives!)
+    grp_main_pcb += make_pcb_components_3d("main", pcb3d["main"], mats)
 
-    # --- 4g. 9V Battery + Snap Clip ---
+    # --- 4f2. Factory-Assembled Blue 8-pin JST A08KR08KR26E102A Inter-Board Cables ---
+    grp_cables += make_jst_kr_cables(mats)
+
+    # --- 4g. 9V Battery + Keystone 233 Snap Clip ---
     grp_battery += make_battery_9v(layout, bat_tex, mats)
 
-    # --- 4h. Side-Wall Jacks (Output Left +Y, Input Right -Y, 9V DC Back +X) ---
+    # --- 4h. Side-Wall Jacks (Output Left +Y, Input Right -Y, Same Sky PJ-011A 9V DC Back +X) ---
     j_out = layout["jacks"]["output"]
     ox, oy, oz = cad_to_bl(j_out["x"], j_out["y"], j_out["z"])
     grp_box_and_walls += make_audio_jack("Jack_OUT", ox, oy, oz, +1.0, mats)
@@ -1548,7 +1627,7 @@ def main():
 
     grp_box_and_walls += make_dc_jack(layout, mats)
 
-    # --- 4i. Bottom Lid Hardware: 4x 3M SJ-5012 Rubber Feet + 4x 6-32 Black Screws ---
+    # --- 4i. Bottom Lid Hardware: 4x Essentra RBS-1BK Rubber Feet + 4x 6-32 Black Screws ---
     for i, (fx_c, fz_c) in enumerate(((43.0, 31.0), (43.0, -31.0), (-43.0, 31.0), (-43.0, -31.0))):
         fx_b, fy_b, _ = cad_to_bl(fx_c, 0.0, fz_c)
         foot = make_cyl(f"Rubber_Foot_{i}", fx_b, fy_b, -35.75, 6.35, 3.5, bevel=0.9)
@@ -1567,17 +1646,19 @@ def main():
     rig_box = make_group_empty("Rig_03_BoxWalls", grp_box_and_walls)
     rig_ui = make_group_empty("Rig_04_UI_LCD", grp_ui_and_lcd)
     rig_chassis = make_group_empty("Rig_05_PA12_Chassis", grp_chassis)
+    rig_cables = make_group_empty("Rig_05b_JST_KR_Cables", grp_cables)
     rig_main = make_group_empty("Rig_06_MainPCB", grp_main_pcb)
     rig_battery = make_group_empty("Rig_07_Battery9V", grp_battery)
     rig_lid = make_group_empty("Rig_08_BottomLid", grp_lid_bottom)
 
-    all_rigs = [rig_knobs, rig_collars, rig_box, rig_ui, rig_chassis, rig_main, rig_battery, rig_lid]
+    all_rigs = [rig_knobs, rig_collars, rig_box, rig_ui, rig_chassis, rig_cables, rig_main, rig_battery, rig_lid]
     all_groups = [
         grp_knobs_top,
         grp_rgb_collars,
         grp_box_and_walls,
         grp_ui_and_lcd,
         grp_chassis,
+        grp_cables,
         grp_main_pcb,
         grp_battery,
         grp_lid_bottom,
@@ -1666,35 +1747,30 @@ def main():
         bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
         print(f"Saved Blender scene: {blend_path}")
 
-    # 6) Define the 8 Studio Cycles Shots
+    # 6) Define the 9 Studio Cycles Shots (V3.1 Production Set)
     def configure_shot(shot_name: str) -> tuple[tuple[float, float, float], tuple[float, float, float], float]:
         reset_assembly()
 
         if shot_name == "01-hero-closed":
-            # Classic 3/4 hero angle showing all 5 identical knobs (P1-P4 top row + MAIN left of screen),
-            # shifted 2.4" 4-column screen, super-bright Emerald Activated LED, OUT/IN arrows & Lehle stomp!
             return ((-205, -118, 154), (2, 1, -9), 50.0)
 
         if shot_name == "02-exploded-assembly":
-            # Full vertical exploded stack: 5 knobs -> 5 split RGB halos/collectors -> 1590BB box ->
-            # Unified Matte-Black UI PCB + bare-glass ER-TFT024-3 + 50-pin orange FPC + Hirose ZIF ->
-            # PA12 chassis + lcd-clamp -> 4L Main PCB -> 9V Battery -> Bottom Lid!
-            rig_knobs.location.z   = +108.0
-            rig_collars.location.z = +80.0
+            rig_knobs.location.z   = +112.0
+            rig_collars.location.z = +82.0
             rig_box.location.z     = +48.0
-            rig_ui.location.z      = -10.0
+            rig_ui.location.z      = -8.0
             rig_chassis.location.z = -46.0
-            rig_main.location.z    = -80.0
-            rig_battery.location.z = -106.0
-            rig_lid.location.z     = -134.0
+            rig_cables.location.z  = -64.0
+            rig_main.location.z    = -84.0
+            rig_battery.location.z = -110.0
+            rig_lid.location.z     = -138.0
             floor_dark.hide_render = True
             bg.inputs["Color"].default_value = (0.025, 0.030, 0.042, 1.0)
             bg.inputs["Strength"].default_value = 0.50
-            lights["Under_Fill"].data.energy = 112000
-            return ((-445, -310, 140), (6, 0, -20), 35.0)
+            lights["Under_Fill"].data.energy = 115000
+            return ((-455, -318, 142), (6, 0, -22), 35.0)
 
         if shot_name == "03-bottom-open-battery":
-            # Flip entire pedal upside-down (180 deg around X) & rest blank 4-screw bottom lid beside it
             for r in all_rigs:
                 r.rotation_euler = (math.pi, 0.0, 0.0)
                 r.location.z = -18.0
@@ -1708,26 +1784,18 @@ def main():
             return ((-215, -172, 222), (-2, -34, -8), 44.0)
 
         if shot_name == "04-knobs-rgb-closeup":
-            # Dramatic macro close-up capturing ALL FIVE identical 14.9 mm knobs (P1-P4 top row + MAIN left),
-            # 18.2 mm frosted Cyan/Amber halos, UV index ticks, SCENTLESS APPRENTICE top wordmark & 4-col LCD!
             scene.view_settings.exposure = 0.08
             return ((-92, -74, 88), (24, 2, 3), 46.0)
 
         if shot_name == "05-stomp-led-screen":
-            # Close-up of machined Lehle footswitch, super-bright Emerald Activated LED, OUT/IN arrows over jacks,
-            # MAIN amber knob on left & crisp shifted 2.4" 4-column RAT DISTORTION screen!
             return ((-132, -56, 86), (-12, -1, 1), 54.0)
 
         if shot_name == "06-back-usbc-dc":
-            # Rear heel wall (+X) 3/4 view showing silver USB-C shell in CNC oval + isolated 9V DC jack
             lights["Rim_Back"].data.energy = 160000
             lights["Fill_Cool"].data.energy = 120000
             return ((168, 52, 34), (56, -2, -16), 62.0)
 
         if shot_name == "07-bracket-3d-parts":
-            # Dedicated high-contrast showcase of 3D-printed brackets ALONE:
-            # PA12-HP chassis.stl (5 encoder baffles!) + lifted open-bay lcd-clamp.stl +
-            # full 10-part clear/frosted SLA rgb-optics-plate.stl (5 collectors + 5 halos)
             for g in all_groups:
                 set_group_visible(g, False)
             chassis_o.hide_render = False
@@ -1756,15 +1824,27 @@ def main():
             return ((-220, -186, 186), (0, -4, -15), 42.0)
 
         if shot_name == "08-inside-cutaway":
-            # High-angle isometric interior view (Tayda 1590BB shell & external knobs hidden) showing
-            # 5 encoders + 20 glowing SMD LEDs + Unified Matte-Black UI PCB + bare-glass ER-TFT024-3 +
-            # curved orange 50-pin FPC looping into Hirose ZIF + PA12 chassis + 4L Main PCB + 9V battery!
             box_o.hide_render = True
             box_o.hide_viewport = True
             set_group_visible(grp_knobs_top, False)
-            lights["Overhead"].data.energy = 98000
-            lights["Key_Warm"].data.energy = 148000
+            lights["Overhead"].data.energy = 105000
+            lights["Key_Warm"].data.energy = 152000
             return ((-128, -118, 148), (6, -4, -12), 48.0)
+
+        if shot_name == "09-internal-stack-side":
+            # Low side/3-quarter cutaway showing exact vertical Z-stack fit:
+            # Main PCB + ESP32-A1S + Blue A08KR cables + UI B.Cu S8B-PH-K-S + UI PCB + ER-TFT024-3 + PJ-011A + 9V Battery!
+            box_o.hide_render = True
+            box_o.hide_viewport = True
+            set_group_visible(grp_lid_bottom, False)
+            set_group_visible(grp_knobs_top, False)
+            floor_dark.hide_render = True
+            bg.inputs["Color"].default_value = (0.025, 0.032, 0.045, 1.0)
+            bg.inputs["Strength"].default_value = 0.55
+            lights["Key_Warm"].data.energy = 155000
+            lights["Fill_Cool"].data.energy = 95000
+            lights["Under_Fill"].data.energy = 75000
+            return ((-118, 152, 22), (10, -4, -15), 54.0)
 
         raise ValueError(f"Unknown shot: {shot_name}")
 
@@ -1777,9 +1857,14 @@ def main():
         "06-back-usbc-dc",
         "07-bracket-3d-parts",
         "08-inside-cutaway",
+        "09-internal-stack-side",
     ]
     shots = [s for s in all_shots if not args.only or s in args.only]
 
+    artifact_renders = Path(
+        "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/"
+        "df84258d-7bc8-478b-a41d-7f997205621d/renders"
+    )
     for shot in shots:
         cam_loc, cam_tgt, lens = configure_shot(shot)
         cam_data.lens = lens
@@ -1789,6 +1874,8 @@ def main():
         bpy.ops.render.render(write_still=True)
         size_kb = out_path.stat().st_size / 1024.0
         print(f"Rendered {out_path.name:28s} ({size_kb:7.1f} KB)")
+        if artifact_renders.exists():
+            shutil.copy2(out_path, artifact_renders / out_path.name)
 
     # Clean up temporary unpacked texture directory & any Blender backup .blend1 files
     if TEX_DIR.exists():

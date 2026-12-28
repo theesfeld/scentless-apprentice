@@ -579,7 +579,7 @@ def main() -> None:
                     f"Analytical zero-ESR RC predicts {rip_9a_ideal_500k:.1f} dB at 500 kHz, while real electrolytic ESR (0.15R) "
                     f"alone floors at {rip_9a_esr_only_500k:.1f} dB. The Main PCB's existing C34 (10 uF MLCC at U5) brings "
                     f"500 kHz passive rejection to {rip_9a_real_500k:.1f} dB ({v9a_rip_uvpp:.1f} uVpp from 50 mVpp), "
-                    f"yielding >145 dB total with OPA1678 PSRR and {rip_vref_real_500k:.1f} dB on VREF."
+                    f"yielding >145 dB total with OPA2192IDR PSRR and {rip_vref_real_500k:.1f} dB on VREF."
                 ),
             },
         ],

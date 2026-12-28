@@ -9,17 +9,17 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13260
 load:0x40080400,len:3028
 entry 0x400805e4
-E (971) esp_core_dump_flash: No core dump partition found!
-E (973) esp_core_dump_flash: No core dump partition found!
+E (831) esp_core_dump_flash: No core dump partition found!
+E (833) esp_core_dump_flash: No core dump partition found!
 
 [BOOT] Scentless Apprentice v3.0.0 (ESP32-A1S v2.3 ES8388)
 [DSP]  Initialized 56 white-box engines across 12 categories | Pool=3584 KB (PSRAM)
 [LIB]  Loaded 137 / 160 pedals (LittleFS 56 / 1536 KB)
 [AUDIO] ES8388=NOT_FOUND | Batch=2974 (Wire 18/23, BCK=5) | I2C=100kHz mutex
-E (5290) rmt: Timeout on wait_tx_done
+E (5027) rmt: Timeout on wait_tx_done
 [RGB]  RMT GPIO2 (21 LEDs) = OK
 [LCD]  ER-TFT024-3 HSPI ILI9341 320x240 (rot=1) + GPIO4 PWM Backlight READY
-[  6560][E][Preferences.cpp:50] begin(): nvs_open failed: NOT_FOUND
+[  6337][E][Preferences.cpp:50] begin(): nvs_open failed: NOT_FOUND
 [CTRL] Expander 0x20=NOT_FOUND (5 enc) | EXP_INT=GPIO34 | FOOTSW=GPIO19
 [CLI]  USB-C Pedal Loader Ready @ 115200 baud (HELP/INFO/LIST/INSTALL/UNINSTALL/EXPORT/FACTORY-RESET)
 
@@ -72,14 +72,14 @@ load:0x3fff0030,len:1184
 load:0x40078000,len:13260
 load:0x40080400,len:3028
 entry 0x400805e4
-E (857) esp_core_dump_flash: No core dump partition found!
-E (858) esp_core_dump_flash: No core dump partition found!
+E (781) esp_core_dump_flash: No core dump partition found!
+E (782) esp_core_dump_flash: No core dump partition found!
 
 [BOOT] Scentless Apprentice v3.0.0 (ESP32-A1S v2.3 ES8388)
 [DSP]  Initialized 56 white-box engines across 12 categories | Pool=3584 KB (PSRAM)
 [LIB]  Loaded 137 / 160 pedals (LittleFS 60 / 1536 KB)
 [AUDIO] ES8388=NOT_FOUND | Batch=2974 (Wire 18/23, BCK=5) | I2C=100kHz mutex
-E (9996) rmt: Timeout on wait_tx_done
+E (9798) rmt: Timeout on wait_tx_done
 [RGB]  RMT GPIO2 (21 LEDs) = OK
 [LCD]  ER-TFT024-3 HSPI ILI9341 320x240 (rot=1) + GPIO4 PWM Backlight READY
 [CTRL] Expander 0x20=NOT_FOUND (5 enc) | EXP_INT=GPIO34 | FOOTSW=GPIO19

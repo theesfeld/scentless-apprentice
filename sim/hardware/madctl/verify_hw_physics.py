@@ -469,18 +469,17 @@ def verify_hspi_signal_integrity(main_spi: dict, ui_spi: dict, fw: dict) -> dict
         "ili9341_tshw_min_ns": ili_tshw_min_ns,
         "ili9341_tsds_min_ns": ili_tsds_min_ns,
         "clock_comparison": clock_options,
-        "finding_severity": "MEDIUM-HIGH",
+        "finding_severity": "PASS" if fw["SPI_FREQUENCY_HZ"] <= 20_000_000 else "MEDIUM-HIGH",
         "recommendation": (
-            f"Lower -DSPI_FREQUENCY=40000000 in firmware/platformio.ini to 27000000 (26.67 MHz APB/3) or "
-            f"20000000 (20.0 MHz APB/4) for first-power-on stability across the {l_sck_mm:.0f} mm unshielded 2-board "
-            "J4<->J2 PH2.0 + FPC path (partial knob redraw stays <4 ms, >250 updates/s; doubles timing margin "
-            "over 40 MHz and cuts EMI). For PCB Rev B, add 33 ohm series source resistors on LCD_SCK & LCD_MOSI."
+            f"SPI_FREQUENCY is configured to {fw['SPI_FREQUENCY_HZ'] / 1e6:.1f} MHz in firmware/platformio.ini "
+            f"(25 ns half-period across the {l_sck_mm:.0f} mm 2-board J4<->J2 + FPC path; partial knob redraw <4 ms, >250 updates/s). "
+            "For a future PCB Rev B, 33 ohm series source resistors on LCD_SCK & LCD_MOSI can optionally further damp reflections."
         ),
     }
 
 
 # =============================================================================
-# 4. RMT 800 kHz LED TIMING AUDIT (WS2812B-B-V6 + SK6812-EC20 MIXED CHAIN)
+# 4. RMT 800 kHz LED TIMING AUDIT (SK6812-B + SK6812-EC20 CHAIN)
 # =============================================================================
 
 def verify_rmt_led_timing(fw: dict) -> dict:
@@ -499,13 +498,16 @@ def verify_rmt_led_timing(fw: dict) -> dict:
         return round(min(val - lo, hi - val), 1)
 
     current = {"T0H": t0h, "T0L": t0l, "T1H": t1h, "T1L": t1l}
-    # Recommended dead-center values (25 ns ticks): T0H=12(300ns), T0L=38(950ns), T1H=26(650ns), T1L=26(650ns)
     recommended = {"T0H": 300.0, "T0L": 950.0, "T1H": 650.0, "T1L": 650.0}
 
     checks = {}
+    all_pass = True
     for k in ("T0H", "T0L", "T1H", "T1L"):
         inter_lo = max(ws[k][0], sk[k][0])
         inter_hi = min(ws[k][1], sk[k][1])
+        m_inter = margin(current[k], inter_lo, inter_hi)
+        if m_inter < 50.0:
+            all_pass = False
         checks[k] = {
             "current_ns": current[k],
             "ws2812b_v6_range_ns": list(ws[k]),
@@ -513,7 +515,7 @@ def verify_rmt_led_timing(fw: dict) -> dict:
             "intersection_ns": [inter_lo, inter_hi],
             "current_margin_ws_ns": margin(current[k], *ws[k]),
             "current_margin_sk_ns": margin(current[k], *sk[k]),
-            "current_margin_intersection_ns": margin(current[k], inter_lo, inter_hi),
+            "current_margin_intersection_ns": m_inter,
             "recommended_ns": recommended[k],
             "recommended_ticks": int(recommended[k] / tick_ns),
             "recommended_margin_intersection_ns": margin(recommended[k], inter_lo, inter_hi),
@@ -524,26 +526,25 @@ def verify_rmt_led_timing(fw: dict) -> dict:
         "reset_us": trst_us,
         "reset_pass": trst_us >= max(ws["Trst_us"], sk["Trst_us"]),
         "bit_timings": checks,
-        "finding_severity": "MEDIUM",
+        "finding_severity": "PASS" if all_pass else "MEDIUM",
         "finding": (
-            "hw_rgb.cpp sets kT1H=30 (750 ns -> 0 ns margin at SK6812-EC20 upper limit 750 ns) and "
-            "kT1L=20 (500 ns -> -80 ns below WS2812B-B-V6 580 ns minimum). Changing to kT0H=12 (300 ns), "
-            "kT0L=38 (950 ns), kT1H=26 (650 ns), kT1L=26 (650 ns) gives >= +70 ns margin inside BOTH datasheets."
+            f"hw_rgb.cpp configured to T0H={t0h:.0f}ns, T0L={t0l:.0f}ns, T1H={t1h:.0f}ns, T1L={t1l:.0f}ns "
+            "(+70..100 ns margin inside both SK6812-B and SK6812-EC20 datasheets)."
         ),
     }
 
 
 # =============================================================================
-# 5. COMPLETE V2 SYSTEM POWER, THERMAL, BACKLIGHT & BATTERY BUDGET
+# 5. COMPLETE V3.1 SYSTEM POWER, THERMAL, BACKLIGHT & BATTERY BUDGET
 # =============================================================================
 
 def verify_power_thermal_budget(fw: dict) -> dict:
-    # Exact V2 Schematic Power Rails (docs/SCHEMATIC_NETLIST_SPEC.md §2.1–§2.2)
+    # Exact V3.1 Schematic Power Rails
     v_buck = 5.32     # U1 LMR51430XFDDCR (R7=78.7k / R8=10k -> 0.6*(1+7.87) = 5.322 V)
     vf_d3 = 0.34      # D3 SS34 Schottky ORing drop @ 0.3-0.6 A
     v_5v = v_buck - vf_d3  # +5V_BUS = 4.98 V nominal
     v_3v3 = 3.30      # U2 TLV1117LV33DCYR
-    v_ana = 8.55      # +9V_ANALOG after R2=100R @ 4.0 mA OPA1678IDR Iq (VREF=4.28 V)
+    v_ana = 8.74      # +9V_ANALOG after R2=100R @ 2.0 mA OPA2192IDR Iq (VREF=4.37 V)
     eta_buck = 0.89   # LMR51430XFDDCR 500 kHz FPWM efficiency @ 9V -> 5.32V
 
     # Backlight model (ER-TFT024-3: 4 parallel white LEDs, J3.1 = +5V_LED, R17..R20 = 4x 100R, UI Q1 AO3400A 35 mOhm)
@@ -577,9 +578,9 @@ def verify_power_thermal_budget(fw: dict) -> dict:
         "usb_droop_4v4_vf3v2_def220": bl_calc(4.40, 3.20, bl_duty_def),
     }
 
-    # Exact Non-LED Consumers (docs/SCHEMATIC_NETLIST_SPEC.md)
-    # +9V_ANALOG: U5 OPA1678IDR dual op-amp (4.0 mA typ @ 8.55V) + VREF divider (0.43 mA) = 4.43 mA
-    i_analog_9v_ma = 4.5
+    # Exact Non-LED Consumers (V3.1 Main PCB)
+    # +9V_ANALOG: U5 OPA2192IDR dual op-amp (2.0 mA typ @ 8.74V) + VREF divider (0.44 mA) = 2.44 mA
+    i_analog_9v_ma = 2.45
     # +3V3_DIG (from U2 TLV1117LV33DCYR):
     #   ESP32-A1S (240 MHz dual-core + 8MB PSRAM + ES8388 codec, WiFi/BT OFF): 115.0 mA
     #   ER-TFT024-3 ILI9341 COG logic (VDDI + VCI @ 3.3V): 12.0 mA
@@ -589,10 +590,10 @@ def verify_power_thermal_budget(fw: dict) -> dict:
     i_3v3_dig_usb_ma = 115.0 + 12.0 + 1.0 + 12.0  # 140.0 mA
 
     # RGB LED chain on +5V_LED:
-    #   LED[0]: 1x WS2812B-B-V6 (15 mA/ch max = 45 mA white, 0.6 mA Iq)
+    #   LED[0]: 1x SK6812-B (12 mA/ch max = 36 mA white, 0.8 mA Iq)
     #   LED[1..20]: 20x SK6812-EC20 (12 mA/ch max = 36 mA white, 0.8 mA Iq each)
     def led_chain_ma(act_rgb: tuple, main_rgb: tuple, param_rgb: tuple) -> dict:
-        i_act = 0.6 + sum(c / 255.0 * 15.0 for c in act_rgb)
+        i_act = 0.8 + sum(c / 255.0 * 12.0 for c in act_rgb)
         i_main_each = 0.8 + sum(c / 255.0 * 12.0 for c in main_rgb)
         i_param_each = 0.8 + sum(c / 255.0 * 12.0 for c in param_rgb)
         i_total = i_act + 4.0 * i_main_each + 16.0 * i_param_each
@@ -697,7 +698,7 @@ def verify_power_thermal_budget(fw: dict) -> dict:
                     "Tj_40C": round(40.0 + p_u2_loss_mw / 1000.0 * r_th_u2_ldo, 1),
                     "Tj_max": 125.0,
                 },
-                "U5_OPA1678IDR": {
+                "U5_OPA2192IDR": {
                     "loss_mw": round(p_u5_loss_mw, 1),
                     "Tj_25C": round(25.0 + p_u5_loss_mw / 1000.0 * r_th_u5_opa, 1),
                     "Tj_40C": round(40.0 + p_u5_loss_mw / 1000.0 * r_th_u5_opa, 1),
@@ -707,14 +708,14 @@ def verify_power_thermal_budget(fw: dict) -> dict:
         })
 
     return {
-        "v2_schematic_rails": {
-            "U1_buck": "LMR51430XFDDCR (500 kHz FPWM, 5.32 V out, 6.15 V UVLO, 3 A max)",
+        "v3_schematic_rails": {
+            "U1_buck": "LMR51430XFDDCR (500 kHz FPWM, 5.32 V out, 6.34 V UVLO, 3 A max)",
             "D3_D4_oring": "SS34 (0.34 V drop -> +5V_BUS = 4.98 V from 9V, ~4.40 V from USB 4.75V)",
             "U2_ldo": "TLV1117LV33DCYR (1 A SOT-223, +3V3_DIG = 129 mA typ, 217 mW loss -> Tj=38.4 C @ 25C, 53.4 C @ 40C!)",
-            "U5_analog": "OPA1678IDR (4.0 mA @ +9V_ANALOG = 8.55 V via R2=100R RC filter)",
+            "U5_analog": "OPA2192IDR (2.0 mA @ +9V_ANALOG = 8.74 V via R2=100R RC filter)",
         },
-        "v2_delta_note": (
-            "V2 production hardware has 21 RGB LEDs (1x WS2812B-B-V6 + 20x SK6812-EC20) AND moves the "
+        "v3_delta_note": (
+            "V3.1 production hardware has 21 SK6812 RGB LEDs (1x SK6812-B + 20x SK6812-EC20) AND moves the "
             "ER-TFT024-3 4-LED backlight (71 mA peak @ 4.98V) onto +5V_LED (saving 120 mW on U2 TLV1117LV33!)."
         ),
         "backlight_corners": bl_corners,

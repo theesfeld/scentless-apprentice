@@ -55,12 +55,13 @@ def pack_stl_mesh(path: Path, quant_step: float = 0.01) -> dict:
     }
 
 
-def build_html(meshes_payload: dict, layout: dict, iface: dict) -> str:
+def build_html(meshes_payload: dict, layout: dict, iface: dict, pcb3d: dict) -> str:
     data_blob = json.dumps(
         {
             "meshes": meshes_payload,
             "layout": layout,
             "iface": iface,
+            "pcb3d": pcb3d,
         },
         separators=(",", ":"),
     )
@@ -70,7 +71,7 @@ def build_html(meshes_payload: dict, layout: dict, iface: dict) -> str:
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Scentless Apprentice — Interactive 3D CAD &amp; RGB Hardware Preview</title>
+<title>Scentless Apprentice V3.1 — Interactive 3D CAD, Explode View &amp; Fit Inspector</title>
 <style>
   :root {{
     --bg: #070a10;
@@ -99,6 +100,18 @@ def build_html(meshes_payload: dict, layout: dict, iface: dict) -> str:
   .brand .badges {{ display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }}
   .badge {{ font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(0,229,255,0.35); background: rgba(0,229,255,0.10); color: #7aefff; letter-spacing: 0.04em; }}
   .badge.ok {{ border-color: rgba(0,245,160,0.4); background: rgba(0,245,160,0.12); color: #6effc8; }}
+
+  /* Part Inspector Card (bottom left) */
+  .inspector {{
+    position: fixed; bottom: 72px; left: 16px; z-index: 20; width: 310px;
+    background: var(--panel); border: 1px solid rgba(0,229,255,0.35);
+    backdrop-filter: blur(12px); border-radius: 12px; padding: 10px 13px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5); pointer-events: auto;
+  }}
+  .inspector .ins-k {{ font-size: 9.5px; font-weight: 800; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; }}
+  .inspector .ins-title {{ font-size: 13px; font-weight: 800; color: #fff; margin-top: 3px; }}
+  .inspector .ins-sku {{ font-size: 11px; font-family: ui-monospace, monospace; color: #7aefff; margin-top: 3px; }}
+  .inspector .ins-fit {{ font-size: 11px; color: #b9c9e2; margin-top: 5px; line-height: 1.4; }}
 
   /* Camera preset bar (bottom center) */
   .cam-bar {{
@@ -163,8 +176,8 @@ def build_html(meshes_payload: dict, layout: dict, iface: dict) -> str:
   /* Toggles */
   .toggle-row {{ display: flex; gap: 6px; margin-top: 8px; }}
   .tgl-btn {{
-    flex: 1; padding: 7px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(255,255,255,0.04); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
+    flex: 1; padding: 7px 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.04); color: var(--text); font-size: 10.5px; font-weight: 700; cursor: pointer;
   }}
   .tgl-btn.active {{ background: rgba(0,229,255,0.2); border-color: var(--accent); color: #fff; }}
 
@@ -189,6 +202,7 @@ def build_html(meshes_payload: dict, layout: dict, iface: dict) -> str:
   .hint {{ font-size: 10px; color: var(--muted); text-align: center; margin-top: -4px; }}
   @media (max-width: 780px) {{
     .sidebar {{ width: 260px; font-size: 11px; }}
+    .inspector {{ display: none; }}
     .cam-bar {{ max-width: calc(100vw - 24px); bottom: 10px; }}
   }}
 </style>
@@ -197,34 +211,43 @@ def build_html(meshes_payload: dict, layout: dict, iface: dict) -> str:
 <div id="canvas-wrap"></div>
 
 <div class="brand">
-  <h1>SCENTLESS APPRENTICE</h1>
-  <div class="sub">Tayda 1590BB (A-5880) • 5-Knob V2 • 2.4&quot; ER-TFT024-3</div>
+  <h1>SCENTLESS APPRENTICE V3.1</h1>
+  <div class="sub">Tayda 1590BB (A-5880) • 188 Real PCB Parts • Factory JST KR Cables</div>
   <div class="badges">
-    <span class="badge ok">REAL WATERTIGHT STLs</span>
-    <span class="badge">UNIFIED UI PCB + FPC</span>
-    <span class="badge">5× 360° RGB HALOS</span>
+    <span class="badge ok">HITS 0 (70/70 + 75 SMD)</span>
+    <span class="badge">ECONOMIC TOP-ONLY PCBA</span>
+    <span class="badge">CLICK ANY PART TO INSPECT</span>
   </div>
+</div>
+
+<div class="inspector" id="inspector">
+  <div class="ins-k">Component Fit Inspector (Click Any Part)</div>
+  <div class="ins-title" id="ins-title">Full V3.1 Assembled Stack</div>
+  <div class="ins-sku" id="ins-sku">Drag Explode Slider or Click Any Mesh</div>
+  <div class="ins-fit" id="ins-fit">70/70 3D manifold clearance pairs + 75/75 UI F.Cu SMDs verified 0.000 mm³ overlap. Blue factory A08KR cables clear 9V battery by +3.70 mm.</div>
 </div>
 
 <div class="cam-bar" id="cam-bar">
   <button class="cam-btn active" data-view="hero">Hero 3/4</button>
   <button class="cam-btn" data-view="exploded">Exploded</button>
-  <button class="cam-btn" data-view="top">Top Face</button>
+  <button class="cam-btn" data-view="stackfit">Stack Fit</button>
+  <button class="cam-btn" data-view="interior">Interior Cutaway</button>
   <button class="cam-btn" data-view="bottom">Bottom / Battery</button>
-  <button class="cam-btn" data-view="back">Back USB-C</button>
-  <button class="cam-btn" data-view="brackets">3D Bracket Only</button>
-  <button class="cam-btn" data-view="interior">Interior Stack</button>
+  <button class="cam-btn" data-view="back">Back USB-C &amp; DC</button>
+  <button class="cam-btn" data-view="brackets">3D Prints Only</button>
+  <button class="cam-btn" data-view="top">Top Face</button>
 </div>
 
 <aside class="sidebar">
   <div class="sec">
-    <div class="sec-title"><span>Exploded Assembly</span><span class="val-pill" id="explode-val">0%</span></div>
+    <div class="sec-title"><span>Multi-Axis Explode View</span><span class="val-pill" id="explode-val">0%</span></div>
     <div class="slider-row">
       <input type="range" id="explode-slider" min="0" max="100" value="0" />
     </div>
     <div class="toggle-row">
+      <button class="tgl-btn" id="btn-auto">▶ Auto-Explode</button>
       <button class="tgl-btn" id="btn-xray">X-Ray Shell</button>
-      <button class="tgl-btn" id="btn-spin">Turntable</button>
+      <button class="tgl-btn" id="btn-spin">Spin</button>
     </div>
   </div>
 
@@ -252,17 +275,18 @@ def build_html(meshes_payload: dict, layout: dict, iface: dict) -> str:
       <label class="layer-chk"><input type="checkbox" data-layer="box" checked />1590BB Box</label>
       <label class="layer-chk"><input type="checkbox" data-layer="lid" checked />Bottom Lid</label>
       <label class="layer-chk"><input type="checkbox" data-layer="knobs" checked />5× Knobs &amp; Stomp</label>
-      <label class="layer-chk"><input type="checkbox" data-layer="collars" checked />5× RGB Halos</label>
+      <label class="layer-chk"><input type="checkbox" data-layer="collars" checked />5× RGB Optics</label>
       <label class="layer-chk"><input type="checkbox" data-layer="ui" checked />LCD, FPC &amp; UI PCB</label>
       <label class="layer-chk"><input type="checkbox" data-layer="chassis" checked />PA12 Chassis</label>
-      <label class="layer-chk"><input type="checkbox" data-layer="main" checked />Main PCB</label>
+      <label class="layer-chk"><input type="checkbox" data-layer="cables" checked />Blue A08KR Cables</label>
+      <label class="layer-chk"><input type="checkbox" data-layer="main" checked />Main PCB (106)</label>
       <label class="layer-chk"><input type="checkbox" data-layer="battery" checked />9V Battery</label>
-      <label class="layer-chk"><input type="checkbox" data-layer="jacks" checked />Audio/DC Jacks</label>
-      <label class="layer-chk"><input type="checkbox" data-layer="plate" />5× SLA Plate</label>
+      <label class="layer-chk"><input type="checkbox" data-layer="jacks" checked />Audio &amp; PJ-011A</label>
+      <label class="layer-chk"><input type="checkbox" data-layer="plate" />10-Part SLA Plate</label>
     </div>
   </div>
 
-  <div class="hint">Left-drag: Orbit • Right-drag: Pan • Scroll: Zoom</div>
+  <div class="hint">Left-drag: Orbit • Right-drag: Pan • Scroll: Zoom • Click: Inspect</div>
 </aside>
 
 <div id="fallback">
@@ -519,7 +543,7 @@ function makeBackUvTexture() {{
   ctx.fillText('9V DC (-)', ...pt(LAYOUT.dc_jack.z, -6.5));
   ctx.fillStyle = '#ffd478';
   ctx.font = '700 19px ui-monospace, monospace';
-  ctx.fillText('300mA MIN', ...pt(LAYOUT.dc_jack.z, -10.2));
+  ctx.fillText('500mA MIN', ...pt(LAYOUT.dc_jack.z, -10.2));
   ctx.fillStyle = '#5ce6ff';
   ctx.font = '800 28px Inter, sans-serif';
   ctx.fillText('USB-C', ...pt(LAYOUT.usb_c.z, -7.2));
@@ -635,15 +659,17 @@ const PEDAL_MODES = {{
 
 const state = {{
   mode: 'rat',
-  paramBanks: [0, 0, 0, 1], // P1-P3 Bank 1 Cyan, P4 Bank 2 Amber (matches studio renders!)
+  paramBanks: [0, 0, 0, 1],
   explode: 0.0,
   xray: false,
   spin: false,
+  autoExplode: false,
+  autoPhase: 0.0,
   bracketOnly: false,
 }};
 
 // ---------------------------------------------------------------------------
-// 5. Materials & Layer Groups
+// 5. Materials, Inspector Tagging & Layer Groups
 // ---------------------------------------------------------------------------
 const matShell = new THREE.MeshStandardMaterial({{ color: 0x1a1d24, metalness: 0.35, roughness: 0.56 }});
 const matShellXray = new THREE.MeshPhysicalMaterial({{ color: 0x38bdf8, metalness: 0.1, roughness: 0.15, transparent: true, opacity: 0.20, depthWrite: false, side: THREE.DoubleSide }});
@@ -655,11 +681,14 @@ const matGold = new THREE.MeshStandardMaterial({{ color: 0xe6b64c, metalness: 0.
 const matPA12 = new THREE.MeshStandardMaterial({{ color: 0x2a2f3a, metalness: 0.05, roughness: 0.72 }});
 const matClamp = new THREE.MeshStandardMaterial({{ color: 0x455873, metalness: 0.08, roughness: 0.62 }});
 const matSlaPlate = new THREE.MeshPhysicalMaterial({{ color: 0x9ce2ff, roughness: 0.18, transmission: 0.55, transparent: true, opacity: 0.85, ior: 1.52 }});
-const matMainPcb = new THREE.MeshStandardMaterial({{ color: 0x0e4d29, metalness: 0.12, roughness: 0.44 }});
+const matMainPcb = new THREE.MeshStandardMaterial({{ color: 0x141921, metalness: 0.10, roughness: 0.44 }});
 const matUiPcb = new THREE.MeshStandardMaterial({{ color: 0x151820, metalness: 0.10, roughness: 0.48 }});
 const matFpc = new THREE.MeshStandardMaterial({{ color: 0xe26812, metalness: 0.20, roughness: 0.30 }});
 const matZifLatch = new THREE.MeshStandardMaterial({{ color: 0x2b1910, roughness: 0.40 }});
 const matPlastic = new THREE.MeshStandardMaterial({{ color: 0x1e2128, roughness: 0.55 }});
+const matMlcc = new THREE.MeshStandardMaterial({{ color: 0xa87544, metalness: 0.08, roughness: 0.38 }});
+const matKrBlue = new THREE.MeshStandardMaterial({{ color: 0x1668f0, metalness: 0.04, roughness: 0.38 }});
+const matFerrite = new THREE.MeshStandardMaterial({{ color: 0x2c2f36, metalness: 0.22, roughness: 0.55 }});
 const matRubber = new THREE.MeshStandardMaterial({{ color: 0x121316, roughness: 0.85 }});
 const matJst = new THREE.MeshStandardMaterial({{ color: 0xe8e5db, roughness: 0.45 }});
 const matEncBlue = new THREE.MeshStandardMaterial({{ color: 0x1d4f91, roughness: 0.42 }});
@@ -689,6 +718,7 @@ const layers = {{
   jacks: new THREE.Group(),
   ui: new THREE.Group(),
   chassis: new THREE.Group(),
+  cables: new THREE.Group(),
   main: new THREE.Group(),
   battery: new THREE.Group(),
   lid: new THREE.Group(),
@@ -696,39 +726,52 @@ const layers = {{
 }};
 for (const g of Object.values(layers)) rootGroup.add(g);
 
+// Radial jack sub-groups so Jacks also explode outward cleanly along +/-Z and +X!
+const jackOutGrp = new THREE.Group();
+const jackInGrp = new THREE.Group();
+const jackDcGrp = new THREE.Group();
+layers.jacks.add(jackOutGrp, jackInGrp, jackDcGrp);
+
 // Explode offsets along Y (mm) when slider = 100%
 const EXPLODE_Y = {{
-  knobs:   +68,
-  collars: +42,
-  box:     +18,
-  jacks:   +18,
-  ui:      -12,
-  chassis: -40,
-  main:    -68,
-  battery: -94,
-  lid:     -122,
+  knobs:   +74,
+  collars: +46,
+  box:     +20,
+  jacks:   +20,
+  ui:      -10,
+  chassis: -38,
+  cables:  -54,
+  main:    -74,
+  battery: -100,
+  lid:     -128,
   plate:   0,
 }};
 
+function tagPart(mesh, title, sku, fit) {{
+  mesh.userData.inspect = {{ title, sku, fit }};
+  return mesh;
+}}
+
 // Helper builders
-function addBox(parent, x, y, z, sx, sy, sz, mat) {{
+function addBox(parent, x, y, z, sx, sy, sz, mat, info = null) {{
   const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat);
   m.position.set(x, y, z);
   m.castShadow = true; m.receiveShadow = true;
+  if (info) m.userData.inspect = info;
   parent.add(m);
   return m;
 }}
-function addCyl(parent, x, y, z, r, h, mat, axis = 'y', segs = 32) {{
+function addCyl(parent, x, y, z, r, h, mat, axis = 'y', segs = 32, info = null) {{
   const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, segs), mat);
   m.position.set(x, y, z);
   if (axis === 'x') m.rotation.z = Math.PI / 2;
   if (axis === 'z') m.rotation.x = Math.PI / 2;
   m.castShadow = true; m.receiveShadow = true;
+  if (info) m.userData.inspect = info;
   parent.add(m);
   return m;
 }}
-function addExtrudedPoly(parent, ptsXZ, yBot, yTop, mat, holeRect = null) {{
-  // THREE.Shape lives in XY; rotating -90 deg around X maps (x, y) -> (x, 0, -y), so pass (x, -z)!
+function addExtrudedPoly(parent, ptsXZ, yBot, yTop, mat, holeRect = null, info = null) {{
   const shape = new THREE.Shape();
   ptsXZ.forEach(([x, z], idx) => {{
     if (idx === 0) shape.moveTo(x, -z);
@@ -750,12 +793,18 @@ function addExtrudedPoly(parent, ptsXZ, yBot, yTop, mat, holeRect = null) {{
   const m = new THREE.Mesh(geo, mat);
   m.position.y = yBot;
   m.castShadow = true; m.receiveShadow = true;
+  if (info) m.userData.inspect = info;
   parent.add(m);
   return m;
 }}
 
 // --- 5a. Real Enclosure Box & Lid STLs + UV Print Overlays ---
-const boxMesh = new THREE.Mesh(GEOS.box, matShell);
+const boxMesh = tagPart(
+  new THREE.Mesh(GEOS.box, matShell),
+  'Tayda 1590BB Enclosure (Matte Black)',
+  'Tayda A-5880 + A-5164-CST-DR1 (32 CNC features) + UV1',
+  '119.5 × 94.0 × 30.0 mm diecast box. Includes Ø13.60 mm J_DC, widened 13.40×7.90 mm W_USB oval, Ø4.30 mm H2, and 20 RGB optical holes.'
+);
 boxMesh.castShadow = true; boxMesh.receiveShadow = true;
 layers.box.add(boxMesh);
 
@@ -766,7 +815,6 @@ const boxEdges = new THREE.LineSegments(
 boxEdges.visible = false;
 layers.box.add(boxEdges);
 
-// Top UV print decal (width=94 along Z, height=119.5 along X; rotated so top of canvas = +X heel, left = -Z)
 const topUvPlane = new THREE.Mesh(
   new THREE.PlaneGeometry(94.0, 119.5),
   new THREE.MeshBasicMaterial({{ map: makeTopUvTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }})
@@ -777,7 +825,6 @@ topUvPlane.rotation.y = -Math.PI / 2;
 topUvPlane.position.y = 0.06;
 layers.box.add(topUvPlane);
 
-// Back wall UV print decal (+X face)
 const backUvPlane = new THREE.Mesh(
   new THREE.PlaneGeometry(94.0, 30.0),
   new THREE.MeshBasicMaterial({{ map: makeBackUvTexture(), transparent: true, depthWrite: false }})
@@ -786,67 +833,111 @@ backUvPlane.rotation.y = Math.PI / 2;
 backUvPlane.position.set(59.82, -15.0, 0.0);
 layers.box.add(backUvPlane);
 
-const lidMesh = new THREE.Mesh(GEOS.lid, matLid);
+const lidMesh = tagPart(
+  new THREE.Mesh(GEOS.lid, matLid),
+  '1590BB Bottom Lid + 4× Rubber Feet',
+  'Included w/ Tayda A-5880 + 4× Essentra RBS-1BK (DK RP968-ND)',
+  'Blank 4-screw lid with 1.0 mm closed-cell EPDM foam compression rails for rattle-free drop-in stack.'
+);
 lidMesh.castShadow = true; lidMesh.receiveShadow = true;
 layers.lid.add(lidMesh);
 
 for (const [fx, fz] of [[43, 31], [43, -31], [-43, 31], [-43, -31]]) {{
-  addCyl(layers.lid, fx, -35.75, fz, 6.35, 3.5, matRubber);
+  addCyl(layers.lid, fx, -35.75, fz, 6.35, 3.5, matRubber, 'y', 24, {{ title: 'Rubber Bumper Foot', sku: 'Essentra RBS-1BK (DK RP968-ND)', fit: 'Ø12.7 × 3.5 mm adhesive feet; 3M SJ5012-0-ND verified backup.' }});
 }}
 for (const [bx, bz] of LAYOUT.enclosure.corner_bosses_xz) {{
   addCyl(layers.lid, bx, -34.2, bz, 3.0, 0.9, matSteel, 'y', 16);
 }}
 
 // --- 5b. Real 3D-Printed Brackets (chassis.stl, lcd-clamp.stl, rgb-optics-plate.stl) ---
-const chassisMesh = new THREE.Mesh(GEOS.chassis, matPA12);
+const chassisMesh = tagPart(
+  new THREE.Mesh(GEOS.chassis, matPA12),
+  'PA12-HP Drop-In Mechanical Chassis',
+  'JLC3DP PA12-HP Nylon MJF Dyed Black — FAB/3D/chassis.stl',
+  '82.10 × 28.60 × 85.70 mm watertight single shell. 9× enlarged Ø7.20 mm bosses (1.60 mm wall) for TC-M2,5x4 brass inserts + 5 opaque RGB baffles.'
+);
 chassisMesh.castShadow = true; chassisMesh.receiveShadow = true;
 layers.chassis.add(chassisMesh);
 
-const clampMesh = new THREE.Mesh(GEOS.clamp, matClamp);
+const clampMesh = tagPart(
+  new THREE.Mesh(GEOS.clamp, matClamp),
+  'LCD Rear C-Frame Clamp',
+  'JLC3DP PA12-HP Nylon MJF Dyed Black — FAB/3D/lcd-clamp.stl',
+  '42.00 × 4.40 × 58.30 mm watertight spacer. Holds ER-TFT024-3 glass flush against 1590BB inner ceiling with 0.000 mm³ overlap.'
+);
 clampMesh.castShadow = true; clampMesh.receiveShadow = true;
 layers.chassis.add(clampMesh);
 
-// Print plate (Z-up STL -> rotate -90 deg around X to lie flat on Y=-31, centered cleanly beside chassis)
 const plateMesh = new THREE.Mesh(GEOS.plate, matSlaPlate);
 plateMesh.rotation.x = -Math.PI / 2;
 plateMesh.position.set(-48.0, -31.0, 68.0);
 layers.plate.add(plateMesh);
 layers.plate.visible = false;
 
-// --- 5c. 5x Identical Encoders, Real Split RGB Optics STLs, Matte-Black Knobs & Lehle Stomp ---
+// --- 5c. 5x Identical Encoders, Real Split RGB Optics STLs, Brass Sleeves, Knobs & Lehle Stomp ---
 LAYOUT.encoders.forEach((enc) => {{
-  const collector = new THREE.Mesh(GEOS.collector, collectorMaterials[enc.id]);
+  const isMain = enc.id === 'ENC0';
+  const collector = tagPart(
+    new THREE.Mesh(GEOS.collector, collectorMaterials[enc.id]),
+    `Clear Optical Collector (${{enc.id}})`,
+    'JLC3DP 8001 Clear SLA — Sanded + Clear Oil Spray (Qty 5)',
+    '17.70 × 10.30 × 15.20 mm compact tie-frame. Pipes 4× SK6812-EC20 LEDs through enclosure top with 0.000 mm³ SMD collision.'
+  );
   collector.position.set(enc.x, 0.0, enc.z);
   layers.collars.add(collector);
 
-  const halo = new THREE.Mesh(GEOS.halo, haloMaterials[enc.id]);
+  const halo = tagPart(
+    new THREE.Mesh(GEOS.halo, haloMaterials[enc.id]),
+    `Frosted 360° RGB Halo Ring (${{enc.id}})`,
+    'JLC3DP 8001 Clear SLA — Sanded Matte ONLY, NO Oil (Qty 5)',
+    'Ø19.50 × 2.80 mm frosted diffuser ring. Sits outside the M7 hex nut so nut clamps metal-to-metal on aluminum box.'
+  );
   halo.position.set(enc.x, 0.0, enc.z);
   layers.collars.add(halo);
 
-  // 5x Identical Matte-Black Aluminum Knob ("The Pantherkill" 14.9 x 12.7 mm)
   const kH = enc.knob_h;
   const kR = enc.knob_od / 2;
-  addCyl(layers.knobs, enc.x, 3.4 + kH / 2, enc.z, kR, kH, matKnob, 'y', 48);
-  addCyl(layers.knobs, enc.x, 3.4 + kH + 0.15, enc.z, kR - 0.85, 0.3, matKnob, 'y', 48);
-  addCyl(layers.knobs, enc.x, 1.5, enc.z, 5.6, 2.0, matNickel, 'y', 6); // M7 hex nut
+  const kInfo = {{
+    title: isMain ? 'MAIN Selector Knob (Clicky)' : `Parameter Knob ${{enc.id}} (Smooth)`,
+    sku: 'LMS Pantherkill 14.9 mm + Brass 6mm→1/4" Sleeve',
+    fit: '1/4" smooth bore fits Bourns 18T knurled shaft via mandatory LMS brass adapter sleeve.'
+  }};
+  addCyl(layers.knobs, enc.x, 3.4 + kH / 2, enc.z, kR, kH, matKnob, 'y', 48, kInfo);
+  addCyl(layers.knobs, enc.x, 3.4 + kH + 0.15, enc.z, kR - 0.85, 0.3, matKnob, 'y', 48, kInfo);
+  addCyl(layers.knobs, enc.x, 5.2, enc.z, 3.175, 8.0, matGold, 'y', 24, {{ title: 'Brass Adapter Sleeve', sku: 'LMS 6.0mm Knurled → 1/4" Sleeve (Qty 5)', fit: 'Adapts Bourns PEC11R 18T knurled shaft cleanly to 1/4" Pantherkill set-screw knob.' }});
+  addCyl(layers.knobs, enc.x, 1.5, enc.z, 5.6, 2.0, matNickel, 'y', 6);
   addCyl(layers.knobs, enc.x, 2.5, enc.z, 3.0, 11.0, matNickel);
 
-  // PEC11R body on Unified UI PCB
-  addBox(layers.ui, enc.x, -7.15, enc.z, 13.2, 6.5, 12.5, matEncBlue);
-  addCyl(layers.ui, enc.x, -1.0, enc.z, 3.45, 6.5, matNickel);
+  const encInfo = {{
+    title: isMain ? 'SW5 Clicky Push-Encoder (MAIN)' : `Encoder ${{enc.id}} Smooth Push-Encoder`,
+    sku: isMain ? 'Bourns PEC11R-4220K-S0024 (DK PEC11R-4220K-S0024-ND)' : 'Bourns PEC11R-4020K-S0024 (DK PEC11R-4020K-S0024-ND)',
+    fit: isMain ? '24-detent clicky + push switch. Single right mounting tab sits +1.50 mm above insulated 9V snap (normal flush-cut).' : 'Smooth stepless 24 PPR + push-to-cycle-bank. +3.1 to +9.5 mm clear open air underneath!'
+  }};
+  addBox(layers.ui, enc.x, -7.15, enc.z, 13.2, 6.5, 12.5, matEncBlue, encInfo);
+  addCyl(layers.ui, enc.x, -1.0, enc.z, 3.45, 6.5, matNickel, 'y', 24, encInfo);
 }});
 
 // Lehle Footswitch
 const fs = LAYOUT.footswitch;
-addCyl(layers.knobs, fs.x, 9.8, fs.z, 8.0, 6.2, matSteel, 'y', 40);
-addCyl(layers.knobs, fs.x, 5.0, fs.z, 5.0, 4.0, matSteel, 'y', 32);
-addCyl(layers.knobs, fs.x, 2.0, fs.z, 8.0, 2.4, matNickel, 'y', 6);
-addCyl(layers.box, fs.x, -9.8, fs.z, 8.1, 14.0, matEncBlue, 'y', 24);
+const fsInfo = {{
+  title: 'Lehle SWITCH BTN Momentary Footswitch',
+  sku: 'Lehle Order 3000 (Thomann US $13.40; opt. LMS $2.70)',
+  fit: '1,000,000-cycle low-force momentary NO switch. Plugs into Main J6 via cut A02KR02KR26E102A pigtail.'
+}};
+addCyl(layers.knobs, fs.x, 9.8, fs.z, 8.0, 6.2, matSteel, 'y', 40, fsInfo);
+addCyl(layers.knobs, fs.x, 5.0, fs.z, 5.0, 4.0, matSteel, 'y', 32, fsInfo);
+addCyl(layers.knobs, fs.x, 2.0, fs.z, 8.0, 2.4, matNickel, 'y', 6, fsInfo);
+addCyl(layers.box, fs.x, -9.8, fs.z, 8.1, 14.0, matEncBlue, 'y', 24, fsInfo);
 
-// Super-Bright Crystal Activated LED Light Pipe + PointLight
+// Super-Bright Crystal Activated LED Light Pipe (Bivar PLP5-2-750)
 const act = LAYOUT.activated_led;
-addCyl(layers.chassis, act.x, -9.5, act.z, 1.95, 19.05, matActLed, 'y', 24);
-const actDome = new THREE.Mesh(new THREE.SphereGeometry(2.55, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), matActLed);
+const lpInfo = {{
+  title: 'Bivar PLP5-2-750 Activated LED Light Pipe',
+  sku: 'Bivar PLP5-2-750 (DK 492-1308-ND, 19.05 mm)',
+  fit: 'Press-fits into Tayda H2 (Ø4.30 mm pre-coat). Sits 0.88 mm directly over SK6812-B (Main D6) inside opaque PA12 chimney.'
+}};
+addCyl(layers.chassis, act.x, -9.5, act.z, 1.95, 19.05, matActLed, 'y', 24, lpInfo);
+const actDome = tagPart(new THREE.Mesh(new THREE.SphereGeometry(2.55, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), matActLed), lpInfo.title, lpInfo.sku, lpInfo.fit);
 actDome.position.set(act.x, 0.1, act.z);
 layers.chassis.add(actDome);
 
@@ -860,8 +951,13 @@ const lg = LAYOUT.lcd.glass_mm;
 const zif = LAYOUT.lcd.fpc_zif;
 const yGlassTop = LAYOUT.lcd.y_glass_top;
 const yGlassBot = LAYOUT.lcd.y_glass_bot;
-addBox(layers.ui, lg.cx, 0.5 * (yGlassTop + yGlassBot), lg.cz, lg.sx, lg.t, lg.sz, matLcdGlass);
-addBox(layers.ui, lg.cx, yGlassBot + 0.14, lg.cz, lg.sx - 1.2, 0.28, lg.sz - 1.2, matSteel);
+const lcdInfo = {{
+  title: 'BuyDisplay 2.4" ILI9341 Bare-Glass LCD',
+  sku: 'ER-TFT024-3 (No Touch Panel, $5.31)',
+  fit: '42.72 × 59.26 × 2.60 mm bare glass. Active area 36.72 × 48.96 mm frames Tayda W1 window cleanly.'
+}};
+addBox(layers.ui, lg.cx, 0.5 * (yGlassTop + yGlassBot), lg.cz, lg.sx, lg.t, lg.sz, matLcdGlass, lcdInfo);
+addBox(layers.ui, lg.cx, yGlassBot + 0.14, lg.cz, lg.sx - 1.2, 0.28, lg.sz - 1.2, matSteel, lcdInfo);
 const lcdPlane = new THREE.Mesh(new THREE.PlaneGeometry(lw.sz - 1.4, lw.sx - 2.2), matLcdScreen);
 lcdPlane.rotation.order = 'YXZ';
 lcdPlane.rotation.x = -Math.PI / 2;
@@ -869,7 +965,6 @@ lcdPlane.rotation.y = -Math.PI / 2;
 lcdPlane.position.set(lw.cx + 0.5, yGlassTop + 0.06, lw.cz);
 layers.ui.add(lcdPlane);
 
-// Smooth 180-degree folded 50-pin orange polyimide FPC ribbon from +Z glass edge into Hirose ZIF
 const uiSpec = LAYOUT.pcbs.ui_board;
 (() => {{
   const zEdge = lg.z_span[1];
@@ -902,85 +997,192 @@ const uiSpec = LAYOUT.pcbs.ui_board;
   shape.closePath();
   const geo = new THREE.ExtrudeGeometry(shape, {{ depth: 25.5, bevelEnabled: false }});
   geo.rotateY(Math.PI / 2);
-  const fpcMesh = new THREE.Mesh(geo, matFpc);
+  const fpcMesh = tagPart(
+    new THREE.Mesh(geo, matFpc),
+    '50-Pin 0.50 mm Polyimide LCD FPC Ribbon',
+    'Integrated on ER-TFT024-3 → Hirose FH12-50S-0.5SH(55) (C202116)',
+    'Gently folded 180° around +Z glass edge (2.0 mm bend radius) with gold fingers facing DOWN into UI J3.'
+  );
   fpcMesh.position.x = zif.cx - 12.75;
   fpcMesh.castShadow = true; fpcMesh.receiveShadow = true;
   layers.ui.add(fpcMesh);
 }})();
 
-// Hirose FH12-50S-0.5SH(55) 50-pin ZIF Connector on Unified UI PCB F.Cu
-addBox(layers.ui, zif.cx, uiSpec.y_top_mm + zif.h / 2, zif.cz, zif.sx, zif.h, zif.sz, matJst);
-addBox(layers.ui, zif.cx, uiSpec.y_top_mm + zif.h - 0.25, zif.cz - 1.1, zif.sx - 2.6, 0.75, 2.1, matZifLatch);
+const zifInfo = {{ title: 'Hirose 50-Pin Bottom-Contact ZIF (UI J3)', sku: 'FH12-50S-0.5SH(55) — LCSC C202116 (Economic Top)', fit: 'Pre-soldered by JLCPCB on UI F.Cu; mouth faces +Z right edge for folded LCD FPC.' }};
+addBox(layers.ui, zif.cx, uiSpec.y_top_mm + zif.h / 2, zif.cz, zif.sx, zif.h, zif.sz, matJst, zifInfo);
+addBox(layers.ui, zif.cx, uiSpec.y_top_mm + zif.h - 0.25, zif.cz - 1.1, zif.sx - 2.6, 0.75, 2.1, matZifLatch, zifInfo);
 
-// Unified Matte-Black Front-Panel UI PCB (82.0 x 69.5 mm) + 20x SK6812-EC20 + U1/Q1/J1/J2
-addExtrudedPoly(layers.ui, uiSpec.outer_polygon_xz, uiSpec.y_bot_mm, uiSpec.y_top_mm, matUiPcb);
+addExtrudedPoly(layers.ui, uiSpec.outer_polygon_xz, uiSpec.y_bot_mm, uiSpec.y_top_mm, matUiPcb, null, {{
+  title: 'Unified UI PCB (2-Layer Matte Black)',
+  sku: 'JLCPCB Economic Top-Only PCBA (75 Top / 0 Bottom)',
+  fit: '82.0 × 69.5 × 1.6 mm. All 75/75 F.Cu SMDs verified 0.000 mm³ clearance against chassis & optical collectors!'
+}});
 for (const uh of uiSpec.align_holes) {{
   addCyl(layers.ui, uh.x, uiSpec.y_top_mm + 0.06, uh.z, 2.4, 0.12, matGold);
+  addCyl(layers.ui, uh.x, uiSpec.y_bot_mm - 0.65, uh.z, 2.1, 1.3, matSteel, 'y', 16, {{ title: 'M2.5 × 6 mm Slotted Screw', sku: 'Keystone 29301 (DK 36-29301-ND)', fit: 'Threads into CNC Kitchen TC-M2,5x4 brass insert.' }});
+  addCyl(layers.chassis, uh.x, uiSpec.y_top_mm + 2.0, uh.z, 2.3, 4.0, matGold, 'y', 20, {{ title: 'Brass Heat-Set Insert', sku: 'CNC Kitchen TC-M2,5x4 (Printed Solid)', fit: 'Pressed into enlarged Ø7.20 mm / Ø4.00 mm chassis boss (1.60 mm wall).' }});
 }}
 IFACE.ui_board.collar_rgb_leds.forEach((led) => {{
-  addBox(layers.ui, led.cad_xz_mm[0], uiSpec.y_top_mm + 0.38, led.cad_xz_mm[1], 2.0, 0.75, 2.0, haloMaterials[led.encoder]);
+  addBox(layers.ui, led.cad_xz_mm[0], uiSpec.y_top_mm + 0.45, led.cad_xz_mm[1], 2.0, 0.90, 2.0, haloMaterials[led.encoder], {{
+    title: `SK6812-EC20 RGB LED (${{led.ref_hint}})`,
+    sku: 'LCSC C2909058 (20× on UI F.Cu, CPL 180°)',
+    fit: 'Sits directly inside clear SLA collector pocket; 0.000 mm³ collision.'
+  }});
 }});
-const u1Pos = IFACE.ui_board.ic_placement_guidance.U1_TCA9555PWR.recommended_cad_xz;
-addBox(layers.ui, u1Pos[0], uiSpec.y_top_mm + 0.6, u1Pos[1], 7.8, 1.15, 6.4, matPlastic);
-const q1Pos = IFACE.ui_board.ic_placement_guidance.Q1_BL_DRIVER.recommended_cad_xz;
-addBox(layers.ui, q1Pos[0], uiSpec.y_top_mm + 0.55, q1Pos[1], 3.0, 1.1, 2.5, matPlastic);
-for (const jref of ['J1', 'J2']) {{
-  const jc = IFACE.ui_board.locked_components[jref];
-  addBox(layers.ui, jc.cad_xz_mm[0], uiSpec.y_bot_mm - 2.25, jc.cad_xz_mm[1], jc.size_mm.y_kb, 4.5, jc.size_mm.x_kb, matJst);
+
+// Helper to populate REAL 188 KiCad components from PAYLOAD.pcb3d!
+function populatePcbComponents(parent, items, boardLabel) {{
+  const skip = new Set(['mcu_esp32', 'encoder', 'usbc', 'zif50', 'led_act', 'led_ring']);
+  for (const c of items) {{
+    if (skip.has(c.kind)) continue;
+    const info = {{
+      title: `${{boardLabel}} ${{c.ref}} (${{c.value}})`,
+      sku: c.lcsc === 'DNP' ? 'Hand-Soldered DNP (Digi-Key)' : `LCSC ${{c.lcsc}} (JLCPCB Economic Top)`,
+      fit: `Exact KiCad placement (${{c.side}}): (${{c.cx}}, ${{c.cz}}) mm, height ${{c.sy}} mm.`
+    }};
+    if (c.kind === 'elec_cap') {{
+      const r = 0.5 * Math.min(c.sx, c.sz);
+      addBox(parent, c.cx, c.cy - c.sy / 2 + 0.4, c.cz, c.sx + 0.3, 0.8, c.sz + 0.3, matPlastic, info);
+      addCyl(parent, c.cx, c.cy + 0.3, c.cz, r, c.sy - 0.6, matSteel, 'y', 20, info);
+      addBox(parent, c.cx, c.cy + c.sy / 2 - 0.05, c.cz + r * 0.42, r * 1.1, 0.14, r * 0.72, matPlastic, info);
+    }} else if (c.kind === 'inductor') {{
+      addBox(parent, c.cx, c.cy, c.cz, c.sx, c.sy, c.sz, matFerrite, info);
+    }} else if (c.kind.startsWith('jst_')) {{
+      const jFit = c.kind === 'jst_ph8_ra'
+        ? 'Right-angle S8B-PH-K-S (DK 455-1725-ND) on UI B.Cu (4.80 mm H): clears ESP32-A1S by +1.60 mm! Mates with blue A08KR cable.'
+        : c.kind === 'jst_ph8_smd'
+        ? 'S8B-PH-SM4-TB (C265121) on Main F.Cu: mates with blue A08KR08KR26E102A cable (+3.70 mm clear of 9V battery!).'
+        : `Right-angle header (${{c.kind}}) — clears UI PCB & enclosure walls cleanly.`;
+      addBox(parent, c.cx, c.cy, c.cz, c.sx, c.sy, c.sz, matJst, {{ ...info, fit: jFit }});
+    }} else if (c.kind === 'cap_smd') {{
+      addBox(parent, c.cx, c.cy, c.cz, c.sx, c.sy, c.sz, matMlcc, info);
+    }} else if (c.kind === 'fuse') {{
+      addBox(parent, c.cx, c.cy, c.cz, c.sx, c.sy, c.sz, matGold, info);
+    }} else if (c.kind === 'ferrite') {{
+      addBox(parent, c.cx, c.cy, c.cz, c.sx, c.sy, c.sz, matFerrite, info);
+    }} else {{
+      addBox(parent, c.cx, c.cy, c.cz, c.sx, c.sy, c.sz, matPlastic, info);
+    }}
+  }}
 }}
 
-// --- 5e. 4-Layer Main PCB (with Battery Cutout!) + ESP32-A1S + USB-C + Headers ---
+populatePcbComponents(layers.ui, PAYLOAD.pcb3d.ui, 'UI PCB');
+
+// --- 5e. 4-Layer Main PCB (81 x 82.5 mm w/ Battery Cutout) + ALL 106 Real KiCad Parts ---
 const mb = LAYOUT.pcbs.main_board;
 const bc = mb.battery_cutout_xz;
-addExtrudedPoly(layers.main, mb.outer_polygon_xz, mb.y_bot_mm, mb.y_top_mm, matMainPcb, [bc.x0, bc.x1, bc.z0, bc.z1]);
+addExtrudedPoly(layers.main, mb.outer_polygon_xz, mb.y_bot_mm, mb.y_top_mm, matMainPcb, [bc.x0, bc.x1, bc.z0, bc.z1], {{
+  title: '4-Layer Main DSP/Audio PCB',
+  sku: 'JLCPCB 4L JLC04161H-7628 ENIG Economic Top-Only (102 Top / 0 Bottom)',
+  fit: '81.0 × 82.5 × 1.6 mm w/ 9V battery drop-in cutout. L2 solid GND plane, LMR51430 5V buck, OPA2192 audio, CH340C USB-C.'
+}});
 const mbTop = mb.y_top_mm;
 
-// ESP32-A1S module
 const mcu = IFACE.main_board.locked_components.U_MCU_ESP32_A1S;
-addBox(layers.main, mcu.cad_xz_mm[0], mbTop + 0.45, mcu.cad_xz_mm[1], 19.0, 0.9, 31.5, matUiPcb);
-addBox(layers.main, mcu.cad_xz_mm[0], mbTop + 1.95, mcu.cad_xz_mm[1] + 2.2, 16.5, 2.3, 22.0, matSteel);
+const mcuInfo = {{
+  title: 'Ai-Thinker ESP32-A1S V2.3 (ES8388 Codec)',
+  sku: 'External Source (Order 2 pcs — Confirm ES8388 V2.3!)',
+  fit: '31.5 × 19.0 × 3.1 mm SMD-38 module. Sits +1.60 mm below UI J1/J2 right-angle S8B-PH-K-S headers!'
+}};
+addBox(layers.main, mcu.cad_xz_mm[0], mbTop + 0.45, mcu.cad_xz_mm[1], 19.0, 0.9, 31.5, matUiPcb, mcuInfo);
+addBox(layers.main, mcu.cad_xz_mm[0], mbTop + 1.95, mcu.cad_xz_mm[1] + 2.2, 16.5, 2.3, 22.0, matSteel, mcuInfo);
 
-// USB-C TYPE-C-31-M-12
 const usb = IFACE.main_board.locked_components.J_USB;
-addBox(layers.main, usb.front_mouth_cad_x - 3.65, usb.wall_cutout_center_y_cad, usb.cad_xz_mm[1], 7.3, 3.25, 8.94, matSteel);
-addBox(layers.main, usb.front_mouth_cad_x - 0.6, usb.wall_cutout_center_y_cad, usb.cad_xz_mm[1], 1.6, 2.2, 7.6, matRubber);
+const usbInfo = {{
+  title: 'USB-C Receptacle (Main J2)',
+  sku: 'HRO TYPE-C-31-M-12 (LCSC C165948, Economic Top)',
+  fit: 'Centered cleanly inside Tayda widened 13.40 × 7.90 mm R3.70 W_USB oval (+2.2 mm molded plug clearance).'
+}};
+addBox(layers.main, usb.front_mouth_cad_x - 3.65, usb.wall_cutout_center_y_cad, usb.cad_xz_mm[1], 7.3, 3.25, 8.94, matSteel, usbInfo);
+addBox(layers.main, usb.front_mouth_cad_x - 0.6, usb.wall_cutout_center_y_cad, usb.cad_xz_mm[1], 1.6, 2.2, 7.6, matRubber, usbInfo);
 
-// Buck inductor, caps, ICs, LED_ACT & JST headers
-addBox(layers.main, 46.5, mbTop + 1.6, 2.5, 5.2, 3.2, 5.2, matPlastic);
-addCyl(layers.main, 39.5, mbTop + 2.8, 27.0, 3.2, 5.6, matSteel);
-addCyl(layers.main, 31.5, mbTop + 2.6, 33.0, 2.6, 5.2, matSteel);
-addBox(layers.main, 45.5, mbTop + 0.85, -18.0, 6.0, 1.6, 10.0, matPlastic);
-addBox(layers.main, -21.5, mbTop + 0.85, 18.5, 5.0, 1.5, 6.0, matPlastic);
-addBox(layers.main, act.x, mbTop + 0.78, act.z, 5.0, 1.56, 5.0, matActLed);
+addBox(layers.main, act.x, mbTop + 0.80, act.z, 5.0, 1.60, 5.0, matActLed, {{
+  title: 'SK6812-B Activated RGB LED (Main D6)',
+  sku: 'LCSC C5380881 (LED[0] in 21-LED 5V chain)',
+  fit: 'Mounted on Main PCB toe bridge directly beneath Bivar PLP5-2-750 light pipe (0.88 mm optical air gap).'
+}});
 
-for (const [ref, d] of [['J_UI',[5,4.8,18]], ['J_LCD',[18,4.8,5]], ['J_PWR',[5.8,5.2,12.5]], ['J_IN',[10,5.2,5.8]], ['J_OUT',[7.5,5.2,5.8]], ['J_SW',[5,4.6,6.5]]]) {{
-  const c = IFACE.main_board.locked_components[ref].cad_xz_mm;
-  addBox(layers.main, c[0], mbTop + d[1] / 2, c[1], d[0], d[1], d[2], matJst);
-}}
+populatePcbComponents(layers.main, PAYLOAD.pcb3d.main, 'Main PCB');
+
 for (const mh of mb.mount_holes) {{
   addCyl(layers.main, mh.x, mbTop + 0.08, mh.z, 2.8, 0.16, matGold);
+  addCyl(layers.main, mh.x, mbTop + 0.70, mh.z, 2.2, 1.4, matSteel, 'y', 16, {{ title: 'M2.5 × 6 mm Slotted Screw', sku: 'Keystone 29301 (DK 36-29301-ND)', fit: 'Clamps Main PCB down into chassis heat-set insert.' }});
+  addCyl(layers.chassis, mh.x, mb.y_bot_mm - 2.0, mh.z, 2.3, 4.0, matGold, 'y', 20, {{ title: 'Main PCB Brass Insert', sku: 'CNC Kitchen TC-M2,5x4 (5× on Main)', fit: 'Pressed into enlarged Ø7.20 mm PA12 boss directly under Main PCB.' }});
 }}
+
+// --- 5e2. Factory-Assembled Blue 8-Pin JST A08KR08KR26E102A Inter-Board Cables (0.000 mm^3 collision!) ---
+(() => {{
+  const cables = [
+    {{
+      title: 'Factory Blue 8-Pin JST KR Cable — UI Bus (J5 ↔ J1)',
+      pts: [[30.2, -19.1, -31.0], [28.5, -18.5, -24.5], [20.0, -16.8, -22.5], [17.5, -14.8, -22.0], [22.5, -14.4, -22.0]],
+      plugs: [[30.2, -19.1, -31.8, 18.0, 4.8, 5.2], [23.2, -14.4, -22.0, 5.2, 4.8, 18.0]],
+    }},
+    {{
+      title: 'Factory Blue 8-Pin JST KR Cable — LCD SPI Bus (J4 ↔ J2)',
+      pts: [[2.6, -19.1, -31.0], [17.5, -19.1, -30.5], [19.0, -16.8, -16.0], [18.0, -14.6, -3.5], [22.5, -14.4, -1.0]],
+      plugs: [[2.6, -19.1, -31.8, 18.0, 4.8, 5.2], [23.2, -14.4, -1.0, 5.2, 4.8, 18.0]],
+    }},
+  ];
+  for (const cb of cables) {{
+    const cInfo = {{
+      title: cb.title,
+      sku: 'JST A08KR08KR26E102A (DK 455-3480-ND, $1.41 ea — 1:1 Straight)',
+      fit: 'Factory-assembled 4" UL1061 26 AWG blue IDC cable (GAM-525 Pin 1→1). 1.6–1.9 mm shorter than PHR-8 (+3.70 mm clear of 9V battery!).'
+    }};
+    for (const [px, py, pz, sx, sy, sz] of cb.plugs) {{
+      addBox(layers.cables, px, py, pz, sx, sy, sz, matJst, cInfo);
+    }}
+    const curve = new THREE.CatmullRomCurve3(cb.pts.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 1.05, 8, false), matKrBlue);
+    tagPart(tube, cInfo.title, cInfo.sku, cInfo.fit);
+    layers.cables.add(tube);
+  }}
+}})();
 
 // --- 5f. Shifted 9V Battery + Keystone 233 Snap Clip ---
 const bat = LAYOUT.battery_9v;
 const bcx = (bat.x_span[0] + bat.x_span[1]) / 2;
 const bcy = (bat.y_span[0] + bat.y_span[1]) / 2;
 const bcz = (bat.z_span[1] - 0.8) - 47.4 / 2;
-const batBody = addBox(layers.battery, bcx, bcy, bcz, 47.4, 17.0, 25.8, matBatWrap);
+const batInfo = {{
+  title: '9V Alkaline Battery + Keystone 233 Snap',
+  sku: 'Energizer EN22 (DK N145-ND) + Keystone 233 (DK 36-233-ND)',
+  fit: '5-second drop-in swap through Main PCB cutout. +3.70 mm clear of Main J4 A08KR plug; +1.50 mm below SW5 right tab.'
+}};
+const batBody = addBox(layers.battery, bcx, bcy, bcz, 47.4, 17.0, 25.8, matBatWrap, batInfo);
 batBody.rotation.y = -Math.PI / 2;
-addBox(layers.battery, bcx, bcy, bcz - 47.4 / 2 - 3.2, 24.5, 13.5, 4.2, matRubber);
+addBox(layers.battery, bcx, bcy, bcz - 47.4 / 2 - 3.2, 24.5, 13.5, 4.2, matRubber, batInfo);
 
-// --- 5g. Audio Jacks & Isolated 9V DC Jack ---
-for (const [key, sign] of [['output', -1], ['input', 1]]) {{
+// --- 5g. Lumberg Audio Jacks & Same Sky PJ-011A 5A Isolated 9V DC Jack ---
+for (const [key, sign, grp, sku] of [
+  ['output', -1, jackOutGrp, 'Lumberg KLBM 3 Mono TS (LMS $2.22)'],
+  ['input',  +1, jackInGrp,  'Lumberg KLB 3 Stereo TRS (LMS $2.05)'],
+]) {{
   const j = LAYOUT.jacks[key];
-  addCyl(layers.jacks, j.x, j.y, j.z + sign * 1.6, 4.8, 5.2, matNickel, 'z');
-  addCyl(layers.jacks, j.x, j.y, j.z + sign * 1.9, 6.8, 2.2, matNickel, 'z', 6);
-  addBox(layers.jacks, j.x, j.y, j.z - sign * 9.5, 15.5, 13.5, 16.5, matPlastic);
+  const jInfo = {{
+    title: key === 'input' ? '1/4" Stereo TRS Input Jack (BAT- Switch)' : '1/4" Mono TS Output Jack',
+    sku,
+    fit: 'Mounts on side wall with 0.000 mm³ clearance against Main PCB & PA12 chassis.'
+  }};
+  addCyl(grp, j.x, j.y, j.z + sign * 1.6, 4.8, 5.2, matNickel, 'z', 24, jInfo);
+  addCyl(grp, j.x, j.y, j.z + sign * 1.9, 6.8, 2.2, matNickel, 'z', 6, jInfo);
+  addBox(grp, j.x, j.y, j.z - sign * 9.5, 15.5, 13.5, 16.5, matPlastic, jInfo);
 }}
 const dc = LAYOUT.dc_jack;
-addCyl(layers.jacks, dc.x + 0.6, dc.y, dc.z, 6.8, 2.2, matPlastic, 'x');
-addCyl(layers.jacks, dc.x + 0.8, dc.y, dc.z, 1.05, 2.8, matGold, 'x');
-addCyl(layers.jacks, dc.x - 8.2, dc.y, dc.z, 6.0, 14.5, matPlastic, 'x');
+const dcInfo = {{
+  title: 'Same Sky PJ-011A 5.0 A Isolated 9V DC Jack',
+  sku: 'Same Sky PJ-011A (DK CP-011A-ND, $2.49 — 5.0 A @ 24 V)',
+  fit: 'Fits Tayda J_DC Ø13.60 mm pre-coat hole. Isolated PBT body w/ 14.6 mm AF hex nut & mechanical NC battery switch.'
+}};
+addCyl(jackDcGrp, dc.x + 1.25, dc.y, dc.z, 7.8, 2.5, matPlastic, 'x', 6, dcInfo);
+addCyl(jackDcGrp, dc.x + 2.10, dc.y, dc.z, 5.6, 2.2, matPlastic, 'x', 24, dcInfo);
+addCyl(jackDcGrp, dc.x + 2.75, dc.y, dc.z, 2.85, 1.15, matRubber, 'x', 24, dcInfo);
+addCyl(jackDcGrp, dc.x + 2.15, dc.y, dc.z, 1.05, 2.5, matGold, 'x', 16, dcInfo);
+addBox(jackDcGrp, dc.x - 7.8, dc.y, dc.z, 14.2, 12.2, 12.2, matPlastic, dcInfo);
+addBox(jackDcGrp, dc.x - 15.8, dc.y, dc.z, 2.6, 0.7, 2.2, matGold, dcInfo);
+addBox(jackDcGrp, dc.x - 12.5, dc.y - 3.6, dc.z - 5.8, 2.2, 0.7, 1.8, matGold, dcInfo);
+addBox(jackDcGrp, dc.x - 12.5, dc.y - 3.6, dc.z + 5.8, 2.2, 0.7, 1.8, matGold, dcInfo);
 
 // ---------------------------------------------------------------------------
 // 6. Live 4-Column LCD Renderer & 5-Knob RGB Sync
@@ -1000,7 +1202,6 @@ function renderLiveLcdAndRgb() {{
   const ctx = lcdCtx;
   const W = 640, H = 480;
 
-  // Update all 5 RGB halos/collectors + Activated LED
   setKnobRgb('ENC0', m.mainColor, m.active);
   const pCols = [0, 1, 2, 3].map((i) => BANK_HEX[state.paramBanks[i]]);
   pCols.forEach((hex, idx) => {{
@@ -1014,7 +1215,6 @@ function renderLiveLcdAndRgb() {{
   actLight.color.copy(actCol);
   actLight.intensity = m.active ? 60 : 0;
 
-  // Sync sidebar badges (P1..P4)
   const stEl = document.getElementById('mode-status');
   stEl.textContent = m.active ? 'ACTIVE' : 'BYPASS';
   stEl.style.color = m.active ? m.actColor : '#7c8ba4';
@@ -1028,7 +1228,6 @@ function renderLiveLcdAndRgb() {{
     document.getElementById(`sub-p${{i + 1}}`).style.color = pCols[i];
   }});
 
-  // Draw crisp 2.4" ER-TFT024-3 4-Column Stage UI
   ctx.fillStyle = '#070a12';
   ctx.fillRect(0, 0, W, H);
   ctx.strokeStyle = '#111a2c';
@@ -1036,7 +1235,6 @@ function renderLiveLcdAndRgb() {{
   for (let x = 0; x < W; x += 20) {{ ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }}
   for (let y = 0; y < H; y += 20) {{ ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }}
 
-  // Header
   ctx.fillStyle = '#0f1626';
   ctx.fillRect(0, 0, W, 78);
   ctx.fillStyle = m.mainColor;
@@ -1052,7 +1250,6 @@ function renderLiveLcdAndRgb() {{
   ctx.font = '800 30px Inter, sans-serif';
   ctx.fillText(m.title, 22, 33);
 
-  // Active / Bypass pill
   ctx.beginPath();
   ctx.roundRect(W - 142, 18, 122, 42, 20);
   ctx.fillStyle = m.active ? m.actColor : '#252f42';
@@ -1062,7 +1259,6 @@ function renderLiveLcdAndRgb() {{
   ctx.font = '800 18px ui-monospace, monospace';
   ctx.fillText(m.active ? 'ACTIVE' : 'BYPASS', W - 81, 39);
 
-  // 4 vertical color-matched parameter gauge cards (P1, P2, P3, P4)
   const cxs = [88, 243, 397, 552];
   const cardHw = 69;
   const cy = 232, rad = 49;
@@ -1072,7 +1268,6 @@ function renderLiveLcdAndRgb() {{
     const [lbl, val] = m.banks[i][bankIdx];
     const col = pCols[i];
 
-    // Card
     ctx.beginPath();
     ctx.roundRect(cx - cardHw, 96, cardHw * 2, 314, 14);
     ctx.fillStyle = '#0d1322';
@@ -1081,7 +1276,6 @@ function renderLiveLcdAndRgb() {{
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // Bank pill
     ctx.beginPath();
     ctx.roundRect(cx - 44, 108, 88, 24, 9);
     ctx.fillStyle = `${{col}}26`;
@@ -1093,7 +1287,6 @@ function renderLiveLcdAndRgb() {{
     ctx.font = '700 13px ui-monospace, monospace';
     ctx.fillText(`P${{i + 1}} • B${{bankIdx + 1}}`, cx, 120);
 
-    // Track arc
     const startA = Math.PI * 0.75;
     const endA = Math.PI * 2.25;
     ctx.beginPath();
@@ -1103,7 +1296,6 @@ function renderLiveLcdAndRgb() {{
     ctx.lineCap = 'round';
     ctx.stroke();
 
-    // Value arc
     const valA = startA + (endA - startA) * (val / 100);
     ctx.beginPath();
     ctx.arc(cx, cy, rad, startA, valA);
@@ -1111,7 +1303,6 @@ function renderLiveLcdAndRgb() {{
     ctx.lineWidth = 11;
     ctx.stroke();
 
-    // Center value
     ctx.fillStyle = m.active ? '#f6faff' : '#7b879c';
     ctx.font = '800 31px Inter, sans-serif';
     ctx.fillText(`${{val}}`, cx, cy - 3);
@@ -1119,7 +1310,6 @@ function renderLiveLcdAndRgb() {{
     ctx.font = '700 12px ui-monospace, monospace';
     ctx.fillText('%', cx, cy + 22);
 
-    // Horizontal meter bar
     const bx0 = cx - 50, bw = 100;
     ctx.beginPath();
     ctx.roundRect(bx0, 314, bw, 13, 6);
@@ -1130,13 +1320,11 @@ function renderLiveLcdAndRgb() {{
     ctx.fillStyle = m.active ? col : '#4a576e';
     ctx.fill();
 
-    // Parameter name
     ctx.fillStyle = '#e8f0fc';
     ctx.font = '800 18px Inter, sans-serif';
     ctx.fillText(lbl, cx, 372);
   }});
 
-  // Footer with left-pointing MAIN badge
   ctx.fillStyle = '#0c1220';
   ctx.fillRect(0, H - 52, W, 52);
   ctx.fillStyle = '#23365a';
@@ -1159,7 +1347,6 @@ function renderLiveLcdAndRgb() {{
   ctx.font = '600 14px ui-monospace, monospace';
   ctx.fillText('48kHz • 24-BIT', W - 18, H - 26);
 
-  // Page dots
   for (let i = 0; i < 3; i++) {{
     ctx.beginPath();
     ctx.arc(W / 2 + (i - 1) * 22, H - 26, i === state.paramBanks[0] ? 6 : 4, 0, Math.PI * 2);
@@ -1171,7 +1358,7 @@ function renderLiveLcdAndRgb() {{
 }}
 
 // ---------------------------------------------------------------------------
-// 7. Camera Presets, Explode Animation & UI Wiring
+// 7. Camera Presets, Multi-Axis Explode, Click Raycaster & UI Wiring
 // ---------------------------------------------------------------------------
 let camAnim = null;
 function goView(pos, tgt, duration = 650) {{
@@ -1192,6 +1379,10 @@ function applyExplode(val01) {{
   for (const [k, grp] of Object.entries(layers)) {{
     grp.position.y = (EXPLODE_Y[k] || 0) * val01;
   }}
+  // Multi-axis radial pull-out on side audio jacks (+/-Z) and rear PJ-011A DC jack (+X)!
+  jackOutGrp.position.z = -34 * val01;
+  jackInGrp.position.z  = +34 * val01;
+  jackDcGrp.position.x  = +34 * val01;
 }}
 
 function setLayerCheck(key, vis) {{
@@ -1201,7 +1392,7 @@ function setLayerCheck(key, vis) {{
 }}
 
 function setAllStandardLayers(vis) {{
-  for (const k of ['box', 'lid', 'knobs', 'collars', 'ui', 'chassis', 'main', 'battery', 'jacks']) {{
+  for (const k of ['box', 'lid', 'knobs', 'collars', 'ui', 'chassis', 'cables', 'main', 'battery', 'jacks']) {{
     setLayerCheck(k, vis);
   }}
 }}
@@ -1216,8 +1407,27 @@ const VIEWS = {{
   exploded: () => {{
     setAllStandardLayers(true); setLayerCheck('plate', false);
     clampMesh.position.y = 0;
-    applyExplode(0.85);
-    goView([-275, 96, 205], [4, -34, 0]);
+    applyExplode(0.88);
+    goView([-285, 92, 215], [6, -34, 0]);
+  }},
+  stackfit: () => {{
+    setAllStandardLayers(true);
+    setLayerCheck('box', false);
+    setLayerCheck('lid', false);
+    setLayerCheck('knobs', false);
+    setLayerCheck('plate', false);
+    clampMesh.position.y = 0;
+    applyExplode(0.0);
+    goView([-120, 18, -148], [12, -15, 0]);
+  }},
+  interior: () => {{
+    setAllStandardLayers(true);
+    setLayerCheck('box', false);
+    setLayerCheck('knobs', false);
+    setLayerCheck('plate', false);
+    clampMesh.position.y = 0;
+    applyExplode(0.0);
+    goView([-132, 146, 118], [6, -12, 4]);
   }},
   top: () => {{
     setAllStandardLayers(true); setLayerCheck('plate', false);
@@ -1245,19 +1455,12 @@ const VIEWS = {{
     clampMesh.position.y = 16.0;
     goView([-175, 134, 145], [0, -14, 18]);
   }},
-  interior: () => {{
-    setAllStandardLayers(true);
-    setLayerCheck('box', false);
-    setLayerCheck('knobs', false);
-    setLayerCheck('plate', false);
-    clampMesh.position.y = 0;
-    applyExplode(0.0);
-    goView([-132, 146, 118], [6, -12, 4]);
-  }},
 }};
 
 document.querySelectorAll('#cam-bar .cam-btn').forEach((btn) => {{
   btn.addEventListener('click', () => {{
+    state.autoExplode = false;
+    document.getElementById('btn-auto').classList.remove('active');
     document.querySelectorAll('#cam-bar .cam-btn').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     VIEWS[btn.dataset.view]();
@@ -1265,7 +1468,18 @@ document.querySelectorAll('#cam-bar .cam-btn').forEach((btn) => {{
 }});
 
 document.getElementById('explode-slider').addEventListener('input', (e) => {{
+  state.autoExplode = false;
+  document.getElementById('btn-auto').classList.remove('active');
   applyExplode(Number(e.target.value) / 100.0);
+}});
+
+document.getElementById('btn-auto').addEventListener('click', (e) => {{
+  state.autoExplode = !state.autoExplode;
+  e.currentTarget.classList.toggle('active', state.autoExplode);
+  if (state.autoExplode) {{
+    setAllStandardLayers(true); setLayerCheck('plate', false);
+    goView([-275, 108, 200], [6, -30, 0]);
+  }}
 }});
 
 document.getElementById('btn-xray').addEventListener('click', (e) => {{
@@ -1305,8 +1519,38 @@ document.querySelectorAll('#layer-toggles input[data-layer]').forEach((cb) => {{
   }});
 }});
 
-// Cancel auto-camera animation if user grabs canvas
-renderer.domElement.addEventListener('pointerdown', () => {{ camAnim = null; }});
+// Click-to-Inspect Raycaster
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+let downPt = null;
+renderer.domElement.addEventListener('pointerdown', (e) => {{
+  camAnim = null;
+  downPt = [e.clientX, e.clientY];
+}});
+renderer.domElement.addEventListener('pointerup', (e) => {{
+  if (!downPt) return;
+  if (Math.hypot(e.clientX - downPt[0], e.clientY - downPt[1]) > 5) return;
+  const rect = renderer.domElement.getBoundingClientRect();
+  pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(rootGroup.children, true);
+  for (const h of hits) {{
+    let obj = h.object;
+    while (obj && !obj.userData.inspect) obj = obj.parent;
+    if (obj && obj.userData.inspect) {{
+      // Ensure object's layer is visible
+      let vis = true, p = obj;
+      while (p) {{ if (!p.visible) {{ vis = false; break; }} p = p.parent; }}
+      if (!vis) continue;
+      const info = obj.userData.inspect;
+      document.getElementById('ins-title').textContent = info.title;
+      document.getElementById('ins-sku').textContent = info.sku;
+      document.getElementById('ins-fit').textContent = info.fit;
+      break;
+    }}
+  }}
+}});
 
 window.addEventListener('resize', () => {{
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -1316,8 +1560,11 @@ window.addEventListener('resize', () => {{
 
 renderLiveLcdAndRgb();
 
+let lastT = performance.now();
 function animate(now) {{
   requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - lastT) / 1000.0);
+  lastT = now;
   if (camAnim) {{
     const t = Math.min(1, (now - camAnim.t0) / camAnim.dur);
     const e = 1 - Math.pow(1 - t, 3);
@@ -1325,7 +1572,12 @@ function animate(now) {{
     controls.target.lerpVectors(camAnim.g0, camAnim.g1, e);
     if (t >= 1) camAnim = null;
   }}
-  if (state.spin) {{
+  if (state.autoExplode) {{
+    state.autoPhase += dt * 0.65;
+    const wave = 0.5 - 0.5 * Math.cos(state.autoPhase);
+    applyExplode(wave * 0.92);
+    rootGroup.rotation.y += dt * 0.25;
+  }} else if (state.spin) {{
     rootGroup.rotation.y += 0.005;
   }}
   controls.update();
@@ -1346,6 +1598,7 @@ def main():
 
     layout = json.loads((CAD_DIR / "layout.json").read_text())
     iface = json.loads((CAD_DIR / "pcb_mechanical_interface.json").read_text())
+    pcb3d = json.loads((CAD_DIR / "pcb_components_3d.json").read_text())
 
     stl_map = {
         "box": CAD_DIR / "tayda-1590bb-box.stl",
@@ -1367,7 +1620,7 @@ def main():
             f"b64={(len(packed['v']) + len(packed['i'])) / 1024.0:6.1f} KB"
         )
 
-    html = build_html(meshes_payload, layout, iface)
+    html = build_html(meshes_payload, layout, iface, pcb3d)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html, encoding="utf-8")
     print(f"Wrote interactive Three.js viewer: {args.out} ({args.out.stat().st_size / 1024.0:.1f} KB)")

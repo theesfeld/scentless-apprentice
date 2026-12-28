@@ -33,7 +33,7 @@
     ]
   },
   "boot_ok": true,
-  "boot_elapsed_s": 7.53,
+  "boot_elapsed_s": 7.16,
   "boot_lines": {
     "[BOOT]": "[BOOT] Scentless Apprentice v3.0.0 (ESP32-A1S v2.3 ES8388)",
     "[DSP]": "[DSP]  Initialized 56 white-box engines across 12 categories | Pool=3584 KB (PSRAM)",
@@ -47,7 +47,7 @@
   "cli_tests": {
     "HELP": {
       "passed": true,
-      "elapsed_s": 0.68,
+      "elapsed_s": 0.37,
       "commands": [
         "HELP",
         "INFO",
@@ -64,7 +64,7 @@
     },
     "INFO": {
       "passed": true,
-      "elapsed_s": 1.9,
+      "elapsed_s": 1.93,
       "fw": "3.0.0",
       "installed": 137,
       "max_capacity": 160,
@@ -76,7 +76,7 @@
     },
     "LIST": {
       "passed": true,
-      "elapsed_s": 0.36,
+      "elapsed_s": 0.38,
       "count": 137,
       "json_bytes": 32668,
       "sample_slugs": [
@@ -89,45 +89,45 @@
     },
     "EXPORT": {
       "passed": true,
-      "elapsed_s": 0.02,
+      "elapsed_s": 0.03,
       "slug": "ibanez-ts808",
       "name": "Ibanez TS808 Tube Screamer",
       "engine": "tube_screamer"
     },
     "UNINSTALL": {
       "passed": true,
-      "elapsed_s": 25.41,
+      "elapsed_s": 21.88,
       "slug": "ibanez-ts808",
       "installed_after": 136
     },
     "INSTALL": {
       "passed": true,
-      "elapsed_s": 28.76,
+      "elapsed_s": 24.74,
       "slug": "qemu-silicon-od",
       "slot": 136,
       "installed_after": 137
     },
     "EXPORT_CUSTOM": {
       "passed": true,
-      "elapsed_s": 0.03,
+      "elapsed_s": 0.18,
       "slug": "qemu-silicon-od"
     },
     "LIST_AFTER_MUTATION": {
       "passed": true,
-      "elapsed_s": 1.66,
+      "elapsed_s": 0.34,
       "count": 137,
       "has_custom": true,
       "removed_ts808": true
     },
     "CONFIG_ROUNDTRIP": {
       "passed": true,
-      "elapsed_s": 5.67,
+      "elapsed_s": 5.83,
       "tuner_trigger": "double_tap",
       "tuner_ref_hz": 432
     },
     "PEDAL_CUSTOM": {
       "passed": true,
-      "elapsed_s": 43.53,
+      "elapsed_s": 37.75,
       "slug": "klon-centaur",
       "led": [
         255,
@@ -141,7 +141,7 @@
   "all_passed": true,
   "reboot_persistence_test": {
     "passed": true,
-    "reboot_elapsed_s": 21.99,
+    "reboot_elapsed_s": 20.41,
     "installed_after_reboot": 137,
     "custom_pedal_persisted": true,
     "uninstalled_pedal_stayed_removed": true,

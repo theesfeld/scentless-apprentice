@@ -87,13 +87,13 @@ GAP    2.85 mm  ui-pcb-heel  vs  dc-jack-flange
 GAP    1.60 mm  ui-pcb-heel  vs  dc-jack-shoulder
 GAP    3.00 mm  ui-pcb-heel  vs  dc-jack-lugs
 GAP    3.00 mm  ui-pcb-heel  vs  main-j1-xh5-mated
-GAP    3.10 mm  ui-j1-mated  vs  ui-j2-mated
+GAP    3.00 mm  ui-j1-mated  vs  ui-j2-mated
 GAP    1.65 mm  ui-j1-mated  vs  lcd-clamp-env
-GAP    0.55 mm  ui-j1-mated  vs  main-pcb-heel-j5
-GAP    0.55 mm  ui-j1-mated  vs  main-pcb-heel-c1
+GAP    0.50 mm  ui-j1-mated  vs  main-pcb-heel-j5
+GAP    0.50 mm  ui-j1-mated  vs  main-pcb-heel-c1
 GAP    1.60 mm  ui-j1-mated  vs  main-pcb-heel-mcu
 GAP    1.10 mm  ui-j1-mated  vs  main-pcb-wing-out
-GAP    0.15 mm  ui-j1-mated  vs  main-j5-ph8-shroud
+GAP    0.10 mm  ui-j1-mated  vs  main-j5-ph8-shroud
 GAP    0.20 mm  ui-j1-mated  vs  main-j5-ph8-plug
 GAP    1.60 mm  ui-j1-mated  vs  esp32-a1s
 GAP    1.65 mm  ui-j2-mated  vs  lcd-clamp-env

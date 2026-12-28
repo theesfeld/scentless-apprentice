@@ -4,16 +4,16 @@
 > **Synced 1:1 With:** `FAB/PCB/schematics_bom.json` (`106` Main + `82` Unified UI = `188` PCB instances; **`177` Economic Top-Only SMT** [`102` Main + `75` UI] + `11` hand-soldered DNP), `FAB/PCB/PINOUT.md`, `FAB/3D/` (4 unified watertight STLs + 10-shell plate), and `CAD/TAYDA_DRILL_AND_UV_GUIDE.md` (**32 CNC features**).  
 > **Package Files in `BOM/`:**
 > - [`scentless-apprentice-bom.xlsx`](scentless-apprentice-bom.xlsx) — 6-tab Excel workbook (`Summary & Cost`, `Full Master BOM`, `Off-Board Order Sheet`, `Main PCBA (LCSC)`, `UI PCBA (LCSC)`, `Vendor Split`) with live formulas **and** cached numeric values
-> - [`scentless-apprentice-bom.csv`](scentless-apprentice-bom.csv) — Unified master BOM (Sections A–E, 99 lines)
-> - [`digikey-upload.csv`](digikey-upload.csv) — Ready-to-upload Digi-Key BOM Manager / Fast Add CSV (**18 live in-stock SKUs**, `$39.80`)
-> - [`mouser-upload.csv`](mouser-upload.csv) — Mouser BOM Tool CSV (**Line 1 REQUIRED: `4× 306-PHR-8` = `$0.44`** + 17 backup/optional SKUs)
+> - [`scentless-apprentice-bom.csv`](scentless-apprentice-bom.csv) — Unified master BOM (Sections A–E, 98 lines)
+> - [`digikey-upload.csv`](digikey-upload.csv) — Ready-to-upload Digi-Key BOM Manager / Fast Add CSV (**18 live in-stock SKUs**, **`$36.33`** — includes factory-assembled 1:1 JST KR cables!)
+> - [`mouser-upload.csv`](mouser-upload.csv) — **100% OPTIONAL** Mouser backup BOM CSV (`$0.00` required! 18 backup/optional SKUs only)
 
 ---
 
 ## Critical Alerts Before Ordering
 
 1. **BOTH PCBs Now Qualify for Cheap `Economic` Single-Sided Top-Only PCBA!** Select **`Economic`** + **`Assemble top side`** on JLCPCB for **both** the 4-layer Main PCB (`102` Top / `0` Bottom; `U6` and right-angle `J1/J3/J7` are DNP) AND the 2-layer Unified UI PCB (`75` Top / `0` Bottom; `SW1–SW5` and right-angle `J1/J2` are DNP). Every single SMT part on both boards is live in-stock Economic-eligible!
-2. **Genuine JST `PHR-8` (`4× Mouser 306-PHR-8`, `$0.44`) — NEVER Substitute TE `1735447-8`!** Digi-Key `455-1189-ND` is currently `0` in stock (restocking ~Dec 30), while Mouser holds `31,972+` genuine JST `306-PHR-8` (`$0.11` ea). **NEVER** substitute TE `1735447-8` (`A100025-ND`) — it is a TE locking housing that physically cannot mate with JST PH headers or JST `ASPHSPH24K102` contacts!
+2. **ZERO DIY 8-Pin Cable Assembly & Mouser Eliminated! (`A08KR08KR26E102A` / DigiKey `455-3480-ND`):** Both inter-board 8-pin buses (`Main J5 ↔ UI J1` and `Main J4 ↔ UI J2`) now use genuine **JST factory-assembled straight `1:1` KR cables** (`2× 455-3480-ND`, `$1.41` ea, 3,884 in stock) + **`1× A02KR02KR26E102A`** (`455-3444-ND`, `$1.01`, cut in half = 2× footswitch pigtails for `J6`). Per JST Drawing **`GAM-525`** & **`eKR-F`**, the **`A`** suffix is strictly **Pin 1→1 straight** (NEVER order `B` suffix!), mates directly with all `JST PH` headers (`S8B-PH-SM4-TB` & `S8B-PH-K-S`), is **1.6–1.9 mm shorter** than `PHR-8`, and completely eliminates Mouser (`$0.00` required)!
 3. **18T Knurled Encoders + 5.0 A Isolated DC Jack:** Encoders are now Bourns **18T knurled** `PEC11R-4220K-S0024` (clicky MAIN) and `PEC11R-4020K-S0024` (smooth P1–P4) — 100% compatible with Love My Switches brass adapter sleeves + Pantherkill knobs! The 9 V DC jack is now Same Sky **`PJ-011A`** (`CP-011A-ND`, **5.0 A @ 24 V**, isolated PBT, NC battery switch — **removed from Love My Switches cart**; Tayda `J_DC` is `Ø13.60 mm` pre-coat).
 4. **Right-Angle Inter-Board & Off-Board Headers (Zero Z-Stack Collisions!):** Hand-solder **`2× S8B-PH-K-S`** (`455-1725-ND`) on UI **`B.Cu`** (4.80 mm height clears `ESP32-A1S` by `+1.60 mm`!) and **`S5B-XH-A` / `S3B-XH-A-1` / `S2B-XH-A`** on Main **`F.Cu`** (`J1/J3/J7`, 6.10 mm height clears UI PCB cleanly!).
 5. **`ESP32-A1S` (`U6`) MUST Be Sourced Externally as V2.3 (`ES8388`):** LCSC `C277945` is out of stock; JLCPCB cannot populate `U6`. Order **2 pcs** (1× build + 1× spare) and confirm **`ES8388` (V2.3)** — **never** legacy `AC101` (V1.3)!
@@ -77,10 +77,10 @@ Add these **4 unified watertight STL files** to the **same JLCPCB cart** before 
 
 ---
 
-## 4. Digi-Key *(Upload `BOM/digikey-upload.csv` — 18 In-Stock SKUs, `$39.80` — 2–3 Business Days)*
+## 4. Digi-Key *(Upload `BOM/digikey-upload.csv` — 18 In-Stock SKUs, `$36.33` — 2–3 Business Days)*
 
 1. Open **Digi-Key myLists / BOM Manager** (`https://www.digikey.com/en/mylists`) and click **"Upload a File"**.
-2. Upload **`BOM/digikey-upload.csv`** (18 live-verified in-stock `-ND` SKUs, zero overlap with Love My Switches):
+2. Upload **`BOM/digikey-upload.csv`** (18 live-verified in-stock `-ND` SKUs, zero overlap with Love My Switches; **completely eliminates Mouser!**):
    - **5× 18T Knurled Encoders:** `1×` `PEC11R-4220K-S0024-ND` (`$3.08`, `SW5` Clicky MAIN left of LCD) + **`4×`** `PEC11R-4020K-S0024-ND` (`$2.97` ea = `$11.88`, `SW1–SW4` Smooth P1–P4 top row)
    - **5.0 A Isolated Switched DC Jack:** `1×` **`CP-011A-ND`** (Same Sky **`PJ-011A`**, 5.0 A @ 24 V, isolated PBT, NC battery switch, `$2.49`)
    - **Light Pipe:** `1×` `492-1308-ND` (**Bivar `PLP5-2-750`**, `19.05 mm`, `$1.33`)
@@ -90,22 +90,20 @@ Add these **4 unified watertight STL files** to the **same JLCPCB cart** before 
      - `1×` **`455-S5B-XH-A-ND`** (`JST S5B-XH-A`, Main `J1` Power on `F.Cu`, `$0.26`)
      - `1×` **`455-S3B-XH-A-1-ND`** (`JST S3B-XH-A-1`, Main `J3` Input TRS on `F.Cu`, `$0.18`)
      - `1×` **`455-S2B-XH-A-ND`** (`JST S2B-XH-A`, Main `J7` Output TS on `F.Cu`, `$0.14`)
-   - **Zero-Crimp Cable Housings & Pre-Crimped Leads:**
-     - `1×` `455-1165-ND` (`PHR-2` for `J6` Footswitch, `$0.10`) + **`18×`** `455-3358-ND` (`ASPHSPH24K102` 4" double-ended PH leads, `$0.40` ea = `$7.20`)
+   - **Plug-and-Play Factory JST KR Cables + Zero-Crimp XH Off-Board Harnesses:**
+     - **`2×`** **`455-3480-ND`** (**JST `A08KR08KR26E102A`**, 4" / 101.6 mm factory-assembled straight **1:1** 8-pin JST KR/PH cable, `$1.41` ea = `$2.82`, 3,884 in stock — plug-and-play `Main J5 ↔ UI J1` and `Main J4 ↔ UI J2`!)
+     - **`1×`** **`455-3444-ND`** (**JST `A02KR02KR26E102A`**, 4" / 101.6 mm factory-assembled 2-pin JST KR/PH cable, `$1.01`, 355 in stock — cut in half for two 2" footswitch pigtails!)
      - `1×` `455-2268-ND` (`XHP-5`, `$0.20`) + `1×` `455-2219-ND` (`XHP-3`, `$0.10`) + `1×` `455-2266-ND` (`XHP-2`, `$0.10`) + `6×` `455-3240-ND` (`ASXHSXH22K152` 6" XH leads, `$0.77` ea = `$4.62`)
    - **Fasteners & Feet:** `10×` `36-29301-ND` (Keystone `29301` `M2.5 × 6 mm` **slotted** pan-head screws, `$0.232` @10 = `$2.32`) + `4×` `RP968-ND` (Essentra `RBS-1BK` rubber feet, `$0.23` ea = `$0.92`; if `RP968-ND` sells out, use 3M **`SJ5012-0-ND`**, 441k+ in stock)
-- **Verified Digi-Key Core Subtotal:** **`$39.80`** *(optional: `2328-24UL1007STRRED25-ND` 25 ft 24 AWG spool `$15.01`; check if `455-1189-ND` genuine `PHR-8` has restocked — if yes, add `4×` and skip Mouser!)*
+- **Verified Digi-Key Core Subtotal:** **`$36.33`** *(optional: `2328-24UL1007STRRED25-ND` 25 ft 24 AWG spool `$15.01`)*
 
 ---
 
-## 5. Mouser *(Line 1 REQUIRED: `4× 306-PHR-8` = `$0.44` + Optional Backups)*
+## 5. Mouser *(100% OPTIONAL BACKUP ONLY — `$0.00` Required!)*
 
-- **Portal:** https://www.mouser.com/en/bomtool/ (or add **`306-PHR-8`** directly to cart!)
-- **REQUIRED Line (if Digi-Key `455-1189-ND` is still `0` in stock):**
-  - [ ] **`4×`** **`306-PHR-8`** — Genuine **JST `PHR-8`** 8-pin 2.0 mm housing (`31,972` in stock, **`$0.11`** ea = **`$0.44`**)  
-    https://www.mouser.com/en/ProductDetail/JST-Commercial/PHR-8?qs=QpmGXVUTftFo25EHhNEN2w%3D%3D
-- **Backup / Optional Lines in `BOM/mouser-upload.csv` (18 total lines — DO NOT double-order lines 2–15 if ordering from Digi-Key!):**
-  - Full Mouser equivalents for `490-PJ-011A`, `306-S8B-PH-K-SLFSN`, `306-S5B-XH-ALFSN`, `306-S3BXHA1LFSN`, `306-S2B-XH-ALFSN`, `652-PEC11R-4220K-S24`, `652-PEC11R-4020K-S24`, `749-PLP5-2-750`, `534-233`, `306-ASPHSPH24K102`, `306-XHP-5/3/2`, `306-ASXHSXH22K152`.
+- **You do NOT need to place a Mouser order!** Because both 8-pin inter-board cables (`455-3480-ND`) and the 2-pin footswitch cable (`455-3444-ND`) are in stock at Digi-Key, Mouser is **100% optional**.
+- **Portal (Only if you want backups/optional upgrades):** https://www.mouser.com/en/bomtool/ (`BOM/mouser-upload.csv`, 18 optional lines):
+  - Full Mouser backup equivalents for `490-PJ-011A`, `306-S8B-PH-K-SLFSN`, `306-S5B-XH-ALFSN`, `306-S3BXHA1LFSN`, `306-S2B-XH-ALFSN`, `652-PEC11R-4220K-S24`, `652-PEC11R-4020K-S24`, `749-PLP5-2-750`, `534-233`, `306-PHR-8`, `306-ASPHSPH24K102`, `306-XHP-5/3/2`, `306-ASXHSXH22K152`.
   - Optional upgrades: Switchcraft `502-12B` (`$4.80`) / `502-11` (`$4.10`) jacks, and `4×` spare black stainless `#6-32 × 1/2"` cover screws `546-1590WMS100BK-EA` (`$0.63` ea = `$2.52`).
 
 ---
@@ -150,12 +148,12 @@ Add these exact items at https://lovemyswitches.com/ *(note: DC jack is now Same
 
 Have these on your bench before assembly day:
 - [ ] **9 V DC Center-Negative Guitar Pedal Power Supply (`1 A` recommended / `500 mA` min)** — e.g., Truetone 1 SPOT (`1.7 A`) or Cioks (`660 mA`) for full headroom above the `~505 mA` all-white peak; a `500 mA` Boss PSA-120S works fine for typical `325–394 mA` playing modes *(never use a 200 mA wall wart!)*
-- [ ] **`2–3 mm` Heat-Shrink Tubing** — required to insulate the inline solder splices from Keystone `233` 9 V snap → `J1` XH leads and Lehle footswitch → `J6` PH leads
+- [ ] **`2–3 mm` Heat-Shrink Tubing** — required to insulate the inline solder splices from Keystone `233` 9 V snap → `J1` XH leads and Lehle footswitch → `J6` KR pigtail leads
 - [ ] **`1.5 mm` Hex Allen Key** — tightens the set screws inside all 5 Love My Switches Pantherkill aluminum knobs
-- [ ] **Flush Wire Cutters** — required to flush-trim Bourns encoder TH pins on UI `B.Cu` to **`<= 0.8 mm`** so they clear the DC jack and 9 V battery cleanly
+- [ ] **Flush Wire Cutters** — neatly flush-cut the single right-side mounting tab on **`SW5`** (which sits `1.50 mm` above the insulated plastic 9 V battery snap; `SW1–SW4` have `3.1–9.5 mm` of empty air underneath — standard normal flush trimming is plenty!)
 - [ ] **Kapton (Polyimide) Insulating Tape** — place a strip over the rear lugs of `PJ-011A` and top of the 9 V battery as secondary insulation
 - [ ] **Temperature-Controlled Soldering Iron + M2.5 Heat-Set Insert Tip + Rosin Solder + Flux** — for pressing all 9 `TC-M2,5x4` brass inserts, reflowing `U6` (`ESP32-A1S`), and soldering `J1/J3/J7` (Main) + `SW1–5`/`J1/J2` (UI)
-- [ ] **Digital Multimeter (Continuity Beep Mode)** — mandatory to verify **Pin-1-to-Pin-1 straight continuity** on both 8-pin `PHR-8` cables before power-up!
+- [ ] **Digital Multimeter (Continuity Beep Mode)** — quick sanity check on `VIN_RAW`/`+5V`/`+3V3` to `GND` (not shorted!) and `PJ-011A` lug wiring before power-up!
 - [ ] **Flathead Screwdriver + `10 mm` Socket/Wrench + `14–15 mm` Wrench** — for slotted `M2.5 × 6 mm` PCB screws (`Keystone 29301`), `M7` encoder nuts (tighten BEFORE dropping halos on!), and `PJ-011A` `14.6 mm` AF front nut
 - [ ] **USB-C Data Cable** — for flashing firmware (`PACKAGES/06_FIRMWARE/`) and serial CLI (`115200` baud)
 - [ ] *(Optional Cosmetic)* **Rotary Cutter / Dremel + Cutoff Wheel** — if you want to trim `~1.8 mm` off the tips of the `20 mm` encoder shafts so the Pantherkill knob skirts sit closer to the frosted halos
@@ -167,8 +165,8 @@ Have these on your bench before assembly day:
 | Vendor / Category | Verified 1-Pedal Core | Prototype #1 Outlay (Incl. MOQ) | Unpriced / Live-Quoted Items |
 | :--- | :---: | :---: | :--- |
 | **Tayda Electronics** (`A-5880` + `A-5164-CST-DR1` [32 feat] + `UV1`) | `$18.48` | `$18.48` | Plus `~$3` cutout milling surcharge (`W1` + `W_USB`) |
-| **Digi-Key** (`BOM/digikey-upload.csv`, 18 in-stock SKUs) | `$38.40` | `$39.80` | Incl. 5A `PJ-011A`, knurled encoders, R/A headers, spare screw/leads |
-| **Mouser** (`BOM/mouser-upload.csv` Line 1 REQUIRED `4× 306-PHR-8`) | `$0.44` | `$0.44` | Genuine JST `PHR-8` (skip if DK `455-1189-ND` restocks; opt. backups in CSV) |
+| **Digi-Key** (`BOM/digikey-upload.csv`, 18 in-stock SKUs) | `$35.33` | `$36.33` | Incl. 5A `PJ-011A`, knurled encoders, R/A headers, factory JST KR cables, spare screw |
+| **Mouser** (`BOM/mouser-upload.csv` — 100% OPTIONAL backup) | `$0.00` | `$0.00` | **ELIMINATED!** All required cables are in stock at Digi-Key |
 | **Love My Switches** (`5×` Pantherkill, `5×` sleeves, Lumberg `KLB 3`/`KLBM 3`) | `$18.72` | `$18.72` | DC jack moved to Digi-Key; opt. `+$2.70` budget LMS footswitch |
 | **BuyDisplay** (`ER-TFT024-3` 2.4" Bare-Glass SPI LCD — No Touch) | `$5.31` | `$5.31` | Select **No Touch Panel** |
 | **Thomann US** (`Lehle SWITCH BTN`, pro primary) | `$13.40` | `$13.40` | Drop to `$2.70` w/ LMS Soft-Touch (saves `$10.70`) |
@@ -176,7 +174,7 @@ Have these on your bench before assembly day:
 | **JLCPCB / LCSC Economic SMT Parts** (`26` priced of `60` LCSC lines) | `$8.15` | `$16.30` | 2-board **Economic** Top-Only PCBA min; plus `34` passive lines + Extended fees |
 | **JLCPCB Fab + JLC3DP 3D Prints** | *Live Quote* | *Live Quote* | 4L Main + 2L UI (5-board MOQ, **Economic Top-Only!**) + 4 unified STLs |
 | **External `ESP32-A1S` V2.3 (`ES8388`) + EPDM Foam** | *External* | *External* | Typical `~$10–$15`/module (order 2) + `~$6–$10` EPDM foam roll |
-| **Verified Priced Core Subtotal** | **`$104.07`** | **`$125.44`** | *(Excl. opt. `$15.01` wire spool, `$2.52` spare lid screws, PCB/3D quotes, ESP32-A1S, foam & shipping)* |
+| **Verified Priced Core Subtotal** | **`$100.56`** | **`$121.53`** | *(Excl. opt. `$15.01` wire spool, `$2.52` spare lid screws, PCB/3D quotes, ESP32-A1S, foam & shipping)* |
 
 ---
 
@@ -189,6 +187,6 @@ Have these on your bench before assembly day:
 - [ ] **Heat-Set Inserts:** Press all **9×** `TC-M2,5x4` inserts flush into `chassis.stl`'s `Ø4.00 × 5.50 mm` holes (`4×` UI `UH1–UH4` + `5×` Main `MH1–MH5`) and verify `M2.5 × 6 mm` screws thread smoothly.
 - [ ] **Hand-Soldered PCB Parts:**
   - **Main PCB `F.Cu`:** Reflow `U6` (`ESP32-A1S` V2.3); solder right-angle **`J1` (`S5B-XH-A`)**, **`J3` (`S3B-XH-A-1`)**, and **`J7` (`S2B-XH-A`)**.
-  - **Unified UI PCB:** Solder **`SW1–SW4`** (`PEC11R-4020K` smooth) across top row and **`SW5`** (`PEC11R-4220K` clicky) left of LCD on **`F.Cu`** (flush-trim TH pins **`<= 0.8 mm`** on `B.Cu`!); solder **BOTH `J1` & `J2`** (`S8B-PH-K-S` right-angle) on **`B.Cu`** with cable mouths facing toward toe (`-X_cad`).
-- [ ] **Pin-1-to-Pin-1 Straight Harness Continuity Check (MANDATORY!):** Using a multimeter in continuity beep mode, confirm **Pin 1 → Pin 1, Pin 2 → Pin 2, ..., Pin 8 → Pin 8** straight across both `PHR-8` cables (`Main J5 ↔ UI J1` and `Main J4 ↔ UI J2`) BEFORE applying power! (A reversed 1-to-8 cable will short `+5V_LED` / `+3V3`!)
+  - **Unified UI PCB:** Solder **`SW1–SW4`** (`PEC11R-4020K` smooth) across top row and **`SW5`** (`PEC11R-4220K` clicky) left of LCD on **`F.Cu`** (normal flush-cut on `SW5`'s single right-side mounting tab above the insulated 9 V snap); solder **BOTH `J1` & `J2`** (`S8B-PH-K-S` right-angle) on **`B.Cu`** with cable mouths facing toward toe (`-X_cad`).
+- [ ] **Factory Inter-Board Cables (`A08KR08KR26E102A`, `455-3480-ND`):** Click the two factory straight `1:1` 8-pin blue JST KR cables directly into `Main J5 ↔ UI J1` and `Main J4 ↔ UI J2` (keyed; zero loose pins to snap in!). Quick continuity check on `VIN_RAW`/`+5V`/`+3V3` to `GND` (not shorted) before first power-up!
 - [ ] **Audio / Power / FPC Check (`FAB/PCB/PINOUT.md`):** Seat `ER-TFT024-3` 50-pin FPC folded 180° into UI `J3` with gold conductors facing **DOWN** (Pin 1 at Heel-Top); verify `PJ-011A` lugs (`Pin 1 Center = GND`, `Pin 2 NC = BAT+`, `Pin 3 Sleeve = +9V`); confirm `BAT-` (black snap wire) connects **only** to `J_IN` TRS **Ring** (never directly to `GND`!).

@@ -46,7 +46,7 @@ Never ordered a custom PCB or 3D-printed chassis before? Here is the entire buil
    - [Stop 1 — JLCPCB: Pre-Populated Economic Top-Only PCBs (2 Boards)](#stop-1--jlcpcb-jlcpcbcom--pre-populated-economic-top-only-pcbs-2-boards)
    - [Stop 2 — JLC3DP: 3D-Printed Chassis & Unified Clear SLA RGB Optics (Combine with Stop 1!)](#stop-2--jlc3dp-jlc3dpcom--3d-printed-chassis--unified-clear-sla-rgb-optics-combine-with-stop-1)
    - [Stop 3 — Tayda Electronics: 1590BB Enclosure, 32-Feature CNC Drilling & UV Print](#stop-3--tayda-electronics-taydaelectronicscom--drilltaydakitscom)
-   - [Stop 4 — Digi-Key (+ Mouser `PHR-8`): Encoders, 5A DC Jack, R/A Headers, Leads & Screws](#stop-4--digi-key-digikeycom-bom-upload--mouser-required-phr-8)
+   - [Stop 4 — Digi-Key: Encoders, 5A DC Jack, R/A Headers, Factory JST Cables & Screws](#stop-4--digi-key-digikeycom-bom-upload--no-mouser-order-needed)
    - [Stop 5 — Love My Switches: 5 Matching Matte Black Knobs, Sleeves & Compact 1/4" Jacks](#stop-5--love-my-switches-lovemyswitchescom)
    - [Stop 6 — BuyDisplay Bare-Glass LCD, Pro Footswitch, ESP32-A1S, Inserts, Foam & Bench Tools](#stop-6--buydisplay-bare-glass-lcd-pro-footswitch-esp32-a1s-inserts-foam--bench-tools)
 3. [Step-by-Step Build, Bench Test & USB-C Flashing Guide](#3-step-by-step-build-bench-test--usb-c-flashing-guide)
@@ -217,8 +217,8 @@ Everything needed to build Prototype #1 comes from **6 simple vendor stops** —
 | **[`PACKAGES/01-JLCPCB-PCBs/`](PACKAGES/01-JLCPCB-PCBs/)** | [jlcpcb.com](https://jlcpcb.com/) | `01A-Main-Board-4Layer-TopPCBA/` (`102` Top) & **`01B-UI-PCB-2Layer-Top-PCBA/`** (`75` Top) — **100% `Economic` Top-Only PCBA!** |
 | **[`PACKAGES/02-JLC3DP-3D-Prints/`](PACKAGES/02-JLC3DP-3D-Prints/)** | [jlc3dp.com](https://jlc3dp.com/) | Pre-sorted by exact finish (`PA12-HP-Black-MJF/`, `8001-SLA-Glossy-Oiled/` ×5, `8001-SLA-Matte-Frosted-NO-Oil/` ×5, `Shortcut-Single-Plate/` 10 shells) |
 | **[`PACKAGES/03-Tayda-Enclosure-CNC-UV/`](PACKAGES/03-Tayda-Enclosure-CNC-UV/)** | [drill.taydakits.com/dashboard](https://drill.taydakits.com/dashboard) | Single-page **`1590BB-uv-SideA.pdf`** (+ upright-rotated Side B/C/E PDFs), 32-feature copy-paste CNC table, `holes.csv`, 1:1 drill PDF, DXFs |
-| **[`PACKAGES/04-DigiKey-Upload/`](PACKAGES/04-DigiKey-Upload/)** | [digikey.com/en/mylists](https://www.digikey.com/en/mylists) | `digikey-upload.csv` (**18 live in-stock `-ND` SKUs**, `$39.80` core, 1-click upload) |
-| **[`PACKAGES/05-Mouser-Backup-Upload/`](PACKAGES/05-Mouser-Backup-Upload/)** | [mouser.com/en/bomtool](https://www.mouser.com/en/bomtool/) | `mouser-upload.csv` (**Line 1 REQUIRED: `4× 306-PHR-8` = `$0.44`** genuine JST housings + 17 backup/optional SKUs) |
+| **[`PACKAGES/04-DigiKey-Upload/`](PACKAGES/04-DigiKey-Upload/)** | [digikey.com/en/mylists](https://www.digikey.com/en/mylists) | `digikey-upload.csv` (**18 live in-stock `-ND` SKUs**, **`$36.33`** core incl. factory 1:1 JST cables, 1-click upload) |
+| **[`PACKAGES/05-Mouser-Backup-Upload/`](PACKAGES/05-Mouser-Backup-Upload/)** | [mouser.com/en/bomtool](https://www.mouser.com/en/bomtool/) | `mouser-upload.csv` (**100% OPTIONAL backup/alt only** — skip Mouser completely when ordering from Digi-Key!) |
 | **[`PACKAGES/06-Direct-Order-Links/`](PACKAGES/06-Direct-Order-Links/)** | Direct vendor checkouts | [`ORDER_LINKS_CHECKLIST.md`](PACKAGES/06-Direct-Order-Links/ORDER_LINKS_CHECKLIST.md) — every live-verified direct product URL + bench tools list |
 | **[`PACKAGES/06_FIRMWARE/`](PACKAGES/06_FIRMWARE/)** | *(Pre-Compiled V3.1 Binaries)* | One-command [`flash.sh`](PACKAGES/06_FIRMWARE/flash.sh) / [`flash.bat`](PACKAGES/06_FIRMWARE/flash.bat) + `bootloader.bin`, `partitions.bin`, `boot_app0.bin`, `firmware.bin` & `littlefs.bin` (137 pedals!) |
 
@@ -226,14 +226,14 @@ Everything needed to build Prototype #1 comes from **6 simple vendor stops** —
 
 ### Complete BOM Package Files (`BOM/`)
 - **[`BOM/scentless-apprentice-bom.xlsx`](BOM/scentless-apprentice-bom.xlsx)** — 6-tab Excel master workbook (`Summary & Cost`, `Full Master BOM`, `Off-Board Order Sheet`, `Main PCBA (LCSC)`, `UI PCBA (LCSC)`, `Vendor Split`) with live formulas **and** cached numeric values
-- **[`BOM/scentless-apprentice-bom.csv`](BOM/scentless-apprentice-bom.csv)** — Unified master BOM (Sections A–E, 99 lines)
+- **[`BOM/scentless-apprentice-bom.csv`](BOM/scentless-apprentice-bom.csv)** — Unified master BOM (Sections A–E, 98 lines)
 - **[`BOM/other-vendors-cart.md`](BOM/other-vendors-cart.md)** — Printable checkout checklist with live-verified direct product links
-- **[`BOM/digikey-upload.csv`](BOM/digikey-upload.csv)** & **[`BOM/mouser-upload.csv`](BOM/mouser-upload.csv)** — Direct BOM-uploader CSVs
+- **[`BOM/digikey-upload.csv`](BOM/digikey-upload.csv)** & **[`BOM/mouser-upload.csv`](BOM/mouser-upload.csv)** — Direct BOM-uploader CSVs *(Mouser is 100% optional backup only!)*
 
 ### Before You Order: Critical Alerts & Prototype #1 Cost Rollup
 
 1. **BOTH PCBs Qualify for Cheap `Economic` Single-Sided Top-Only PCBA!** Select **`Economic`** + **`Assemble top side`** on JLCPCB for **both** the 4-layer Main PCB (`102` Top / `0` Bottom; `U6` + right-angle `J1/J3/J7` are DNP) AND the 2-layer Unified UI PCB (`75` Top / `0` Bottom; `SW1–5` + right-angle `J1/J2` are DNP). Every SMT component on both boards is live in-stock Economic-eligible!
-2. **Genuine JST `PHR-8` (`4× Mouser 306-PHR-8`, `$0.44`) — NEVER Substitute TE `1735447-8`!** Order `4× 306-PHR-8` from Mouser (31,972 in stock) unless Digi-Key `455-1189-ND` has restocked. **NEVER** substitute TE `1735447-8` (`A100025-ND`) — incompatible locking latch & crimp contacts!
+2. **Factory Plug-and-Play JST Cables (NO Mouser Order Needed!):** Uses **`2×` Digi-Key `455-3480-ND`** (JST `A08KR08KR26E102A`, 4" 8-pin **1:1 Straight** `Pin 1→1`, `3,884` in stock, `$1.41` ea) + **`1×` `455-3444-ND`** (JST `A02KR02KR26E102A`, 4" 2-pin cut in half for `J6` footswitch + 1 spare). Zero tiny PH pin snapping, zero Pin-1-to-8 reversal risk, and eliminates Mouser completely! *(Note: suffix `A` = 1:1 straight; NEVER order suffix `B`!)*
 3. **18T Knurled Encoders + 5.0 A Isolated DC Jack:** Uses Bourns **18T knurled** `PEC11R-4220K-S0024` / `PEC11R-4020K-S0024` (100% compatible with Love My Switches brass adapter sleeves + Pantherkill knobs) and **Same Sky `PJ-011A`** (`CP-011A-ND`, 5.0 A @ 24 V isolated PBT, NC battery switch — **moved from LMS to Digi-Key**; Tayda `J_DC = Ø13.60 mm` pre-coat).
 4. **`ESP32-A1S` (`U6`) MUST be V2.3 (`ES8388` codec):** LCSC `C277945` is out of stock, so `U6` is **DNP** on the Main PCB. Order **2 pcs** (1 build + 1 spare) externally and confirm **`ES8388` (V2.3)** — **NEVER** legacy `AC101` (V1.3)!
 5. **BuyDisplay `ER-TFT024-3` — Select "No Touch Panel" (`$5.31`):** Its 50-pin `0.50 mm` FPC folds gently 180° directly into the pre-soldered Hirose `FH12-50S-0.5SH(55)` ZIF (`J3`) on the Unified UI PCB.
@@ -245,10 +245,10 @@ Everything needed to build Prototype #1 comes from **6 simple vendor stops** —
 | **1** | **JLCPCB** (2 **Economic** Top-Only PCBs + PCBA) | `$8.15` *(26 priced LCSC lines)* | `$16.30` *(2-board PCBA min)* | + Live PCB fab quote (5-board MOQ), 34 passive lines & Extended feeder fees |
 | **2** | **JLC3DP** (PA12 + 5×/5× 8001 SLA) | *Live Quote* | *Live Quote* | **Ship in same cart as Stop 1** (~5–8 business days combined) |
 | **3** | **Tayda** (`A-5880` + 32-feat CNC + UV) | `$18.48` | `$18.48` | + `~$3` cutout milling surcharge (`W1` + `W_USB`); ~10–15 business days |
-| **4** | **Digi-Key + Mouser (`PHR-8`)** | `$38.84` | `$40.24` | Digi-Key `18` SKUs (`$39.80`) + Mouser `4× 306-PHR-8` (`$0.44`); 2–3 business days |
+| **4** | **Digi-Key** *(NO Mouser order needed!)* | `$35.33` | `$36.33` | `18` live in-stock SKUs incl. factory 1:1 JST cables; 2–3 business days |
 | **5** | **Love My Switches** | `$18.72` | `$18.72` | `5×` Pantherkill + `5×` sleeves + Lumberg `KLB 3`/`KLBM 3` (+`$2.70` opt budget FS); 3–5 days |
 | **6** | **BuyDisplay + Lehle + Inserts + A1S + Foam** | `$19.88` *(priced)* | `$31.70` *(priced)* | BuyDisplay `$5.31`, Lehle `$13.40`, CNC Kitchen 100-pk `$12.99` (`$1.17`/pedal) + external `ESP32-A1S` (`~$10–$15` ea ×2) + EPDM foam (`~$6–$10`) |
-| — | **Verified Priced Core Subtotal** | **`$104.07`** | **`$125.44`** | *Excludes live JLCPCB/JLC3DP quotes, external ESP32-A1S, EPDM foam, opt. wire/lid screws & shipping* |
+| — | **Verified Priced Core Subtotal** | **`$100.56`** | **`$121.53`** | *Excludes live JLCPCB/JLC3DP quotes, external ESP32-A1S, EPDM foam, opt. wire/lid screws & shipping* |
 
 ---
 
@@ -359,10 +359,10 @@ Order the enclosure, **32-feature** CNC drilling, and UV artwork together in one
 
 ---
 
-### Stop 4 — Digi-Key (`digikey.com` BOM Upload) + Mouser Required `PHR-8`
+### Stop 4 — Digi-Key (`digikey.com` BOM Upload — NO Mouser Order Needed!)
 
 1. Go to **[Digi-Key myLists / BOM Manager](https://www.digikey.com/en/mylists)** and click **Upload a File**.
-2. Upload **`PACKAGES/04-DigiKey-Upload/digikey-upload.csv`** — **18 live-verified in-stock `-ND` SKUs (`$39.80` core subtotal)**, zero overlap with Love My Switches:
+2. Upload **`PACKAGES/04-DigiKey-Upload/digikey-upload.csv`** — **18 live-verified in-stock `-ND` SKUs (`$36.33` core subtotal)**, covering ALL cables with zero overlap with Love My Switches:
 
 | Qty | Digi-Key SKU | MPN | What It Is |
 | :---: | :--- | :--- | :--- |
@@ -376,8 +376,8 @@ Order the enclosure, **32-feature** CNC drilling, and UV artwork together in one
 | **1** | **`455-S5B-XH-A-ND`** | **`S5B-XH-A`** | JST-XH 5-pin **right-angle** TH header (`6.10 mm` H; hand-solder on **Main `J1`** DNP!) |
 | **1** | **`455-S3B-XH-A-1-ND`** | **`S3B-XH-A-1`** | JST-XH 3-pin **right-angle** TH header (`6.10 mm` H; hand-solder on **Main `J3`** DNP!) |
 | **1** | **`455-S2B-XH-A-ND`** | **`S2B-XH-A`** | JST-XH 2-pin **right-angle** TH header (`6.10 mm` H; hand-solder on **Main `J7`** DNP!) |
-| **1** | `455-1165-ND` | `PHR-2` | JST-PH 2-pin housing (`Main J6` footswitch) |
-| **18** | `455-3358-ND` | `ASPHSPH24K102` | Pre-crimped 4" 24 AWG double-ended JST-PH leads (**zero crimping!** `8×` UI + `8×` LCD + `1×` cut FS + `1` spare) |
+| **2** | **`455-3480-ND`** | **`A08KR08KR26E102A`** | **Factory-assembled 4" 8-pin JST-KR/PH 1:1 Straight cables** (`3,884` in stock, `$1.41` ea — plug-and-play `J5↔J1` & `J4↔J2`! Suffix `A` = Pin 1→1!) |
+| **1** | **`455-3444-ND`** | **`A02KR02KR26E102A`** | **Factory-assembled 4" 2-pin JST-KR/PH cable** (`355` in stock, `$1.01` — cut in half = 2× footswitch pigtails for `Main J6`, 1 + 1 spare!) |
 | **1** | `455-2268-ND` | `XHP-5` | JST-XH 5-pin housing (`Main J1` 9 V DC & battery) |
 | **1** | `455-2219-ND` | `XHP-3` | JST-XH 3-pin housing (`Main J3` input TRS jack) |
 | **1** | `455-2266-ND` | `XHP-2` | JST-XH 2-pin housing (`Main J7` output TS jack) |
@@ -385,9 +385,7 @@ Order the enclosure, **32-feature** CNC drilling, and UV artwork together in one
 | **10** | `36-29301-ND` | `29301` | Keystone **`M2.5 × 6 mm`** **slotted** pan-head steel screws (`4×` UI + `5×` Main + `1` spare) |
 | **4** | `RP968-ND` | `RBS-1BK` | Essentra Ø12.7 mm black rubber feet *(low stock ~22 pcs — high-stock 3M backup: **`SJ5012-0-ND`**, 441k+ in stock!)* |
 
-3. **REQUIRED Genuine JST `PHR-8` (`4×`, `$0.44` total) — Mouser `306-PHR-8`:**
-   - Check if Digi-Key `455-1189-ND` has restocked. If **YES**, add `4×` to your Digi-Key cart and skip Mouser.
-   - If still `0` in stock on Digi-Key, order **`4×` genuine JST [`306-PHR-8`](https://www.mouser.com/en/ProductDetail/JST-Commercial/PHR-8?qs=QpmGXVUTftFo25EHhNEN2w%3D%3D)** (`$0.11` ea = **`$0.44`**, `31,972` in stock!) from Mouser (`Line 1` of `PACKAGES/05-Mouser-Backup-Upload/mouser-upload.csv`; Lines 2–18 are backup/optional SKUs — **do NOT double-order Lines 2–15** if ordering from Digi-Key!). **NEVER** substitute TE `1735447-8` (`A100025-ND`)!
+3. **Skip Mouser Completely!** `PACKAGES/05-Mouser-Backup-Upload/mouser-upload.csv` is kept strictly as an **optional backup** in case Digi-Key ever sells out of a SKU (or if you want optional Switchcraft jacks / spare stainless lid screws).
 
 ---
 
@@ -417,12 +415,12 @@ Full verified links & backup vendors are also collected in **[`PACKAGES/06-Direc
 
 #### Tools & Bench Consumables Checklist (Not in Electronic BOM)
 - [ ] **`9 V` Center-Negative Guitar Pedal PSU (`1 A` recommended / `500 mA` min)** — e.g., Truetone 1 SPOT (`1.7 A`) or Cioks (`660 mA`) for full headroom above the `~505 mA` all-white peak; a `500 mA` Boss PSA-120S works fine for typical `325–394 mA` playing modes!
-- [ ] **`2–3 mm` Heat-Shrink Tubing** (insulates inline splices on Keystone `233` 9 V snap → `J1` XH leads and Lehle footswitch → `J6` PH leads)
+- [ ] **`2–3 mm` Heat-Shrink Tubing** (insulates inline splices on Keystone `233` 9 V snap → `J1` XH leads and Lehle footswitch → `J6` KR pigtail)
 - [ ] **`1.5 mm` Hex Allen Key** (tightens set screws on all 5 Pantherkill aluminum knobs)
-- [ ] **Flush Wire Cutters** (mandatory: flush-trim Bourns encoder TH pins on UI `B.Cu` to **`<= 0.8 mm`**!)
+- [ ] **Flush Wire Cutters** (standard flush-cut on through-hole leads; snip `SW5`'s single right-side mounting tab cleanly above its solder fillet so it clears the insulated plastic 9 V battery snap)
 - [ ] **Kapton Tape** (insulates `PJ-011A` rear lugs & top of 9 V battery)
 - [ ] **Soldering Iron + M2.5 Heat-Set Insert Tip + Rosin Solder + Flux** (presses 9× inserts, reflows `U6`, solders DNP headers & encoders)
-- [ ] **Digital Multimeter (Continuity Beep Mode)** (mandatory for **Pin-1-to-Pin-1 straight continuity check** on both `PHR-8` cables before power-up!)
+- [ ] **Digital Multimeter (Continuity Beep Mode)** (5-second `3V3`/`GND` bridge check after hand-soldering `U6` + quick lug-ID beep test on `PJ-011A` and `KLB 3` before soldering!)
 - [ ] **Flathead Screwdriver + `10 mm` Socket/Wrench + `14–15 mm` Wrench** (slotted `M2.5 × 6 mm` PCB screws, `M7` encoder nuts — tighten BEFORE placing halos! — and `PJ-011A` front nut)
 - [ ] **USB-C Data Cable** (for flashing `PACKAGES/06_FIRMWARE/` & 3-tab Studio Manager)
 
@@ -430,7 +428,7 @@ Full verified links & backup vendors are also collected in **[`PACKAGES/06-Direc
 
 ## 3. Step-by-Step Build, Bench Test & USB-C Flashing Guide
 
-> **Golden Rule:** Reflow, hand-solder, seat the 50-pin LCD FPC, verify **Pin-1-to-Pin-1** harness continuity, power-test, **flash over USB-C**, and play guitar through the boards **OPEN ON THE BENCH** before bolting anything into the aluminum enclosure!
+> **Golden Rule:** Reflow, hand-solder, seat the 50-pin LCD FPC, do a 5-second power-rail continuity check, **flash over USB-C**, and play guitar through the boards **OPEN ON THE BENCH** before bolting anything into the aluminum enclosure!
 
 ### Phase 1: Receiving & Pre-Flight Inspection
 
@@ -441,10 +439,10 @@ Full verified links & backup vendors are also collected in **[`PACKAGES/06-Direc
 ### Phase 2: Hand-Soldering, 50-Pin FPC Seating & Brass Heat-Set Inserts
 
 1. **Reflow `U6` (`ESP32-A1S` V2.3) & Hand-Solder Main PCB Right-Angle XH Headers (`F.Cu`):**
-   - Tack two opposite corner castellated pads on `U6` first, verify all 38 pads align squarely, then solder each castellated pad cleanly with flux + fine chisel tip (or hot air). Inspect under magnification for zero bridges on `IO12` (Pin 8) and `IO5` (Pin 29).
+   - Tack two opposite corner castellated pads on `U6` first, verify all 38 pads align squarely, then solder each castellated pad cleanly with flux + fine chisel tip (or hot air). Inspect under magnification for zero bridges on `Pin 1 (GND) / Pin 2 (3V3)`, `IO12` (Pin 8), and `IO5` (Pin 29).
    - Hand-solder the 3 right-angle JST-XH headers onto Main PCB **`F.Cu`**: **`J1` (`S5B-XH-A`, mouth toward heel/DC jack)**, **`J3` (`S3B-XH-A-1`, mouth up right corridor)**, and **`J7` (`S2B-XH-A`, mouth toward toe/output bay)**, trimming leads flush under `B.Cu`.
 2. **Hand-Solder Unified UI PCB DNP Parts (7 Through-Hole Parts):**
-   - **Top Side (`F.Cu`):** Solder **`SW1–SW4`** (`PEC11R-4020K` **18T knurled smooth** 0-detent) across the top row (`ENC1–ENC4` / `P1–P4`), and **`SW5`** (`PEC11R-4220K` **18T knurled clicky** 24-detent) at `ENC0` (`MAIN`, left of LCD). Ensure every encoder body sits 100% flat against the PCB, then **flush-trim all bottom TH pins to `<= 0.8 mm`** below `B.Cu` (so they clear the DC jack and 9 V battery!).
+   - **Top Side (`F.Cu`):** Solder **`SW1–SW4`** (`PEC11R-4020K` **18T knurled smooth** 0-detent) across the top row (`ENC1–ENC4` / `P1–P4`), and **`SW5`** (`PEC11R-4220K` **18T knurled clicky** 24-detent) at `ENC0` (`MAIN`, left of LCD). Ensure every encoder body sits 100% flat against the PCB, and give all leads a normal flush-cut (`SW1–SW4` have `3.1–9.5 mm` of empty air below; only `SW5`'s single right-side mounting tab sits `1.5 mm` above the insulated plastic 9 V battery snap, so snip that tab cleanly at the solder fillet!).
    - **Bottom Side (`B.Cu`):** Solder **BOTH `J1` (UI Bus) & `J2` (LCD SPI)** (`2× S8B-PH-K-S` **right-angle**, `455-1725-ND`) onto the **BOTTOM (`B.Cu`)** of the Unified UI PCB with both cable mouths facing **toward the toe (`-X_cad`)** as marked on `B.SilkS`! (`4.80 mm` mated height clears `ESP32-A1S` by `+1.60 mm`.)
 3. **Install 9× Brass Heat-Set Inserts in `FAB/3D/chassis.stl`:**
    - Using a soldering iron set to `~210–230 °C` (for PA12-HP Nylon), press **9× `CNC Kitchen TC-M2,5x4`** inserts straight and flush into all 9 `Ø4.00 × 5.50 mm` pilot holes (`Ø7.20 mm` bosses):
@@ -459,9 +457,8 @@ Full verified links & backup vendors are also collected in **[`PACKAGES/06-Direc
 
 ### Phase 3: Open-Bench Power Bring-Up, V3.1 USB-C Flashing & 3-Tab Studio Manager
 
-1. **Multimeter Short & Straight-Harness Continuity Check (Unpowered — MANDATORY!):**
-   - Check resistance to `GND` on `+9V_IN`, `+5V_BUS`, `+5V_LED`, `+3V3_DIG`, and `+3V3_CODEC`. Confirm no dead shorts (`> 1 kΩ` after caps charge).
-   - **Pin-1-to-Pin-1 Continuity Check:** Before plugging in either 8-pin `PHR-8` inter-board cable (`Main J5 ↔ UI J1` and `Main J4 ↔ UI J2`), beep **every single wire (`Pin 1→1 .. Pin 8→8`)** in multimeter continuity mode! A reversed 1-to-8 cable will short `+5V_LED` / `+3V3_DIG`!
+1. **5-Second Multimeter Bridge Check (Unpowered — Post Hand-Soldering Hygiene):**
+   - Because `ESP32-A1S` `Pin 1 (GND)` sits right next to `Pin 2 (3V3)` (`1.27 mm` pitch), touch your multimeter probes across `GND` and `+9V_IN`, `+5V_BUS`, `+5V_LED`, `+3V3_DIG`, and `+3V3_CODEC` after hand-soldering `U6` to confirm zero accidental solder bridges (`> 1 kΩ` after caps charge).
 2. **USB-C Power Bring-Up:** Plug a USB-C data cable from your computer into Main PCB `J2` (**no 9 V DC yet**).
    - Measure rails: `+5V_BUS ≈ 4.65–4.70 V`, `+3V3_DIG = 3.30 V ±0.05 V`, `+3V3_CODEC = 3.30 V ±0.05 V`, `+9V_IN = 0.00 V` *(zero back-feed!)*.
    - Confirm a `CH340C` USB serial port enumerates on your PC (`/dev/ttyUSB0`, `/dev/cu.wchusbserial*`, or `COMx`).
@@ -484,7 +481,7 @@ Full verified links & backup vendors are also collected in **[`PACKAGES/06-Direc
    pio run -e esp32-a1s -t uploadfs    # Packs & flashes 137-pedal LittleFS image (0x280000)
    ```
 4. **Bench Subsystems & Standalone Audio Verification:**
-   - Unplug USB-C, connect **BOTH** continuity-verified straight 1:1 8-pin PH2.0 cables (**`Main J5 ↔ UI J1`** UI Bus AND **`Main J4 ↔ UI J2`** LCD SPI/Backlight) and the **footswitch** (`J6`), verify the `ER-TFT024-3` FPC is locked in `UI J3`, then reconnect USB-C (or 9 V DC).
+   - Unplug USB-C, plug in **BOTH** factory-assembled 1:1 8-pin JST-KR cables (`455-3480-ND`: **`Main J5 ↔ UI J1`** UI Bus AND **`Main J4 ↔ UI J2`** LCD SPI/Backlight) and the **footswitch** (`J6`), verify the `ER-TFT024-3` FPC is locked in `UI J3`, then reconnect USB-C (or 9 V DC).
    - Verify **100% standalone on-pedal operation** (no USB needed!):
      - `ES8388` (`0x10`) and `TCA9555PWR` (`0x20`) both detect cleanly at boot; 2.4" `ER-TFT024-3` displays the **4-column stage UI** (`4× 80 px` gauges) with smooth **`2 kHz`** PWM backlight (`Q1` `AO3400A`).
      - Turning/pressing `SW5` (`MAIN`) browses all **12 categories & 137 iconic pedals** and hot-swaps with a 15 ms cosine crossfade; **long-pressing `MAIN`** opens the 15-item standalone **System Settings** screen.
@@ -497,7 +494,7 @@ Full verified links & backup vendors are also collected in **[`PACKAGES/06-Direc
 
 ### Phase 4: Exact Off-Board & Inter-Board Wiring Table
 
-Build all harnesses by snapping the pre-crimped Digi-Key JST-XH (`455-3240-ND`, cut in half) and JST-PH (`455-3358-ND`) leads directly into their housings (**zero crimping required!** Insulate inline solder splices with `2–3 mm` heat-shrink tubing!). Full pinout details, `J3` 50-pin FPC table, and IC maps live in **[`FAB/PCB/PINOUT.md`](FAB/PCB/PINOUT.md)**.
+Both inter-board 8-pin cables (`455-3480-ND`) are **100% factory plug-and-play**; cut the 2-pin `455-3444-ND` in half for `J6` (footswitch), and snap the pre-crimped Digi-Key JST-XH (`455-3240-ND`, cut in half) leads into `XHP-5/3/2` (**zero crimping required!** Insulate inline solder splices with `2–3 mm` heat-shrink tubing!). Full pinout details, `J3` 50-pin FPC table, and IC maps live in **[`FAB/PCB/PINOUT.md`](FAB/PCB/PINOUT.md)**.
 
 | Main PCB Header | Connector Type | Pin | Net Name | Exact Destination | Critical Wiring Rule |
 | :--- | :--- | :-: | :--- | :--- | :--- |
@@ -511,10 +508,10 @@ Build all harnesses by snapping the pre-crimped Digi-Key JST-XH (`455-3240-ND`, 
 | | | **3** | `GND` | `J_IN` (`KLB 3` TRS) **Sleeve** | Analog & chassis ground bond |
 | **`J7`** (`J_OUT`, `S2B-XH-A`) | JST-XH 2-Pin (`XHP-2`) | **1** | `OUT_TIP` | `J_OUT` (`KLBM 3` TS) **Tip** | `0.000 V DC` blocked, anti-pop output |
 | | | **2** | `GND` | `J_OUT` (`KLBM 3` TS) **Sleeve** | Output ground return & chassis bond |
-| **`J6`** (`J_SW`, `C225233`) | JST-PH 2-Pin (`PHR-2`) | **1** | `FS_SW` *(via 1k)* | `FS1` (Lehle / LMS Momentary) **Lug 1** | Active-LOW momentary input (`GPIO19`) |
+| **`J6`** (`J_SW`, `C225233`) | Factory 2-Pin **`A02KR02KR26E102A`** (`455-3444-ND`, cut in half) | **1** | `FS_SW` *(via 1k)* | `FS1` (Lehle / LMS Momentary) **Lug 1** | Active-LOW momentary input (`GPIO19`) |
 | | | **2** | `GND` | `FS1` (Lehle / LMS Momentary) **Lug 2** | Switch ground return |
-| **`J4`** (`J_LCD`, `C265121`) | Genuine JST **`PHR-8`** (`306-PHR-8`) | **1–8** | `+3V3`..`BL` | Unified UI PCB **`J2`** (`S8B-PH-K-S` on `B.Cu`) | **Straight 1:1 — BEEP CONTINUITY!** (`1:+3V3_DIG, 2:GND, 3:LCD_MOSI, 4:LCD_SCK, 5:LCD_CS, 6:LCD_DC, 7:LCD_RST, 8:LCD_BL_OUT`) |
-| **`J5`** (`J_UI`, `C265121`) | Genuine JST **`PHR-8`** (`306-PHR-8`) | **1–8** | `+5V_LED`..`RGB` | Unified UI PCB **`J1`** (`S8B-PH-K-S` on `B.Cu`) | **Straight 1:1 — BEEP CONTINUITY!** (`1:+5V_LED, 2:+3V3_DIG, 3:GND, 4:GND, 5:I2C_SDA, 6:I2C_SCL, 7:EXP_INT, 8:RGB_DATA_5V_CHAIN`) |
+| **`J4`** (`J_LCD`, `C265121`) | Factory 8-Pin **`A08KR08KR26E102A`** (`455-3480-ND`) | **1–8** | `+3V3`..`BL` | Unified UI PCB **`J2`** (`S8B-PH-K-S` on `B.Cu`) | **Factory 1:1 Straight (GAM-525)!** (`1:+3V3_DIG, 2:GND, 3:LCD_MOSI, 4:LCD_SCK, 5:LCD_CS, 6:LCD_DC, 7:LCD_RST, 8:LCD_BL_OUT`) |
+| **`J5`** (`J_UI`, `C265121`) | Factory 8-Pin **`A08KR08KR26E102A`** (`455-3480-ND`) | **1–8** | `+5V_LED`..`RGB` | Unified UI PCB **`J1`** (`S8B-PH-K-S` on `B.Cu`) | **Factory 1:1 Straight (GAM-525)!** (`1:+5V_LED, 2:+3V3_DIG, 3:GND, 4:GND, 5:I2C_SDA, 6:I2C_SCL, 7:EXP_INT, 8:RGB_DATA_5V_CHAIN`) |
 
 > **Why Boss 9 V DC Priority & TRS Ground Switching Matter:**  
 > - **Auto DC Priority (`J_DC` `Same Sky PJ-011A`, 5.0 A):** Inserting a 9 V Boss barrel plug physically lifts Pin 2's switched NC contact, disconnecting `BAT_POS` (`J1` Pin 2/4) with **zero diode voltage drop** and **zero risk of back-charging** a 9 V alkaline battery.  
@@ -540,7 +537,7 @@ Build all harnesses by snapping the pre-crimped Digi-Key JST-XH (`455-3240-ND`, 
    - Slide the **5× brass `6.0 mm → 1/4"` sleeves** onto the 18T knurled Bourns `PEC11R-4x20K` shafts.
    - **Shaft Length Tip (`L = 20 mm`):** Because "The Pantherkill" (`12.7 mm H`) has `~11.2 mm` bore depth, optionally trim **`~1.8 mm`** off the aluminum encoder shaft tips so the knob skirt sits sleekly `~1.2 mm` above the halo ring (place a `1.2 mm` spacer card on the halo while tightening each `1.5 mm` hex set screw so push-clicks never rub the halo!).
 8. **Bolt Main PCB & Plug In All 6 Harnesses:**
-   - Plug **BOTH** continuity-verified straight 1:1 8-pin `PHR-8` cables onto Unified UI PCB **`J1`** (UI Bus) & **`J2`** (LCD SPI) before lowering the Main PCB (much easier access!).
+   - Plug **BOTH** factory-assembled 1:1 8-pin JST-KR cables (`455-3480-ND`) onto Unified UI PCB **`J1`** (UI Bus) & **`J2`** (LCD SPI) before lowering the Main PCB (much easier access!).
    - Align the Main PCB USB-C receptacle (`J2`) gently into the `W_USB` rear cutout, lower onto the **5× `chassis.stl` standoffs (`MH1–MH5`)**, and secure with **`5× M2.5 × 6 mm`** screws.
    - Plug all 6 keyed JST connectors into the Main PCB: **`J1`** (DC/Bat), **`J3`** (In TRS), **`J4`** (LCD SPI → `UI J2`), **`J5`** (UI Bus → `UI J1`), **`J6`** (Footswitch), and **`J7`** (Out TS).
 9. **Apply Bottom-Lid EPDM Compression Rails & Close the Pedal:**
@@ -621,10 +618,10 @@ scentless-apprentice/
 │   └── 06_FIRMWARE/                   # Pre-compiled ESP32-A1S V3.1 .bins (137-pedal littlefs.bin), flash.sh/.bat, README
 ├── BOM/
 │   ├── scentless-apprentice-bom.xlsx  # 6-tab master Excel BOM & cost workbook (live formulas + cached values)
-│   ├── scentless-apprentice-bom.csv   # Unified master CSV BOM (99 lines)
+│   ├── scentless-apprentice-bom.csv   # Unified master CSV BOM (98 lines)
 │   ├── other-vendors-cart.md          # Direct-link vendor checkout & bench tools checklist
-│   ├── digikey-upload.csv             # Ready-to-upload Digi-Key BOM (18 live in-stock SKUs, $39.80)
-│   └── mouser-upload.csv              # Ready-to-upload Mouser BOM (Line 1 REQUIRED 4x 306-PHR-8 + 17 backup/opt SKUs)
+│   ├── digikey-upload.csv             # Ready-to-upload Digi-Key BOM (18 live in-stock SKUs, $36.33 — includes factory JST KR cables!)
+│   └── mouser-upload.csv              # 100% OPTIONAL backup-only Mouser BOM (18 backup/optional SKUs; $0.00 required!)
 ├── CAD/
 │   ├── TAYDA_DRILL_AND_UV_GUIDE.md    # Exact copy-paste 32-feature Tayda CNC & UV guide
 │   ├── 1590BB-uv-SideA.pdf (+B/C/E)   # Single-page Tayda UV V2 upload PDFs (RDG_WHITE + CMYK, side walls pre-rotated upright)
@@ -640,7 +637,7 @@ scentless-apprentice/
 │   │   ├── PINOUT.md                  # Complete V3.1 connector pinouts, 50-pin FPC map, harnesses & IC maps
 │   │   ├── main/                      # 4-layer Main PCB Gerbers ZIP, Economic JLCPCB BOM/CPL, KiCad files, ERC/DRC
 │   │   └── ui/                        # 2-layer Unified UI PCB Gerbers ZIP, Economic JLCPCB BOM/CPL (Top-Only!), ERC/DRC
-│   └── RENDERS/                       # Three.js interactive 3D HTML, 8 Blender Cycles PNGs, .blend, PCB/Sch PNGs
+│   └── RENDERS/                       # Three.js interactive 3D HTML, 9 Blender Cycles PNGs, .blend, 2 CPL Pin-1 overlays, PCB/Sch PNGs
 ├── firmware/                          # PlatformIO ESP32-A1S V3.1 firmware (56 white-box DSP engines + LittleFS data/)
 ├── library/                           # Single-source generator + 137 iconic pedal JSON recipes (catalog.json + pedals/)
 ├── tools/

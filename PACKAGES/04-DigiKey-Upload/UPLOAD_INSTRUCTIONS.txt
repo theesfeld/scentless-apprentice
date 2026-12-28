@@ -1,11 +1,12 @@
 ================================================================================
-STOP 4A — DIGI-KEY BOM UPLOAD (18 LIVE IN-STOCK SKUs — $39.80 CORE SUBTOTAL)
+STOP 4 — DIGI-KEY BOM UPLOAD (18 LIVE IN-STOCK SKUs — $36.33 CORE SUBTOTAL)
 ================================================================================
 Portal: https://www.digikey.com/en/mylists  (Digi-Key myLists / BOM Manager)
 
 FILE IN THIS FOLDER TO UPLOAD:
-  - digikey-upload.csv  (18 live-verified in-stock -ND SKUs, $39.80 subtotal,
-                         zero overlap with Stop 5 Love My Switches!)
+  - digikey-upload.csv  (18 live-verified in-stock -ND SKUs, $36.33 subtotal,
+                         covers ALL cables — NO Mouser order needed! Zero overlap
+                         with Stop 5 Love My Switches!)
 
 EXACT CSV HEADERS (AUTO-MAP 1:1 IN DIGI-KEY MYLISTS):
   Digi-Key Part Number,Manufacturer Part Number,Quantity,Customer Reference
@@ -28,8 +29,12 @@ Step 3: Confirm all 18 lines resolve to exact Digi-Key SKUs & quantities:
       * 1x 455-S5B-XH-A-ND ($0.26 — JST S5B-XH-A for Main J1 Power)
       * 1x 455-S3B-XH-A-1-ND ($0.18 — JST S3B-XH-A-1 for Main J3 Input TRS)
       * 1x 455-S2B-XH-A-ND ($0.14 — JST S2B-XH-A for Main J7 Output TS)
-  - Zero-Crimp Cable Housings & Pre-Crimped Leads:
-      * 1x 455-1165-ND (PHR-2 footswitch) + 18x 455-3358-ND (4" PH leads, $0.40 ea)
+  - FACTORY PLUG-AND-PLAY JST-PH/KR CABLES (ZERO PIN SNAPPING! ZERO MOUSER ORDER!):
+      * 2x 455-3480-ND ($1.41 ea = $2.82 — JST A08KR08KR26E102A 4" 8-pin 1:1 Straight!
+        Plug straight into Main J5 <-> UI J1 and Main J4 <-> UI J2! Suffix 'A' = Pin 1->1!)
+      * 1x 455-3444-ND ($1.01 — JST A02KR02KR26E102A 4" 2-pin cable: cut in half
+        to get TWO factory-terminated 2" footswitch pigtails for Main J6 — 1 + 1 spare!)
+  - Off-Board Jack Harnesses (2.5mm JST-XH — Zero Crimping!):
       * 1x 455-2268-ND (XHP-5), 1x 455-2219-ND (XHP-3), 1x 455-2266-ND (XHP-2)
       * 6x 455-3240-ND (6" XH leads, $0.77 ea — cut in half for 12 single leads!)
   - Power, Screws & Feet:
@@ -38,26 +43,14 @@ Step 3: Confirm all 18 lines resolve to exact Digi-Key SKUs & quantities:
       * 10x 36-29301-ND (Keystone 29301 M2.5 x 6 mm SLOTTED screws, $2.32/10)
       * 4x RP968-ND (Essentra RBS-1BK rubber feet, $0.92; NOTE: low stock ~22 pcs —
         if out of stock, substitute 3M SJ5012-0-ND [441k+ in stock, $0.14 ea]!)
-Step 4: OPTIONAL CHECK — Search Digi-Key for "455-1189-ND" (genuine JST PHR-8).
-        * If 455-1189-ND IS back in stock: add Qty 4 to your Digi-Key cart and
-          you can SKIP Stop 4B (Mouser) completely! (Still order Stop 5 Love My Switches!)
-        * If 455-1189-ND is still 0 in stock: order 4x genuine JST 306-PHR-8
-          ($0.44 total) from Stop 4B (Mouser) — NEVER substitute TE 1735447-8!
-Step 5: Click "Add List to Cart" and check out.
+Step 4: Click "Add List to Cart" and check out! (You can SKIP Stop 5 Mouser completely!)
 
 ================================================================================
-CRITICAL BENCH WARNING — PIN-1-TO-PIN-1 STRAIGHT HARNESS CONTINUITY CHECK!
+BENCH NOTE — FACTORY 1:1 CABLES (SUFFIX 'A') & UI HEADER ORIENTATION
 ================================================================================
-When snapping the 16 pre-crimped PH leads (455-3358-ND, all black wires) into
-your 4 genuine JST PHR-8 housings to build the two inter-board cables
-(Main J5 <-> UI J1 and Main J4 <-> UI J2):
-  1. TIP: Wrap a tiny strip of colored tape or mark Wire 1 with a silver Sharpie
-     BEFORE snapping pins in so Pin 1 is unmistakably visible at both ends!
-  2. Both cables MUST be wired STRAIGHT 1-to-1:
-       Pin 1 -> Pin 1, Pin 2 -> Pin 2, ..., Pin 8 -> Pin 8!
-  3. BEFORE plugging into power, lay each assembled cable flat and beep EVERY
-     pin (1 through 8) with a multimeter in continuity mode to prove Pin 1 on
-     Main J5 connects to Pin 1 on UI J1 (and same for J4 <-> J2)!
-  4. Remember UI J1 & J2 mount on the BOTTOM (B.Cu) of the UI PCB — follow the
-     numbered "1" silkscreen mark on BOTH boards! A reversed 1-to-8 cable WILL
-     short +5V_LED -> RGB_DATA and +3V3 -> LCD_BL_OUT!
+  1. Both 455-3480-ND cables (JST A08KR08KR26E102A, Drawing GAM-525) are factory-wired
+     1-to-1 straight (Pin 1 -> Pin 1 ... Pin 8 -> Pin 8) and officially mate directly
+     with S8B-PH-SM4-TB (Main J4/J5) and S8B-PH-K-S (UI J1/J2).
+  2. NEVER substitute the 'B' suffix (A08KR08KR26E102B is 1-to-8 reversed!).
+  3. Remember UI J1 & J2 mount on the BOTTOM (B.Cu) of the UI PCB with cable mouths
+     facing toward the toe (-X_cad) as marked on B.SilkS!

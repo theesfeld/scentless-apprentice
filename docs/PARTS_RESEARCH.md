@@ -239,12 +239,12 @@ Zero flying wires to the lid! Place `1×` (or `2×` tightly paired) **`WS2812B-B
 | Category | Verified 1-Pedal Core | Notes |
 | :--- | :---: | :--- |
 | Tayda 1590BB (`A-5880`) + CNC Drill (`A-5164-CST-DR1`, 32 feat) + UV Print (`A-5164-CST-UV1`) | `$18.48` *(+~$3 cutouts)* | Order together via Tayda Box Tool Dashboard (`drill.taydakits.com/dashboard`) |
-| Digi-Key (`BOM/digikey-upload.csv` — 18 in-stock SKUs: `5×` 18T knurled `PEC11R-4x20K`, `PJ-011A` 5A DC, `PLP5-2-750`, R/A headers, leads, screws, feet) | `$38.40` (`$39.80` order) | Live-verified 2026-12-27 |
-| Mouser (`4× 306-PHR-8` genuine JST 8-pin housings) | `$0.44` | Required if Digi-Key `455-1189-ND` is still OOS |
+| Digi-Key (`BOM/digikey-upload.csv` — 18 in-stock SKUs: `5×` 18T knurled `PEC11R-4x20K`, `PJ-011A` 5A DC, `PLP5-2-750`, R/A headers, factory JST KR cables, XH leads, screws, feet) | `$35.33` (`$36.33` order) | Live-verified 2026-12-27 |
+| Mouser (`BOM/mouser-upload.csv` — 100% OPTIONAL backup only) | `$0.00` | **ELIMINATED!** All required cables (`455-3480-ND`, `455-3444-ND`) are in stock at Digi-Key |
 | Love My Switches (`5×` Pantherkill + `5×` brass sleeves + Lumberg `KLB 3` / `KLBM 3`) | `$18.72` | DC jack moved to Digi-Key `CP-011A-ND` |
 | 2.4" SPI ILI9341 Bare-Glass LCD (BuyDisplay `ER-TFT024-3`, **No Touch Panel**) | `$5.31` | Direct 50-pin FPC to UI `J3` (`C202116`) |
 | Footswitch (`Lehle SWITCH BTN` / LMS Soft-Touch) | `$13.40` (or `$2.70`) | Same `Ø12.5 mm` hole `H1` |
 | Heat-Set Inserts (`CNC Kitchen TC-M2,5x4`, 9/pedal amortized) | `$1.17` (`$12.99` 100-pk) | `Ø4.00 × 5.50 mm` holes / `Ø7.20 mm` bosses in `chassis.stl` |
 | JLCPCB / LCSC Economic Top-Only SMT (priced actives/LEDs/connectors) | `$8.15` (`$16.30` 2-board) | **BOTH Main (102 SMT) & UI (75 SMT) are 100% Economic Top-Only PCBA!** |
 | External `ESP32-A1S` V2.3 (`ES8388`) + EPDM Foam + JLCPCB Fab / JLC3DP Prints | *Live Quote / External* | `~$10–$15`/module + live JLCPCB/JLC3DP quote |
-| **Verified Priced Core Subtotal (Excl. Quotes, ESP32-A1S, Foam & Shipping)** | **`$104.07`** | Prototype #1 core outlay incl. MOQ/spares = **`$125.44`** (see `BOM/other-vendors-cart.md`) |
+| **Verified Priced Core Subtotal (Excl. Quotes, ESP32-A1S, Foam & Shipping)** | **`$100.56`** | Prototype #1 core outlay incl. MOQ/spares = **`$121.53`** (see `BOM/other-vendors-cart.md`) |

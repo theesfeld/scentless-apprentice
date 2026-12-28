@@ -123,7 +123,7 @@ All **12 categories**, **56 canonical white-box DSP engines** (`100%` covered by
   <img src="../sim/output/plots/tone_stacks_and_cabs.png" alt="Tone Stacks, CryBaby Wah, and 5 Speaker Cab IR Frequency Responses" width="100%"/>
 </p>
 
-### 5.3 Sub-Cent YIN Chromatic Tuner, 10s PSRAM Looper, Swaps & CPU Budget
+### 5.3 Sub-Cent YIN Chromatic Tuner, 8s PSRAM Looper, Swaps & CPU Budget
 
 | String / Reference | Target Freq (Hz) | Detected Freq (Hz) | Cent Error | Pass Gate (`< 1.0 c`) |
 | :---: | :---: | :---: | :---: | :---: |
@@ -135,11 +135,11 @@ All **12 categories**, **56 canonical white-box DSP engines** (`100%` covered by
 | **E4** (1st string) | `329.6276` | `329.6324` | **`+0.025 c`** | PASS |
 | **A4** (Concert Ref) | `440.0000` | `440.0020` | **`+0.008 c`** | PASS |
 
-- **10-Second Stereo PSRAM Looper (`10/10` PASS):** Verified Record (`0.9999 s` stereo), Play match, Overdub, Undo restore, Reverse playback, Half-Speed (`440 Hz → 220 Hz`), **loop persistence across pedal swap** (`Boss RC-1 → Strymon BigSky Cloud → Boss RC-1`), Stop, and Clear.
+- **8.0-Second Stereo PSRAM Looper (`10/10` PASS):** Verified Record (`0.9999 s` stereo), Play match, Overdub, Undo restore, Reverse playback, Half-Speed (`440 Hz → 220 Hz`), **loop persistence across pedal swap** (`Boss RC-1 → Strymon BigSky Cloud → Boss RC-1`), Stop, and Clear.
 - **Click-Free 15 ms (662-Sample) Cosine Crossfade Swaps (`4/4` PASS):** `JCM800 → Big Muff` (`max delta 0.1816`), `Big Muff → RE-201` (`0.1003`), `RE-201 → BigSky Cloud` (`0.0121`), `BigSky Cloud → TS808` (`0.0376`) — midpoint callbacks executed cleanly with zero discontinuity spikes.
 - **Native x86_64 Execution Time per 32-Sample Block (`725.6 µs` @ 44.1 kHz frame budget):**
   - **56 Engines:** Min **`0.34 µs`** (`stereo_looper`), Median **`4.01 µs`**, Max **`12.09 µs`** (`proco_rat` 4× OS), followed by `high_gain_amp` (`10.43 µs`), `marshall_amp` (`8.78 µs`), `fuzz_face` (`8.36 µs`), `fuzz_factory` (`7.96 µs`), `spring_reverb` (`7.01 µs`).
-  - **137 Pedals:** Min `0.31 µs`, Median `3.79 µs`, Max `16.82 µs` (`proco-dirty-rat`). *(See Section 8 for honest Xtensa LX6 240 MHz hardware profiling notes!)*
+  - **137 Pedals:** Min `0.31 µs`, Median `3.79 µs`, Max `18.57 µs` (`eventide-blackhole`). *(See Section 8 & `HARDWARE_SIMULATION_REPORT.md` for Xtensa LX6 240 MHz QEMU profiling!)*
 - **12 Playable Stereo 44.1 kHz WAV Audio Demos (`sim/output/wav/`):** `01_dry_guitar_di.wav`, `02_ibanez_ts808.wav`, `03_klon_centaur.wav`, `04_proco_rat2.wav`, `05_boss_mt2_metal_zone.wav`, `06_boss_hm2_chainsaw.wav`, `07_ehx_big_muff_rams_head.wav`, `08_marshall_jcm800_4x12.wav`, `09_boss_ce2_chorus.wav`, `10_roland_re201_space_echo.wav`, `11_fender_6g15_spring_reverb.wav`, `12_strymon_bigsky_cloud_shimmer.wav`.
 
 <p align="center">
@@ -150,15 +150,15 @@ All **12 categories**, **56 canonical white-box DSP engines** (`100%` covered by
 
 ## 6. Virtual Pedal HIL Verification (`sim/output/hil_report.json`)
 
-The HIL harness drove the exact production C++ firmware through simulated `TCA9555PWR` 16-bit Gray-code quadrature edges, GPIO19 footswitch presses, `PedalState` transitions, `HwRgb::renderFrame()`, `HwDisplay` 320×240 RGB565 rendering, `StorageNvs`, and `SerialCli::processLine()` — passing **`217 / 217` assertions (`0` failures)**:
+The HIL harness drove the exact production C++ firmware through simulated `TCA9555PWR` 16-bit Gray-code quadrature edges, GPIO19 footswitch presses, `PedalState` transitions, `HwRgb::renderFrame()`, `HwDisplay` 320×240 RGB565 rendering, `StorageNvs`, and `SerialCli::processLine()` — passing **`258 / 258` assertions (`0` failures)**:
 
 - **Strict RGB Safety Invariants:**
   - **Hard Bypass (`02_bypass_view`):** `ES8388 analogBypass(true)` invoked and **`LED[0] == (0, 0, 0)` strictly OFF**.
   - **Collar Thermal Cap (`RGB_OPTICS_SPEC.md`):** Every single collar LED (`LED[1..20]`) across all 7 captured states strictly enforced **`<= 174 / 255` (`~68%`)** (`max observed = 174`).
   - **3-Bank Collar Coding:** Pressing `P1–P4` cycled Cyan (Bank 1) → Amber (Bank 2) → Magenta (Bank 3) with exact halo sync.
-- **ES8388 Codec & Swap Trace:** `146` `analogBypass()` calls (`1` ON, `145` OFF), `4` `analogSoftBypass()` trails calls (`1` ON for Roland RE-201, `3` OFF), `1` `optimizeConversion(2)` headroom change from standalone Settings, `6` completed 15 ms cosine crossfade swaps with midpoint binding.
-- **100% Standalone Navigation & Settings (Zero USB):** Verified boot from 137-pedal library, Level 1 12-Category grid (`03_browse_categories`), Level 2 Pedal browser (`04_browse_pedals` → Roland RE-201), Long-press `MAIN` Settings menu (`05_settings`: Headroom Pad, Trails, LCD/LED Brightness, Activated LED Color), Chromatic Tuner (`06_tuner_a4`: `A4 440.0 Hz -0.0 ct` + Green `LED[0] (0, 255, 70)`), and Stereo Looper (`07_looper_overdub`: Amber `LED[0] (255, 170, 0)`).
-- **USB-C Library Loader CLI (`SerialCli`):** All 7 commands verified (`HELP`, `INFO`, `LIST`, `EXPORT`, `INSTALL` custom boutique pedal immediately visible via `MAIN` knob, `UNINSTALL`, 1-pedal minimum protection guard enforced, `FACTORY-RESET` restoring 19 built-in fallback recipes).
+- **ES8388 Codec & Swap Trace:** `169` `analogBypass()` calls, `analogSoftBypass()` trails verified on Roland RE-201, `optimizeConversion(2)` headroom change from standalone Settings, and `18` completed 15 ms cosine crossfade swaps with midpoint binding.
+- **100% Standalone Navigation & Settings (Zero USB):** Verified boot from 137-pedal library, Level 1 12-Category grid (`03_browse_categories`), Level 2 Pedal browser (`04_browse_pedals` → Roland RE-201), scrollable 15-item Long-press `MAIN` Settings menu (`05_settings`: Headroom Pad, Trails, LCD/LED Brightness, Activated LED Color, Tuner Trigger/Hold/Ref Hz), Quick Chromatic Tuner (`06_tuner_a4`: `A4 440.0 Hz -0.0 ct` + Green `LED[0] (0, 255, 70)`), Per-Pedal Last Settings & Cold Reboot persistence, and Stereo Looper (`07_looper_overdub`: Amber `LED[0] (255, 170, 0)`).
+- **USB-C Library Loader CLI (`SerialCli`):** All 11 commands verified (`HELP`, `INFO`, `LIST`, `EXPORT`, `INSTALL` custom boutique pedal immediately visible via `MAIN` knob, `UNINSTALL`, 1-pedal minimum protection guard enforced, `GET/SET-CONFIG`, `GET/SET-PEDAL-CUSTOM`, `FACTORY-RESET` restoring 19 built-in fallback recipes).
 
 <p align="center">
   <img src="../sim/output/screens/virtual_pedal_showcase.png" alt="Scentless Apprentice V3 Virtual Pedal HIL Showcase — All 7 Pixel-Exact 320x240 LCD Screens and Live 21-LED Telemetry" width="100%"/>
@@ -170,7 +170,7 @@ The HIL harness drove the exact production C++ firmware through simulated `TCA95
 
 | Tool | Size | Syntax / Build Check | External Links | Standalone Rule Compliance |
 | :--- | ---: | :--- | :---: | :--- |
-| **`tools/pedal-manager.html`** | `110,646 B` | `node --check` on extracted `<script>`: **PASS (`exit 0`)** | **`0`** external URLs / CDNs (100% offline) | **PASS** — Issues strictly `INFO`, `LIST`, `INSTALL`, `UNINSTALL`, `EXPORT`, `FACTORY-RESET`. Embeds all 137 pedals, includes Offline Demo Mode (24-pedal starter pack + 1,536 KB LittleFS simulator), single/batch upload, `.json` drag-and-drop import, JSON export, and read-only knob inspector. Zero remote playing/selection/parameter controls. |
+| **`tools/pedal-manager.html`** | `110,646 B` | `node --check` on extracted `<script>`: **PASS (`exit 0`)** | **`0`** external URLs / CDNs (100% offline) | **PASS** — Issues strictly `INFO`, `LIST`, `INSTALL`, `UNINSTALL`, `EXPORT`, `GET/SET-CONFIG`, `GET/SET-PEDAL-CUSTOM`, `FACTORY-RESET`. Embeds all 137 pedals, includes Offline Demo Mode (24-pedal starter pack + 1,536 KB LittleFS simulator), single/batch upload, `.json` drag-and-drop import, JSON export, and read-only knob inspector. Zero remote playing/selection/parameter controls. |
 | **`tools/sa_cli.py`** | `21,894 B` | `python3 -m py_compile`: **PASS**; `catalog` & `upload --dry-run` verified | **`0`** external URLs | **PASS** — Subcommands strictly scoped to library management (`ports`, `catalog`, `info`, `list`, `upload`, `remove`, `export`, `factory-reset`), disables DTR/RTS reset pulse on open (`dtr=False, rts=False`). |
 
 ---
@@ -179,8 +179,8 @@ The HIL harness drove the exact production C++ firmware through simulated `TCA95
 
 Digital simulation and cross-compilation **proved** Xtensa ELF linking, Flash/DRAM/LittleFS budgets, zero-warning C++ portability, DSP mathematical/spectral behavior, sub-cent YIN pitch math, looper PSRAM state machine, 21-LED color/cap invariants, 320×240 framebuffer rendering, and Serial CLI protocol compliance. However, **no software simulator can replace physical Prototype #1 bring-up**:
 
-1. **Real ESP32-A1S 240 MHz Xtensa LX6 Real-Time Audio CPU % & PSRAM Cache Latency:** Host x86_64 timings (`0.34–12.09 µs/block`) prove algorithmic efficiency relative to one another, **not** exact Xtensa LX6 cycle counts. Heavy engines — especially **`proco_rat` (4× polyphase oversampling)**, **`high_gain_amp` / `marshall_amp` (multi-stage ADAA + 64-tap Cab IR)**, and **PSRAM-backed Reverbs/Delays/Looper** — MUST be profiled on live ESP32-A1S silicon (`getCpuUsage()` on the LCD footer / audio dropout audition) to confirm comfortable margin under the `725.6 µs` 32-sample deadline and zero PSRAM SPI-cache underruns when `TFT_eSPI` HSPI bursts run concurrently on Core 0.
-2. **Real `ES8388` Analog Front-End, Noise Floor & Bypass Transparency:** Physical `OPA1678IDR` input noise floor with single-coil/humbucker pickups, high-gain hiss/oscillation immunity, `ES8388` `analogBypass()` / `analogSoftBypass()` pop-free switching, `optimizeConversion(0..4)` clipping headroom, and auto-detection of `2974` vs `3378`/`B238` `ESP32-A1S` module batches can only be confirmed with a real guitar, amp, and oscilloscope.
-3. **Physical `ER-TFT024-3` 40 MHz HSPI Display & Backlight:** Landscape rotation (`LCD_ROTATION_LANDSCAPE=1` vs `3`), IPS/TN viewing angle, visual flicker/tearing under partial redraws, and `20 kHz` `Q1` PWM backlight acoustic silence must be verified on the actual bare-glass panel.
+1. **Real ESP32-A1S 240 MHz Xtensa LX6 Real-Time Audio CPU % & PSRAM Cache Latency:** Host x86_64 timings and QEMU `-icount` profiles prove algorithmic efficiency and `56/56 < 100%` cycle budgets, **not** physical SPI-PSRAM cache miss latency under simultaneous DMA. Heavy engines — especially **`shimmer_reverb`**, **`proco_rat`**, **`high_gain_amp` / `marshall_amp`**, and **PSRAM-backed Reverbs/Delays/Looper** — MUST be auditioned on live ESP32-A1S silicon (`getCpuUsage()` on the LCD footer) to confirm zero PSRAM SPI-cache underruns when `TFT_eSPI` HSPI bursts run concurrently on Core 0.
+2. **Real `ES8388` Analog Front-End, Noise Floor & Bypass Transparency:** Physical `OPA2192IDR` input noise floor with single-coil/humbucker pickups, high-gain hiss/oscillation immunity, `ES8388` `analogBypass()` / `analogSoftBypass()` pop-free switching, `optimizeConversion(0..4)` clipping headroom, and auto-detection of `2974` vs `3378`/`B238` `ESP32-A1S` module batches can only be confirmed with a real guitar, amp, and oscilloscope.
+3. **Physical `ER-TFT024-3` 20 MHz HSPI Display & Backlight:** Landscape rotation (`LCD_ROTATION_LANDSCAPE=1`), IPS/TN viewing angle, visual flicker/tearing under partial redraws, and `2 kHz` `Q1` PWM backlight acoustic silence must be verified on the actual bare-glass panel.
 4. **Physical `CH340C` USB-C Auto-Reset, Web-Serial & Power ORing:** Hands-free `esptool.py` flashing at `921600 baud`, W3C Web Serial API connectivity in Chrome/Edge (`tools/pedal-manager.html`) without triggering unintended DTR/RTS resets, LittleFS write wear/latency during 137-pedal batch uploads, and simultaneous 9 V DC + USB-C dual-`SS34` ORing must be tested on the assembled Main PCB.
 5. **Physical Optical & Tactile Ergonomics:** Real-world 360° glow uniformity of JLC3DP oiled collectors + frosted halos at the `174/255` cap, `Bivar PLP5-2-750` `LED[0]` visibility under stage lighting, `PEC11R` quadrature bounce/velocity curve feel, and Lehle/LMS momentary footswitch double-tap/long-hold ergonomics must be evaluated by hand and ear on Prototype #1.

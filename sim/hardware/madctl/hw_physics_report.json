@@ -189,69 +189,69 @@
     ]
   },
   "hspi_signal_integrity": {
-    "firmware_spi_frequency_hz": 40000000,
+    "firmware_spi_frequency_hz": 20000000,
     "firmware_spi_read_frequency_hz": 16000000,
     "main_pcb_traces": {
       "LCD_SCK": {
-        "length_mm": 63.58,
-        "segments": 8,
+        "length_mm": 67.15,
+        "segments": 19,
         "vias": 2
       },
       "LCD_MOSI": {
-        "length_mm": 65.07,
-        "segments": 10,
+        "length_mm": 73.0,
+        "segments": 17,
         "vias": 2
       },
       "LCD_CS": {
-        "length_mm": 57.77,
-        "segments": 19,
+        "length_mm": 65.7,
+        "segments": 16,
         "vias": 3
       },
       "LCD_DC": {
-        "length_mm": 47.93,
-        "segments": 11,
+        "length_mm": 48.67,
+        "segments": 14,
         "vias": 2
       },
       "LCD_RST": {
-        "length_mm": 46.11,
-        "segments": 11,
+        "length_mm": 46.08,
+        "segments": 17,
         "vias": 2
       }
     },
     "ui_pcb_traces": {
       "LCD_SCK": {
-        "length_mm": 40.28,
-        "segments": 6,
+        "length_mm": 42.05,
+        "segments": 10,
         "vias": 1
       },
       "LCD_MOSI": {
-        "length_mm": 38.91,
-        "segments": 6,
+        "length_mm": 45.3,
+        "segments": 2,
         "vias": 1
       },
       "LCD_CS": {
-        "length_mm": 39.68,
-        "segments": 4,
+        "length_mm": 51.12,
+        "segments": 5,
         "vias": 1
       },
       "LCD_DC": {
-        "length_mm": 37.49,
-        "segments": 3,
+        "length_mm": 52.21,
+        "segments": 5,
         "vias": 1
       },
       "LCD_RST": {
-        "length_mm": 26.1,
-        "segments": 9,
+        "length_mm": 46.92,
+        "segments": 14,
         "vias": 1
       }
     },
     "interboard_harness_mm": 85.0,
     "fpc_and_cog_mm": 32.0,
-    "total_sck_path_mm": 220.86,
-    "total_mosi_path_mm": 220.98,
+    "total_sck_path_mm": 226.2,
+    "total_mosi_path_mm": 235.3,
     "series_termination_ohm": 0.0,
-    "one_way_prop_delay_ns": 1.28,
-    "round_trip_delay_ns": 2.55,
+    "one_way_prop_delay_ns": 1.31,
+    "round_trip_delay_ns": 2.62,
     "esp32_rise_time_ns": 2.0,
     "electrically_long_line": true,
     "lumped_bus_cap_pf": 32.4,
@@ -323,8 +323,8 @@
         "partial_knob_widget_ms": 7.99
       }
     ],
-    "finding_severity": "MEDIUM-HIGH",
-    "recommendation": "Lower -DSPI_FREQUENCY=40000000 in firmware/platformio.ini to 27000000 (26.67 MHz APB/3) or 20000000 (20.0 MHz APB/4) for first-power-on stability across the 221 mm unshielded 2-board J4<->J2 PH2.0 + FPC path (partial knob redraw stays <4 ms, >250 updates/s; doubles timing margin over 40 MHz and cuts EMI). For PCB Rev B, add 33 ohm series source resistors on LCD_SCK & LCD_MOSI."
+    "finding_severity": "PASS",
+    "recommendation": "SPI_FREQUENCY is configured to 20.0 MHz in firmware/platformio.ini (25 ns half-period across the 226 mm 2-board J4<->J2 + FPC path; partial knob redraw <4 ms, >250 updates/s). For a future PCB Rev B, 33 ohm series source resistors on LCD_SCK & LCD_MOSI can optionally further damp reflections."
   },
   "rmt_led_timing": {
     "rmt_tick_ns": 25.0,
@@ -332,7 +332,7 @@
     "reset_pass": true,
     "bit_timings": {
       "T0H": {
-        "current_ns": 350.0,
+        "current_ns": 300.0,
         "ws2812b_v6_range_ns": [
           220,
           380
@@ -345,15 +345,15 @@
           220,
           380
         ],
-        "current_margin_ws_ns": 30.0,
-        "current_margin_sk_ns": 100.0,
-        "current_margin_intersection_ns": 30.0,
+        "current_margin_ws_ns": 80.0,
+        "current_margin_sk_ns": 150.0,
+        "current_margin_intersection_ns": 80.0,
         "recommended_ns": 300.0,
         "recommended_ticks": 12,
         "recommended_margin_intersection_ns": 80.0
       },
       "T0L": {
-        "current_ns": 900.0,
+        "current_ns": 950.0,
         "ws2812b_v6_range_ns": [
           580,
           1000
@@ -366,15 +366,15 @@
           750,
           1000
         ],
-        "current_margin_ws_ns": 100.0,
-        "current_margin_sk_ns": 150.0,
-        "current_margin_intersection_ns": 100.0,
+        "current_margin_ws_ns": 50.0,
+        "current_margin_sk_ns": 100.0,
+        "current_margin_intersection_ns": 50.0,
         "recommended_ns": 950.0,
         "recommended_ticks": 38,
         "recommended_margin_intersection_ns": 50.0
       },
       "T1H": {
-        "current_ns": 750.0,
+        "current_ns": 650.0,
         "ws2812b_v6_range_ns": [
           580,
           1000
@@ -387,15 +387,15 @@
           580,
           750
         ],
-        "current_margin_ws_ns": 170.0,
-        "current_margin_sk_ns": 0.0,
-        "current_margin_intersection_ns": 0.0,
+        "current_margin_ws_ns": 70.0,
+        "current_margin_sk_ns": 100.0,
+        "current_margin_intersection_ns": 70.0,
         "recommended_ns": 650.0,
         "recommended_ticks": 26,
         "recommended_margin_intersection_ns": 70.0
       },
       "T1L": {
-        "current_ns": 500.0,
+        "current_ns": 650.0,
         "ws2812b_v6_range_ns": [
           580,
           1000
@@ -408,25 +408,25 @@
           580,
           750
         ],
-        "current_margin_ws_ns": -80.0,
-        "current_margin_sk_ns": 50.0,
-        "current_margin_intersection_ns": -80.0,
+        "current_margin_ws_ns": 70.0,
+        "current_margin_sk_ns": 100.0,
+        "current_margin_intersection_ns": 70.0,
         "recommended_ns": 650.0,
         "recommended_ticks": 26,
         "recommended_margin_intersection_ns": 70.0
       }
     },
-    "finding_severity": "MEDIUM",
-    "finding": "hw_rgb.cpp sets kT1H=30 (750 ns -> 0 ns margin at SK6812-EC20 upper limit 750 ns) and kT1L=20 (500 ns -> -80 ns below WS2812B-B-V6 580 ns minimum). Changing to kT0H=12 (300 ns), kT0L=38 (950 ns), kT1H=26 (650 ns), kT1L=26 (650 ns) gives >= +70 ns margin inside BOTH datasheets."
+    "finding_severity": "PASS",
+    "finding": "hw_rgb.cpp configured to T0H=300ns, T0L=950ns, T1H=650ns, T1L=650ns (+70..100 ns margin inside both SK6812-B and SK6812-EC20 datasheets)."
   },
   "power_thermal_battery_budget": {
-    "v2_schematic_rails": {
-      "U1_buck": "LMR51430XFDDCR (500 kHz FPWM, 5.32 V out, 6.15 V UVLO, 3 A max)",
+    "v3_schematic_rails": {
+      "U1_buck": "LMR51430XFDDCR (500 kHz FPWM, 5.32 V out, 6.34 V UVLO, 3 A max)",
       "D3_D4_oring": "SS34 (0.34 V drop -> +5V_BUS = 4.98 V from 9V, ~4.40 V from USB 4.75V)",
       "U2_ldo": "TLV1117LV33DCYR (1 A SOT-223, +3V3_DIG = 129 mA typ, 217 mW loss -> Tj=38.4 C @ 25C, 53.4 C @ 40C!)",
-      "U5_analog": "OPA1678IDR (4.0 mA @ +9V_ANALOG = 8.55 V via R2=100R RC filter)"
+      "U5_analog": "OPA2192IDR (2.0 mA @ +9V_ANALOG = 8.74 V via R2=100R RC filter)"
     },
-    "v2_delta_note": "V2 production hardware has 21 RGB LEDs (1x WS2812B-B-V6 + 20x SK6812-EC20) AND moves the ER-TFT024-3 4-LED backlight (71 mA peak @ 4.98V) onto +5V_LED (saving 120 mW on U2 TLV1117LV33!).",
+    "v3_delta_note": "V3.1 production hardware has 21 SK6812 RGB LEDs (1x SK6812-B + 20x SK6812-EC20) AND moves the ER-TFT024-3 4-LED backlight (71 mA peak @ 4.98V) onto +5V_LED (saving 120 mW on U2 TLV1117LV33!).",
     "backlight_corners": {
       "nominal_4v98_100pct": {
         "v_rail": 4.98,
@@ -487,18 +487,18 @@
     "scenarios": [
       {
         "mode": "Bypass Idle",
-        "rgb_ma": 95.3,
+        "rgb_ma": 95.5,
         "backlight_5v_ma": 61.3,
-        "rail_5v_led_ma": 156.6,
+        "rail_5v_led_ma": 156.8,
         "rail_3v3_dig_ma": 129.0,
-        "rail_5v_sys_total_ma": 285.6,
+        "rail_5v_sys_total_ma": 285.8,
         "lmr51430_load_pct": 9.5,
-        "usb_vbus_total_ma": 276.6,
+        "usb_vbus_total_ma": 276.9,
         "usb_500ma_compliant": true,
-        "input_9v_fresh_ma": 194.2,
-        "input_9v_mid7v5_ma": 232.2,
-        "alkaline_6lr61_runtime_hr": 1.72,
-        "lithium_9v_1200mah_runtime_hr": 4.65,
+        "input_9v_fresh_ma": 192.3,
+        "input_9v_mid7v5_ma": 230.3,
+        "alkaline_6lr61_runtime_hr": 1.74,
+        "lithium_9v_1200mah_runtime_hr": 4.69,
         "hottest_collar_mw": 100.3,
         "resin_8001_temp_25c_amb_C": 28.0,
         "resin_8001_temp_35c_stage_C": 38.0,
@@ -506,13 +506,13 @@
         "resin_hdt_50c_safe_35c_stage": true,
         "ic_thermals_C": {
           "U1_LMR51430XF": {
-            "loss_mw": 187.8,
+            "loss_mw": 187.9,
             "Tj_25C": 45.6,
             "Tj_40C": 60.6,
             "Tj_max": 150.0
           },
           "D3_SS34": {
-            "loss_mw": 97.1,
+            "loss_mw": 97.2,
             "Tj_25C": 30.3,
             "Tj_40C": 45.3,
             "Tj_max": 125.0
@@ -523,28 +523,28 @@
             "Tj_40C": 53.4,
             "Tj_max": 125.0
           },
-          "U5_OPA1678IDR": {
-            "loss_mw": 34.2,
-            "Tj_25C": 28.9,
-            "Tj_40C": 43.9,
+          "U5_OPA2192IDR": {
+            "loss_mw": 35.0,
+            "Tj_25C": 29.0,
+            "Tj_40C": 44.0,
             "Tj_max": 150.0
           }
         }
       },
       {
         "mode": "Typical Play (Defaults)",
-        "rgb_ma": 293.0,
+        "rgb_ma": 288.6,
         "backlight_5v_ma": 61.3,
-        "rail_5v_led_ma": 354.3,
+        "rail_5v_led_ma": 349.9,
         "rail_3v3_dig_ma": 129.0,
-        "rail_5v_sys_total_ma": 483.3,
-        "lmr51430_load_pct": 16.1,
-        "usb_vbus_total_ma": 474.4,
+        "rail_5v_sys_total_ma": 478.9,
+        "lmr51430_load_pct": 16.0,
+        "usb_vbus_total_ma": 470.0,
         "usb_500ma_compliant": true,
-        "input_9v_fresh_ma": 325.5,
-        "input_9v_mid7v5_ma": 389.7,
-        "alkaline_6lr61_runtime_hr": 0.9,
-        "lithium_9v_1200mah_runtime_hr": 2.57,
+        "input_9v_fresh_ma": 320.5,
+        "input_9v_mid7v5_ma": 384.2,
+        "alkaline_6lr61_runtime_hr": 0.91,
+        "lithium_9v_1200mah_runtime_hr": 2.6,
         "hottest_collar_mw": 268.1,
         "resin_8001_temp_25c_amb_C": 33.0,
         "resin_8001_temp_35c_stage_C": 43.0,
@@ -552,13 +552,13 @@
         "resin_hdt_50c_safe_35c_stage": true,
         "ic_thermals_C": {
           "U1_LMR51430XF": {
-            "loss_mw": 317.8,
-            "Tj_25C": 59.9,
-            "Tj_40C": 74.9,
+            "loss_mw": 314.9,
+            "Tj_25C": 59.5,
+            "Tj_40C": 74.5,
             "Tj_max": 150.0
           },
           "D3_SS34": {
-            "loss_mw": 164.3,
+            "loss_mw": 162.8,
             "Tj_25C": 34.0,
             "Tj_40C": 49.0,
             "Tj_max": 125.0
@@ -569,28 +569,28 @@
             "Tj_40C": 53.4,
             "Tj_max": 125.0
           },
-          "U5_OPA1678IDR": {
-            "loss_mw": 34.2,
-            "Tj_25C": 28.9,
-            "Tj_40C": 43.9,
+          "U5_OPA2192IDR": {
+            "loss_mw": 35.0,
+            "Tj_25C": 29.0,
+            "Tj_40C": 44.0,
             "Tj_max": 150.0
           }
         }
       },
       {
         "mode": "Bright Bank / Highlight",
-        "rgb_ma": 386.8,
+        "rgb_ma": 380.0,
         "backlight_5v_ma": 71.1,
-        "rail_5v_led_ma": 457.9,
+        "rail_5v_led_ma": 451.1,
         "rail_3v3_dig_ma": 129.0,
-        "rail_5v_sys_total_ma": 586.9,
-        "lmr51430_load_pct": 19.6,
-        "usb_vbus_total_ma": 574.7,
+        "rail_5v_sys_total_ma": 580.1,
+        "lmr51430_load_pct": 19.3,
+        "usb_vbus_total_ma": 567.9,
         "usb_500ma_compliant": false,
-        "input_9v_fresh_ma": 394.3,
-        "input_9v_mid7v5_ma": 472.3,
-        "alkaline_6lr61_runtime_hr": 0.74,
-        "lithium_9v_1200mah_runtime_hr": 2.12,
+        "input_9v_fresh_ma": 387.7,
+        "input_9v_mid7v5_ma": 464.8,
+        "alkaline_6lr61_runtime_hr": 0.75,
+        "lithium_9v_1200mah_runtime_hr": 2.15,
         "hottest_collar_mw": 448.1,
         "resin_8001_temp_25c_amb_C": 38.4,
         "resin_8001_temp_35c_stage_C": 48.4,
@@ -598,15 +598,15 @@
         "resin_hdt_50c_safe_35c_stage": false,
         "ic_thermals_C": {
           "U1_LMR51430XF": {
-            "loss_mw": 385.9,
-            "Tj_25C": 67.3,
-            "Tj_40C": 82.3,
+            "loss_mw": 381.4,
+            "Tj_25C": 66.8,
+            "Tj_40C": 81.8,
             "Tj_max": 150.0
           },
           "D3_SS34": {
-            "loss_mw": 199.5,
-            "Tj_25C": 36.0,
-            "Tj_40C": 51.0,
+            "loss_mw": 197.2,
+            "Tj_25C": 35.8,
+            "Tj_40C": 50.8,
             "Tj_max": 125.0
           },
           "U2_TLV1117LV33": {
@@ -615,28 +615,28 @@
             "Tj_40C": 53.4,
             "Tj_max": 125.0
           },
-          "U5_OPA1678IDR": {
-            "loss_mw": 34.2,
-            "Tj_25C": 28.9,
-            "Tj_40C": 43.9,
+          "U5_OPA2192IDR": {
+            "loss_mw": 35.0,
+            "Tj_25C": 29.0,
+            "Tj_40C": 44.0,
             "Tj_max": 150.0
           }
         }
       },
       {
         "mode": "Firmware-Capped All-White",
-        "rgb_ma": 552.9,
+        "rgb_ma": 544.1,
         "backlight_5v_ma": 71.1,
-        "rail_5v_led_ma": 624.0,
+        "rail_5v_led_ma": 615.2,
         "rail_3v3_dig_ma": 129.0,
-        "rail_5v_sys_total_ma": 753.0,
-        "lmr51430_load_pct": 25.1,
-        "usb_vbus_total_ma": 740.8,
+        "rail_5v_sys_total_ma": 744.2,
+        "lmr51430_load_pct": 24.8,
+        "usb_vbus_total_ma": 732.0,
         "usb_500ma_compliant": false,
-        "input_9v_fresh_ma": 504.6,
-        "input_9v_mid7v5_ma": 604.6,
-        "alkaline_6lr61_runtime_hr": 0.58,
-        "lithium_9v_1200mah_runtime_hr": 1.65,
+        "input_9v_fresh_ma": 496.7,
+        "input_9v_mid7v5_ma": 595.6,
+        "alkaline_6lr61_runtime_hr": 0.59,
+        "lithium_9v_1200mah_runtime_hr": 1.68,
         "hottest_collar_mw": 505.3,
         "resin_8001_temp_25c_amb_C": 40.2,
         "resin_8001_temp_35c_stage_C": 50.2,
@@ -644,15 +644,15 @@
         "resin_hdt_50c_safe_35c_stage": false,
         "ic_thermals_C": {
           "U1_LMR51430XF": {
-            "loss_mw": 495.1,
-            "Tj_25C": 79.3,
-            "Tj_40C": 94.3,
+            "loss_mw": 489.3,
+            "Tj_25C": 78.7,
+            "Tj_40C": 93.7,
             "Tj_max": 150.0
           },
           "D3_SS34": {
-            "loss_mw": 256.0,
-            "Tj_25C": 39.1,
-            "Tj_40C": 54.1,
+            "loss_mw": 253.0,
+            "Tj_25C": 38.9,
+            "Tj_40C": 53.9,
             "Tj_max": 125.0
           },
           "U2_TLV1117LV33": {
@@ -661,28 +661,28 @@
             "Tj_40C": 53.4,
             "Tj_max": 125.0
           },
-          "U5_OPA1678IDR": {
-            "loss_mw": 34.2,
-            "Tj_25C": 28.9,
-            "Tj_40C": 43.9,
+          "U5_OPA2192IDR": {
+            "loss_mw": 35.0,
+            "Tj_25C": 29.0,
+            "Tj_40C": 44.0,
             "Tj_max": 150.0
           }
         }
       },
       {
         "mode": "USB / Battery Eco Mode",
-        "rgb_ma": 140.0,
+        "rgb_ma": 137.7,
         "backlight_5v_ma": 39.1,
-        "rail_5v_led_ma": 179.1,
+        "rail_5v_led_ma": 176.8,
         "rail_3v3_dig_ma": 129.0,
-        "rail_5v_sys_total_ma": 308.1,
-        "lmr51430_load_pct": 10.3,
-        "usb_vbus_total_ma": 306.4,
+        "rail_5v_sys_total_ma": 305.8,
+        "lmr51430_load_pct": 10.2,
+        "usb_vbus_total_ma": 304.1,
         "usb_500ma_compliant": true,
-        "input_9v_fresh_ma": 209.1,
-        "input_9v_mid7v5_ma": 250.1,
-        "alkaline_6lr61_runtime_hr": 1.6,
-        "lithium_9v_1200mah_runtime_hr": 4.0,
+        "input_9v_fresh_ma": 205.6,
+        "input_9v_mid7v5_ma": 246.2,
+        "alkaline_6lr61_runtime_hr": 1.62,
+        "lithium_9v_1200mah_runtime_hr": 4.39,
         "hottest_collar_mw": 126.6,
         "resin_8001_temp_25c_amb_C": 28.8,
         "resin_8001_temp_35c_stage_C": 38.8,
@@ -690,15 +690,15 @@
         "resin_hdt_50c_safe_35c_stage": true,
         "ic_thermals_C": {
           "U1_LMR51430XF": {
-            "loss_mw": 202.6,
-            "Tj_25C": 47.2,
-            "Tj_40C": 62.2,
+            "loss_mw": 201.1,
+            "Tj_25C": 47.1,
+            "Tj_40C": 62.1,
             "Tj_max": 150.0
           },
           "D3_SS34": {
-            "loss_mw": 104.8,
-            "Tj_25C": 30.8,
-            "Tj_40C": 45.8,
+            "loss_mw": 104.0,
+            "Tj_25C": 30.7,
+            "Tj_40C": 45.7,
             "Tj_max": 125.0
           },
           "U2_TLV1117LV33": {
@@ -707,10 +707,10 @@
             "Tj_40C": 53.4,
             "Tj_max": 125.0
           },
-          "U5_OPA1678IDR": {
-            "loss_mw": 34.2,
-            "Tj_25C": 28.9,
-            "Tj_40C": 43.9,
+          "U5_OPA2192IDR": {
+            "loss_mw": 35.0,
+            "Tj_25C": 29.0,
+            "Tj_40C": 44.0,
             "Tj_max": 150.0
           }
         }

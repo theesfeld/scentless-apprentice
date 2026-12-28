@@ -35,7 +35,7 @@ Quick-reference bench guide for PCB layout, cable assembly, enclosure wiring, an
 | **2** | `GND` | Output TS **Sleeve** | Output ground return |
 
 ### `J6` (`J_SW`) — Momentary Footswitch (`CJT A2001WR-S-2P`, 2.00 mm SMD R/A JST-PH, `C225233`)
-*Main PCB locked location: `KiCad (31.55, 77.50) mm`, `rot=0°` (mouth facing `+Y_kb` / `-X_cad` toward Lehle/LMS footswitch).*
+*Main PCB locked location: `KiCad (31.55, 77.50) mm`, `rot=0°` (mouth facing `+Y_kb` / `-X_cad` toward Lehle/LMS footswitch). Cut factory `A02KR02KR26E102A` (`455-3444-ND`, 4") in half to make two 2" pre-terminated pigtails (1× build + 1× spare), solder-splice + heat-shrink to Lehle `SWITCH BTN` leads.*
 
 | Pin | Net Name | Destination | Notes |
 | :-: | :--- | :--- | :--- |
@@ -43,13 +43,13 @@ Quick-reference bench guide for PCB layout, cable assembly, enclosure wiring, an
 | **2** | `GND` | Footswitch Lug 2 | Active-LOW momentary press (`MP` tabs also tied to `GND`) |
 
 ### `J4` (`J_LCD`, Main) ↔ `J2` (`J_LCD`, Unified UI) — Inter-Board 8-Pin LCD SPI & Backlight Cable
-*Straight **1:1** 8-pin PH2.0 jumper (`PHR-8` genuine JST housings — Mouser `306-PHR-8`): Main `S8B-PH-SM4-TB` (`KiCad (4.95, 52.40)`, `rot=90°` on `F.Cu`, `C265121`) ↔ UI `S8B-PH-K-S` right-angle (`KiCad (40.00, 24.00)`, `rot=180°` hand-soldered on `B.Cu`, mouth facing toe `-X_cad`). Always beep Pin 1→1 .. Pin 8→8 continuity before power-up!*
+*Factory-assembled straight **1:1** 8-pin JST-KR/PH jumper (**`A08KR08KR26E102A`**, DigiKey `455-3480-ND`, 4" / 101.6 mm, Pin 1→1 per JST Drawing GAM-525): Main `S8B-PH-SM4-TB` (`KiCad (4.95, 52.40)`, `rot=90°` on `F.Cu`, `C265121`) ↔ UI `S8B-PH-K-S` right-angle (`KiCad (40.00, 24.00)`, `rot=180°` hand-soldered on `B.Cu`, mouth facing toe `-X_cad`). Plug-and-play!*
 
 | Pin | Main `J4` Net | UI `J2` Net | ESP32-A1S GPIO / Pin | Notes |
 | :-: | :--- | :--- | :--- | :--- |
 | **1** | `+3V3_DIG` | `+3V3_DIG` | — | 3.3 V logic & LCD `VDDI/VCI` (`J3` Pins 7–9, 35, 40–42) |
 | **2** | `GND` | `GND` | — | Ground (`MP` tabs on `J4` also `GND`) |
-| **3** | `LCD_MOSI` | `LCD_MOSI` | `GPIO13` (Pin 9) | HSPI MOSI (`40 MHz`) -> `J3` Pin 34 (`SDI`) |
+| **3** | `LCD_MOSI` | `LCD_MOSI` | `GPIO13` (Pin 9) | HSPI MOSI (`20 MHz`, `-DSPI_FREQUENCY=20000000`) -> `J3` Pin 34 (`SDI`) |
 | **4** | `LCD_SCK` | `LCD_SCK` | `GPIO14` (Pin 7) | HSPI SCK -> `J3` Pin 37 (`D/C(SCL)`) |
 | **5** | `LCD_CS` | `LCD_CS` | `GPIO15` (Pin 10) | `10 kΩ` PU (`R38`) keeps `MTDO` HIGH at boot -> `J3` Pin 38 (`CSX`) |
 | **6** | `LCD_DC` | `LCD_DC` | `GPIO21` (Pin 34) | Data/Command select -> `J3` Pin 36 (`WR(D/C)`) |
@@ -57,7 +57,7 @@ Quick-reference bench guide for PCB layout, cable assembly, enclosure wiring, an
 | **8** | `LCD_BL_OUT` | `LCD_BL_OUT` | `GPIO4` (Pin 12) via `Q4/Q5` | Active-HIGH **2 kHz** PWM (`0–3.3 V`, `board_config.h`) -> UI `Q1` (`AO3400A`) gate (`R21 = 100 kΩ` PD) |
 
 ### `J5` (`J_UI`, Main) ↔ `J1` (`J_MAIN`, Unified UI) — Inter-Board 8-Pin UI Bus Cable
-*Straight **1:1** 8-pin PH2.0 jumper (`PHR-8` genuine JST housings — Mouser `306-PHR-8`): Main `S8B-PH-SM4-TB` (`KiCad (4.95, 24.80)`, `rot=90°` on `F.Cu`, `C265121`) ↔ UI `S8B-PH-K-S` right-angle (`KiCad (19.00, 24.00)`, `rot=180°` hand-soldered on `B.Cu`, mouth facing toe `-X_cad`).*
+*Factory-assembled straight **1:1** 8-pin JST-KR/PH jumper (**`A08KR08KR26E102A`**, DigiKey `455-3480-ND`, 4" / 101.6 mm, Pin 1→1 per JST Drawing GAM-525): Main `S8B-PH-SM4-TB` (`KiCad (4.95, 24.80)`, `rot=90°` on `F.Cu`, `C265121`) ↔ UI `S8B-PH-K-S` right-angle (`KiCad (19.00, 24.00)`, `rot=180°` hand-soldered on `B.Cu`, mouth facing toe `-X_cad`). Plug-and-play!*
 
 | Pin | Main `J5` Net | UI `J1` Net | Direction | Function |
 | :-: | :--- | :--- | :---: | :--- |

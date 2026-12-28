@@ -28,7 +28,7 @@
     {
       "severity": "INFO",
       "refdes": "C1 (220uF ESR=0.15R) + C34 (10uF MLCC) on +9V_ANALOG",
-      "finding": "Analytical zero-ESR RC predicts -96.8 dB at 500 kHz, while real electrolytic ESR (0.15R) alone floors at -56.5 dB. The Main PCB's existing C34 (10 uF MLCC at U5) brings 500 kHz passive rejection to -70.2 dB (15.4 uVpp from 50 mVpp), yielding >145 dB total with OPA1678 PSRR and -159.4 dB on VREF."
+      "finding": "Analytical zero-ESR RC predicts -96.8 dB at 500 kHz, while real electrolytic ESR (0.15R) alone floors at -56.5 dB. The Main PCB's existing C34 (10 uF MLCC at U5) brings 500 kHz passive rejection to -70.2 dB (15.4 uVpp from 50 mVpp), yielding >145 dB total with OPA2192IDR PSRR and -159.4 dB on VREF."
     }
   ],
   "metrics": {
